@@ -1,3 +1,4 @@
+import { v4 as randomUUID } from 'uuid';
 import {request} from './api.js';
 
 function wave(pcm,rate){
@@ -74,7 +75,7 @@ export class LiveOverviewCall {
         const controller=new AbortController();this.pending=controller;
         this.phase('Checking your shop');
         const body=new FormData();
-        body.append('turnId',crypto.randomUUID());
+        body.append('turnId',randomUUID());
         body.append('audio',wave(event.pcm,event.rate),'question.wav');
         for(const [key,value] of Object.entries(this.period())) if(value) body.append(key,value);
         if(this.previousId) body.append('previousId',this.previousId);

@@ -1,3 +1,4 @@
+import { v4 as randomUUID } from 'uuid';
 import { useIndiaDay } from '../../../shared/use-india-day.js';
 import { billTotals } from '../../../shared/bill-totals.mjs';
 import { reviewMenuImport } from '../../../shared/menu-import.mjs';
@@ -45,7 +46,7 @@ export function Orders({ menu, gstBps, onBill }) {
   const [speechBusy, setSpeechBusy] = useState(false);
   const [heard, setHeard] = useState('');
   const [question, setQuestion] = useState('');
-  const key = useRef(crypto.randomUUID());
+  const key = useRef(randomUUID());
   const op = useOperation();
   const [orderNote, setOrderNote] = useState(null);
   const [editingDraft, setEditingDraft] = useState(false);
@@ -54,7 +55,7 @@ export function Orders({ menu, gstBps, onBill }) {
   const soldOut = rows.some(row => row.soldOutDay === day);
   const totals = billTotals(rows, gstBps);
   function update(lines) {
-    key.current = crypto.randomUUID();
+    key.current = randomUUID();
     setBasket(lines);
     if (!lines.length) setOrderNote(null);
   }
@@ -214,7 +215,7 @@ export function Vendors({ revision }) {
   const [heard, setHeard] = useState('');
   const [question, setQuestion] = useState('');
   const op = useOperation();
-  const key = useRef(crypto.randomUUID());
+  const key = useRef(randomUUID());
   useEffect(() => {
     const controller = new AbortController();
     request('/vendors', { signal: controller.signal })
@@ -240,7 +241,7 @@ export function Vendors({ revision }) {
               onBusy={setSpeechBusy}
               onError={op.setMessage}
               onResult={({ result, transcript }) => {
-                key.current = crypto.randomUUID();
+                key.current = randomUUID();
                 setHeard(transcript);
                 if (result.edit) {
                   setDraft([]);

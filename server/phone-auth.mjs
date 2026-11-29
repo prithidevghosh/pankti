@@ -6,10 +6,11 @@ import { sessionAge } from './phone-store.mjs';
 
 const cookie = 'pankti_session';
 export const indiaPhone = /^\+91[6-9]\d{9}$/;
-const cookieSettings = (req) => ({
+const cookieSettings = (req, httpDemoCookie = false) => ({
   httpOnly: true,
   sameSite: 'strict',
-  secure: req.secure || !['127.0.0.1', 'localhost', '[::1]'].includes(req.hostname),
+  secure: req.secure || req.get('x-forwarded-proto') === 'https' ||
+    (!httpDemoCookie && !['127.0.0.1', 'localhost', '[::1]'].includes(req.hostname)),
   path: '/api',
 });
 
@@ -80,13 +81,13 @@ const checkBody = z.object({
   client: clientType,
 });
 
-function respondWithSession(req, res, token, client) {
+function respondWithSession(req, res, token, client, httpDemoCookie = false) {
   if (client === 'android') return res.json({ token });
-  res.cookie(cookie, token, { ...cookieSettings(req), maxAge: sessionAge });
+  res.cookie(cookie, token, { ...cookieSettings(req, httpDemoCookie), maxAge: sessionAge });
   res.json({ authenticated: true });
 }
 
-export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localPhoneOnly, phoneEmailClientId, receiptLookup = phoneEmailNumber }) {
+export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localPhoneOnly, phoneEmailClientId, httpDemoCookie = false, receiptLookup = phoneEmailNumber }) {
   app.use('/api/auth', (req, _res, next) => {
     if (
       req.method === 'POST' &&
@@ -105,11 +106,11 @@ export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localP
     const signupBody = loginBody.extend({ name: shortText, businessName: shortText, signupNotes: z.array(z.uuid()).max(100).optional() });
     app.post('/api/auth/signup', async (req, res) => {
       const details = signupBody.parse(req.body);
-      respondWithSession(req, res, await store.registerLocalPhone(details), details.client);
+      respondWithSession(req, res, await store.registerLocalPhone(details), details.client, httpDemoCookie);
     });
     app.post('/api/auth/login', async (req, res) => {
       const { phone, client } = loginBody.parse(req.body);
-      respondWithSession(req, res, await store.signInLocalPhone(phone), client);
+      respondWithSession(req, res, await store.signInLocalPhone(phone), client, httpDemoCookie);
     });
   }
 
@@ -158,7 +159,7 @@ export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localP
   });
   app.post('/api/auth/logout', async (req, res) => {
     await store.revokePhoneSession(requestToken(req));
-    res.clearCookie(cookie, cookieSettings(req));
+    res.clearCookie(cookie, cookieSettings(req, httpDemoCookie));
     res.json({ authenticated: false });
   });
 }

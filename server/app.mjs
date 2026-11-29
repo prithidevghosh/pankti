@@ -40,6 +40,7 @@ export async function createApp({
   requireLegacyImport = false,
   localPhoneOnly = false,
   allowHostedPhoneOnly = false,
+  networkDemo = false,
   speech = transcribe,
   readAloud = readOverviewAloud,
   understand = interpret,
@@ -57,7 +58,7 @@ export async function createApp({
   if (localPhoneOnly) {
     app.use('/api', (req, _res, next) => {
       const localHost = ['127.0.0.1', 'localhost', '[::1]', '10.0.2.2'].includes(req.hostname);
-      if ((!localHost && !allowHostedPhoneOnly) || req.get('sec-fetch-site') === 'cross-site')
+      if ((!localHost && !allowHostedPhoneOnly && !networkDemo) || req.get('sec-fetch-site') === 'cross-site')
         throw httpError(403, 'This workspace is available only on this device.');
       next();
     });
@@ -82,7 +83,7 @@ export async function createApp({
     });
   }
   const allowUnverifiedLogin = localPhoneOnly && !phoneEmailClientId;
-  registerPhoneAuth(app, store, { otp, phoneEmailClientId, receiptLookup, requireLegacyImport: requireLegacyImport && !localPhoneOnly, localPhoneOnly: allowUnverifiedLogin });
+  registerPhoneAuth(app, store, { otp, phoneEmailClientId, receiptLookup, requireLegacyImport: requireLegacyImport && !localPhoneOnly, localPhoneOnly: allowUnverifiedLogin, httpDemoCookie: networkDemo && allowUnverifiedLogin });
   app.use('/api', async (req, _res, next) => {
     const token = requestToken(req);
     if (!token) throw httpError(401, 'Sign in to continue.');

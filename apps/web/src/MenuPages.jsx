@@ -1,3 +1,4 @@
+import { v4 as randomUUID } from 'uuid';
 import React, { useRef, useState } from 'react';
 import { useIndiaDay } from '../../../shared/use-india-day.js';
 import { Pencil } from 'lucide-react';
@@ -6,7 +7,7 @@ import './menu-pages.css';
 
 export const editableDish = (item) => ({
   ...item,
-  key: item.id || crypto.randomUUID(),
+  key: item.id || randomUUID(),
   rupees: item.price == null ? '' : String(item.price / 100),
 });
 export const menuEntry = ({ name, variant, category, rupees }) => ({

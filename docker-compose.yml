@@ -29,7 +29,7 @@ services:
       mongo:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${PANKTI_PORT:-4180}:4100"
+      - "${PANKTI_PORT:-4180}:4100"
     environment:
       APP_AUTH_MODE: ${APP_AUTH_MODE:-phone-only}
       PHONE_EMAIL_CLIENT_ID: ${PHONE_EMAIL_CLIENT_ID:-}
@@ -38,6 +38,7 @@ services:
       TWILIO_API_KEY_SECRET: ${TWILIO_API_KEY_SECRET:-}
       MONGODB_DATABASE: ${MONGODB_DATABASE:-pankti}
       MONGODB_LOCAL_DATABASE: ${MONGODB_LOCAL_DATABASE:-pankti_local_signup}
+      PANKTI_NETWORK_DEMO: "true"
       PANKTI_BIND_ADDRESS: 0.0.0.0
       MONGODB_URI: mongodb://mongo:27017/?replicaSet=pankti
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}

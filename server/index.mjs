@@ -7,6 +7,7 @@ import { twilioVerify } from './phone-auth.mjs';
 const localPhoneOnly = process.env.APP_AUTH_MODE === 'phone-only';
 const { app, close } = await createApp({
   localPhoneOnly,
+  networkDemo: localPhoneOnly && process.env.PANKTI_NETWORK_DEMO === 'true',
   otp: twilioVerify(),
   phoneEmailClientId: localPhoneOnly ? undefined : process.env.PHONE_EMAIL_CLIENT_ID?.trim(),
   requireLegacyImport: Boolean(process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID),
