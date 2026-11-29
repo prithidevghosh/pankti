@@ -1,3 +1,4 @@
+import {voiceInput} from '../services/voice-input.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {greetingFor} from '../services/overview-greeting.mjs';
 import { z } from 'zod';
@@ -27,9 +28,9 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       if(saved.inputHash!==inputHash) throw httpError(409,'This turn identifier was already used.');
       return respond(saved.answer,saved.transcript);
     }
-    const heard=req.file && await speech(req.file,[],{withLanguage:true});
+    const heard=req.file && await voiceInput(speech,req.file,[],'transcribe');
     const {question,date,days,previousId}=z.object({question:z.string().trim().min(1).max(1200),date:z.iso.date(),days:z.enum(['1','7','14','30']),previousId:z.uuid().optional()}).parse({
-      ...req.body,question:(typeof heard==='string'?heard:heard?.transcript) || req.body.question,
+      ...req.body,question:heard?.transcript || req.body.question,
     });
     const start=new Date(Date.parse(date+'T00:00:00Z')-(Number(days)-1)*86400000).toISOString().slice(0,10);
     const previous=previousId && await store.overviewReply(shop.id,previousId);
@@ -39,8 +40,12 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       committed=true;
       return result;
     };
-    const answer=await overviewAnswer(store,understand,shop.id,question,{start,end:date},undefined,{
-      shop,uid:req.uid,turnId:id,commit,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.language,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
+    const interpretTurn = (task, text, context) => understand(task, text, {
+      ...context, inputLanguage: heard?.inputLanguage,
+      ...(text === question && { englishGloss: heard?.englishGloss }),
+    });
+    const answer=await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
+      shop,uid:req.uid,turnId:id,commit,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.inputLanguage,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
     });
     respond(committed?answer:await commit(()=>answer),question);
   });

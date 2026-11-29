@@ -8,7 +8,8 @@ import express from 'express';
 import multer from 'multer';
 import { z, ZodError } from 'zod';
 import { openStore } from './store.mjs';
-import { resolveSignupPhone } from './services/signup-phone.mjs';
+import { voiceInput } from './services/voice-input.mjs';
+import { normalizeSignupTranscript, resolveSignupPhone } from './services/signup-phone.mjs';
 import { registerPhoneAuth, requestToken } from './phone-auth.mjs';
 import { readOverviewAloud, scanVendorInvoice, scanMenu, transcribe, interpret, decodeQr, renderQr } from './providers.mjs';
 import { httpError } from './errors.mjs';
@@ -66,16 +67,17 @@ export async function createApp({
       if (!req.file?.size) throw httpError(400, 'Record your signup details first.');
       if (!/^(audio\/|video\/mp4$)/.test(req.file.mimetype))
         throw httpError(400, 'This recording format is unavailable.');
-      const transcript = await speech(req.file);
+      const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, [], 'transcribe');
       const noteId = await store.recordTranscript(null, null, 'signup', transcript);
-      const draft = await understand('signup', transcript, {});
+      const normalized = normalizeSignupTranscript(transcript);
+      const draft = await understand('signup', normalized, { inputLanguage, englishGloss: normalized === transcript ? englishGloss : undefined });
       const name = shortText.safeParse(draft.name);
       const businessName = shortText.safeParse(draft.businessName);
       res.json({
         noteId,
         name: name.success ? name.data : null,
         businessName: businessName.success ? businessName.data : null,
-        phone: resolveSignupPhone(draft, transcript),
+        phone: resolveSignupPhone(draft, normalized),
       });
     });
   }

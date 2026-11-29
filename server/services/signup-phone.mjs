@@ -25,6 +25,20 @@ export function signupPhone(value) {
 // repetition and languages or spellings outside this fast path.
 const digitWords = new Map();
 for (const sequence of [
+  'শূন্য এক দুই তিনি চাৰি পাঁচ ছয় সাত আঠ ন',
+  "जिर' से नै थाम ब्रै बा द' स्नि दाइन गु",
+  'सिफर इक दो त्रै चार पंज छे सत्त अट्ठ नौ',
+  'صِفر اَکھ دۄہ ترٛےٚ ژور پانٛژھ شےٚ سَتھ اَٹھ نوٚ',
+  'शून्य एक दोन तीन चार पांच स सात आठ णव',
+  'शून्य एक दू तीन चार पांच छह सात आठ नौ',
+  'ꯖꯤꯔꯣ ꯑꯃ ꯑꯅꯤ ꯑꯍꯨꯝ ꯃꯔꯤ ꯃꯉꯥ ꯇꯔꯨꯛ ꯇꯔꯦꯠ ꯅꯤꯄꯥꯟ ꯃꯥꯄꯟ',
+  'शून्य एक दुई तीन चार पाँच छ सात आठ नौ',
+  'शून्यम् एकम् द्वे त्रीणि चत्वारि पञ्च षट् सप्त अष्ट नव',
+  'ᱡᱤᱨᱳ ᱢᱤᱫ ᱵᱟᱨ ᱯᱮ ᱯᱩᱱ ᱢᱚᱬᱮ ᱛᱩᱨᱩᱭ ᱮᱭᱟᱭ ᱤᱨᱟᱹᱞ ᱟᱨᱮ',
+  'ᱡᱤᱨᱳ ᱢᱤᱫ ᱵᱟᱨ ᱯᱮ ᱯᱩᱱ ᱢᱚᱬᱮ ᱛᱩᱨᱩᱭ ᱮᱭᱟᱭ ᱟᱴ ᱟᱨᱮ',
+  'ٻڙي هڪ ٻه ٽي چار پنج ڇهه ست اٺ نو',
+  'صفر ایک دو تین چار پانچ چھ سات آٹھ نو',
+  'പൂജ്യം ഒന്ന് രണ്ട് മൂന്ന് നാല് അഞ്ച് ആറ് ഏഴ് എട്ട് ഒൻപത്',
   'zero one two three four five six seven eight nine',
   'शून्य एक दो तीन चार पाँच छह सात आठ नौ',
   'जीरो एक दो तीन चार पांच छः सात आठ नौ',
@@ -42,6 +56,33 @@ for (const sequence of [
   sequence.normalize('NFC').split(' ').forEach((word, digit) => digitWords.set(word, String(digit)));
 }
 
+// Preserve only complete digit runs. The interpreter still decides whose
+// number it is and whether a correction supersedes it.
+export function normalizeSignupTranscript(transcript) {
+  const source = transcript.normalize('NFC');
+  const tokens = [...source.matchAll(/[\p{L}\p{M}\p{Nd}]+(?:['’](?=\s|$|।))?/gu)];
+  let text = '', cursor = 0, run = [], digits = '';
+  function flush() {
+    if (run.length >= 2 && signupPhone(digits)) {
+      const first = run[0], last = run.at(-1);
+      text += source.slice(cursor, first.index) + digits;
+      cursor = last.index + last[0].length;
+    }
+    run = [];
+    digits = '';
+  }
+  for (const token of tokens) {
+    const value = digitWords.get(token[0].toLowerCase()) ??
+      (/^\p{Nd}+$/u.test(token[0]) ? token[0].replace(/\p{Nd}/gu, asciiDigit) : undefined);
+    const previous = run.at(-1);
+    if (previous && !/^[\s,،-]*$/u.test(source.slice(previous.index + previous[0].length, token.index))) flush();
+    if (value === undefined) flush();
+    else { run.push(token); digits += value; }
+  }
+  flush();
+  return text + source.slice(cursor);
+}
+
 function literalPhone(phrase) {
   const tokens = phrase.normalize('NFC').toLowerCase().trim().split(/[\s,.।،!?]+/u);
   const parts = tokens.map(token => digitWords.get(token) ?? token);
@@ -57,7 +98,11 @@ export function resolveSignupPhone(draft, transcript) {
   if (span && source.includes(span)) {
     const phone = literalPhone(span);
     if (phone !== undefined) return phone;
+    if (draft.phoneGroups?.length && draft.phoneGroups.every(group => /^[0-9]+$/.test(group)))
+      return signupPhone(draft.phoneGroups.join(''));
   }
   const whole = literalPhone(source);
-  return whole !== undefined ? whole : signupPhone(draft.phone);
+  if (whole !== undefined) return whole;
+  if (Object.hasOwn(draft, 'phoneSpoken') && (!span || !source.includes(span))) return null;
+  return signupPhone(draft.phone);
 }

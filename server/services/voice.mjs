@@ -1,3 +1,4 @@
+import { voiceInput } from './voice-input.mjs';
 import { indiaDay } from '../../shared/menu-availability.mjs';
 import { availabilityChanges } from '../schemas.mjs';
 import { paymentDraft } from '../payment.mjs';
@@ -56,7 +57,8 @@ export async function interpretRecording({ store, speech, understand, owner }, t
       .optional()
       .parse(supplied.previous);
   }
-  const transcript = await speech(file, keyterms);
+  const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, file, keyterms);
+  Object.assign(context, { inputLanguage, englishGloss });
   await store.recordTranscript(owner, restaurant?.id || null, task, transcript);
   const result = await understand(task, transcript, context);
   if (task === 'menu' && !result.question && result.availability?.length) {
@@ -69,7 +71,7 @@ export async function interpretRecording({ store, speech, understand, owner }, t
       const entry = context.recentEntries.find((row) => row.id === result.editId);
       if (!entry) throw httpError(422, 'Select the vendor entry and use Speak correction.');
       const change = await understand('vendorEdit', transcript, {
-        entry,
+        entry, inputLanguage, englishGloss,
         clarificationReply: context.clarificationReply,
       });
       result.entries = [];
