@@ -1,6 +1,6 @@
 # Pankti MVP
 
-Build an Android-first mobile counter app and a separate owner website. Phone OTP opens the same restaurant on both. All records flow through one authenticated API into a durable database.
+Build a responsive restaurant website for the cashier and owner. The judging workspace supports phone-only sign-in. All records flow through one authenticated API into a durable database.
 
 ## Scope
 
@@ -9,23 +9,23 @@ Build an Android-first mobile counter app and a separate owner website. Phone OT
 - Voice orders support additions, removals and corrections before billing. The server prices orders from the approved menu.
 - Billing creates a numbered receipt with the restaurant's existing UPI QR when configured. The cashier confirms cash or checks the merchant's payment notification before recording a UPI payment.
 - The owner website shows paid sales, order counts, average bill, hourly sales, top items and recent bills from saved data.
-- The existing QR card is photographed or uploaded as an image. This is the one image intake tool in the current mobile flow. Menu photography, vendor operations and campaigns are follow-on scope.
+- The existing QR card is photographed or uploaded as an image. The website also accepts menu photos and supplier invoices.
 
 ## Sequence and checks
 
 1. Document credentials and scope.
 2. Build database, phone OTP and session verification, provider adapters and write operations.
-3. Build the voice-first Android counter and responsive owner website.
-4. Verify billing and analytics through the HTTP API, check layout, and compile both clients.
+3. Build voice order taking and the owner dashboard in the website.
+4. Verify billing and analytics through the HTTP API, check layout, and build the website.
 5. Exercise real OTP and speech on a device when the project credentials are available.
 
 Start with short recorded voice notes using Sarvam's documented synchronous endpoint. Keep transcription isolated so streaming can be introduced after measuring the working flow. Use one deployment instance with a durable volume for the MVP database. Store transactional amounts in integer paise and use India time for analytics. Keep restaurant access scoped to the verified phone account. Persist voice-derived business records and discard audio after transcription.
 
 ## Build status
 
-- Mobile voice capture, menu and order drafts, billing and UPI QR setup are implemented.
+- Browser voice capture, menu and order drafts, billing and UPI QR setup are implemented.
 - The owner dashboard reads persisted sales and bills. Browser verification covered the dashboard and receipt on desktop and narrow screens using a temporary test identity with the actual API and database.
-- API integration tests, mobile type checks and Android bundle export passed. Live OTP, speech and device checkout need the owner's provider credentials and an installed native build.
+- The API tests cover the ledger. Live speech workflows require server-side provider credentials.
 
 ## GitHub development history
 

@@ -6,6 +6,10 @@
 
 [Watch the demo · 2 min 48 sec](https://www.youtube.com/watch?v=u4FQ8Gmn4iE) · [Open the website](https://pankti.xyz/)
 
+## Try a first bill on the live website
+
+Create an account with sample shop details. In **Menu**, select **Dictate dishes** and say “Tea, twenty rupees.” Review and save the dish. In **Orders**, select **Speak order** and say “Two teas.” Check the ₹40 ticket and select **Create bill**. Allow microphone access when the browser asks.
+
 ## Start Pankti with Docker
 
 Install Docker with Compose v2 and start the Docker engine. The first build needs internet access to download images and packages. The website starts without an environment file, API keys or SMS setup.
@@ -69,5 +73,3 @@ The React website is in `apps/web`. In development, Vite proxies `/api` to Expre
 | Grade how orders and vendor entries are interpreted | `npm run eval:counter` | OpenAI key |
 | Grade spoken vendor corrections | `npm run eval:vendor-edits` | OpenAI key |
 | Include speech recognition in the counter evaluation | `npm run eval:counter -- /path/to/recordings` | Both provider keys and WAV fixtures named for the cases in [the evaluation suite](evals/counter.mjs) |
-
-The submitted product is the website. The repository also contains an Android client under `apps/mobile`; the web setup above is independent of the Android SDK.

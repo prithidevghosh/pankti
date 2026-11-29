@@ -2,8 +2,6 @@
 !package.json
 !package-lock.json
 !apps/
-!apps/mobile/
-!apps/mobile/package.json
 !apps/web/
 !apps/web/package.json
 !apps/web/index.html

@@ -2,5 +2,4 @@
 .env.*
 .data/
 .firebase/
-apps/mobile/
 evals/

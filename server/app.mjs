@@ -93,7 +93,7 @@ export async function createApp({
     next();
   });
   const requireRestaurant = (req) => {
-    if (!req.restaurant) throw httpError(409, 'Set up your restaurant in the counter app first.');
+    if (!req.restaurant) throw httpError(409, 'Save your business name in Profile first.');
     return req.restaurant;
   };
   app.get('/api/workspace', async (req, res) => {

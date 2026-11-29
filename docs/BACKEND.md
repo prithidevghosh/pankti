@@ -1,6 +1,6 @@
 # Backend and database
 
-Android and web share the Express API. Only the server connects to MongoDB. Browser clients use an HTTP-only cookie and Android sends a bearer token. The server resolves the restaurant from the authenticated owner before accessing its records.
+The website calls the Express API using an HTTP-only session cookie. Only the server connects to MongoDB. The server resolves the restaurant from the authenticated owner before accessing its records.
 
 ## Run MongoDB locally
 

@@ -20,7 +20,7 @@ Design review before implementation. A generic dashboard would center a greeting
 
 Keep the current Menu and Bank Details prints. The November 28 alternatives are comparison studies for a future artwork review.
 
-Counter rhythm is a generated monotype-style illustration. It appears on the web sign-in and the mobile sign-in and onboarding screens.
+Counter rhythm is a generated monotype-style illustration. It was an early study for the account screens.
 
 Prompt used with built-in ImageGen:
 
@@ -62,11 +62,9 @@ The built-in ImageGen prompts for the supplier and menu prints are below.
 
 > Landscape original artist's book cover, flat scanned fine art for an Indian restaurant's editable menu. An open folded sheet seen from above, two broad asymmetric cobalt blue paper planes, interrupted by a narrow saffron spine and one off-white folded corner. Loose spare cut-paper stencil print on indigo cotton rag, rough hand-inked margins, subtle screenprint misregistration. Compose the fold horizontally through the center, legible both as a wide crop and thumbnail. Full bleed single composition. No food, no text, no lettering, no logos, no frames, no mockup, no gradient.
 
-## Android counter
+## Order and payment artwork
 
-Design for one-handed service. On signup, keep the account switch at the top, the fields editable after dictation and the form scrollable with the keyboard open. Give the menu its blue folded-paper cover and the order its white running ticket. Place recording and confirmation above the bottom navigation so long menus and orders can scroll independently. Use text and an icon for each recording state. Display the final receipt number, payment state and rupee total separately from the actions that record payment. A cashier must be able to take the next order with one tap after settlement.
-
-Orders and Bank now each have a dedicated print on web and Android. Keep the rail above the recording surface and the stamp outside the QR quiet zone. Package smaller JPEG copies for the Android app.
+Keep the rail above the recording surface and the stamp outside the QR quiet zone.
 
 Built-in ImageGen prompts:
 
@@ -80,6 +78,6 @@ Keep each posted entry in the list throughout editing. Show the correction sheet
 
 ### The handoff
 
-Signup introduces a human gesture through two ink silhouettes passing a receipt. The desktop composition has open paper above and below. Android uses a horizontal detail centred on the slip.
+Signup introduces a human gesture through two ink silhouettes passing a receipt. The desktop composition has open paper above and below.
 
 Built-in ImageGen brief: an abstract collagraph of cropped bottle-green and ochre forearms exchanging a narrow ivory receipt. Use a carved notch for each grip, three broken graphite rules on the slip, a low charcoal counter edge and one brick-red offset.

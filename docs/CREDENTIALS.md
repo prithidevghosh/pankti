@@ -8,7 +8,7 @@ Sign in to [Sarvam](https://indus.sarvam.ai/) and generate one API key. Set `SAR
 
 ## Phone.Email on the website
 
-To enable Phone.Email later, select `APP_AUTH_MODE=otp`, configure the intended workspace database, set `PHONE_EMAIL_CLIENT_ID`, and restart the API. In `phone-only` mode, saved provider credentials are ignored. The current sign-in button opens Phone.Email’s hosted OTP screen. The backend fetches and redeems the provider receipt once, then issues a fixed 30-day browser session. The existing database selection stays in effect. Enabling Phone.Email disables passwordless, number-only entry points on that backend for all clients. Android integration with Phone.Email is deferred.
+To enable Phone.Email later, select `APP_AUTH_MODE=otp`, configure the intended workspace database, set `PHONE_EMAIL_CLIENT_ID`, and restart the API. In `phone-only` mode, saved provider credentials are ignored. The current sign-in button opens Phone.Email’s hosted OTP screen. The backend fetches and redeems the provider receipt once, then issues a fixed 30-day browser session. The existing database selection stays in effect. Enabling Phone.Email disables passwordless, number-only entry points on that backend for all clients.
 
 ## Twilio Verify
 
@@ -18,7 +18,7 @@ To enable Phone.Email later, select `APP_AUTH_MODE=otp`, configure the intended 
 
 For a phone-only workspace switching to OTP, set `APP_AUTH_MODE=otp` and point `MONGODB_DATABASE` at that workspace’s current database (normally `pankti_local_signup`). Stop phone-only access to that database before enabling OTP. Existing owner IDs and ledger entries stay in place. Sessions issued before the switch must sign in again. In a local-only database that never contained Firebase accounts, clear obsolete Firebase project settings. For a database with Firebase users, complete the import below first.
 
-Restart the API after adding the Twilio credentials. Both clients use its sign-in endpoints. The Android app stores its session in SecureStore and needs a new native build. Use HTTPS for production traffic. The website expects the API on its own origin under `/api`.
+Restart the API after adding the Twilio credentials. Use HTTPS for production traffic. The website expects the API on its own origin under `/api`.
 
 ## Preserve existing Firebase accounts
 
@@ -35,9 +35,3 @@ Run the import against the database that serves the app. It matches each +91 mob
 ## OpenAI
 
 Set `OPENAI_API_KEY` in the root `.env` for interpreting spoken requests and reading menu or supplier invoice photos. The key remains on the backend.
-
-## Mobile API address
-
-Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env`. Use `http://10.0.2.2:4100` for the default Android emulator or an HTTPS endpoint reachable from your device.
-
-For a physical Android phone connected by USB, enable USB debugging, accept the debugging prompt on the phone, and set `EXPO_PUBLIC_API_URL=http://127.0.0.1:4100` for the debug app. Run `adb reverse tcp:4100 tcp:4100` for the API and `adb reverse tcp:8081 tcp:8081` for Metro. Restart the API after setting the Twilio credentials, then rebuild the native app. Both apps use the same backend to share data.

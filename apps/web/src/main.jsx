@@ -431,8 +431,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
             <Utensils size={22} />
             <h2>Set up your restaurant</h2>
             <p>
-              Open the counter app and say your restaurant name and location. Your sales will appear here as
-              bills are recorded.
+              Open <a href="#profile">Profile</a>, select Edit details and save your business name.
             </p>
           </div>
         )}
