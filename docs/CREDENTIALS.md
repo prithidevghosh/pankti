@@ -4,7 +4,7 @@ Copy the repository root `.env.example` to `.env`. The API and the web dev serve
 
 ## Sarvam
 
-Sign in to [Sarvam](https://indus.sarvam.ai/) and generate one API key. Set `SARVAM_API_KEY` in the root `.env`. The app sends audio through our backend. This key can also support menu OCR when photo import is added.
+Sign in to [Sarvam](https://indus.sarvam.ai/) and generate one API key. Set `SARVAM_API_KEY` in the root `.env`. The app sends audio through our backend. Pankti also uses Sarvam for supported spoken replies in Overview.
 
 ## Phone.Email on the website
 
@@ -34,7 +34,7 @@ Run the import against the database that serves the app. It matches each +91 mob
 
 ## OpenAI
 
-Set `OPENAI_API_KEY` in the root `.env` for structured interpretation of spoken onboarding, menu and order requests. The key remains on the backend.
+Set `OPENAI_API_KEY` in the root `.env` for interpreting spoken requests and reading menu or supplier invoice photos. The key remains on the backend.
 
 ## Mobile API address
 

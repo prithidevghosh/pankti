@@ -1,48 +1,73 @@
 # Pankti
 
-A voice-first counter app for independent restaurants and a web ledger for the owner. Both clients use the same phone account and MongoDB-backed API.
+**Your counter, your voice.** Pankti is a voice-first web workspace for independent restaurants in India. A cashier can say “दो समोसे, नहीं, एक समोसा और एक चाय,” review the corrected order and issue a bill. The same ledger lets the owner answer a question at closing time: how much did we sell, and how much is still due?
 
-## Start with Docker
+[![Watch Pankti’s demo film](docs/media/demo-cover.jpg)](https://www.youtube.com/watch?v=u4FQ8Gmn4iE)
 
-From a fresh clone, run this with Docker Compose v2 and Docker running:
+[Watch the demo · 2 min 48 sec](https://www.youtube.com/watch?v=u4FQ8Gmn4iE) · [Open the website](https://pankti.xyz/)
+
+## Start Pankti with Docker
+
+Install Docker with Compose v2 and start the Docker engine. The first build needs internet access to download images and packages. The website starts without an environment file, API keys or SMS setup.
 
 ```sh
+git clone https://github.com/prithidevghosh/pankti.git
+cd pankti
 docker compose up --build --wait
 ```
 
-Open [Pankti on localhost](http://localhost:4180). Choose **Create an account** and enter a name, business name, and an Indian mobile number. This local workspace accepts phone-only sign-in and starts without an environment file. The Express server serves the built website and API. MongoDB runs on the private Compose network. Speech recognition requires a Sarvam key, and menu scanning and voice interpretation require an OpenAI key.
+| Where you are opening the website | Address |
+| --- | --- |
+| On the Docker host | [http://localhost:4180](http://localhost:4180) |
+| On another computer on the same network | `http://<docker-host-ip>:4180` (use the Docker machine’s LAN address) |
 
-Run `docker compose down` to stop. The named volume keeps your data for the next start. If port 4180 is occupied, run `PANKTI_PORT=4181 docker compose up --build --wait` and open port 4181.
+Choose **Create an account**, enter a name, business name and a ten-digit Indian test mobile number, then open **Overview**. To try a saved change without keys, open **Profile**, change the business name, save and reload. You can sign back in with the same number.
 
-## Run locally
+Compose publishes the website and API together on port **4180**. MongoDB stays on the internal Docker network. The judging workspace accepts a registered phone number as sign-in, so use sample data on a trusted network. For real restaurant records, configure verified sign-in and HTTPS first. [Authentication setup](docs/CREDENTIALS.md)
 
-1. Install Node.js 22.13 or newer and run `npm ci` at the project root.
-2. Follow the [credential guide](docs/CREDENTIALS.md) for Sarvam, OpenAI, and Twilio Verify. Set up the Android SDK and a device or emulator for native development.
-3. Start a [MongoDB replica set](docs/BACKEND.md) and then start the API with `npm run api`. Set `PORT=4100` for the default development setup.
-4. Start the dashboard with `npm run web` and open the address printed by Vite. Vite forwards API requests to the local server.
-5. Build and start the Android app with `npm run android --workspace @pankti/mobile`. The app uses a native development build with SecureStore.
+| Common task | Command or next step |
+| --- | --- |
+| Check startup | `docker compose ps` · [API health](http://localhost:4180/api/health) returns `{"status":"ok"}` |
+| Inspect a startup error | `docker compose logs --tail=100 app mongo` |
+| Use another host port | `PANKTI_PORT=4181 docker compose up --build --wait`, then open port 4181 |
+| Stop and keep records | `docker compose down`. The next start reuses the MongoDB volume. |
+| Localhost works but another device cannot connect | Check the host IP and allow inbound TCP on the selected port from the judging network. |
 
-The Android emulator can reach the API via `http://10.0.2.2:4100`. To use that local HTTP endpoint, set `EXPO_PUBLIC_API_URL` to it before generating the Android project. If Android was already generated with different settings, regenerate it with `npm exec --workspace @pankti/mobile -- expo prebuild --platform android`. Use an HTTPS API URL for a physical device or rollout.
+## A shift with Pankti
 
-For local signup without OTP, set `APP_AUTH_MODE=phone-only` in the root `.env` and restart the API. The website and Android app use one local workspace in the `pankti_local_signup` MongoDB database. For a USB-connected Android device, use the API URL and ADB reverse steps in the credential guide. To use verified SMS sign-in again, remove `APP_AUTH_MODE` and restart the API. If switching an existing Firebase installation, follow the account migration in the credential guide.
+| At the restaurant | In the workspace |
+| --- | --- |
+| A customer changes their order mid-sentence. | **Orders** matches dishes to the menu, keeps cooking instructions and lets the cashier correct the draft by voice or by hand. The bill includes configured GST and the shop’s saved UPI QR. Staff record cash, UPI or a partial payment. |
+| A delivery has a dozen items to check. | **Vendors** reads the supplier’s invoice. Speak the quantities actually received and review the mismatches line by line. Purchases, corrections and payments have their own ledger. |
+| A dish sells out during lunch. | **Menu** accepts menu photos or dictation, lets staff review duplicates and prices, and marks a dish unavailable for the day. Save spoken shortcuts for regular combinations. |
+| The owner wants to settle up. | **Overview** answers questions about sales, bills and vendor dues. Follow up about the same bill or supplier to record a payment. **Bank details** holds the shop’s payment QR. |
 
-To serve the built web app, run `npm run build` and restart `npm run api`. The API serves the build from the same origin. Keep MongoDB on persistent storage.
+## Enable voice and invoice reading
 
-## Verify
+For these optional workflows, copy `.env.example` to `.env` in the project root and fill in the relevant server-side keys. If you already have an environment file, edit it in place.
 
-- `npm test` runs API integration tests with test doubles for identity and speech. It checks account isolation, voice routing, billing, QR extraction, payment recording and persisted analytics.
-- `npm run check:mobile` checks Android client types.
-- `npm run build` builds the owner website.
-- Use a Twilio-verified trial number or a live SMS and a real voice note to verify the provider connections on a device. To test the static QR, scan the bill with a separate phone and confirm that the displayed merchant matches the original card.
+| Setting | Used for |
+| --- | --- |
+| `SARVAM_API_KEY` | Speech recognition and supported spoken replies |
+| `OPENAI_API_KEY` | Interpreting transcripts, planning shop actions and reading menu or supplier invoice photos |
 
-See the [scope and build plan](docs/PLAN.md) and [design brief](docs/DESIGN.md).
+Run `docker compose up -d --wait` after editing the file. Use **localhost or HTTPS** and grant microphone permission when recording. Browsers restrict microphone capture on plain HTTP LAN addresses. Both providers are needed for the full voice workflow. [Voice workflow details](docs/VOICE-WORKFLOWS.md)
 
-## Owner workspace
+## Develop locally
 
-Overview shows paid sales for the selected India business date. Orders takes a voice note, lets the cashier review or correct the basket, issues a numbered bill, and records receipt of cash or UPI. Vendors keeps purchase orders, purchases on credit, actual payments and outstanding balances. Menu reads one or more page photos and lets the owner correct dishes and prices before publishing. Bank details previews the payee on the restaurant’s reusable UPI QR and attaches the confirmed code to the bill.
+The React website is in `apps/web`. In development, Vite proxies `/api` to Express on port 4100. In Docker, Express serves the compiled site and API from one origin. MongoDB 8 runs as a replica set for transactional bill and ledger updates. [API and database guide](docs/BACKEND.md)
 
-Run `npm run eval:counter` with a server-side OpenAI key to grade order and vendor interpretation on multilingual transcripts. It checks menu IDs, quantities, request-to-bill intent, clarification and supplier postings. The command exits unsuccessfully on a failed case and prints the differences. Set `COUNTER_MODEL` to compare another model; orders and vendors default to gpt-4.1. Speech recognition uses Sarvam. The transcript suite measures interpretation after transcription. Run `npm test` for the database, permissions, retry and billing checks without API keys.
+1. Install Node.js 22.13 or newer and run `npm ci` from the project root.
+2. Copy `.env.example` to `.env` for the default phone-only development workspace.
+3. Start MongoDB on port **27117** and initialize its replica set using the [local database instructions](docs/BACKEND.md#run-mongodb-locally).
+4. Run `npm run api` in one terminal and `npm run web` in another. Open the address printed by Vite.
 
-To include recognition errors, run `npm run eval:counter -- /path/to/recordings` with Sarvam and OpenAI keys. Name WAV recordings after the one-based case number in `evals/counter.mjs`, e.g. `order-1-shop.wav`, `order-2-half.wav`, or `vendor-1.wav`. Each recording runs through Sarvam and the same exact-result grader. Keep customer recordings outside the public repository.
+| Verify a change | Command | Requires |
+| --- | --- | --- |
+| Build the website | `npm run build` | Node dependencies |
+| Run server and ledger tests | `npm test` | Local MongoDB replica set |
+| Grade how orders and vendor entries are interpreted | `npm run eval:counter` | OpenAI key |
+| Grade spoken vendor corrections | `npm run eval:vendor-edits` | OpenAI key |
+| Include speech recognition in the counter evaluation | `npm run eval:counter -- /path/to/recordings` | Both provider keys and WAV fixtures named for the cases in [the evaluation suite](evals/counter.mjs) |
 
-Vendor entries on web and Android can be corrected by selecting an entry or speaking a correction that identifies it. Review the changed name, amount, payment and resulting balance before saving. A purchase and its partial payment from the same note share a correction when they are unambiguously paired. Separately recorded payments stay on the supplier account. Original events and subsequent corrections remain in MongoDB. Run `npm run eval:vendor-edits` to exercise the live interpretation of correction requests.
+The submitted product is the website. The repository also contains an Android client under `apps/mobile`; the web setup above is independent of the Android SDK.
