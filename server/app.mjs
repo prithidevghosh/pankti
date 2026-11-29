@@ -8,7 +8,8 @@ import express from 'express';
 import multer from 'multer';
 import { z, ZodError } from 'zod';
 import { openStore } from './store.mjs';
-import { indiaPhone, registerPhoneAuth, requestToken } from './phone-auth.mjs';
+import { resolveSignupPhone } from './services/signup-phone.mjs';
+import { registerPhoneAuth, requestToken } from './phone-auth.mjs';
 import { readOverviewAloud, scanVendorInvoice, scanMenu, transcribe, interpret, decodeQr, renderQr } from './providers.mjs';
 import { httpError } from './errors.mjs';
 import { restaurantSchema, shortText, entrySchema } from './schemas.mjs';
@@ -74,7 +75,7 @@ export async function createApp({
         noteId,
         name: name.success ? name.data : null,
         businessName: businessName.success ? businessName.data : null,
-        phone: typeof draft.phone === 'string' && indiaPhone.test(draft.phone) ? draft.phone : null,
+        phone: resolveSignupPhone(draft, transcript),
       });
     });
   }

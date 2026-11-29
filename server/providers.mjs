@@ -68,9 +68,9 @@ const types = {
       'Teach or revise a shop-specific shorthand. Extract the phrase name as spoken and its complete expansion into menu item IDs and positive quantities. Use previous draft for follow-up clarification or correction. Keep explicit preparation notes. Never invent missing menu items or guess ambiguous portions. Only ask if the name, dish or quantity is genuinely missing or ambiguous. A named shorthand with a complete expansion has question=null. Do not ask the speaker to repeat or confirm a complete definition.',
   },
   signup: {
-    schema: shape({ name: romanizedName, businessName: romanizedName, phone: nullableText }),
+    schema: shape({ name: romanizedName, businessName: romanizedName, phone: nullableText, phoneSpoken: nullableText }),
     prompt:
-      'Extract only the speaker’s name, their business name and their Indian mobile number. For every spoken language, write both names in ordinary English letters. Transliterate proper names by sound, preserving the business name rather than translating its meaning (अपना ढाबा → Apna Dhaba). Preserve explicit English spellings, initials, digits and brand punctuation. Apply spoken corrections. Convert explicitly spoken digits to a +91 mobile number with exactly ten national digits. Return null for any missing or ambiguous field. Never invent digits or infer either name from the other.',
+      'Extract only the speaker’s name, their business name and their Indian mobile number. For every spoken language, write both names in ordinary English letters. Transliterate proper names by sound, preserving the business name rather than translating its meaning (अपना ढाबा → Apna Dhaba). Preserve explicit English spellings, initials, digits and brand punctuation. Apply spoken corrections. Extract a phone number spoken in any language or mixture of languages, even when the entire utterance is just the number. phoneSpoken is the exact transcript span for the final intended number (including incomplete numbers), or null if absent or ambiguous. Interpret local number words, native numerals, grouped numbers, explicitly repeated digits (double/triple), zeros and explicit corrections in the order spoken. Output phone in ASCII as +91 followed by the ten national digits; a country code is optional in speech. Do not pad or silently truncate an incomplete or overlong number. Return null for any missing or ambiguous field. Never invent digits or infer either name from the other.',
   },
   onboarding: {
     schema: shape({ name: nullableText, city: nullableText, question: nullableText }),
@@ -245,7 +245,7 @@ async function modelResult(kind, input) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw httpError(503, 'Voice interpretation is unavailable. Set OPENAI_API_KEY on the server.');
   const spec = types[kind];
-  const model = ['vendor', 'order', 'vendorEdit', 'phrase', 'menu','deliveryClaim','vendorInvoice','overview'].includes(kind)
+  const model = ['signup', 'vendor', 'order', 'vendorEdit', 'phrase', 'menu','deliveryClaim','vendorInvoice','overview'].includes(kind)
     ? process.env.COUNTER_MODEL || 'gpt-4.1'
     : process.env.OPENAI_MODEL || 'gpt-4.1-mini';
   const response = await fetch('https://api.openai.com/v1/responses', {

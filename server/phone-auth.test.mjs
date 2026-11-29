@@ -144,7 +144,7 @@ test('local phone signup shares a workspace across clients without exposing veri
     understand: async (task, transcript) => {
       assert.equal(task, 'signup');
       assert.equal(transcript, 'Spoken signup');
-      return { phone, name: 'Dev Kumar', businessName: 'Riverside Cafe' };
+      return { phone: '৯০০০০ ০০০০১', name: 'Dev Kumar', businessName: 'Riverside Cafe' };
     },
   });
   const server = application.app.listen(0, '127.0.0.1');

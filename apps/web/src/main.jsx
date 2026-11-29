@@ -137,7 +137,9 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
     if (details.phone) setPhone(details.phone.slice(3));
     if (details.name) setName(details.name);
     if (details.businessName) setBusinessName(details.businessName);
-    setVoiceStatus('Review your details and fill any blanks before continuing.');
+    setVoiceStatus(details.phone || phone.length === 10
+      ? 'Review your details before continuing.'
+      : 'Say your mobile number again, one digit at a time, or type it below.');
   }
 
   return (
