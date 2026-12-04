@@ -32,7 +32,15 @@ const voiceWords = [
   ['te', 'స్వరం'],
 ];
 
-function CounterHeadline() {
+const helloWords = [
+  ['en', 'hello'],
+  ['hi', 'नमस्ते'],
+  ['bn', 'নমস্কার'],
+  ['ta', 'வணக்கம்'],
+  ['te', 'నమస్కారం'],
+];
+
+function AccountHeadline({ firstLine, lead, words }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -41,7 +49,7 @@ function CounterHeadline() {
     function syncRotation() {
       window.clearInterval(timer);
       if (preference.matches) setActive(0);
-      else timer = window.setInterval(() => setActive((index) => (index + 1) % voiceWords.length), 2600);
+      else timer = window.setInterval(() => setActive((index) => (index + 1) % words.length), 2600);
     }
     syncRotation();
     preference.addEventListener('change', syncRotation);
@@ -49,15 +57,15 @@ function CounterHeadline() {
       window.clearInterval(timer);
       preference.removeEventListener('change', syncRotation);
     };
-  }, []);
+  }, [words]);
 
   return (
-    <h1 aria-label="Your restaurant. Your voice.">
-      <span aria-hidden="true" className="counter-line">Your restaurant.</span>
+    <h1 aria-label={firstLine + ' ' + lead + ' ' + words[0][1] + '.'}>
+      <span aria-hidden="true" className="counter-line">{firstLine}</span>
       <span aria-hidden="true" className="voice-line">
-        Your{' '}
+        {lead}{' '}
         <span className="rotating-word">
-          {voiceWords.map(([language, word], index) => (
+          {words.map(([language, word], index) => (
             <span key={language} lang={language} className={index === active ? 'is-current' : undefined}>
               {word}.
             </span>
@@ -166,7 +174,9 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
           )}
         </header>
         <div className="login-form">
-          {creating ? <h1>Open your<span className="title-break"> </span><em>counter.</em></h1> : <CounterHeadline />}
+          {creating
+            ? <AccountHeadline key="signup" firstLine="Before the rush," lead="say" words={helloWords} />
+            : <AccountHeadline key="signin" firstLine="Your restaurant." lead="Your" words={voiceWords} />}
           <p className="account-intro">{creating
             ? 'Speak your details or write them below.'
             : 'Call out an order. Catch a short delivery. Ask what’s still unpaid.'}</p>
