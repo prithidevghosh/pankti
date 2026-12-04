@@ -24,12 +24,12 @@ const time = new Intl.DateTimeFormat('en-IN', {
 });
 const today = () => day.format(new Date());
 
-const orderWords = [
-  ['en', 'order.'],
-  ['hi', 'ऑर्डर।'],
-  ['bn', 'অর্ডার।'],
-  ['ta', 'ஆர்டர்.'],
-  ['te', 'ఆర్డర్.'],
+const voiceLines = [
+  ['en', 'Your voice.'],
+  ['hi', 'आपकी आवाज़।'],
+  ['bn', 'আপনার কণ্ঠ।'],
+  ['ta', 'உங்கள் குரல்.'],
+  ['te', 'మీ స్వరం.'],
 ];
 
 function CounterHeadline() {
@@ -41,7 +41,7 @@ function CounterHeadline() {
     function syncRotation() {
       window.clearInterval(timer);
       if (preference.matches) setActive(0);
-      else timer = window.setInterval(() => setActive((index) => (index + 1) % orderWords.length), 2600);
+      else timer = window.setInterval(() => setActive((index) => (index + 1) % voiceLines.length), 2600);
     }
     syncRotation();
     preference.addEventListener('change', syncRotation);
@@ -52,19 +52,14 @@ function CounterHeadline() {
   }, []);
 
   return (
-    <h1 aria-label="Say the order. Get the bill.">
-      <span aria-hidden="true" className="hero-first-line">
-        Say the
-        <span className="rotating-word">
-          {orderWords.map(([language, word], index) => (
-            <span key={language} lang={language} className={index === active ? 'is-current' : undefined}>
-              {word}
-            </span>
-          ))}
-        </span>
-      </span>
-      <span aria-hidden="true" className="hero-last-line">
-        Get the bill.
+    <h1 aria-label="Your counter. Your voice.">
+      <span aria-hidden="true" className="counter-line">Your counter.</span>
+      <span aria-hidden="true" className="rotating-word">
+        {voiceLines.map(([language, line], index) => (
+          <span key={language} lang={language} className={index === active ? 'is-current' : undefined}>
+            {line}
+          </span>
+        ))}
       </span>
     </h1>
   );
@@ -171,7 +166,7 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
           {creating ? <h1>Open your<span className="title-break"> </span><em>counter.</em></h1> : <CounterHeadline />}
           <p className="account-intro">{creating
             ? 'Speak your details or write them below.'
-            : 'Sign in to see your bills and the day’s sales.'}</p>
+            : 'Call out an order. Catch a short delivery. Ask what’s still unpaid.'}</p>
           <form onSubmit={submit}>
             {creating && (
               <>

@@ -184,13 +184,7 @@ p {
   font-style: italic;
   font-synthesis: style;
 }
-.hero-first-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.19em;
-  white-space: nowrap;
-}
-.hero-last-line {
+.counter-line {
   display: block;
 }
 .rotating-word {
@@ -645,7 +639,6 @@ th:last-child {
   }
   .login h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
   .login .account-intro { grid-column: 1; margin: 8px 0; }
-  .login .hero-first-line { flex-wrap: wrap; column-gap: .2em; }
   .login form { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   .login .entry-line { min-height: 44px; }
   .login .account-submit { min-height: 44px; margin-top: 10px; }
