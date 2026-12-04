@@ -52,8 +52,8 @@ function CounterHeadline() {
   }, []);
 
   return (
-    <h1 aria-label="Your counter. Your voice.">
-      <span aria-hidden="true" className="counter-line">Your counter.</span>
+    <h1 aria-label="Your restaurant. Your voice.">
+      <span aria-hidden="true" className="counter-line">Your restaurant.</span>
       <span aria-hidden="true" className="voice-line">
         Your{' '}
         <span className="rotating-word">
