@@ -24,12 +24,12 @@ const time = new Intl.DateTimeFormat('en-IN', {
 });
 const today = () => day.format(new Date());
 
-const voiceLines = [
-  ['en', 'Your voice.'],
-  ['hi', 'आपकी आवाज़।'],
-  ['bn', 'আপনার কণ্ঠ।'],
-  ['ta', 'உங்கள் குரல்.'],
-  ['te', 'మీ స్వరం.'],
+const voiceWords = [
+  ['en', 'voice'],
+  ['hi', 'आवाज़'],
+  ['bn', 'কণ্ঠ'],
+  ['ta', 'குரல்'],
+  ['te', 'స్వరం'],
 ];
 
 function CounterHeadline() {
@@ -41,7 +41,7 @@ function CounterHeadline() {
     function syncRotation() {
       window.clearInterval(timer);
       if (preference.matches) setActive(0);
-      else timer = window.setInterval(() => setActive((index) => (index + 1) % voiceLines.length), 2600);
+      else timer = window.setInterval(() => setActive((index) => (index + 1) % voiceWords.length), 2600);
     }
     syncRotation();
     preference.addEventListener('change', syncRotation);
@@ -54,12 +54,15 @@ function CounterHeadline() {
   return (
     <h1 aria-label="Your counter. Your voice.">
       <span aria-hidden="true" className="counter-line">Your counter.</span>
-      <span aria-hidden="true" className="rotating-word">
-        {voiceLines.map(([language, line], index) => (
-          <span key={language} lang={language} className={index === active ? 'is-current' : undefined}>
-            {line}
-          </span>
-        ))}
+      <span aria-hidden="true" className="voice-line">
+        Your{' '}
+        <span className="rotating-word">
+          {voiceWords.map(([language, word], index) => (
+            <span key={language} lang={language} className={index === active ? 'is-current' : undefined}>
+              {word}.
+            </span>
+          ))}
+        </span>
       </span>
     </h1>
   );
