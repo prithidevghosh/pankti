@@ -46,6 +46,7 @@ export async function createApp({
   networkDemo = false,
   speech = transcribe,
   readAloud = readOverviewAloud,
+  readServiceWeather,
   understand = interpret,
   scan = scanMenu,
   readInvoice = scanVendorInvoice,
@@ -155,7 +156,7 @@ export async function createApp({
   app.delete('/api/phrases/:id', async (req, res) =>
     res.json({ phrases: await store.forgetPhrase(requireRestaurant(req).id, req.params.id) }),
   );
-  registerPrep(app, { store, requireRestaurant });
+  registerPrep(app, { store, requireRestaurant, readServiceWeather });
   registerOverview(app,{ store, requireRestaurant, upload, speech, understand, readAloud });
   registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(app, { store, requireRestaurant });

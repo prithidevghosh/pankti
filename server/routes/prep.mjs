@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { indiaDay } from '../../shared/menu-availability.mjs';
+import { serviceWeather } from '../../shared/service-weather.mjs';
 import { httpError } from '../errors.mjs';
 
 let snapshot;
@@ -54,7 +55,30 @@ function response(replay, day, stored) {
   };
 }
 
-export function registerPrep(app, { store, requireRestaurant }) {
+export function registerPrep(app, { store, requireRestaurant, readServiceWeather = serviceWeather }) {
+  const weatherCache = new Map();
+  app.get('/api/prep/weather', async (req, res) => {
+    const { id, location, city, serviceHours } = requireRestaurant(req);
+    const date = indiaDay(Date.now() + 86400000);
+    const hours = serviceHours ?? { start: 0, end: 24 };
+    const key = JSON.stringify([date, location?.latitude, location?.longitude, hours.start, hours.end]);
+    const prev = weatherCache.get(id);
+    let forecast = prev?.forecast;
+    if (prev?.key !== key || prev.expires <= Date.now()) {
+      forecast = readServiceWeather({ location, date, serviceHours: hours });
+      const entry = { key, forecast, expires: Date.now() + 15 * 60000 };
+      weatherCache.set(id, entry);
+      if (weatherCache.size > 500) weatherCache.delete(weatherCache.keys().next().value);
+      try {
+        if ((await forecast).status !== 'available') entry.expires = Date.now() + 15000;
+      } catch (err) {
+        if (weatherCache.get(id) === entry) weatherCache.delete(id);
+        throw err;
+      }
+    }
+    res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast });
+  });
+
   async function nextContext(req) {
     const restaurant = requireRestaurant(req);
     const published = await store.nextForecast(restaurant.id);
