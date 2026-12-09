@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, ChevronDown, Minus, Plus, Square, Volume2 } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowDownRight, ArrowUpRight, ChevronDown, Minus, Plus } from 'lucide-react';
 import { DishHistory } from './DemandChart.jsx';
 import { formatUnits } from './PrepFacts.jsx';
 
@@ -15,74 +15,6 @@ function demandLabel(dish) {
   if (amount > 0 && amount < 1) return 'Under 1 portion expected';
   const n = Math.round(amount);
   return 'About ' + n + (n === 1 ? ' portion' : ' portions') + ' expected';
-}
-
-export function ListenToPlan({ lines, demo, offered }) {
-  const [language, setLanguage] = useState('en-IN');
-  const [speaking, setSpeaking] = useState(false);
-  const [message, setMessage] = useState('');
-  const utterance = useRef(null);
-  const synth = window.speechSynthesis;
-  const hindi = language === 'hi-IN';
-  const first = offered[0], last = offered.at(-1);
-  const ranked = first && last && Number.isFinite(demand(last)) && demand(first) > demand(last);
-  const sentences = [
-    demo && (hindi ? 'यह जलगाँव का उदाहरण है।' : 'This is the Jalgaon sample plan.'),
-    ranked && (hindi ? first.name + ' की बिक्री सबसे अधिक हो सकती है।' : first.name + ' is expected to sell most.'),
-    ranked && (hindi ? last.name + ' की बिक्री सबसे कम हो सकती है।' : last.name + ' is expected to sell least.'),
-    ...lines.map(([name, amount]) => hindi ? name + ' की ' + amount + ' सर्विंग तैयार करें।'
-      : name + ', prepare ' + amount + (amount === 1 ? ' portion.' : ' portions.')),
-  ].filter(Boolean);
-  const script = sentences.join(' ');
-  useEffect(() => {
-    setSpeaking(false);
-    setMessage('');
-    return () => {
-      if (utterance.current) {
-        utterance.current = null;
-        synth?.cancel();
-      }
-    };
-  }, [script, synth]);
-  if (!synth || !window.SpeechSynthesisUtterance || !lines.length) return null;
-  function listen() {
-    if (speaking) {
-      utterance.current = null;
-      synth.cancel();
-      setSpeaking(false);
-      return;
-    }
-    function read(index) {
-      const speech = new SpeechSynthesisUtterance(sentences[index]);
-      speech.lang = language;
-      speech.rate = .9;
-      speech.onend = () => {
-        if (utterance.current !== speech) return;
-        if (index + 1 < sentences.length) return read(index + 1);
-        utterance.current = null;
-        setSpeaking(false);
-      };
-      speech.onerror = () => {
-        if (utterance.current !== speech) return;
-        utterance.current = null;
-        setSpeaking(false);
-        setMessage('Audio unavailable. Check your device voice settings.');
-      };
-      utterance.current = speech;
-      synth.speak(speech);
-    }
-    setMessage('');
-    setSpeaking(true);
-    read(0);
-  }
-  return <div className="prep-listen">
-    <button type="button" onClick={listen}>{speaking ? <Square size={17}/> : <Volume2 size={19}/>}
-      {speaking ? 'Stop' : 'Hear plan'}</button>
-    <select aria-label="Spoken language" value={language} onChange={e => setLanguage(e.target.value)}>
-      <option value="en-IN">English</option><option value="hi-IN" lang="hi">हिन्दी</option>
-    </select>
-    {message && <small role="status">{message}</small>}
-  </div>;
 }
 
 export function ForecastHighlights({ offered, inspect }) {
@@ -105,9 +37,79 @@ export function ForecastHighlights({ offered, inspect }) {
   })}</div>;
 }
 
+function PortionStepper({ name, value, disabled, onChange }) {
+  const amount = Number(value) || 0;
+  const count = useRef(null);
+  const timer = useRef(null);
+  const repeated = useRef(false);
+  const motion = useRef(null);
+  function stop() {
+    clearTimeout(timer.current);
+    timer.current = null;
+  }
+  useEffect(() => {
+    window.addEventListener('blur', stop);
+    return () => {
+      stop();
+      window.removeEventListener('blur', stop);
+    };
+  }, [disabled]);
+
+  function step(current, direction, startingValue) {
+    const next = Math.min(10000, Math.max(0, current + direction));
+    if (current === next) return next;
+    onChange(next, startingValue);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      motion.current?.cancel();
+      motion.current = count.current?.animate?.([
+        { transform: 'translateY(' + direction * 5 + 'px)', opacity: .55 },
+        { transform: 'translateY(0)', opacity: 1 },
+      ], { duration: 155, easing: 'ease-out' });
+    }
+    return next;
+  }
+  function button(direction) {
+    const adding = direction > 0;
+    const Icon = adding ? Plus : Minus;
+    return <button type="button" className={adding ? 'portion-add' : 'portion-remove'}
+      aria-label={(adding ? 'Add' : 'Remove') + ' one portion of ' + name}
+      disabled={disabled || (adding ? amount >= 10000 : amount <= 0)}
+      onPointerDown={event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        stop();
+        repeated.current = false;
+        let current = amount;
+        const repeat = () => {
+          repeated.current = true;
+          current = step(current, direction, value);
+          if (current > 0 && current < 10000) timer.current = setTimeout(repeat, 180);
+        };
+        timer.current = setTimeout(repeat, 480);
+      }}
+      onPointerLeave={stop} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop} onBlur={stop}
+      onPointerMove={event => {
+        if (!timer.current) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) stop();
+      }}
+      onContextMenu={event => event.preventDefault()}
+      onClick={event => {
+        stop();
+        if (!event.detail || !repeated.current) step(amount, direction, value);
+        repeated.current = false;
+      }}><Icon aria-hidden="true" size={18} strokeWidth={2.5}/></button>;
+  }
+  return <div className="portion-stepper" role="group" aria-label={'Portions to cook for ' + name}>
+    {button(-1)}
+    <input ref={count} aria-label={'Batch portions for ' + name} type="number" inputMode="decimal"
+      required min="0" max="10000" step=".25" disabled={disabled} value={value ?? ''}
+      onChange={e => onChange(e.target.value, value)}/>
+    {button(1)}
+  </div>;
+}
+
 export function DishRow({ dish, off, expanded, onInspect, register, value, onChange, disabled, peak, rangeQualified }) {
   const { name } = dish;
-  const amount = Number(value) || 0;
   const htmlId = React.useId();
   return <li className="cook-row">
     <div className="cook-main">
@@ -118,14 +120,7 @@ export function DishRow({ dish, off, expanded, onInspect, register, value, onCha
           {!off && <i className="cook-bar" aria-hidden="true"><i style={{width: 100 * (demand(dish) || 0) / peak + '%'}}/></i>}
         </span><ChevronDown size={16} aria-hidden="true"/>
       </button>
-      <div className="portion-stepper">
-        <button type="button" aria-label={'Remove one portion of ' + name} disabled={disabled || off || amount <= 0}
-          onClick={() => onChange(Math.max(0, amount - 1))}><Minus size={17}/></button>
-        <input aria-label={'Batch portions for ' + name} type="number" inputMode="decimal" required min="0" max="10000" step=".25"
-          disabled={disabled || off} value={off ? 0 : value ?? ''} onChange={e => onChange(e.target.value)}/>
-        <button type="button" aria-label={'Add one portion of ' + name} disabled={disabled || off || amount >= 10000}
-          onClick={() => onChange(Math.min(10000, amount + 1))}><Plus size={17}/></button>
-      </div>
+      <PortionStepper name={name} value={off ? 0 : value} disabled={disabled || off} onChange={onChange}/>
     </div>
     <div hidden={!expanded} id={htmlId} className="cook-history">
       {expanded && <><DishHistory dish={dish}/><small>{Number.isFinite(dish.high) && Number.isFinite(dish.low)

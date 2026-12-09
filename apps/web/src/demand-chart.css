@@ -17,24 +17,21 @@
   background:var(--paper); box-shadow:0 1px 4px #293d6424; color:var(--ink);
 }
 .prep-next .prep-hero {margin:0 0 10px}
-.prep-dateline,.prep-dateline span,.prep-listen,.prep-listen button,.prep-next .prep-actions button,.forecast-inputs span {
+.prep-dateline,.prep-dateline span,.prep-next .prep-actions button,.forecast-inputs span {
   display:flex;align-items:center;gap:8px;
 }
 .prep-dateline {justify-content:space-between;flex-wrap:wrap;font-size:.86rem;color:var(--slate)}
 .prep-dateline span:first-child {color:var(--ink);font-weight:620}
 .prep-workbench {display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,30%);gap:18px;align-items:start;margin-bottom:20px}
 .cook-sheet,.prep-ticket {min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:12px}
-.cook-heading {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:20px clamp(12px,2vw,24px) 14px}
-.cook-heading h2 {letter-spacing:-.025em}
-.prep-next .cook-heading p {font-size:.84rem;margin:5px 0 0;max-width:42ch}
-.prep-listen {flex-wrap:wrap;gap:0}
-.prep-listen button,.prep-listen select {min-height:44px;color:var(--board-blue);border:1px solid #bbc5cf;font:600 .82rem var(--display)}
-.prep-listen button {background:var(--tint);border-radius:7px 0 0 7px;padding:0 10px}
-.prep-listen select {background:var(--sheet);border-radius:0 7px 7px 0;border-left:0;padding:0 5px}
-.prep-listen small {flex-basis:100%}
+.cook-heading {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(44px,auto) auto;align-items:center;column-gap:10px;padding:20px clamp(12px,2vw,24px) 14px}
+.cook-heading h2 {grid-area:1/1;letter-spacing:-.025em}
+.prep-next .cook-heading p {grid-area:2/1/3/-1;font-size:.84rem;margin:3px 0 0}
+.portion-undo {grid-area:1/2;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent;color:var(--board-blue);border:0;border-radius:8px;min-height:44px;font:650 .85rem var(--display);padding:0 6px}
+.portion-undo:hover {background:var(--tint)}
 .cook-columns,.cook-main {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cook-columns {background:#f1f2ee;border-block:1px solid var(--line);padding:9px clamp(12px,2vw,24px);font-size:.77rem;color:var(--slate);font-weight:620}
-.cook-columns span:last-child {width:140px;text-align:center}
+.cook-columns span:last-child {width:148px;text-align:center}
 .cook-list {margin:0;list-style:none;padding:0 clamp(12px,2vw,24px)}
 .cook-row + .cook-row {border-top:1px solid var(--line)}
 .cook-main {padding:7px 0}
@@ -48,11 +45,32 @@
 .cook-bar {display:block;height:5px;margin-top:2px;width:100%;border-radius:6px;background:#e2e7e9}
 .cook-bar i {display:block;height:100%;border-radius:inherit;background:#627f9a}
 .cook-row:first-child .cook-bar i {background:var(--board-blue)}
-.portion-stepper {flex:none;display:grid;grid-template-columns:44px 49px 44px;align-items:center;border:1px solid #cdd3d5;border-radius:8px;background:#f4f6f5;overflow:hidden}
-.portion-stepper button {display:grid;place-items:center;background:transparent;border:0;color:var(--board-blue);min-height:44px}
-.prep-next .portion-stepper input {width:100%;background:var(--sheet);border:0;border-inline:1px solid #dce0dc;border-radius:0;padding:0;text-align:center;appearance:textfield;font:680 1.08rem var(--display);font-variant-numeric:tabular-nums}
+.portion-stepper {
+  flex:none;display:grid;grid-template-columns:44px 54px 44px;align-items:center;
+  padding:2px;border-radius:32px;background:#f0f1ec;border:1px solid #d9dbd1;
+}
+.portion-stepper button {
+  position:relative;isolation:isolate;display:grid;place-items:center;padding:0;
+  width:44px;height:44px;border:0;border-radius:50%;background:transparent;touch-action:manipulation;
+  user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+.portion-stepper button::before {
+  content:'';position:absolute;inset:3px;z-index:-1;border-radius:50%;background:var(--sheet);
+  box-shadow:0 1px 2px #1c33522b,inset 0 0 0 1px #ccd2d5;
+}
+.portion-stepper .portion-add {color:white}
+.portion-stepper .portion-add::before {background:#324d73;box-shadow:0 2px 3px #23385c35,inset 0 1px 0 #7189a6}
+.portion-stepper .portion-remove {color:var(--board-blue)}
+.portion-stepper button:disabled {opacity:.38}
+.portion-stepper button:enabled:active::before {background:#d0deea;box-shadow:inset 0 2px 4px #23385c40}
+.portion-stepper .portion-add:enabled:active::before {background:#1d3556}
+.prep-next .portion-stepper input {
+  width:100%;min-width:0;border:0;border-radius:6px;background:transparent;padding:0;text-align:center;
+  appearance:textfield;color:var(--board-blue);font:620 1.13rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+.prep-next .portion-stepper input:focus-visible {background:var(--sheet);outline-offset:-2px}
 .portion-stepper input::-webkit-inner-spin-button {appearance:none}
-.portion-stepper :focus-visible {outline-offset:-3px}
+.portion-stepper :focus-visible,.portion-undo:focus-visible {outline:2px solid #8b5c23;outline-offset:1px}
 .cook-history {margin:0 0 10px;padding:16px;background:#edf1f3;border-radius:8px}
 .history-label,.history-axis {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.8rem}
 .history-bars {display:flex;align-items:end;height:68px;gap:3px;margin:8px 0}
@@ -88,7 +106,9 @@
 .cook-print-budget {display:none}
 @media(hover:hover) {
   .dish-poster:hover strong,.cook-name:hover strong {text-decoration:underline;text-underline-offset:3px}
-  .portion-stepper button:enabled:hover {background:#dae3ea}
+  .portion-stepper .portion-remove:enabled:hover::before {background:#e4ecf2}
+  .portion-stepper .portion-add:enabled:hover::before {background:#253e62}
+  .cook-row:has(.portion-stepper:hover) .cook-name strong {color:#294d79}
 }
 @container(max-width:740px) {
   .prep-workbench {grid-template-columns:minmax(0,1fr);gap:12px}
@@ -114,11 +134,17 @@
   .cook-name svg {width:12px}
   .cook-main {gap:6px}
   .cook-columns span:last-child {width:130px}
-  .portion-stepper {grid-template-columns:44px 39px 44px}
+  .portion-stepper {grid-template-columns:44px 45px 44px}
   .cook-list {padding-inline:9px}
   .poster-copy strong {font-size:1rem}
 }
 @media(prefers-reduced-motion:no-preference) {
+  .portion-stepper button::before,.portion-stepper button svg {transition:transform .14s ease-out,background .14s ease}
+  .portion-stepper button:enabled:active::before {transform:scale(.9)}
+  .portion-stepper button:enabled:active svg {transform:scale(.84)}
+  @media(hover:hover) {
+    .portion-stepper button:enabled:hover:not(:active)::before {transform:translateY(-1px)}
+  }
   .cook-history:not([hidden]) {animation:open-sales .22s ease-out}
   .cook-bar i {transform-origin:left;animation:fill-forecast .5s ease-out both}
   @keyframes open-sales {from {opacity:.25;transform:translateY(-4px)}}
@@ -127,11 +153,11 @@
 @media print {
   .ledger[data-view="prep"] .prep-views,.prep-next .prep-actions {display:none}
   .prep-workbench,.prep-ticket {display:block;position:static}
-  .prep-highlights,.prep-listen,.cook-name svg,.cook-bar,.cook-name img,.cook-history,.prep-next .prep-drawer,.portion-stepper button,.cook-heading p,.ticket-cover img,.ticket-cover h2 {display:none}
+  .prep-highlights,.portion-undo,.cook-name svg,.cook-bar,.cook-name img,.cook-history,.prep-next .prep-drawer,.portion-stepper button,.cook-heading p,.ticket-cover img,.ticket-cover h2 {display:none}
   .prep-next .cook-sheet,.prep-ticket,.ticket-cover {padding:0;border:0;box-shadow:none;background:transparent;color:#000}
   .cook-row {break-inside:avoid}
   .cook-name {min-height:28px}
-  .portion-stepper {display:block;width:7em;border:0}
+  .portion-stepper {display:block;width:7em;border:0;background:transparent}
   .prep-next .portion-stepper input {min-height:24px}
   .cook-print-budget {display:block}
 }

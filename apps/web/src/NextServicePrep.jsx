@@ -3,8 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
-import { CalendarDays, Check, CookingPot, Printer } from 'lucide-react';
-import { DishRow, ForecastHighlights, ListenToPlan } from './PrepBoard.jsx';
+import { CalendarDays, Check, CookingPot, Printer, Undo2 } from 'lucide-react';
+import { DishRow, ForecastHighlights } from './PrepBoard.jsx';
 
 const policies = [
   { id: 'lean', label: 'Lean', detail: 'Less food left over' },
@@ -43,6 +43,7 @@ function KitchenSheet({ record, onSessionExpired }) {
   const priced = offered.filter(({ name }) => enteredCost(name));
   const total = offered.reduce((sum, { name }) => sum + Number(portions[name] || 0), 0);
   const budget = priced.reduce((sum, { name }) => sum + Math.round(Number(costs[name]) * 100) * Number(portions[name] || 0), 0);
+  const [lastAdjustment, setLastAdjustment] = useState(null);
   const [expanded, setExpanded] = useState(null);
   const rowButtons = useRef(new Map());
   const peak = Math.max(1, ...offered.map(dish => dish.median ?? dish.baseline ?? 0));
@@ -55,6 +56,7 @@ function KitchenSheet({ record, onSessionExpired }) {
   const evidence = scorecard?.prepPolicies?.[policy];
   const scores = scorecard?.observations;
   function edit() {
+    setLastAdjustment(null);
     setStatus('Unsaved changes');
     setError('');
   }
@@ -80,6 +82,7 @@ function KitchenSheet({ record, onSessionExpired }) {
         service: { event: service.event.trim(), excluded: service.excluded },
       };
       await request('/prep/next', { method: 'PUT', body });
+      setLastAdjustment(null);
       setStatus('Kitchen plan saved');
     } catch (err) {
       if (err.status === 401) onSessionExpired();
@@ -100,16 +103,27 @@ function KitchenSheet({ record, onSessionExpired }) {
     }}>
       <div className="prep-workbench">
       <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
-        <header className="cook-heading"><div><h2>Kitchen prep sheet</h2>
-          <p>Dishes are ordered by expected sales. Tap one for its recent sales.</p></div>
-          <ListenToPlan demo={record.demo} offered={offered} lines={offered.map(({ name }) => [name, Number(portions[name]) || 0])}/>
+        <header className="cook-heading"><h2>Kitchen prep sheet</h2>
+          <p>Tap + or − for one portion. Hold for a larger batch.</p>
+          {lastAdjustment && <button type="button" className="portion-undo" disabled={saving || locked}
+            aria-label={'Undo adjustment to ' + lastAdjustment.name} onClick={() => {
+              setPortions(old => ({ ...old, [lastAdjustment.name]: lastAdjustment.before }));
+              setStatus(lastAdjustment.priorStatus);
+              setLastAdjustment(null);
+            }}><Undo2 size={16} aria-hidden="true"/>Undo</button>}
+          <span className="prep-sr" role="status">{lastAdjustment && lastAdjustment.name + ', ' + portions[lastAdjustment.name] + ' portions to cook'}</span>
         </header>
         <div className="cook-columns"><span>Dish &amp; expected sales</span><span>Portions to cook</span></div>
         <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
           register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
           expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}
           value={portions[dish.name]} peak={peak} rangeQualified={scorecard?.rangeQualified} disabled={saving || locked}
-          onChange={value => { setPortions(old => ({ ...old, [dish.name]: value })); edit(); }}/>)}</ol>
+          onChange={(value, before) => {
+            setPortions(old => ({ ...old, [dish.name]: value }));
+            setLastAdjustment({ name: dish.name, before, priorStatus: status });
+            setStatus('Unsaved changes');
+            setError('');
+          }}/>)}</ol>
       </section>
       <aside className="prep-ticket" aria-label="Kitchen ticket">
         <div className="ticket-cover"><h2><CookingPot size={19}/>Kitchen ticket</h2>
