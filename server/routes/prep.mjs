@@ -55,8 +55,9 @@ function response(replay, day, stored) {
   };
 }
 
-export function registerPrep(app, { store, requireRestaurant, readServiceWeather = serviceWeather }) {
+export function registerPrep(app, { store, requireRestaurant, readServiceWeather = serviceWeather, forecastOptions = {} }) {
   const weatherCache = new Map();
+  const refreshes = new Map();
   app.get('/api/prep/weather', async (req, res) => {
     const { id, location, city, serviceHours } = requireRestaurant(req);
     const date = indiaDay(Date.now() + 86400000);
@@ -88,13 +89,27 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const { version, source, nextService, scorecard } = forecast;
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },
-      view: { version, source, nextService, scorecard, demo: !published },
+      view: { version, source, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
     };
   }
-  app.get('/api/prep/next', async (req, res) => {
+  async function nextPlan(req) {
     const { id, view } = await nextContext(req);
     const stored = await store.prepPlan(id);
-    res.json({ ...view, saved: stored?.kitchen ?? null, locked: Boolean(stored?.outcome) });
+    return { ...view, saved: stored?.kitchen ?? null, locked: Boolean(stored?.outcome) };
+  }
+  app.get('/api/prep/next', async (req, res) => res.json(await nextPlan(req)));
+  app.post('/api/prep/refresh', async (req, res) => {
+    const { id } = requireRestaurant(req);
+    const asOf = indiaDay((forecastOptions.now ?? Date.now)());
+    const key = JSON.stringify([id, asOf]);
+    let task = refreshes.get(key);
+    if (!task) {
+      task = store.refreshForecast(id, asOf, forecastOptions).finally(() => refreshes.delete(key));
+      refreshes.set(key, task);
+    }
+    await task;
+    weatherCache.delete(id);
+    res.json(await nextPlan(req));
   });
   app.put('/api/prep/next', async (req, res) => {
     const { id, view } = await nextContext(req);

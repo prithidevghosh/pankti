@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { connect, increment } from './db/mongo.mjs';
 import { vendorLedger } from './vendor-edits.mjs';
 import { openPhoneStore } from './phone-store.mjs';
+import { publishLedger } from '../forecast/publish-ledger.mjs';
 import { httpError } from './errors.mjs';
 
 const labelKey = ({ name, variant }) => JSON.stringify([name, variant].map(normalize));
@@ -43,6 +44,7 @@ export async function openStore(database) {
     );
   return {
     ...openPhoneStore(db, transaction, options),
+    refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
     // Each replay day has one durable, restaurant-scoped decision.
     nextForecast: restaurant => db.collection('prep_forecasts').findOne(
       { '_id.restaurant': restaurant, channel: 'dine-in' }, { sort: { '_id.date': -1 } },

@@ -1,4 +1,4 @@
-// Operator batch job. Reads only issued bills and menu entries for the selected shop.
+// Shared by dashboard refresh and the operator command.
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
+import { httpError } from '../server/errors.mjs';
 import { connect } from '../server/db/mongo.mjs';
 import { calendarFor, fetchContext } from './context.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
@@ -15,12 +16,13 @@ const run = promisify(execFile);
 const script = fileURLToPath(new URL('./replay.py', import.meta.url));
 const DAY = 86400000;
 
-export async function publishLedger({ db, restaurant, asOf, python, contextOptions = {} }) {
+export async function publishLedger({ db, restaurant, asOf, python = process.env.PANKTI_FORECAST_PYTHON || 'python3', now = Date.now, contextOptions = {} }) {
   z.string().date().parse(asOf);
-  if (asOf > indiaDay()) throw Error('Choose a completed service date.');
+  const started = now();
+  if (asOf > indiaDay(started)) throw Error('Choose a completed service date.');
   const shop = await db.collection('restaurants').findOne({ _id: restaurant });
   if (!shop) throw Error('This restaurant does not exist in the selected database.');
-  if (!shop.location) throw Error('Confirm the shop location in Profile before forecasting dine-in sales.');
+  if (!shop.location) throw httpError(422, 'Confirm the shop location in Profile before forecasting dine-in sales.');
   const menu = await db.collection('menu').find({ restaurant }, { projection: { name: 1, variant: 1 } }).toArray();
   const labels = new Map();
   const counts = new Map();
@@ -34,9 +36,10 @@ export async function publishLedger({ db, restaurant, asOf, python, contextOptio
     if (counts.get(label) > 1) labels.set(id, label + ' (' + id + ')');
 
   const midnight = Date.parse(asOf + 'T00:00:00+05:30');
+  const cutoff = new Date(Math.min(started, midnight + DAY - 1)).toISOString();
   const created = {
     $gte: new Date(midnight - 83 * DAY).toISOString(),
-    $lt: new Date(midnight + DAY).toISOString(),
+    $lte: cutoff,
   };
   const totals = new Map();
   const bills = db.collection('bills').find({ restaurant, created, serviceChannel: 'dine-in' }, {
@@ -52,14 +55,16 @@ export async function publishLedger({ db, restaurant, asOf, python, contextOptio
       day.set(label, (day.get(label) || 0) + line.quantity);
     }
   }
-  if (totals.size < 14) throw Error('At least 14 recorded dine-in service dates are required.');
+  const days = [...totals.keys()].sort();
+  const recent = days.filter(day => day >= indiaDay(midnight - 20 * DAY));
+  if (recent.length < 14 || recent.at(-1) < indiaDay(midnight - 2 * DAY))
+    throw httpError(422, 'A shop forecast needs dine-in bills on 14 of the last 21 days, including a sale in the last 3 days. This shop has ' + recent.length + ' recorded days in that window.');
   const csv = ['date,dish,quantity'];
-  for (const date of [...totals.keys()].sort()) {
+  for (const date of days) {
     for (const [dish, quantity] of [...totals.get(date)].sort(([a], [b]) => a.localeCompare(b, 'en')))
       csv.push(date + ',"' + dish.replaceAll('"', '""') + '",' + quantity);
   }
   const date = indiaDay(midnight + DAY);
-  const cutoff = new Date(Math.min(Date.now(), midnight + DAY - 1)).toISOString();
   const serviceHours = shop.serviceHours || { start: 0, end: 24 };
   const contextKey = createHash('sha256').update(JSON.stringify([
     shop.location.latitude, shop.location.longitude, shop.location.region, serviceHours.start, serviceHours.end,
@@ -89,7 +94,7 @@ export async function publishLedger({ db, restaurant, asOf, python, contextOptio
       } });
     }
   }
-  const future = await fetchContext({ ...contextOptions, location: shop.location, date, asOf: cutoff, serviceHours });
+  const future = await fetchContext({ now, ...contextOptions, location: shop.location, date, asOf: cutoff, serviceHours });
   const work = await mkdtemp(join(tmpdir(), 'pankti-ledger-'));
   try {
     const input = join(work, 'daily.csv');
@@ -97,9 +102,16 @@ export async function publishLedger({ db, restaurant, asOf, python, contextOptio
     await writeFile(input, csv.join('\n') + '\n', { mode: 0o600 });
     const contextPath = join(work, 'context.json');
     await writeFile(contextPath, JSON.stringify({ history, future }), { mode: 0o600 });
-    await run(python, [script, '--next-only', '--input', input, '--output', output, '--as-of', asOf,
+    try {
+      await run(python, [script, '--next-only', '--input', input, '--output', output, '--as-of', asOf,
       '--context', contextPath, '--source', [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ')],
-      { timeout: 10 * 60000 });
+        { timeout: 10 * 60000 });
+    } catch (error) {
+      if (error.killed) throw httpError(504, 'The forecast timed out. Try again.');
+      if (error.code === 'ENOENT' || error.stderr?.includes('ModuleNotFoundError'))
+        throw httpError(503, 'The forecasting runtime needs Python and the Chronos-2 dependencies. Check PANKTI_FORECAST_PYTHON on the server.');
+      throw httpError(503, 'Chronos-2 could not finish the forecast. Check that the server can load the model, then try again.');
+    }
     const bytes = await readFile(output);
     const result = JSON.parse(bytes);
     const version = createHash('sha256').update(bytes).digest('hex');
@@ -107,7 +119,19 @@ export async function publishLedger({ db, restaurant, asOf, python, contextOptio
       throw Error('The model did not return a forecast for the requested service.');
     const snapshots = db.collection('prep_forecasts');
     await snapshots.createIndex({ '_id.restaurant': 1, '_id.date': -1 });
-    await snapshots.replaceOne({ _id: { restaurant, date } }, { ...result, version, channel: 'dine-in', contextKey }, { upsert: true });
+    const id = { restaurant, date };
+    const runStartedAt = new Date(started).toISOString();
+    try {
+      // A slower overlapping run must never roll the shop back to an earlier input cutoff.
+      await snapshots.replaceOne({
+        _id: id, $or: [{ runStartedAt: { $lte: runStartedAt } }, { runStartedAt: { $exists: false } }],
+      }, { ...result, version, channel: 'dine-in', contextKey, runStartedAt, generatedAt: new Date(now()).toISOString() }, { upsert: true });
+    } catch (error) {
+      if (error.code !== 11000) throw error;
+      const latest = await snapshots.findOne({ _id: id });
+      if (!latest || latest.runStartedAt < runStartedAt) throw error;
+      return { date, dishes: latest.nextService.dishes.length, version: latest.version };
+    }
     return { date, dishes: result.nextService.dishes.length, version };
   } finally {
     await rm(work, { recursive: true, force: true });
