@@ -42,6 +42,7 @@ function useOperation() {
 
 
 export function Orders({ menu, gstBps, onBill }) {
+  const [serviceChannel, setServiceChannel] = useState('dine-in');
   const [basket, setBasket] = useState([]);
   const [speechBusy, setSpeechBusy] = useState(false);
   const [heard, setHeard] = useState('');
@@ -96,6 +97,10 @@ export function Orders({ menu, gstBps, onBill }) {
       </div>
       <section className="order-ticket">
         <h3>Current ticket</h3>
+        <label className="ticket-service-channel">Order service <select aria-label="Order service" value={serviceChannel}
+          disabled={op.busy || speechBusy} onChange={event => { key.current = randomUUID(); setServiceChannel(event.target.value); }}>
+          <option value="dine-in">Dine-in</option><option value="takeaway">Takeaway</option><option value="delivery">Delivery</option>
+        </select></label>
         {!rows.length && <p className="ticket-empty">Items appear here as you speak.</p>}
         {rows.length > 0 && !editingDraft && <div className="ticket-revisions">
           <Voice {...voiceProps} label="Revise by voice" />
@@ -140,9 +145,10 @@ export function Orders({ menu, gstBps, onBill }) {
                 op.run(async () => {
                   const prices = Object.fromEntries(rows.map((row) => [row.item, row.price]));
                   const { bill } = await request('/bills', {
-                    body: { request: key.current, basket, prices, gstBps, orderNote },
+                    body: { request: key.current, basket, prices, gstBps, orderNote, serviceChannel },
                   });
                   update([]);
+                  setServiceChannel('dine-in');
                   setHeard('');
                   setQuestion('');
                   onBill(bill);

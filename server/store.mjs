@@ -189,7 +189,7 @@ export async function openStore(database) {
     async pendingBill(restaurant) {
       return view(await bills.findOne({ restaurant, paid: null }, { sort: { number: -1 } }));
     },
-    createBill(restaurant, request, basket, prices, expectedGst, orderNote) {
+    createBill(restaurant, request, basket, prices, expectedGst, orderNote, serviceChannel) {
       return transaction(async (session) => {
         const existing = await bills.findOne({ restaurant, request }, { session });
         if (existing) return view(existing);
@@ -220,6 +220,7 @@ export async function openStore(database) {
           paid: null,
           method: null,
           ...billTotals(lines, gstBps),
+          ...(serviceChannel && { serviceChannel }),
           ...(orderNote && { orderNote }),
           lines,
         };

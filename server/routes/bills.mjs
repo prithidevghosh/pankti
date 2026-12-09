@@ -7,17 +7,18 @@ const daySchema = z.iso.date();
 export function registerBillsRoutes(app, { store, requireRestaurant }) {
   app.post('/api/bills', async (req, res) => {
     const restaurant = requireRestaurant(req);
-    const { request, basket, prices, gstBps, orderNote } = z
+    const { request, basket, prices, gstBps, orderNote, serviceChannel } = z
       .object({
         request: z.uuid(),
         basket: basketSchema,
+        serviceChannel: z.enum(['dine-in', 'takeaway', 'delivery']).optional(),
         orderNote: z.string().trim().max(600).nullish(),
         gstBps: z.number().int().min(0).max(10000).optional(),
         prices: z.record(z.uuid(), z.number().int().positive()).optional(),
       })
       .parse(req.body);
     if (!basket.length) throw httpError(422, 'Add an item before making a bill.');
-    const bill = await store.createBill(restaurant.id, request, basket, prices, gstBps, orderNote);
+    const bill = await store.createBill(restaurant.id, request, basket, prices, gstBps, orderNote, serviceChannel);
     if (!bill) throw httpError(422, 'One or more items are unavailable.');
     res.status(201).json({ bill });
   });
