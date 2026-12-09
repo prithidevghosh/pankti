@@ -1,0 +1,14 @@
+.shop-location {border:0;border-top:1px solid var(--rule);padding:10px 0;margin:14px 0;min-width:0;color:var(--ink)}
+.shop-location legend {padding:0 8px 0 0;font-weight:650;display:flex;align-items:center;gap:6px}
+.shop-location p {font-size:.87rem;line-height:1.45;margin:4px 0 8px}
+.shop-location label {display:grid;gap:4px;margin:5px 0;font-size:.85rem}
+.shop-location input,.shop-location select {min-width:0;width:100%;padding:6px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;font:inherit;min-height:40px}
+.shop-location a {font-size:.85rem}
+.pin-coordinates,.location-actions {display:flex;align-items:center;gap:8px}
+.pin-coordinates>* {flex:1;min-width:0}
+.location-actions {margin-top:8px;flex-wrap:wrap}
+.location-actions button {display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 10px;min-height:40px;font:inherit;font-size:.85rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
+.location-actions button:disabled {opacity:.55;cursor:default}
+.shop-location .full-day-weather {width:16px;height:16px;min-height:16px;accent-color:var(--ink);vertical-align:middle}
+.ticket-service-channel {display:flex;gap:12px;align-items:center;margin:8px 0;font-size:.87rem}
+.ticket-service-channel select {font:inherit;color:var(--ink);border:1px solid var(--rule);background:var(--paper);min-height:38px;padding:4px 8px}
