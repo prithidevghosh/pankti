@@ -52,9 +52,6 @@
 .weather-pending {grid-column:1/-1;padding:0 18px 12px}
 .shop-weather:has(.weather-pending) {display:block}
 .weather-pending button {background:transparent;color:var(--ink);font-weight:600;border:0;text-decoration:underline;padding:8px 0}
-.prep-weather-credit {display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--slate);font-size:.75rem}
-.prep-weather-credit a:first-child {display:inline-flex;align-items:center;gap:4px}
-.prep-weather-credit img {width:60px;height:auto}
 @container(max-width:620px) {
   .shop-weather {display:block}
   .weather-dateline {padding:12px}
@@ -74,4 +71,4 @@
   @keyframes weather-rain {from {translate:6px -24px;opacity:.05} 35% {opacity:.8} to {translate:-12px 36px;opacity:.1}}
   @keyframes weather-heat {from {translate:0 6px;opacity:.2} 50% {opacity:.7} to {translate:3px -10px;opacity:.2}}
 }
-@media print {.shop-weather,.prep-weather-credit {display:none}}
+@media print {.shop-weather {display:none}}

@@ -86,6 +86,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await weatherPanel.getByText(/75% peak rain chance/).waitFor();
   await weatherPanel.getByText('Fewer walk-ins possible').waitFor();
   assert.equal(await weatherPanel.getByRole('link').count(), 0);
+  assert.equal(await page.locator('a[href*="openweathermap.org"], a[href*="opendatacommons.org"]').count(), 0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await weatherPanel.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
