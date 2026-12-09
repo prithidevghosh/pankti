@@ -4,11 +4,34 @@
 .shop-location label {display:grid;gap:4px;margin:5px 0;font-size:.85rem}
 .shop-location input,.shop-location select {min-width:0;width:100%;padding:6px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;font:inherit;min-height:40px}
 .shop-location a {font-size:.85rem}
-.pin-coordinates,.location-actions {display:flex;align-items:center;gap:8px}
+.pin-coordinates {display:flex;align-items:center;gap:8px}
 .pin-coordinates>* {flex:1;min-width:0}
-.location-actions {margin-top:8px;flex-wrap:wrap}
-.location-actions button {display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 10px;min-height:40px;font:inherit;font-size:.85rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink)}
-.location-actions button:disabled {opacity:.55;cursor:default}
 .shop-location .full-day-weather {width:16px;height:16px;min-height:16px;accent-color:var(--ink);vertical-align:middle}
 .ticket-service-channel {display:flex;gap:12px;align-items:center;margin:8px 0;font-size:.87rem}
 .ticket-service-channel select {font:inherit;color:var(--ink);border:1px solid var(--rule);background:var(--paper);min-height:38px;padding:4px 8px}
+
+.shop-pin {border:0;margin:16px 0;padding:0;min-width:0;color:var(--ink)}
+.shop-pin legend,.shop-pin-readout h3 {padding:0;margin:0 0 7px;font:650 .88rem/1.3 var(--display)}
+.shop-pin-card {padding:14px 16px;border:1px solid #d1d5cf;border-radius:12px;background:#f1f3ec}
+.shop-pin-heading {display:flex;gap:12px;align-items:center;min-height:42px}
+.shop-pin-icon {flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#dce5df;color:#315748}
+.shop-pin-icon svg {width:22px;height:22px;stroke-width:1.7}
+.shop-pin-heading strong {display:block;font:400 1.6rem/1.13 'Pankti Wordmark',Georgia,serif;overflow-wrap:anywhere}
+.shop-pin-heading p,.shop-pin-error {margin:3px 0 0;font-size:.84rem;line-height:1.4;color:var(--soft)}
+.shop-pin-heading a {display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-size:.81rem;text-underline-offset:3px}
+.shop-pin .shop-pin-error {color:#843b31;margin:10px 0}
+.shop-pin-actions {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-top:10px}
+.shop-pin .shop-pin-actions button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;border-radius:7px;padding:0 6px;font:600 .84rem var(--display);cursor:pointer}
+.shop-pin .shop-pin-actions .pin-primary {color:#fffaf0;background:var(--ink);padding:0 14px}
+.shop-pin .shop-pin-actions .pin-link {background:transparent;color:var(--ink)}
+.shop-pin .pin-settled {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.shop-pin .pin-settled .shop-pin-actions {margin:0}
+.shop-pin-actions button:disabled {opacity:.5;cursor:default}
+.shop-pin-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.shop-pin-fields label {display:grid;gap:4px;font-size:.82rem}
+.shop-pin-fields input {width:100%;min-width:0;min-height:44px;border:1px solid #b9c3bc;border-radius:6px;background:#fffdf7;color:var(--ink);padding:6px 8px}
+@media(hover:hover){.shop-pin .pin-link:hover,.shop-pin-heading a:hover {text-decoration:underline;text-underline-offset:3px}.shop-pin .shop-pin-actions .pin-primary:enabled:hover {background:#385780}}
+@media(prefers-reduced-motion:no-preference) {
+  .shop-pin .pin-spinner {animation:find-shop-pin 1.1s linear infinite}
+  @keyframes find-shop-pin {to {transform:rotate(360deg)}}
+}

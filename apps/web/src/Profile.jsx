@@ -1,4 +1,4 @@
-import { ShopLocation } from './ShopLocation.jsx';
+import { SavedShopLocation, ShopLocation } from './ShopLocation.jsx';
 import React, { useState } from 'react';
 import { LockKeyhole, Pencil } from 'lucide-react';
 import { request } from './api.js';
@@ -58,8 +58,7 @@ export function Profile({ profile, restaurant, onSaved }) {
           <div><dt>Mobile number <LockKeyhole size={13} aria-label="Read only" /></dt><dd>{profile.phone || 'Not provided'}</dd></div>
         </dl>
         {draft ? <ShopLocation value={draft.location} onChange={location => setDraft(current => ({ ...current, location }))}
-          onPending={setLocationPending} disabled={busy}/> : <p className="profile-location"><strong>Shop location</strong> · {saved.location ?
-          saved.location.region + ' (' + saved.location.latitude + ', ' + saved.location.longitude + ')' : 'Add in Edit details'}</p>}
+          onPending={setLocationPending} disabled={busy}/> : <SavedShopLocation value={saved.location}/>}
         {draft ? <fieldset className="shop-location"><legend>Dine-in service hours</legend>
           <label><span><input className="full-day-weather" type="checkbox" checked={!hours} disabled={busy}
             onChange={e => setDraft(current => ({ ...current, serviceHours: e.target.checked ? null : { start: 10, end: 22 } }))}/> Use the full day for weather</span></label>
