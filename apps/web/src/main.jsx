@@ -1,12 +1,14 @@
+import { ShopLocation } from './ShopLocation.jsx';
 import { openPhoneVerification } from './phone-email.js';
 import { OverviewVoice } from './OverviewVoice.jsx';
+import { TomorrowPrep } from './TomorrowPrep.jsx';
 import { ReportingPeriod } from './ReportingPeriod.jsx';
 import { Profile } from './Profile.jsx';
 import { Wordmark } from './Wordmark.jsx';
 import { BillReceipt } from './BillReceipt.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Menu as MenuIcon, UserRound, Banknote, BookOpen, Truck, ArrowRight, ArrowUpRight, ChartNoAxesColumn, LogOut, ReceiptText, RefreshCw, Utensils } from 'lucide-react';
+import { Menu as MenuIcon, UserRound, Banknote, BookOpen, ClipboardList, Truck, ArrowRight, ArrowUpRight, ChartNoAxesColumn, LogOut, ReceiptText, RefreshCw, Utensils } from 'lucide-react';
 import '@fontsource-variable/bricolage-grotesque';
 import './style.css';
 import { SignupVoice } from './SignupVoice.jsx';
@@ -84,6 +86,8 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
+  const [location, setLocation] = useState(null);
+  const [locationPending, setLocationPending] = useState(false);
   const [voiceBusy, setVoiceBusy] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState('');
   const [phone, setPhone] = useState('');
@@ -96,7 +100,7 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (requestInFlight.current || voiceBusy) return;
+    if (requestInFlight.current || voiceBusy || (creating && locationPending)) return;
     requestInFlight.current = true;
     setBusy(true);
     setError('');
@@ -105,11 +109,11 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
         verification.current = new AbortController();
         const receipt = await openPhoneVerification(phoneEmailClientId, phone, verification.current.signal);
         await request('/auth/phone-email', { body: { receipt, phone: '+91' + phone,
-          ...(creating && { signup: { name, businessName, signupNotes: signupNotes.current } }) } });
+          ...(creating && { signup: { name, businessName, ...(location && { location }), signupNotes: signupNotes.current } }) } });
         await onSignIn();
       } else if (localPhoneOnly) {
         const form = { phone: '+91' + phone, client: 'web' };
-        const body = creating ? { ...form, name, businessName, signupNotes: signupNotes.current } : form;
+        const body = creating ? { ...form, name, businessName, ...(location && { location }), signupNotes: signupNotes.current } : form;
         await request(creating ? '/auth/signup' : '/auth/login', { body });
         onSignIn();
       } else if (confirmation) {
@@ -166,6 +170,7 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
             <button className="account-switch" type="button" disabled={locked}
               onClick={() => {
                 setCreating(!creating);
+                setLocationPending(false);
                 setError('');
                 setVoiceStatus('');
               }}>
@@ -214,8 +219,9 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
                 </div>
               )}
             </div>
+            {creating && <ShopLocation value={location} onChange={setLocation} onPending={setLocationPending} disabled={locked}/>}
             {confirmation && <p className="account-hint" role="status">Code sent to +91 {phone}.</p>}
-            <button className="account-submit" disabled={locked} aria-busy={busy}>
+            <button className="account-submit" disabled={locked || (creating && locationPending)} aria-busy={busy}>
               {creating ? 'Create account' : allowSignup ? 'Sign in' : confirmation ? 'Verify code' : 'Send code'}
               <ArrowRight size={22} aria-hidden="true" />
             </button>
@@ -276,7 +282,7 @@ function HourlyChart({ values }) {
 
 const destinations = [
   ['overview','Overview', ChartNoAxesColumn], ['orders','Orders', ReceiptText],
-  ['vendors','Vendors', Truck], ['menu','Menu', BookOpen], ['bank','Bank details', Banknote],
+  ['prep','Tomorrow’s Prep', ClipboardList], ['vendors','Vendors', Truck], ['menu','Menu', BookOpen], ['bank','Bank details', Banknote],
 ];
 function currentView() {
   const hash = window.location.hash.slice(1);
@@ -374,7 +380,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
         <Wordmark />
         <nav aria-label="Ledger navigation">
           {destinations.map(([id,label,Icon]) => <a href={'#'+id} key={id} aria-current={id === view ? 'page' : undefined}>
-            <Icon size={19} aria-hidden="true" /><span>{label}</span></a>)}
+            <Icon size={19} aria-hidden="true" /><span className={id === 'prep' ? 'prep-nav-full' : undefined}>{label}</span>{id === 'prep' && <span className="prep-nav-short">Prep</span>}</a>)}
         </nav>
         <div className="account-area" ref={account}>
           <button type="button" ref={accountButton} className="account-toggle" aria-label="Account menu"
@@ -451,6 +457,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
         {restaurant && <div className="vendor-spread" hidden={view !== 'vendors'}><Vendors revision={revision}/></div>}
         {restaurant && <div hidden={view !== 'bank'}><Bank restaurant={restaurant}
           onSave={restaurant => setState(s => ({...s,restaurant}))}/></div>}
+        {view === 'prep' && restaurant && <TomorrowPrep restaurantId={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
         <OverviewVoice onMenuChanged={()=>setRevision(v=>v+1)} date={date} days={days} visible={view === 'overview' && !!restaurant}/>
         {!loading && analytics && (
           <>
@@ -473,6 +480,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
               <p>{state.menu?.length ? 'Your dishes are ready for voice billing.' : 'A photo of the printed menu is enough to get started.'}</p></div>
               <a href={state.menu?.length ? '#orders' : '#menu'}>{state.menu?.length ? 'Open orders' : 'Add menu'} <ArrowRight size={16}/></a>
             </section>}
+            <section className="overview-next"><div><h2>Tomorrow’s Prep</h2><p>Choose tomorrow’s batch sizes and estimate the ingredient budget.</p></div><a href="#prep">Plan portions <ArrowRight size={16}/></a></section>
             <div className="report-grid">
               <section>
                 <h2>Sales by hour</h2>
