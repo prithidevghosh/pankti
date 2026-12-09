@@ -84,6 +84,17 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   const weatherPanel = page.getByRole('region', { name: 'Tomorrow’s shop weather' });
   await weatherPanel.getByText('27°C', { exact: true }).waitFor();
   await weatherPanel.getByText(/75% peak rain chance/).waitFor();
+  await weatherPanel.getByText('Fewer walk-ins possible').waitFor();
+  assert.equal(await weatherPanel.getByRole('link').count(), 0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await weatherPanel.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const drop = document.querySelector('.weather-postcard[data-visible=true] .weather-air i');
+    return drop && getComputedStyle(drop).animationName === 'weather-rain';
+  });
+  await weatherPanel.getByText(/75% peak rain chance/).click();
+  await weatherPanel.getByText(/3 mm of rain forecast/).waitFor();
+  await weatherPanel.getByText(/75% peak rain chance/).click();
   const getRecord = async () => (await page.request.get(origin + '/api/prep/next')).json();
   const committed = await getRecord();
   const refresh = page.getByRole('button', { name: 'Refresh prediction' });
@@ -119,6 +130,9 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [360, 390, 1280]) {
     await page.setViewportSize({ width, height: 850 });
+    assert.equal(await weatherPanel.locator('.weather-air i').first().evaluate(el => getComputedStyle(el).animationName), 'none');
+    if (process.env.PANKTI_PREP_PREVIEW_DIR)
+      await weatherPanel.screenshot({ path: process.env.PANKTI_PREP_PREVIEW_DIR + '/weather-' + width + '.png' });
     const cover = await page.locator('.ticket-cover').boundingBox();
     const sheet = await panel.boundingBox();
     assert.ok(width >= 1280 ? cover.x >= sheet.x + sheet.width : cover.y < sheet.y);
@@ -148,8 +162,26 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await panel.getByRole('button', { name: 'Undo adjustment to ' + dish }).click();
   assert.equal(await input.inputValue(), '5.25');
   await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
-  await page.route('**/api/prep/weather', route => route.fulfill({ json: { weather: { status: 'unknown', reason: 'provider_http_401' } } }));
+  let weather = { status: 'unknown', reason: 'provider_http_401' };
+  await page.route('**/api/prep/weather', route => route.fulfill({ json: { weather } }));
   await page.reload();
   await weatherPanel.getByText(/hasn’t accepted the API key/).waitFor();
+  weather = { status: 'available', temperatureC: 21.42, rainProbability: 0, rainMm: 0 };
+  await weatherPanel.getByRole('button', { name: 'Check again' }).click();
+  await weatherPanel.getByText('More walk-ins possible').waitFor();
+  await weatherPanel.getByText('21°C', { exact: true }).waitFor();
+  if (process.env.PANKTI_PREP_PREVIEW_DIR)
+    await weatherPanel.screenshot({ path: process.env.PANKTI_PREP_PREVIEW_DIR + '/weather-mild.png' });
+  for (const [temperatureC, rainProbability, condition, direction] of [
+    [30, .05, 'Mostly dry', 'Usual walk-ins expected'],
+    [22, .4, 'Showers possible', 'Usual walk-ins expected'],
+    [37, .05, 'Hot outside', 'Fewer walk-ins possible'],
+    [9, .05, 'Cold outside', 'Fewer walk-ins possible'],
+  ]) {
+    weather = { status: 'available', temperatureC, rainProbability, rainMm: 0 };
+    await page.reload();
+    await weatherPanel.getByText(condition).waitFor();
+    await weatherPanel.getByText(direction).waitFor();
+  }
   assert.deepEqual(errors, []);
 });
