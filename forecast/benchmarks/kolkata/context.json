@@ -1,0 +1,542 @@
+{
+  "2025-01-01": {
+    "temperature_c": 22.25,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "New Year\u2019s Day"
+  },
+  "2025-01-02": {
+    "temperature_c": 21.33,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-03": {
+    "temperature_c": 21.18,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-04": {
+    "temperature_c": 21.94,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-05": {
+    "temperature_c": 22.92,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-06": {
+    "temperature_c": 23.13,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Prakash Purab of Guru Gobind Singh Ji"
+  },
+  "2025-01-07": {
+    "temperature_c": 23.48,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-08": {
+    "temperature_c": 22.68,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-09": {
+    "temperature_c": 21.73,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-10": {
+    "temperature_c": 21.51,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-11": {
+    "temperature_c": 21.77,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-12": {
+    "temperature_c": 22.6,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Swami Vivekananda Jayanti"
+  },
+  "2025-01-13": {
+    "temperature_c": 23.46,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-14": {
+    "temperature_c": 23.92,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-15": {
+    "temperature_c": 22.99,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-16": {
+    "temperature_c": 22.67,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-17": {
+    "temperature_c": 23.06,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-18": {
+    "temperature_c": 22.95,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-19": {
+    "temperature_c": 22.6,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-20": {
+    "temperature_c": 22.9,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-21": {
+    "temperature_c": 24.22,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-22": {
+    "temperature_c": 24.75,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-23": {
+    "temperature_c": 24.94,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Netaji Jayanti"
+  },
+  "2025-01-24": {
+    "temperature_c": 25.53,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-25": {
+    "temperature_c": 25.56,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-26": {
+    "temperature_c": 23.28,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Republic Day"
+  },
+  "2025-01-27": {
+    "temperature_c": 22.56,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-28": {
+    "temperature_c": 22.72,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-29": {
+    "temperature_c": 23.44,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-30": {
+    "temperature_c": 24.67,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-01-31": {
+    "temperature_c": 25.47,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-01": {
+    "temperature_c": 25.92,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-02": {
+    "temperature_c": 26.67,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Saraswati Puja"
+  },
+  "2025-02-03": {
+    "temperature_c": 26.37,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Day after Saraswati Puja"
+  },
+  "2025-02-04": {
+    "temperature_c": 25.66,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-05": {
+    "temperature_c": 26.84,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-06": {
+    "temperature_c": 28.17,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-07": {
+    "temperature_c": 25.53,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-08": {
+    "temperature_c": 23.73,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-09": {
+    "temperature_c": 23.88,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-10": {
+    "temperature_c": 24.79,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-11": {
+    "temperature_c": 25.96,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-12": {
+    "temperature_c": 26.67,
+    "rain_mm": 0.3,
+    "holiday": 1,
+    "festival": "Guru Rabidas Jayanti"
+  },
+  "2025-02-13": {
+    "temperature_c": 26.9,
+    "rain_mm": 0.4,
+    "holiday": 1,
+    "festival": "Shab-e-Barat"
+  },
+  "2025-02-14": {
+    "temperature_c": 26.14,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Thakur Panchanan Barma Jayanti"
+  },
+  "2025-02-15": {
+    "temperature_c": 25.55,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-16": {
+    "temperature_c": 26.31,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-17": {
+    "temperature_c": 26.07,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-18": {
+    "temperature_c": 26.73,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-19": {
+    "temperature_c": 26.97,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-20": {
+    "temperature_c": 27.1,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-21": {
+    "temperature_c": 27.12,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-22": {
+    "temperature_c": 27.36,
+    "rain_mm": 0.3,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-23": {
+    "temperature_c": 26.71,
+    "rain_mm": 0.4,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-24": {
+    "temperature_c": 27.49,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-25": {
+    "temperature_c": 27.49,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-26": {
+    "temperature_c": 27.25,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Shivaratri"
+  },
+  "2025-02-27": {
+    "temperature_c": 27.42,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-02-28": {
+    "temperature_c": 27.6,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-01": {
+    "temperature_c": 28.46,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-02": {
+    "temperature_c": 29.45,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-03": {
+    "temperature_c": 29.35,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-04": {
+    "temperature_c": 29.56,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-05": {
+    "temperature_c": 29.05,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-06": {
+    "temperature_c": 27.86,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-07": {
+    "temperature_c": 26.73,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-08": {
+    "temperature_c": 26.68,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-09": {
+    "temperature_c": 27.37,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-10": {
+    "temperature_c": 28.0,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-11": {
+    "temperature_c": 28.52,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-12": {
+    "temperature_c": 29.44,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-13": {
+    "temperature_c": 30.1,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-14": {
+    "temperature_c": 30.49,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Doljatra / Holi"
+  },
+  "2025-03-15": {
+    "temperature_c": 30.44,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Day after Doljatra"
+  },
+  "2025-03-16": {
+    "temperature_c": 30.72,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-17": {
+    "temperature_c": 31.37,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-18": {
+    "temperature_c": 31.71,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-19": {
+    "temperature_c": 30.5,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-20": {
+    "temperature_c": 30.65,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-21": {
+    "temperature_c": 29.78,
+    "rain_mm": 0.4,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-22": {
+    "temperature_c": 27.31,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-23": {
+    "temperature_c": 26.63,
+    "rain_mm": 0.3,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-24": {
+    "temperature_c": 28.27,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-25": {
+    "temperature_c": 29.88,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-26": {
+    "temperature_c": 30.56,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-27": {
+    "temperature_c": 31.86,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Shri Harichand Thakur Jayanti"
+  },
+  "2025-03-28": {
+    "temperature_c": 32.42,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-29": {
+    "temperature_c": 32.55,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-30": {
+    "temperature_c": 31.08,
+    "rain_mm": 0.0,
+    "holiday": 0,
+    "festival": "none"
+  },
+  "2025-03-31": {
+    "temperature_c": 30.19,
+    "rain_mm": 0.0,
+    "holiday": 1,
+    "festival": "Eid-ul-Fitr"
+  }
+}

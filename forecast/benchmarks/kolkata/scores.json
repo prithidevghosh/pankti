@@ -1,0 +1,261 @@
+{
+  "model_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "kolkata_source": {
+    "dine_in_bills": 1221,
+    "dine_in_lines": 2599,
+    "food_bills": 479,
+    "food_lines": 1366,
+    "food_units": 2184.5,
+    "food_dishes": 162,
+    "recorded_days": 90,
+    "days_with_food": 86
+  },
+  "kolkata_seven": {
+    "weekday": {
+      "rank_days": 23,
+      "tied_all_skipped": 8,
+      "top_hits": 2,
+      "low_hits": 19,
+      "unique_top_days": 20,
+      "unique_top_hits": 1,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.1739130434782608,
+      "uniform_chance_low": 0.639751552795031,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 1,
+      "mae": 0.9478057736899995
+    },
+    "baseline": {
+      "rank_days": 23,
+      "tied_all_skipped": 8,
+      "top_hits": 6,
+      "low_hits": 10,
+      "unique_top_days": 20,
+      "unique_top_hits": 5,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.1739130434782608,
+      "uniform_chance_low": 0.639751552795031,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 4,
+      "mae": 1.7304147465437787
+    },
+    "weather": {
+      "rank_days": 23,
+      "tied_all_skipped": 8,
+      "top_hits": 2,
+      "low_hits": 21,
+      "unique_top_days": 20,
+      "unique_top_hits": 1,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.1739130434782608,
+      "uniform_chance_low": 0.639751552795031,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 1,
+      "mae": 0.9351535502666702
+    },
+    "festival": {
+      "rank_days": 23,
+      "tied_all_skipped": 8,
+      "top_hits": 3,
+      "low_hits": 19,
+      "unique_top_days": 20,
+      "unique_top_hits": 2,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.1739130434782608,
+      "uniform_chance_low": 0.639751552795031,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 1,
+      "mae": 0.937462356370715
+    },
+    "both": {
+      "rank_days": 23,
+      "tied_all_skipped": 8,
+      "top_hits": 3,
+      "low_hits": 22,
+      "unique_top_days": 20,
+      "unique_top_hits": 2,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.1739130434782608,
+      "uniform_chance_low": 0.639751552795031,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 1,
+      "mae": 0.9382817992416944
+    }
+  },
+  "kolkata_active": {
+    "weekday": {
+      "rank_days": 29,
+      "tied_all_skipped": 2,
+      "top_hits": 0,
+      "low_hits": 28,
+      "unique_top_days": 25,
+      "unique_top_hits": 0,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.021487543055140078,
+      "uniform_chance_low": 0.860257016301638,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 0,
+      "mae": 0.32478604879653156
+    },
+    "baseline": {
+      "rank_days": 29,
+      "tied_all_skipped": 2,
+      "top_hits": 5,
+      "low_hits": 27,
+      "unique_top_days": 25,
+      "unique_top_hits": 4,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.021487543055140078,
+      "uniform_chance_low": 0.860257016301638,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 4,
+      "mae": 0.5099963846710049
+    },
+    "weather": {
+      "rank_days": 29,
+      "tied_all_skipped": 2,
+      "top_hits": 0,
+      "low_hits": 28,
+      "unique_top_days": 25,
+      "unique_top_hits": 0,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.021487543055140078,
+      "uniform_chance_low": 0.860257016301638,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 0,
+      "mae": 0.3233871809821724
+    },
+    "festival": {
+      "rank_days": 29,
+      "tied_all_skipped": 2,
+      "top_hits": 0,
+      "low_hits": 27,
+      "unique_top_days": 25,
+      "unique_top_hits": 0,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.021487543055140078,
+      "uniform_chance_low": 0.860257016301638,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 0,
+      "mae": 0.3250194866726052
+    },
+    "both": {
+      "rank_days": 29,
+      "tied_all_skipped": 2,
+      "top_hits": 0,
+      "low_hits": 28,
+      "unique_top_days": 25,
+      "unique_top_hits": 0,
+      "unique_low_days": 0,
+      "unique_low_hits": 0,
+      "uniform_chance_top": 0.021487543055140078,
+      "uniform_chance_low": 0.860257016301638,
+      "all_menu_top_days": 29,
+      "all_menu_top_hits": 0,
+      "mae": 0.3246426911176797
+    }
+  },
+  "anonymous_bistro": {
+    "days": 60,
+    "observations": 420,
+    "all_successful_channel_days": 731,
+    "all_successful_bills": 24812,
+    "all_successful_lines": 194696,
+    "food_names": 691,
+    "food_portions": 123210,
+    "menu_reaches_whole_menu_top_days": 52,
+    "source_sha256": "894eef05a89e2c9aa343891e845a45442bf365a57260a8634326b4015cc376b4",
+    "model_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "top": {
+      "unique_days": 50,
+      "random_expected_accuracy": 0.17380952380952375,
+      "methods": {
+        "chronos": {
+          "hits": 21,
+          "unique_hits": 17
+        },
+        "weekday": {
+          "hits": 27,
+          "unique_hits": 22
+        }
+      }
+    },
+    "bottom": {
+      "unique_days": 37,
+      "random_expected_accuracy": 0.21904761904761902,
+      "methods": {
+        "chronos": {
+          "hits": 19,
+          "unique_hits": 12
+        },
+        "weekday": {
+          "hits": 19,
+          "unique_hits": 7
+        }
+      }
+    },
+    "chronos_mae": 3.8707041445232573,
+    "chronos_whole_menu_top_hits": 19,
+    "weekday_mae": 4.405952380952381,
+    "weekday_whole_menu_top_hits": 24
+  },
+  "illustrative_jalgaon": {
+    "weekday": {
+      "topDays": 7,
+      "observations": 49,
+      "baselineMae": 1.6156462585034015,
+      "baselineTop": 4,
+      "chronosMae": 1.5509913156227189,
+      "chronosTop": 5,
+      "chronosBottom": 6,
+      "chronosTopTwo": 7,
+      "chronosBottomTwo": 6,
+      "baselineBottom": 4
+    },
+    "calendar": {
+      "topDays": 7,
+      "observations": 49,
+      "baselineMae": 1.6156462585034015,
+      "baselineTop": 4,
+      "chronosMae": 1.6465262910541223,
+      "chronosTop": 5,
+      "chronosBottom": 6,
+      "chronosTopTwo": 6,
+      "chronosBottomTwo": 6,
+      "baselineBottom": 4
+    },
+    "weather": {
+      "topDays": 7,
+      "observations": 49,
+      "baselineMae": 1.6156462585034015,
+      "baselineTop": 4,
+      "chronosMae": 1.5732615723901866,
+      "chronosTop": 5,
+      "chronosBottom": 6,
+      "chronosTopTwo": 7,
+      "chronosBottomTwo": 6,
+      "baselineBottom": 4
+    },
+    "both": {
+      "topDays": 7,
+      "observations": 49,
+      "baselineMae": 1.6156462585034015,
+      "baselineTop": 4,
+      "chronosMae": 1.5637908036611519,
+      "chronosTop": 6,
+      "chronosBottom": 6,
+      "chronosTopTwo": 7,
+      "chronosBottomTwo": 6,
+      "baselineBottom": 4
+    }
+  }
+}

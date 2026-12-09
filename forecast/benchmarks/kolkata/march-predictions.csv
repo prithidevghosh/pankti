@@ -1,0 +1,125 @@
+date,inputs,scored_among_seven,predicted_bestseller,highest_recorded_among_seven,predicted_least,lowest_recorded_among_seven,tied_high_count,tied_low_count,whole_menu_food_sold,whole_menu_best_hit
+2025-03-01,weekday,True,tawa roti,tandoori roti plain | yellow dal | naan butter,tandoori roti butter,tawa roti | aloo paratha | plain rice | tandoori roti butter,3,4,True,False
+2025-03-02,weekday,True,yellow dal,aloo paratha | plain rice | yellow dal,aloo paratha,tawa roti | tandoori roti plain | naan butter | paneer lababdar,3,4,True,False
+2025-03-03,weekday,True,plain rice,aloo paratha | naan butter,paneer lababdar,tawa roti | tandoori roti plain | plain rice | yellow dal | paneer lababdar,2,5,True,False
+2025-03-04,weekday,True,plain rice,masala kulcha,yellow dal,plain rice | yellow dal,1,2,True,False
+2025-03-05,weekday,True,aloo paratha,tawa roti,yellow dal,tandoori roti plain | plain rice | yellow dal | masala kulcha | naan butter,1,5,True,False
+2025-03-06,weekday,True,tawa roti,naan butter,yellow dal,tawa roti | aloo paratha | tandoori roti plain | masala kulcha | yellow dal,1,5,True,False
+2025-03-07,weekday,True,tawa roti,tandoori roti plain,yellow dal,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-08,weekday,True,tawa roti,tandoori roti plain,masala kulcha,tawa roti | aloo paratha | plain rice | yellow dal,1,4,True,False
+2025-03-09,weekday,True,tandoori roti butter,tandoori roti butter,tawa roti,tawa roti | aloo paratha | naan butter | masala kulcha,1,4,True,True
+2025-03-10,weekday,True,tandoori roti butter,aloo paratha,tawa roti,tawa roti | tandoori roti plain | plain rice | tandoori roti butter | naan butter | masala kulcha,1,6,True,False
+2025-03-11,weekday,True,aloo paratha,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha,1,5,True,False
+2025-03-12,weekday,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,plain rice,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,7,7,True,False
+2025-03-13,weekday,False,tawa roti,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,plain rice,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,7,7,False,
+2025-03-14,weekday,True,tandoori roti plain,tawa roti,tandoori roti butter,tandoori roti butter | paneer lababdar,1,2,True,False
+2025-03-15,weekday,True,yellow dal,plain rice,masala kulcha,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-16,weekday,True,plain rice,tawa roti,masala kulcha,aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | masala kulcha | yellow dal,1,6,True,False
+2025-03-17,weekday,True,plain rice,tawa roti,masala kulcha,aloo paratha | tandoori roti butter | tandoori roti plain | plain rice | yellow dal | masala kulcha,1,6,True,False
+2025-03-18,weekday,True,tawa roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | tawa butter roti | yellow dal,1,5,True,False
+2025-03-19,weekday,False,plain rice,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,aloo paratha,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,7,7,True,False
+2025-03-20,weekday,True,tawa roti,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | tandoori roti plain | plain rice | tawa butter roti,1,5,True,False
+2025-03-21,weekday,False,tandoori roti butter,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,plain rice,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,7,7,True,False
+2025-03-22,weekday,False,tawa roti,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,plain rice,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,7,7,True,False
+2025-03-23,weekday,True,crispy chilli baby corn,tawa butter roti,aloo paratha,tawa roti | aloo paratha,1,2,True,False
+2025-03-24,weekday,False,tawa butter roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,masala kulcha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,7,7,False,
+2025-03-25,weekday,True,masala kulcha,naan butter,crispy chilli baby corn,tawa roti | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-26,weekday,False,naan butter,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,masala kulcha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-27,weekday,False,naan butter,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,tandoori roti butter,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-28,weekday,True,crispy chilli baby corn,tandoori roti butter,tandoori roti butter,tawa roti | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,6,True,False
+2025-03-29,weekday,True,crispy chilli baby corn,tandoori roti butter,masala kulcha,tawa butter roti | tawa roti | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-30,weekday,True,tandoori roti butter,tandoori roti plain,hara bhara kebab,tandoori roti butter | tawa butter roti | naan butter | hara bhara kebab,1,4,True,False
+2025-03-31,weekday,True,tandoori roti plain,tandoori roti butter,masala kulcha,tawa roti | tawa butter roti | masala kulcha,1,3,True,False
+2025-03-01,weather,True,plain rice,tandoori roti plain | yellow dal | naan butter,tandoori roti butter,tawa roti | aloo paratha | plain rice | tandoori roti butter,3,4,True,False
+2025-03-02,weather,True,yellow dal,aloo paratha | plain rice | yellow dal,paneer lababdar,tawa roti | tandoori roti plain | naan butter | paneer lababdar,3,4,True,False
+2025-03-03,weather,True,plain rice,aloo paratha | naan butter,paneer lababdar,tawa roti | tandoori roti plain | plain rice | yellow dal | paneer lababdar,2,5,True,False
+2025-03-04,weather,True,tawa roti,masala kulcha,yellow dal,plain rice | yellow dal,1,2,True,False
+2025-03-05,weather,True,aloo paratha,tawa roti,yellow dal,tandoori roti plain | plain rice | yellow dal | masala kulcha | naan butter,1,5,True,False
+2025-03-06,weather,True,aloo paratha,naan butter,yellow dal,tawa roti | aloo paratha | tandoori roti plain | masala kulcha | yellow dal,1,5,True,False
+2025-03-07,weather,True,tawa roti,tandoori roti plain,yellow dal,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-08,weather,True,tawa roti,tandoori roti plain,yellow dal,tawa roti | aloo paratha | plain rice | yellow dal,1,4,True,False
+2025-03-09,weather,True,tandoori roti butter,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | naan butter | masala kulcha,1,4,True,True
+2025-03-10,weather,True,tandoori roti butter,aloo paratha,aloo paratha,tawa roti | tandoori roti plain | plain rice | tandoori roti butter | naan butter | masala kulcha,1,6,True,False
+2025-03-11,weather,True,aloo paratha,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha,1,5,True,False
+2025-03-12,weather,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,paneer lababdar,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,7,7,True,False
+2025-03-13,weather,False,tandoori roti plain,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,7,7,False,
+2025-03-14,weather,True,tandoori roti butter,tawa roti,paneer lababdar,tandoori roti butter | paneer lababdar,1,2,True,False
+2025-03-15,weather,True,yellow dal,plain rice,masala kulcha,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-16,weather,True,plain rice,tawa roti,masala kulcha,aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | masala kulcha | yellow dal,1,6,True,False
+2025-03-17,weather,True,tandoori roti plain,tawa roti,masala kulcha,aloo paratha | tandoori roti butter | tandoori roti plain | plain rice | yellow dal | masala kulcha,1,6,True,False
+2025-03-18,weather,True,tawa roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | tawa butter roti | yellow dal,1,5,True,False
+2025-03-19,weather,False,plain rice,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,masala kulcha,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,7,7,True,False
+2025-03-20,weather,True,tawa roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | plain rice | tawa butter roti,1,5,True,False
+2025-03-21,weather,False,tandoori roti butter,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,plain rice,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,7,7,True,False
+2025-03-22,weather,False,tandoori roti butter,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,aloo paratha,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,7,7,True,False
+2025-03-23,weather,True,crispy chilli baby corn,tawa butter roti,aloo paratha,tawa roti | aloo paratha,1,2,True,False
+2025-03-24,weather,False,tawa butter roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,aloo paratha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,7,7,False,
+2025-03-25,weather,True,tawa butter roti,naan butter,crispy chilli baby corn,tawa roti | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-26,weather,False,tawa roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,masala kulcha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-27,weather,False,tawa roti,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,crispy chilli baby corn,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-28,weather,True,tawa roti,tandoori roti butter,tandoori roti plain,tawa roti | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,6,True,False
+2025-03-29,weather,True,crispy chilli baby corn,tandoori roti butter,tandoori roti plain,tawa butter roti | tawa roti | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-30,weather,True,tandoori roti butter,tandoori roti plain,hara bhara kebab,tandoori roti butter | tawa butter roti | naan butter | hara bhara kebab,1,4,True,False
+2025-03-31,weather,True,tawa roti,tandoori roti butter,tawa butter roti,tawa roti | tawa butter roti | masala kulcha,1,3,True,False
+2025-03-01,festival,True,plain rice,tandoori roti plain | yellow dal | naan butter,tandoori roti butter,tawa roti | aloo paratha | plain rice | tandoori roti butter,3,4,True,False
+2025-03-02,festival,True,yellow dal,aloo paratha | plain rice | yellow dal,paneer lababdar,tawa roti | tandoori roti plain | naan butter | paneer lababdar,3,4,True,False
+2025-03-03,festival,True,plain rice,aloo paratha | naan butter,paneer lababdar,tawa roti | tandoori roti plain | plain rice | yellow dal | paneer lababdar,2,5,True,False
+2025-03-04,festival,True,plain rice,masala kulcha,yellow dal,plain rice | yellow dal,1,2,True,False
+2025-03-05,festival,True,aloo paratha,tawa roti,yellow dal,tandoori roti plain | plain rice | yellow dal | masala kulcha | naan butter,1,5,True,False
+2025-03-06,festival,True,tawa roti,naan butter,yellow dal,tawa roti | aloo paratha | tandoori roti plain | masala kulcha | yellow dal,1,5,True,False
+2025-03-07,festival,True,naan butter,tandoori roti plain,yellow dal,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-08,festival,True,tawa roti,tandoori roti plain,aloo paratha,tawa roti | aloo paratha | plain rice | yellow dal,1,4,True,False
+2025-03-09,festival,True,tandoori roti butter,tandoori roti butter,plain rice,tawa roti | aloo paratha | naan butter | masala kulcha,1,4,True,True
+2025-03-10,festival,True,tandoori roti butter,aloo paratha,masala kulcha,tawa roti | tandoori roti plain | plain rice | tandoori roti butter | naan butter | masala kulcha,1,6,True,False
+2025-03-11,festival,True,aloo paratha,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha,1,5,True,False
+2025-03-12,festival,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,paneer lababdar,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,7,7,True,False
+2025-03-13,festival,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,plain rice,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,7,7,False,
+2025-03-14,festival,True,tandoori roti butter,tawa roti,tawa roti,tandoori roti butter | paneer lababdar,1,2,True,False
+2025-03-15,festival,True,plain rice,plain rice,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-16,festival,True,plain rice,tawa roti,aloo paratha,aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | masala kulcha | yellow dal,1,6,True,False
+2025-03-17,festival,True,yellow dal,tawa roti,masala kulcha,aloo paratha | tandoori roti butter | tandoori roti plain | plain rice | yellow dal | masala kulcha,1,6,True,False
+2025-03-18,festival,True,tawa butter roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | tawa butter roti | yellow dal,1,5,True,False
+2025-03-19,festival,False,plain rice,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,aloo paratha,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,7,7,True,False
+2025-03-20,festival,True,tawa roti,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | tandoori roti plain | plain rice | tawa butter roti,1,5,True,False
+2025-03-21,festival,False,tandoori roti butter,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,aloo paratha,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,7,7,True,False
+2025-03-22,festival,False,tandoori roti plain,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,plain rice,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,7,7,True,False
+2025-03-23,festival,True,crispy chilli baby corn,tawa butter roti,aloo paratha,tawa roti | aloo paratha,1,2,True,False
+2025-03-24,festival,False,tawa butter roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,aloo paratha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,7,7,False,
+2025-03-25,festival,True,tawa butter roti,naan butter,crispy chilli baby corn,tawa roti | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-26,festival,False,naan butter,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,masala kulcha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-27,festival,False,naan butter,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,crispy chilli baby corn,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-28,festival,True,crispy chilli baby corn,tandoori roti butter,tandoori roti butter,tawa roti | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,6,True,False
+2025-03-29,festival,True,crispy chilli baby corn,tandoori roti butter,masala kulcha,tawa butter roti | tawa roti | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-30,festival,True,tandoori roti butter,tandoori roti plain,hara bhara kebab,tandoori roti butter | tawa butter roti | naan butter | hara bhara kebab,1,4,True,False
+2025-03-31,festival,True,tandoori roti plain,tandoori roti butter,tawa butter roti,tawa roti | tawa butter roti | masala kulcha,1,3,True,False
+2025-03-01,both,True,plain rice,tandoori roti plain | yellow dal | naan butter,tandoori roti butter,tawa roti | aloo paratha | plain rice | tandoori roti butter,3,4,True,False
+2025-03-02,both,True,yellow dal,aloo paratha | plain rice | yellow dal,paneer lababdar,tawa roti | tandoori roti plain | naan butter | paneer lababdar,3,4,True,False
+2025-03-03,both,True,plain rice,aloo paratha | naan butter,paneer lababdar,tawa roti | tandoori roti plain | plain rice | yellow dal | paneer lababdar,2,5,True,False
+2025-03-04,both,True,plain rice,masala kulcha,yellow dal,plain rice | yellow dal,1,2,True,False
+2025-03-05,both,True,aloo paratha,tawa roti,yellow dal,tandoori roti plain | plain rice | yellow dal | masala kulcha | naan butter,1,5,True,False
+2025-03-06,both,True,aloo paratha,naan butter,yellow dal,tawa roti | aloo paratha | tandoori roti plain | masala kulcha | yellow dal,1,5,True,False
+2025-03-07,both,True,tawa roti,tandoori roti plain,yellow dal,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-08,both,True,tawa roti,tandoori roti plain,aloo paratha,tawa roti | aloo paratha | plain rice | yellow dal,1,4,True,False
+2025-03-09,both,True,tandoori roti butter,tandoori roti butter,plain rice,tawa roti | aloo paratha | naan butter | masala kulcha,1,4,True,True
+2025-03-10,both,True,tandoori roti butter,aloo paratha,masala kulcha,tawa roti | tandoori roti plain | plain rice | tandoori roti butter | naan butter | masala kulcha,1,6,True,False
+2025-03-11,both,True,aloo paratha,tandoori roti butter,masala kulcha,tawa roti | aloo paratha | plain rice | naan butter | masala kulcha,1,5,True,False
+2025-03-12,both,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,paneer lababdar,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | naan butter | paneer lababdar,7,7,True,False
+2025-03-13,both,False,tandoori roti butter,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,paneer lababdar,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | paneer lababdar | masala kulcha,7,7,False,
+2025-03-14,both,True,tandoori roti butter,tawa roti,paneer lababdar,tandoori roti butter | paneer lababdar,1,2,True,False
+2025-03-15,both,True,plain rice,plain rice,masala kulcha,tawa roti | aloo paratha | tandoori roti plain | tandoori roti butter | masala kulcha | yellow dal,1,6,True,False
+2025-03-16,both,True,plain rice,tawa roti,masala kulcha,aloo paratha | tandoori roti plain | tandoori roti butter | plain rice | masala kulcha | yellow dal,1,6,True,False
+2025-03-17,both,True,yellow dal,tawa roti,masala kulcha,aloo paratha | tandoori roti butter | tandoori roti plain | plain rice | yellow dal | masala kulcha,1,6,True,False
+2025-03-18,both,True,tawa butter roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | tawa butter roti | yellow dal,1,5,True,False
+2025-03-19,both,False,plain rice,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,aloo paratha,tawa roti | aloo paratha | tandoori roti butter | plain rice | tandoori roti plain | tawa butter roti | masala kulcha,7,7,True,False
+2025-03-20,both,True,tawa roti,tandoori roti butter,aloo paratha,tawa roti | aloo paratha | tandoori roti plain | plain rice | tawa butter roti,1,5,True,False
+2025-03-21,both,False,tandoori roti butter,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,aloo paratha,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | plain rice | masala kulcha,7,7,True,False
+2025-03-22,both,False,tandoori roti plain,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,aloo paratha,tawa roti | tandoori roti butter | aloo paratha | tandoori roti plain | tawa butter roti | masala kulcha | plain rice,7,7,True,False
+2025-03-23,both,True,crispy chilli baby corn,tawa butter roti,aloo paratha,tawa roti | aloo paratha,1,2,True,False
+2025-03-24,both,False,tawa butter roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,aloo paratha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | aloo paratha | masala kulcha | naan butter,7,7,False,
+2025-03-25,both,True,tawa butter roti,naan butter,crispy chilli baby corn,tawa roti | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-26,both,False,tawa roti,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,masala kulcha,tawa roti | tandoori roti butter | tawa butter roti | tandoori roti plain | naan butter | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-27,both,False,tawa roti,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,crispy chilli baby corn,tawa roti | tandoori roti butter | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,7,7,True,False
+2025-03-28,both,True,tawa roti,tandoori roti butter,masala kulcha,tawa roti | tawa butter roti | naan butter | tandoori roti plain | masala kulcha | crispy chilli baby corn,1,6,True,False
+2025-03-29,both,True,crispy chilli baby corn,tandoori roti butter,masala kulcha,tawa butter roti | tawa roti | masala kulcha | crispy chilli baby corn,1,4,True,False
+2025-03-30,both,True,tandoori roti butter,tandoori roti plain,hara bhara kebab,tandoori roti butter | tawa butter roti | naan butter | hara bhara kebab,1,4,True,False
+2025-03-31,both,True,tandoori roti plain,tandoori roti butter,tawa butter roti,tawa roti | tawa butter roti | masala kulcha,1,3,True,False
