@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
-import { CalendarDays, Check, CookingPot, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
+import { CalendarDays, ChartNoAxesColumn, Check, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
 import { dishArt, DishRow, ForecastHighlights } from './PrepBoard.jsx';
 
 const policies = [
@@ -119,8 +119,8 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
     }
   }
   return <div className="prep-page prep-next">
-    {toolbar && createPortal(<button type="button" className="ledger-refresh predict-again" onClick={refresh} disabled={busy} aria-busy={refreshing}>
-      <RefreshCw size={16} aria-hidden="true"/>{refreshing ? 'Forecasting…' : 'Refresh prediction'}
+    {toolbar && createPortal(<button type="button" className="ledger-refresh predict-again" onClick={refresh} disabled={busy} aria-busy={refreshing} aria-label={refreshing ? 'Forecasting…' : 'Refresh prediction'}>
+      <RefreshCw size={16} aria-hidden="true"/><span>{refreshing ? 'Forecasting…' : <>Refresh<span className="refresh-object"> prediction</span></>}</span>
     </button>, toolbar)}
     <header className="prep-hero">
       <div className="prep-dateline"><span><CalendarDays size={17}/>{formatDate(date)}</span>
@@ -134,10 +134,17 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
       const drawer = event.target.closest('details');
       if (drawer) drawer.open = true;
     }}>
-      <div className="prep-workbench">
+      <section className="prep-ticket" aria-label="Kitchen ticket">
+        <div className="ticket-cover"><h2>Kitchen ticket</h2>
+          <div className="cook-total"><strong>{formatUnits(total)}</strong><span>portions to cook</span></div>
+          <img src="/prep-counter.webp" alt=""/>
+        </div>
+        <ForecastHighlights offered={offered} inspect={inspect}/>
+        {priced.length > 0 && <small className="cook-print-budget">Ingredient budget {asRupees(budget)} for {priced.length} priced dishes</small>}
+      </section>
       <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
         <header className="cook-heading"><h2>Kitchen prep sheet</h2>
-          <p>Tap + or − for one portion. Hold for a larger batch.</p>
+          <p>Select a dish for its sales history. Adjust the quantity to cook.</p>
           {lastAdjustment && <button type="button" className="portion-undo" disabled={busy || locked}
             aria-label={'Undo adjustment to ' + lastAdjustment.name} onClick={() => {
               setPortions(old => ({ ...old, [lastAdjustment.name]: lastAdjustment.before }));
@@ -146,7 +153,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
             }}><Undo2 size={16} aria-hidden="true"/>Undo</button>}
           <span className="prep-sr" role="status">{lastAdjustment && lastAdjustment.name + ', ' + portions[lastAdjustment.name] + ' portions to cook'}</span>
         </header>
-        <div className="cook-columns"><span>Dish &amp; expected sales</span><span>Portions to cook</span></div>
+        <div className="cook-columns"><span>Dish</span><span>Expected sales</span><span>To cook</span></div>
         <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
           register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
           expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}
@@ -157,21 +164,12 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
             setStatus('Unsaved changes');
             setError('');
           }}/>)}</ol>
-      </section>
-      <aside className="prep-ticket" aria-label="Kitchen ticket">
-        <div className="ticket-cover"><h2><CookingPot size={19}/>Kitchen ticket</h2>
-          <div className="cook-total"><strong>{formatUnits(total)}</strong><span>portions to cook</span></div>
-          <img src="/prep-counter.webp" alt=""/>
-        </div>
-        <ForecastHighlights offered={offered} inspect={inspect}/>
-        {priced.length > 0 && <small className="cook-print-budget">Ingredient budget {asRupees(budget)} for {priced.length} priced dishes</small>}
         <div className="prep-actions"><button className="prep-primary" disabled={busy || locked}><Check size={17}/>{saving ? 'Saving…' : 'Save kitchen plan'}</button>
           <button type="button" onClick={() => window.print()}><Printer size={17}/>Print kitchen sheet</button>
           <span role="status">{status}</span></div>
         {error && <p role="alert" className="notice feedback">{error}</p>}
-        <ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/>
-      </aside>
-      </div>
+      </section>
+      <ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/>
       <details className="service-setup">
         <summary className="setup-toggle"><SlidersHorizontal size={19} aria-hidden="true"/>
           <span>Customize service</span><small>{offered.length} of {dishes.length} dishes on menu</small><ChevronDown size={18} aria-hidden="true"/>
@@ -215,7 +213,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
             {saving ? 'Saving…' : status === 'Kitchen plan saved' ? 'Changes saved' : 'Save changes'}</button></div>
       </details>
       {service.event && <p className="service-memo"><NotebookPen size={16} aria-hidden="true"/>{service.event}</p>}
-      <details className="prep-drawer"><summary>Ingredient costs</summary>
+      <details className="prep-drawer"><summary><IndianRupee size={17} aria-hidden="true"/>Ingredient costs<ChevronDown size={16} aria-hidden="true"/></summary>
         <p>Enter the cost of making one portion.</p>
         <div className="prep-costs">{ranked.map(({ name }) => <label key={name}>{name} (₹)
           <input aria-label={'Cost per portion for ' + name} type="number" min="0" max="1000000" step="0.01" placeholder="Optional"
@@ -224,7 +222,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
         <p>Ingredient budget <strong>{priced.length ? asRupees(budget) : '—'}</strong> · {priced.length} of {offered.length} dishes priced</p>
       </details>
     </form>
-    <details className="prep-drawer"><summary>How we estimated sales</summary>
+    <details className="prep-drawer"><summary><ChartNoAxesColumn size={17} aria-hidden="true"/>How we estimated sales<ChevronDown size={16} aria-hidden="true"/></summary>
       <p>{source}. Dine-in sales through {formatDate(asOf)}.</p>
       {record.demo && <a href="https://github.com/dnyaneshwarimahajan/BDM-project" target="_blank" rel="noreferrer">Jalgaon case study</a>}
       <ForecastInputs context={nextService.context}/>

@@ -115,10 +115,10 @@ export function DishRow({ dish, off, expanded, onInspect, register, value, onCha
     <div className="cook-main">
       <button type="button" ref={register} onClick={onInspect} aria-expanded={expanded} aria-controls={htmlId}
         aria-label={'Inspect forecast for ' + name} className="cook-name">
-        <img src={dishArt(name)} alt="" loading="lazy"/>
-        <span><strong>{name}</strong><small>{off ? 'Off menu' : demandLabel(dish)}</small>
+        <span className="cook-dish"><img src={dishArt(name)} alt="" loading="lazy"/><strong>{name}</strong><ChevronDown size={15} aria-hidden="true"/></span>
+        <span className="cook-estimate"><small>{off ? 'Off menu' : demandLabel(dish)}</small>
           {!off && <i className="cook-bar" aria-hidden="true"><i style={{width: 100 * (demand(dish) || 0) / peak + '%'}}/></i>}
-        </span><ChevronDown size={16} aria-hidden="true"/>
+        </span>
       </button>
       <PortionStepper name={name} value={off ? 0 : value} disabled={disabled || off} onChange={onChange}/>
     </div>

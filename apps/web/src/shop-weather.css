@@ -1,17 +1,18 @@
 .shop-weather {
-  background:var(--sheet); border-top:1px solid var(--line); color:var(--ink); overflow:hidden;
+  background:var(--sheet);border-block:1px solid var(--line);color:var(--ink);overflow:hidden;margin:20px 0;
+  display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);grid-template-areas:"scene date" "scene advice" "scene detail";
 }
-.weather-dateline {padding:15px 16px 11px}
+.weather-dateline {grid-area:date;padding:12px 18px 4px}
 .weather-dateline h3 {margin:0;font:400 1.52rem/1.05 'Pankti Wordmark',Georgia,serif}
 .weather-dateline small,.weather-advice small {display:block;color:var(--slate);font:500 .76rem/1.45 var(--display)}
 .weather-dateline small {margin-top:5px;overflow-wrap:anywhere}
 .weather-postcard {
-  position:relative; isolation:isolate; overflow:hidden; height:148px; display:flex; align-items:center;
+  position:relative; isolation:isolate; overflow:hidden; grid-area:scene;min-height:148px;display:flex; align-items:center;
   background:#ffe7b8;
 }
 .weather-art {
-  position:absolute; z-index:-2; inset:0 0 0 auto; width:min(100%,260px);
-  background:url('/weather-shopfront.webp') right bottom / auto 116% no-repeat;
+  position:absolute; z-index:-2; inset:0 0 0 auto;height:100%;width:auto;max-width:100%;aspect-ratio:1.5;
+  background:url('/weather-shopfront.webp') right bottom / cover no-repeat;
   mask-image:linear-gradient(to right,transparent,#000 17%);
 }
 .weather-postcard[data-scene=rain],.weather-postcard[data-scene=showers],.weather-postcard[data-scene=cool] {background:#dce5e4}
@@ -34,13 +35,13 @@
 .weather-postcard[data-scene=heat] .weather-air i {
   width:8px;height:24px;border-radius:50%;background:transparent;border-right:2px solid #ac6532;transform:skewX(-12deg);
 }
-.weather-advice {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:15px 16px 8px}
+.weather-advice {grid-area:advice;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:5px 18px 8px}
 .weather-trend {display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#e3eadf;color:#355446}
 .weather-advice[data-direction=down] .weather-trend {background:#e1e8ee;color:#38516c}
 .weather-advice[data-direction=steady] .weather-trend {background:#eeeadf;color:#575849}
 .weather-advice strong {display:block;font:650 1.01rem/1.25 var(--display);margin:2px 0 3px}
 .prep-next .shop-weather p {color:var(--slate);font:.85rem/1.45 var(--display);margin:0}
-.prep-next .weather-detail {margin:0 16px 6px;border-top:1px solid var(--line)}
+.prep-next .weather-detail {grid-area:detail;margin:0 18px;border-top:1px solid var(--line)}
 .prep-next .weather-detail summary {list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;
   padding:4px 0;cursor:pointer;color:var(--board-blue);font:560 .78rem/1.3 var(--display)}
 .weather-detail summary::-webkit-details-marker {display:none}
@@ -48,13 +49,19 @@
 .weather-detail[open] summary svg:last-child {transform:rotate(180deg)}
 .weather-detail summary:focus-visible {outline:2px solid var(--board-blue);outline-offset:1px}
 .prep-next .weather-detail p {margin-bottom:11px}
-.weather-pending {padding:0 16px 15px}
+.weather-pending {grid-column:1/-1;padding:0 18px 12px}
+.shop-weather:has(.weather-pending) {display:block}
 .weather-pending button {background:transparent;color:var(--ink);font-weight:600;border:0;text-decoration:underline;padding:8px 0}
 .prep-weather-credit {display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--slate);font-size:.75rem}
 .prep-weather-credit a:first-child {display:inline-flex;align-items:center;gap:4px}
 .prep-weather-credit img {width:60px;height:auto}
-@container(max-width:740px) {
-  .shop-weather {border:1px solid var(--line);border-radius:10px}
+@container(max-width:620px) {
+  .shop-weather {display:block}
+  .weather-dateline {padding:12px}
+  .weather-postcard {min-height:106px}
+  .weather-type strong {font-size:2.75rem}
+  .weather-advice {padding:12px}
+  .prep-next .weather-detail {margin:0 12px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .weather-air i {animation:weather-leaf 3.6s ease-in-out 1 both;animation-delay:calc(var(--i)*-.58s)}
