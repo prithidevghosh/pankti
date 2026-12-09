@@ -1,7 +1,10 @@
-import { DemandChart, ForecastInputs } from './DemandChart.jsx';
-import React, { useEffect, useState } from 'react';
+import { ForecastInputs } from './DemandChart.jsx';
+import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
+
+import { CalendarDays, Check, CookingPot, Printer } from 'lucide-react';
+import { DishRow, ForecastHighlights, ListenToPlan } from './PrepBoard.jsx';
 
 const policies = [
   { id: 'lean', label: 'Lean', detail: 'Less food left over' },
@@ -40,7 +43,15 @@ function KitchenSheet({ record, onSessionExpired }) {
   const priced = offered.filter(({ name }) => enteredCost(name));
   const total = offered.reduce((sum, { name }) => sum + Number(portions[name] || 0), 0);
   const budget = priced.reduce((sum, { name }) => sum + Math.round(Number(costs[name]) * 100) * Number(portions[name] || 0), 0);
-  const activePolicy = policies.find(option => option.id === policy);
+  const [expanded, setExpanded] = useState(null);
+  const rowButtons = useRef(new Map());
+  const peak = Math.max(1, ...offered.map(dish => dish.median ?? dish.baseline ?? 0));
+  function inspect(name) {
+    setExpanded(name);
+    const button = rowButtons.current.get(name);
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
   const evidence = scorecard?.prepPolicies?.[policy];
   const scores = scorecard?.observations;
   function edit() {
@@ -78,18 +89,35 @@ function KitchenSheet({ record, onSessionExpired }) {
     }
   }
   return <div className="prep-page prep-next">
-    <header className="prep-context prep-hero"><div>
-      <p>{record.demo ? 'Case-study service' : 'Next service'} · {formatDate(date)}</p>
-      <h2>Kitchen prep sheet</h2>
-      <p>{source}</p>
-      <small>Dine-in sales through {formatDate(asOf)}. This forecast covers {dishes.length} dishes.</small>
-      {record.demo && <a className="prep-source-link" href="https://github.com/dnyaneshwarimahajan/BDM-project" target="_blank" rel="noreferrer">Jalgaon case study</a>}
-    </div><img src="/serving-hatch.webp" alt="" /></header>
-    <ForecastInputs context={nextService.context}/>
-    <DemandChart rangeQualified={scorecard?.rangeQualified} ranked={ranked} portions={portions} excluded={service.excluded} disabled={saving || locked}
-      onPortions={(name, value) => { setPortions({ ...portions, [name]: value }); edit(); }}/>
-    {locked && <p className="prep-service-note">Outcome recorded. This kitchen plan is locked. Open Kitchen log to review the service.</p>}
-    <form onSubmit={save}>
+    <header className="prep-hero">
+      <div className="prep-dateline"><span><CalendarDays size={17}/>{formatDate(date)}</span>
+        <span>{record.demo ? 'Jalgaon sample plan' : 'Dine-in forecast'}</span></div>
+      <ForecastHighlights offered={offered} inspect={inspect}/>
+    </header>
+    {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
+    <form onSubmit={save} onInvalid={event => {
+      const drawer = event.target.closest('details');
+      if (drawer) drawer.open = true;
+    }}>
+      <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
+        <header className="cook-heading"><div><h2>Kitchen prep sheet</h2>
+          <p>Tap a dish for sales. Use + or − to change how much to cook.</p></div>
+          <ListenToPlan demo={record.demo} offered={offered} lines={offered.map(({ name }) => [name, Number(portions[name]) || 0])}/>
+        </header>
+        <div className="cook-columns"><span>Dish</span><span>Portions to cook</span></div>
+        <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
+          register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
+          expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}
+          value={portions[dish.name]} peak={peak} rangeQualified={scorecard?.rangeQualified} disabled={saving || locked}
+          onChange={value => { setPortions(old => ({ ...old, [dish.name]: value })); edit(); }}/>)}</ol>
+        <div className="cook-total"><CookingPot size={24}/><strong>{formatUnits(total)} portions to cook</strong></div>
+        {priced.length > 0 && <small className="cook-print-budget">Ingredient budget {asRupees(budget)} for {priced.length} priced dishes</small>}
+        <div className="prep-actions"><button className="prep-primary" disabled={saving || locked}><Check size={17}/>{saving ? 'Saving…' : 'Save kitchen plan'}</button>
+          <button type="button" onClick={() => window.print()}><Printer size={17}/>Print kitchen sheet</button>
+          <span role="status">{status}</span></div>
+        {error && <p role="alert" className="notice feedback">{error}</p>}
+      </section>
+      <details className="prep-drawer"><summary>Change batch sizes for all dishes</summary>
       <fieldset className="prep-policy" disabled={saving || locked}>
         <legend>Choose a prep target</legend>
         <p>Changing the target sets a fresh batch quantity for each dish. You can then adjust individual portions.</p>
@@ -100,51 +128,30 @@ function KitchenSheet({ record, onSessionExpired }) {
           </label>)}</div>
       </fieldset>
       {evidence && <p className="prep-policy-evidence">In the historical check, this target would have left <strong>{formatUnits(evidence.excess)} extra portions</strong> and fallen <strong>{formatUnits(evidence.shortfall)} portions short</strong> across {scores} scored dish-days. Your edits apply only to this sheet.</p>}
-      <details className="prep-service"><summary>Service changes</summary>
+      </details>
+      <details className="prep-drawer prep-service"><summary>Service changes</summary>
         <p>Record a local event and confirm any menu changes. An event name alone leaves the model estimates unchanged.</p>
         <label className="prep-event">Event name<input type="text" value={service.event} disabled={saving || locked} maxLength={100}
           onChange={e => { setService({ ...service, event: e.target.value }); edit(); }}/></label>
         <fieldset disabled={saving || locked}><legend>Off menu for this service</legend>{dishes.map(({ name }) =>
           <label key={name}><input type="checkbox" checked={isExcluded(name)} onChange={e => toggleDish(name, e.target.checked)}/>{name}</label>)}</fieldset>
       </details>
-      <div className="prep-summary">
-        <div><small>Planned portions</small><strong>{formatUnits(total)}</strong><span>across {offered.length} offered dishes</span></div>
-        <div><small>Ingredient budget</small><strong>{priced.length ? asRupees(budget) : '—'}</strong><span>{priced.length ? priced.length + ' of ' + offered.length + ' offered dishes priced' : 'Add your cost per portion below'}</span></div>
-      </div>
       {service.event && <p className="prep-service-note">Service note · {service.event}</p>}
-      <section className="prep-sheet"><h2>Batch quantities</h2>
-        <p>Set the batch for each dish and enter its ingredient cost to price your plan.</p>
-        <ol className="next-dishes">{ranked.map((dish, index) => {
-          const { name, median, low, high } = dish;
-          const off = isExcluded(name);
-          const batch = off ? 0 : portions[name];
-          const modeled = Number.isFinite(median) && dish.plans;
-          const demand = modeled
-            ? 'Expected ' + formatUnits(median) + ' · range ' + formatUnits(low) + '–' + formatUnits(high)
-            : 'Weekday estimate ' + formatUnits(dish.baseline) + ' · limited history';
-          return <li key={name}>
-            <div className="next-dish-name"><span>{off ? '—' : index + 1}</span><div><h3>{name}</h3>
-              <small>{off ? 'Off menu for this service' : demand}</small>
-              {!off && <small>{modeled ? activePolicy.label + ' batch' : 'Provisional batch'} · {formatUnits(batchFor(dish, policy))} portions</small>}
-            </div></div>
-            <label className="prep-input">Batch portions
-              <input aria-label={'Batch portions for ' + name} type="number" required min="0" step="0.25" max="10000"
-                disabled={off || saving || locked} value={batch} onChange={e => { setPortions({ ...portions, [name]: e.target.value }); edit(); }}/>
-            </label>
-            <label className="prep-input">Cost / portion (₹)
-              <input aria-label={'Cost per portion for ' + name} type="number" min="0" max="1000000" step="0.01" placeholder="Optional"
-                value={costs[name] ?? ''} disabled={saving || off || locked} onChange={e => { setCosts({ ...costs, [name]: e.target.value }); edit(); }}/>
-            </label>
-          </li>;
-        })}</ol>
-      </section>
-      {error && <p role="alert" className="notice feedback">{error}</p>}
-      <div className="prep-actions"><button className="prep-primary" disabled={saving || locked}>{saving ? 'Saving…' : 'Save kitchen plan'}</button>
-        <button type="button" onClick={() => window.print()}>Print kitchen sheet</button>
-        <span role="status">{status}</span></div>
+      <details className="prep-drawer"><summary>Ingredient costs</summary>
+        <p>Enter the cost of making one portion.</p>
+        <div className="prep-costs">{ranked.map(({ name }) => <label key={name}>{name} (₹)
+          <input aria-label={'Cost per portion for ' + name} type="number" min="0" max="1000000" step="0.01" placeholder="Optional"
+            value={costs[name] ?? ''} disabled={saving || isExcluded(name) || locked} onChange={e => { setCosts({ ...costs, [name]: e.target.value }); edit(); }}/>
+        </label>)}</div>
+        <p>Ingredient budget <strong>{priced.length ? asRupees(budget) : '—'}</strong> · {priced.length} of {offered.length} dishes priced</p>
+      </details>
     </form>
-    <p className="prep-source-note">The ledger records sales. Stockouts and discarded food were unmeasured. The ingredient budget uses the costs you enter.</p>
-    <Scorecard scores={scorecard}/>
+    <details className="prep-drawer"><summary>How we estimated sales</summary>
+      <p>{source}. Dine-in sales through {formatDate(asOf)}.</p>
+      {record.demo && <a href="https://github.com/dnyaneshwarimahajan/BDM-project" target="_blank" rel="noreferrer">Jalgaon case study</a>}
+      <ForecastInputs context={nextService.context}/>
+      <Scorecard scores={scorecard}/>
+    </details>
   </div>;
 }
 

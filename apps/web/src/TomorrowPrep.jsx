@@ -186,9 +186,9 @@ export function TomorrowPrep(props) {
   const [view, setView] = useState('next');
   return <>
     <nav className="prep-views" aria-label="Prep workspace">
-      <button type="button" aria-pressed={view === 'next'} onClick={() => setView('next')}>Next service</button>
+      <button type="button" aria-pressed={view === 'next'} onClick={() => setView('next')}>Prep plan</button>
       <button type="button" aria-pressed={view === 'log'} onClick={() => setView('log')}>Kitchen log</button>
-      <button type="button" aria-pressed={view === 'replay'} onClick={() => setView('replay')}>Historical replay</button>
+      <button type="button" aria-pressed={view === 'replay'} onClick={() => setView('replay')}>Past example</button>
     </nav>
     {view === 'next' && <NextServicePrep {...props}/>}
     {view === 'log' && <KitchenLog {...props}/>}
