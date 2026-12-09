@@ -67,7 +67,11 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await history.getByRole('button').first().click();
   assert.equal(await history.getByRole('button').first().getAttribute('aria-pressed'), 'true');
   const input = page.getByRole('spinbutton', { name: 'Batch portions for ' + dish, exact: true });
+  const ticketTotal = page.locator('.cook-total strong');
+  const oldTotal = Number(await ticketTotal.innerText());
+  const oldBatch = Number(await input.inputValue());
   await input.fill('5.25');
+  assert.equal(Number(await ticketTotal.innerText()), oldTotal - oldBatch + 5.25);
   await panel.getByRole('button', { name: 'Add one portion of ' + dish, exact: true }).press('Enter');
   assert.equal(Number(await input.inputValue()), 6.25);
   await panel.getByRole('button', { name: 'Remove one portion of ' + dish, exact: true }).click();
@@ -79,6 +83,9 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [360, 390, 1280]) {
     await page.setViewportSize({ width, height: 850 });
+    const cover = await page.locator('.ticket-cover').boundingBox();
+    const sheet = await panel.boundingBox();
+    assert.ok(width >= 1280 ? cover.x >= sheet.x + sheet.width : cover.y < sheet.y);
     await page.locator('.dish-poster').last().click();
     const last = rows.last();
     assert.equal(await last.getAttribute('aria-expanded'), 'true');
