@@ -37,6 +37,26 @@ Compose publishes the website and API together on port **4180**. MongoDB stays o
 | Stop and keep records | `docker compose down`. The next start reuses the MongoDB volume. |
 | Localhost works but another device cannot connect | Check the host IP and allow inbound TCP on the selected port from the judging network. |
 
+## Tomorrow’s Prep
+
+Open **Overview → Plan portions**. The interactive next-service kitchen sheet ranks up to seven regular dine-in dishes and gives a lean, balanced or buffered batch for each. Set ingredient costs, adjust portions, mark service-specific menu changes, save the plan and print it for the kitchen. After service, use **Kitchen log** to record prepared and discarded portions against the saved plan. The Jalgaon example labels these entries as practice.
+
+The built-in example forecasts 2 April 2024 using the restaurant’s records through 1 April. **Historical replay** lets you compare blind prep decisions with recorded sales and see the held-out forecast error. The publication, importer, model and evaluation details are in the [forecast guide](forecast/README.md).
+
+To populate the next-service sheet from **a restaurant’s own issued dine-in Pankti bills**, run the operator command after the selected service closes, with the same database configuration as the application. Supply the restaurant's workspace ID and the Python environment from the forecast guide.
+
+```sh
+npm run prep:publish -- --restaurant <workspace-id> --as-of YYYY-MM-DD --python /tmp/pankti-forecast-env/bin/python
+```
+
+At signup or in **Profile**, confirm the shop's location and state or union territory. Allow device location or enter coordinates manually. Profile also accepts local opening and closing hours; the full local day is used if these are unspecified. In Orders, confirm **Dine-in** when issuing the bill. Takeaway, delivery and older unclassified bills are excluded from forecasting.
+
+Set `OPENWEATHER_API_KEY` in the server environment for the free OpenWeather 5-day / 3-hour endpoint. Each forecast looks up the saved region's official holiday list and requests weather at the saved coordinates for the next service. Missing weather remains unknown. Earlier services reuse weather captured before those services; historical replays cannot substitute today's weather. The nationwide calendar snapshot covers 2026. The Jalgaon replay uses the Maharashtra 2024 notification. [OpenWeather pricing](https://openweathermap.org/price) · [Official India calendar](https://www.india.gov.in/calendar)
+
+The job reads at most 84 calendar days, matches historic bill lines to current menu IDs, and applies the Indian business-date cutoff. It requires sales on at least 14 of the last 21 dates and a recorded sale in the last three days. When it succeeds, the restaurant sees its dated forecast on the next page load. A failed job preserves its previous snapshot. A restaurant without a published forecast sees the labeled case study. The job can be run after each service by the operator. Each restaurant’s plans and outcome logs are stored separately.
+
+The precomputed demo starts without model downloads or provider keys. To repeat browser verification against a test MongoDB replica set, build the web app and run `PANKTI_BROWSER_CHANNEL=chrome npm run qa:prep-browser`. The live-ledger check runs real CPU inference on bills issued through the API with `PANKTI_FORECAST_PYTHON=/tmp/pankti-forecast-env/bin/python PANKTI_BROWSER_CHANNEL=chrome node --test evals/prep-ledger.mjs`.
+
 ## A shift with Pankti
 
 | At the restaurant | In the workspace |

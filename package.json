@@ -18,6 +18,8 @@
     "eval:vendor-edits": "node --env-file-if-exists=.env evals/vendor-corrections.mjs",
     "db:import-sqlite": "node --env-file-if-exists=.env server/import-sqlite.mjs",
     "eval:voice": "node --env-file-if-exists=.env evals/voice-workflows.mjs",
+    "prep:publish": "node --env-file-if-exists=.env forecast/publish-ledger.mjs",
+    "qa:prep-browser": "node --test evals/prep-browser.mjs",
     "qa:voice-browser": "node evals/browser-workflows.mjs"
   },
   "dependencies": {

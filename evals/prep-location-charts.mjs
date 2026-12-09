@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import express from 'express';
+import { chromium } from 'playwright-core';
+import { createApp } from '../server/app.mjs';
+import { testDatabase } from '../server/test-database.mjs';
+
+test('owner confirms a device location, corrects it in Profile and changes a kitchen batch from the demand chart', async t => {
+  const { name } = await testDatabase(t);
+  const { app, close } = await createApp({ database: name, localPhoneOnly: true });
+  app.use(express.static('apps/web/dist'));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(async () => { await new Promise(resolve => server.close(resolve)); await close(); });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ channel: process.env.PANKTI_BROWSER_CHANNEL || undefined });
+  t.after(() => browser.close());
+  const context = await browser.newContext({ geolocation: { latitude: 21.01, longitude: 75.56 }, permissions: ['geolocation'] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  await page.goto(origin);
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await page.getByLabel('Your name').fill('QA');
+  await page.getByLabel('Business name').fill('Location QA');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByRole('button', { name: 'Use my current location' }).click();
+  await page.getByLabel('State or union territory').selectOption('Maharashtra');
+  await page.getByRole('button', { name: 'Confirm shop location' }).click();
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await page.getByRole('heading', { name: 'Overview', exact: true }).waitFor();
+  const kitchen = async () => (await (await page.request.get(origin + '/api/workspace')).json()).restaurant;
+  assert.deepEqual((await kitchen()).location, { latitude: 21.01, longitude: 75.56, region: 'Maharashtra' });
+
+  await page.goto(origin + '/#profile');
+  await page.getByRole('button', { name: 'Edit details' }).click();
+  await page.getByRole('button', { name: 'Edit coordinates' }).click();
+  await page.getByLabel('Latitude', { exact: true }).fill('22.57');
+  await page.getByLabel('Longitude', { exact: true }).fill('88.36');
+  await page.getByLabel('State or union territory').selectOption('West Bengal');
+  await page.getByRole('button', { name: 'Confirm shop location' }).click();
+  await page.getByLabel('Use the full day for weather').uncheck();
+  await page.getByLabel('Opening hour (IST)').fill('12');
+  await page.getByLabel('Closing hour (IST)').fill('21');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.getByText('Profile saved.').waitFor();
+  await page.reload();
+  await page.getByText(/West Bengal \(22.57, 88.36\)/).waitFor();
+  assert.deepEqual((await kitchen()).serviceHours, { start: 12, end: 21 });
+  assert.deepEqual((await kitchen()).location, { latitude: 22.57, longitude: 88.36, region: 'West Bengal' });
+
+  await page.goto(origin + '/#orders');
+  assert.equal(await page.getByLabel('Order service').inputValue(), 'dine-in');
+  await page.getByLabel('Order service').selectOption('takeaway');
+  assert.equal(await page.getByLabel('Order service').inputValue(), 'takeaway');
+
+  await page.goto(origin + '/#prep');
+  const panel = page.getByRole('region', { name: 'Interactive dine-in demand forecast' });
+  await panel.waitFor();
+  const rows = panel.getByRole('button', { name: /Inspect forecast for/ });
+  assert.ok(await rows.count() >= 2);
+  const row = rows.nth(1);
+  await row.click();
+  const dish = (await row.getAttribute('aria-label')).slice('Inspect forecast for '.length);
+  const slider = page.getByRole('slider', { name: 'Adjust batch for ' + dish });
+  const input = page.getByRole('spinbutton', { name: 'Batch portions for ' + dish, exact: true });
+  await input.fill('5');
+  assert.equal(Number(await slider.inputValue()), 5);
+  await slider.focus();
+  await slider.press('ArrowRight');
+  assert.equal(Number(await input.inputValue()), 5.25);
+  await page.getByRole('button', { name: 'Save kitchen plan' }).click();
+  await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
+  await page.reload();
+  assert.equal(Number(await input.inputValue()), 5.25);
+  if (process.env.PANKTI_CHART_SCREENSHOT) await page.locator('.prep-hero').locator('..').screenshot({ path: process.env.PANKTI_CHART_SCREENSHOT });
+  for (const width of [360, 390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await rows.first().click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  }
+  assert.deepEqual(errors, []);
+});
