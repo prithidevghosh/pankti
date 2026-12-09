@@ -15,6 +15,7 @@ async function verifyKitchenPlan(page, origin) {
   assert.ok(initial.nextService.date > initial.nextService.asOf);
   assert.ok(dishes.every(d => Number.isFinite(d.median) && !Object.hasOwn(d, 'actual')));
 
+  await page.getByText('Change batch sizes for all dishes', { exact: true }).click();
   for (const policy of ['lean', 'buffered', 'balanced']) {
     await page.getByRole('radio', { name: new RegExp(policy, 'i') }).check();
     const { excess, shortfall } = initial.scorecard.prepPolicies[policy];
@@ -36,6 +37,7 @@ async function verifyKitchenPlan(page, origin) {
   const excluded = dishes.at(-1).name;
   await page.getByRole('checkbox', { name: excluded, exact: true }).check();
   await batch.fill('11');
+  await page.getByText('Ingredient costs', { exact: true }).click();
   await cost.fill('18.25');
   // Only the priced dish contributes to the ingredient budget.
   await page.getByText('₹200.75', { exact: true }).waitFor();
@@ -63,7 +65,9 @@ async function verifyKitchenPlan(page, origin) {
   await page.reload();
   await batch.waitFor();
   assert.equal(await batch.inputValue(), '11');
+  await page.getByText('Ingredient costs', { exact: true }).click();
   assert.equal(Number(await cost.inputValue()), 18.25);
+  await page.getByText('Change batch sizes for all dishes', { exact: true }).click();
   assert.ok(await page.getByRole('radio', { name: /Buffered/ }).isChecked());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
@@ -95,7 +99,7 @@ async function verifyKitchenPlan(page, origin) {
   } });
   assert.equal(invalidLog.status(), 400);
   assert.equal((await page.request.put(endpoint, { data })).status(), 409);
-  await page.getByRole('button', { name: 'Next service', exact: true }).click();
+  await page.getByRole('button', { name: 'Prep plan', exact: true }).click();
   await batch.waitFor();
   assert.ok(await batch.isDisabled());
 }
@@ -125,7 +129,7 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     const link = page.locator('a[href="#prep"]:visible').last();
     await link.click();
     await verifyKitchenPlan(page, origin);
-    await page.getByRole('button', { name: 'Historical replay', exact: true }).click();
+    await page.getByRole('button', { name: 'Past example', exact: true }).click();
     const form = page.locator('.prep-page');
     await form.getByText('Your original prep plan', { exact: true }).waitFor();
     let excluded;
@@ -173,7 +177,7 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
     await form.getByText(money.format(saving), { exact: true }).waitFor();
     await page.reload();
-    await page.getByRole('button', { name: 'Historical replay', exact: true }).click();
+    await page.getByRole('button', { name: 'Past example', exact: true }).click();
     await form.getByRole('heading', { name: 'Recorded sales' }).waitFor();
     await form.getByText(/Forecast accuracy across/).click();
     assert.ok(await form.getByText('Correct bestseller', { exact: true }).isVisible());

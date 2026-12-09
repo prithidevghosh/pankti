@@ -62,22 +62,55 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   const row = rows.nth(1);
   await row.click();
   const dish = (await row.getAttribute('aria-label')).slice('Inspect forecast for '.length);
-  const slider = page.getByRole('slider', { name: 'Adjust batch for ' + dish });
+  assert.equal(await row.getAttribute('aria-expanded'), 'true');
+  const history = panel.locator('.cook-history:visible');
+  await history.getByRole('button').first().click();
+  assert.equal(await history.getByRole('button').first().getAttribute('aria-pressed'), 'true');
   const input = page.getByRole('spinbutton', { name: 'Batch portions for ' + dish, exact: true });
-  await input.fill('5');
-  assert.equal(Number(await slider.inputValue()), 5);
-  await slider.focus();
-  await slider.press('ArrowRight');
+  await input.fill('5.25');
+  await panel.getByRole('button', { name: 'Add one portion of ' + dish, exact: true }).press('Enter');
+  assert.equal(Number(await input.inputValue()), 6.25);
+  await panel.getByRole('button', { name: 'Remove one portion of ' + dish, exact: true }).click();
   assert.equal(Number(await input.inputValue()), 5.25);
   await page.getByRole('button', { name: 'Save kitchen plan' }).click();
   await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
   await page.reload();
   assert.equal(Number(await input.inputValue()), 5.25);
-  if (process.env.PANKTI_CHART_SCREENSHOT) await page.locator('.prep-hero').locator('..').screenshot({ path: process.env.PANKTI_CHART_SCREENSHOT });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [360, 390, 1280]) {
     await page.setViewportSize({ width, height: 850 });
-    await rows.first().click();
+    await page.locator('.dish-poster').last().click();
+    const last = rows.last();
+    assert.equal(await last.getAttribute('aria-expanded'), 'true');
+    assert.ok(await last.evaluate(el => el === document.activeElement));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await last.click();
+    const output = process.env.PANKTI_PREP_PREVIEW_DIR;
+    if (output) {
+      await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.ledger').scrollTop = 0; });
+      await page.screenshot({ path: output + '/prep-' + width + '.png', animations: 'disabled' });
+    }
   }
+  // Record the device speech boundary so CI can verify the plan without an audio device.
+  await page.addInitScript(() => {
+    window.spoken = [];
+    Object.defineProperty(window, 'speechSynthesis', { value: {
+      speak(speech) { window.spoken.push(speech); },
+      cancel() { window.cancelled = true; },
+    }});
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Hear plan' }).click();
+  await page.evaluate(() => {
+    for (let i = 0; i < window.spoken.length; i++) window.spoken[i].onend();
+  });
+  const spoken = await page.evaluate(() => window.spoken.map(speech => speech.text));
+  assert.match(spoken[0], /Jalgaon sample/);
+  assert.ok(spoken.some(text => text.includes(dish) && text.includes('5.25 portions')));
+  await page.getByLabel('Spoken language').selectOption('hi-IN');
+  await page.getByRole('button', { name: 'Hear plan' }).click();
+  assert.equal(await page.evaluate(() => window.spoken.at(-1).lang), 'hi-IN');
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  assert.ok(await page.evaluate(() => window.cancelled));
   assert.deepEqual(errors, []);
 });

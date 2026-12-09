@@ -100,6 +100,7 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   }
   await owner.page.goto(origin + '/#prep');
   await owner.page.getByRole('heading', { name: 'Kitchen prep sheet' }).waitFor();
+  await owner.page.getByText('Change batch sizes for all dishes', { exact: true }).click();
   await owner.page.getByRole('radio', { name: 'Lean' }).check();
   const batch = owner.page.getByRole('spinbutton', { name: 'Batch portions for Daily thali' });
   await batch.fill('6.25');
