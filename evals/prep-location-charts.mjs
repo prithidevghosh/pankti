@@ -98,26 +98,19 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
       await page.screenshot({ path: output + '/prep-' + width + '.png', animations: 'disabled' });
     }
   }
-  // Record the device speech boundary so CI can verify the plan without an audio device.
-  await page.addInitScript(() => {
-    window.spoken = [];
-    Object.defineProperty(window, 'speechSynthesis', { value: {
-      speak(speech) { window.spoken.push(speech); },
-      cancel() { window.cancelled = true; },
-    }});
-  });
-  await page.reload();
-  await page.getByRole('button', { name: 'Hear plan' }).click();
-  await page.evaluate(() => {
-    for (let i = 0; i < window.spoken.length; i++) window.spoken[i].onend();
-  });
-  const spoken = await page.evaluate(() => window.spoken.map(speech => speech.text));
-  assert.match(spoken[0], /Jalgaon sample/);
-  assert.ok(spoken.some(text => text.includes(dish) && text.includes('5.25 portions')));
-  await page.getByLabel('Spoken language').selectOption('hi-IN');
-  await page.getByRole('button', { name: 'Hear plan' }).click();
-  assert.equal(await page.evaluate(() => window.spoken.at(-1).lang), 'hi-IN');
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  assert.ok(await page.evaluate(() => window.cancelled));
+  assert.equal(await page.getByRole('button', { name: 'Hear plan' }).count(), 0);
+  assert.equal(await page.getByLabel('Spoken language').count(), 0);
+  const add = panel.getByRole('button', { name: 'Add one portion of ' + dish, exact: true });
+  await add.scrollIntoViewIfNeeded();
+  await add.hover();
+  await page.mouse.down();
+  await page.waitForFunction(label => Number(document.querySelector('input[aria-label="' + label + '"]').value) >= 7.25, 'Batch portions for ' + dish);
+  await page.mouse.up();
+  const afterHold = await input.inputValue();
+  await page.waitForTimeout(400);
+  assert.equal(await input.inputValue(), afterHold);
+  await panel.getByRole('button', { name: 'Undo adjustment to ' + dish }).click();
+  assert.equal(await input.inputValue(), '5.25');
+  await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
   assert.deepEqual(errors, []);
 });
