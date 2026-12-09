@@ -1,0 +1,7635 @@
+{
+  "year": 2026,
+  "retrievedAt": "2026-12-09T04:39:39+00:00",
+  "regions": [
+    {
+      "region": "Andaman And Nicobar Islands",
+      "slug": "andaman-and-nicobar-islands",
+      "source": "https://www.india.gov.in/calendar/andaman-and-nicobar-islands",
+      "lgd": 35,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Magha Bihu / Pongal / Hazrat Ali’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad (Birthday of Prophet Mohammad) / Onam / Thiru Onam Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayaka Chaturthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Andhra Pradesh",
+      "slug": "andhra-pradesh",
+      "source": "https://www.india.gov.in/calendar/andhra-pradesh",
+      "lgd": 28,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "NEW YEAR’S DAY",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "BIRTHDAY OF HAZRATH ALI (RA)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "BHOGI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "MAKARA SANKRANTI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "KANUMA",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "SHAB-E-MERAJ (27th Rajab)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "REPUBLIC DAY",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-03",
+          "name": "SHAB-E-BARATH",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "MAHA SIVARATRI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "MAHA SIVARATRI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "HOLI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-11",
+          "name": "SHAHADAT OF HAZRATH ALI (RA)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "JAMATUL VEDA",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-15",
+          "name": "SHAB-E-QADAR",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "UGADI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "EID-UL-FITR (RAMZAN)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "SRI RAMA NAVAMI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "MAHAVEER JAYANTHI",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "GOOD FRIDAY",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "DR. B. R. AMBEDKAR BIRTHDAY",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-20",
+          "name": "BASAVA JAYANTHI",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "BUDDHA PURNIMA",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "EID-UL-ADHA (BAKRID)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-03",
+          "name": "EID-E-GADEER",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-16",
+          "name": "MOHARRAM (1447 HIJRI)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-25",
+          "name": "MOHARRUM (SHAHADAT IMAM HUSSAIN RA)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "RATHA YATRA",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "INDEPENDENCE DAY",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "PARSI NEW YEAR’S DAY",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-21",
+          "name": "VARA LAKSHMI VRATHAM",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-25",
+          "name": "MILAD-UN-NABI (SAWS)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "SRI KRISHNA ASHTAMI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "VINAYAKA CHAVITHI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "YAZ DAHUM SHAREEF",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "MAHATMA GANDHI JAYANTHI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-10",
+          "name": "MAHALAYA AMAVASYA",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "DURGASHTAMI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "DURGASHTAMI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "VIJAYA DASAMI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-27",
+          "name": "HAZRATH SYED MOHAMMED JUVANPURI MEHDI BIRTHDAY",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "DEEPAVALI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "DEEPAVALI",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "GURU NANAK JAYANTHI",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "CHRISTMAS EVE",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "CHRISTMAS",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "BOXING DAY",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Arunachal Pradesh",
+      "slug": "arunachal-pradesh",
+      "source": "https://www.india.gov.in/calendar/arunachal-pradesh",
+      "lgd": 12,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Pongal / Magha Bihu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami / Sri Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Swami Dayananda Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-20",
+          "name": "Statehood Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan / Dolyatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-Ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Vishu / Mesadi (Tamil New Year)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vaisakhadi (Bengal)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Birthday of Guru Rabindranath Tagore",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ul-Zuha (Bakrid)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year Day / Nauraj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam or Thiru Onam Day / Milad-Un-Nabi or Id-E-Milad (Birthday of Prophet Mohammad)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami (Vaishnava)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Vinayaka Chaturthi / Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Dussehra (Saptami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Mahanavami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karva Chauth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Naraka Chaturdasi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Pratihar Shashthi or Surya Shashthi (Chhat Puja)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-01",
+          "name": "Indigenous Faith Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Lengri Niki Sii Donyi Polo Yullo",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Assam",
+      "slug": "assam",
+      "source": "https://www.india.gov.in/calendar/assam",
+      "lgd": 18,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Rongker Karkli",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Uruka of Magh Bihu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Magh Bihu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Silpi Divas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Busu Dima Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-E-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Shivaratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-17",
+          "name": "Karbi-Dehal-Kachir Dom",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Khring Khring Baithow Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Dol Jatra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Lailatur Qadar",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-25",
+          "name": "Tora Chira Bihu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahabir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Bohag Bihu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Bohag Bihu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Deuri Bihu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-16",
+          "name": "Bohag Bihu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-18",
+          "name": "Birthday of Gurudev Kalicharan Brahma",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-22",
+          "name": "Tithi of Gopal Dev",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Sati Radhika Utsav",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-16",
+          "name": "Tithi of Hari dev",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-23",
+          "name": "Birthday of Sri Sri Krishnaguru",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-24",
+          "name": "Motak Roja Swargadeo Sarbananda Singha Divas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul –Zuha",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-31",
+          "name": "Baikhowa Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-20",
+          "name": "Death Anniversary of Bishnu Prasad Rabha",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-30",
+          "name": "Hul Divas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-13",
+          "name": "Birthday of Napali Poet Bhanu Bhakta Acharya",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-13",
+          "name": "Death Anniversary of Bir Tikendrajit",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Fateha-e-Dwaz-Daham",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-12",
+          "name": "Tirubhav Tithi of Srimanta Sankardeva",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-15",
+          "name": "Nau khai Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-16",
+          "name": "Birthday of Sri Sri Thakur Anukul Cahandra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Janmotsav of Srimanta Sankardeva",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Birthday of Mahatma Gandhi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Kati Bahu & Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja & Vijaya Dashomi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja & Vijaya Dashomi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja & Vijaya Dashomi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Kuki Chavang Kut",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-07",
+          "name": "Wangala Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Kali Puja & Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-19",
+          "name": "Bir Raghav Moran Divas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Death Anniversary of Guru Teg Bahadur Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-05",
+          "name": "Sikpui Ruoi (Harvest Festival of Hmar Community)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-10",
+          "name": "Martyr's Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-19",
+          "name": "Death Anniversary of Shree Shree Aniruddhadev",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-22",
+          "name": "Gaan Ngai",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Bihar",
+      "slug": "bihar",
+      "source": "https://www.india.gov.in/calendar/bihar",
+      "lgd": 10,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New year",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Karpuri Thakur Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Sant Ravidas Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-barat",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahashivrathri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Holika Dahan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Ramzan ka Antim Juma",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid ul Fitr (Eid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Bihar Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Eid-ul-Fitr",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Emperor Ashoka Ashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Bhimrao Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-23",
+          "name": "Veer Kunwar Singh Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-25",
+          "name": "Janaki Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-26",
+          "name": "Eid-uz-Zoha (Bakrid)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Id-ul-Joha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-27",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Kabir Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-04",
+          "name": "Chehallum",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Hazrat Muhammad Sahib Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Shri Krishna Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Hartalika Teej Vrat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti / Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-04",
+          "name": "Jivitputrika Vrat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Durga Puja Kalash Sthapana",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Jayaprakash Narayan Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-17",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja (Ekadashi)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "ShriKrishna Singh Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Chitragupta Pooja / Bhai Dooj",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-14",
+          "name": "Chhath Puja (Kharna)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Chhath Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Chhath Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-03",
+          "name": "Dr. Rajendra Prasad Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Chandigarh",
+      "slug": "chandigarh",
+      "source": "https://www.india.gov.in/calendar/chandigarh",
+      "lgd": 4,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-13",
+          "name": "Lohri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-18",
+          "name": "Sri Guru Arjan Dev Ji’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Sant Kabir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami (Vaishnava)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayaka Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Maharaja Agrasen Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karwa Chouth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja / Vishwakarma Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Pratihar Shashthi / Surya Shashthi (Chhat Puja)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-14",
+          "name": "Sri Guru Teg Bahadur Ji Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Jor Mela Fatehgarh Sahib",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-27",
+          "name": "Jor Mela Fatehgarh Sahib",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Jor Mela Fatehgarh Sahib",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Chhattisgarh",
+      "slug": "chhattisgarh",
+      "source": "https://www.india.gov.in/calendar/chhattisgarh",
+      "lgd": 22,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Maa Shakambhri Jayanti & Cherchera",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Savtri Bai Phule Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Rajim Bhaktin Mata Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-10",
+          "name": "World Hindi Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Pongal",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Shahid Gaindshing Shahadat Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami / Maa Parmeshwari Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Netaji Subhash Chandra Bose Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Shab-E-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Maharshi Dayanand Saraswati Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Chhatrapati Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-05",
+          "name": "Bhai Duj (Holi)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Gudi Padwa",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-Ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Virangana Awanti Bai Balidan Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Guha Nishad Raj Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-01",
+          "name": "Hatkeshwar Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-02",
+          "name": "Dharti Pooja (Khaddi Parv)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-13",
+          "name": "Shrimad Vallabhacharya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Sen Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-20",
+          "name": "Parshuram Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-22",
+          "name": "Shankaracharya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-17",
+          "name": "Chhatrasal Jayanti / Maharana Pratap Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-23",
+          "name": "Mahesh Navami (Jyeshtha Shukla-9)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-24",
+          "name": "Virangana Durgawati Balidan Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi Navvarsh",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-17",
+          "name": "Nag Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-02",
+          "name": "Harchhath",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-10",
+          "name": "Pola",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-18",
+          "name": "Nawa Khai",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "Dhol Gyaras",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Dadra and Nagar Haveli and Daman and Diu",
+      "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "source": "https://www.india.gov.in/calendar/dadra-and-nagar-haveli-and-daman-and-diu",
+      "lgd": 38,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Maghu Bihu / Pongal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami / Sri Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Swami Dayananda Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan / Dolyatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaishakhi / Vishu / Mesadi (Tamil New Year’s Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vaisakhadi (Bengali) / Bahag Bihu (Assam)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Birthday of Gurudev Rabindranath Tagore",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day / Parsi New Year’s Day (Nauraj)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad (Birthday of Prophet Mohammad)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam or Thiru Onam Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayaka Chaturthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Dussehra (Saptami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Vijay Dashmi)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karwa Chouth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Delhi",
+      "slug": "delhi",
+      "source": "https://www.india.gov.in/calendar/delhi",
+      "lgd": 7,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Maghu Bihu / Pongal",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Sri Panchami / Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Swami Dayananda Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan / Dolyatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Vishu / Meshadi (Tamil New Year)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vaisakhadi (Bengal) / Bahag Bihu (Assam)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Guru Rabindranath Tagore’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year / Nauraj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam / Thiru Onam Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami (Vaishnava)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayaka Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Dussehra (Saptami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Mahanavami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karva Chauth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Naraka Chaturdashi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Pratihar Shashthi / Surya Shashthi (Chhath Puja)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Goa",
+      "slug": "goa",
+      "source": "https://www.india.gov.in/calendar/goa",
+      "lgd": 30,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Feast of St. Joseph Vaz",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravi Das Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahashivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi (Dhulivandan)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Gudi Padava",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr (Ramzan Id)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-02",
+          "name": "Maundy Thursday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Birth Anniversary of Dr. B.R. Ambedkar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Vishu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Budha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Id-Ul-Zuha (Bakri Id)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-12",
+          "name": "Feast of Sacred Heart of Jesus",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-25",
+          "name": "Milad-Un-Nabi- (Id-e-Milad)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmasthami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Hartalika / Ganesh Chaturthi (1st Day)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-15",
+          "name": "Ganesh Chaturthi (2nd Day)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Vijaya Dashami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhaubij",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak's Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur's Ji Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-03",
+          "name": "Feast of St. Francis Xavier",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-08",
+          "name": "Feast of Immaculate Conception of Mary",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-19",
+          "name": "Goa Liberation Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-31",
+          "name": "New Year's Eve",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Gujarat",
+      "slug": "gujarat",
+      "source": "https://www.india.gov.in/calendar/gujarat",
+      "lgd": 24,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi 2nd Day (Dhuleti)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chetichand",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Ramzan-Eid (Eid-Ul-Fitr – 1st Shawwal)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Shree Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Janma Kalyanak",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. Babasaheb Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-Ul-Adha (Bakri Eid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram (Ashura)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year Day (Pateti)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid-E-Miladunnabi (Prophet Mohammad’s Birthday)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami (Shravan Vad-8)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-15",
+          "name": "Samvatsari (Chaturthi Paksha)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Vijaya Dashami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-31",
+          "name": "Sardar Vallabhbhai Patel’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Vikram Samvat New Year Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Bij",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Haryana",
+      "slug": "haryana",
+      "source": "https://www.india.gov.in/calendar/haryana",
+      "lgd": 6,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-23",
+          "name": "Sir Chhotu Ram Jayanti / Basant Panchami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Guru Brahmanand Jayanti / Maharishi Dayanand Saraswati Jayanti(with State Celebration)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Shaheedi Diwas/ Martyrdom day of Bhagat Singh, Rajguru & Sukhdev",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B.R. Ambedkar Jayanti / Vaisakhi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Maharishi Kayshap Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-17",
+          "name": "Maharana Pratap Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-18",
+          "name": "Guru Arjan Dev's Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Sant Kabir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-31",
+          "name": "Shaheed Udham Singh Martyrdom Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Hariyali Teej",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi or Id-E-Milad (Birth of Prophet Mohammad)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-23",
+          "name": "Shaheed Divas / Haryana War Heroes’s Martyrdom Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karva Chauth",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Goverdhan Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Vishwakarma Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Chhath Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Dev Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-14",
+          "name": "Guru Teg Bahadur's Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Shaheed Udham Singh's Jayanti",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "source": "https://www.india.gov.in/calendar/himachal-pradesh",
+      "lgd": 2,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Statehood Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Swami Dayanand Saraswati Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B.R. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Himachal Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Parshu Ram Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Guru Rabindranath’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-17",
+          "name": "Maharana Pratap Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Sant Guru Kabir Jayanti (Prakat Diwas)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Maha Ashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karva Chauth",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Jammu And Kashmir",
+      "slug": "jammu-and-kashmir",
+      "source": "https://www.india.gov.in/calendar/jammu-and-kashmir",
+      "lgd": 1,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-05",
+          "name": "Guru Gobind Singh Ji’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Shab-i-Miraj*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahashivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Shab-i-Qadr*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Navratra (1st)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumat-ul-Vida*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid-ul-Fitr*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Naurooz*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Baisakhi / Birthday of Dr. B.R. Ambedkar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Parshuram Jayanti (Jammu Province only)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-ul-Azha (Bakrid)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-16",
+          "name": "Martyr’s Day of Guru Arjun Dev Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Kabir Jayanti (Jammu Province only)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-05",
+          "name": "Guru Hargobind Ji’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid-i-Milad-un-Nabi*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Friday following Eid-i-Milad-un-Nabi*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-23",
+          "name": "Birthday of Maharaja Hari Singh Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Maha Navami / Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Dev Ji’s Birthday",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Jharkhand",
+      "slug": "jharkhand",
+      "source": "https://www.india.gov.in/calendar/jharkhand",
+      "lgd": 20,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-12",
+          "name": "Sohrai",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Sohrai (Khuntav)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Subhash Chandra Bose Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahaveer Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Majdoor Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Bakrid",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-30",
+          "name": "Hul Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "Karma Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-23",
+          "name": "Karma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Maha Ashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Maha Navami / Vijayadashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Dooj / Chitragupt",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Surya Shashthi (Chhath)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Karnataka",
+      "slug": "karnataka",
+      "source": "https://www.india.gov.in/calendar/karnataka",
+      "lgd": 29,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Uttarayana Punyakala, Makara Sankranti Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Sri Madvanavami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-E-Barath",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Holi Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Shab-E-Qadar",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Ugadi Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumat-Ul-Wida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Khutub-E-Ramzan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Devara Dasemaiha Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Sri Ramanavami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahaveera Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Holy Saturday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B.R. Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-20",
+          "name": "Basava Jayanti, Akshaya Tritiya",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-21",
+          "name": "Sri Shankaracharya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-22",
+          "name": "Sri Ramanujacharya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Bakrid (Eid-Ul-Zuha)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Last Day of Moharam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-21",
+          "name": "Varamahalakshmi Vrata",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid-Milad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-27",
+          "name": "Yajur Upakarma",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Brahma Shri Narayana Guru Jayanti, Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Sri Krishna Janmashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-08",
+          "name": "Kanya Mariamma Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Varasiddhi Vinayaka Vrata",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Mahanavami, Ayudhapooja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Vijayadasami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Balipadyami, Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-26",
+          "name": "Huttari Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-27",
+          "name": "Kannadasa Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Kerala",
+      "slug": "kerala",
+      "source": "https://www.india.gov.in/calendar/kerala",
+      "lgd": 32,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-02",
+          "name": "Mannam Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Id-ul-Fitr (Ramzan)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-02",
+          "name": "Maundy Thursday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B. R. Ambedkar Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vishu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Ad’ha (Bakrid)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-25",
+          "name": "Muharram*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-12",
+          "name": "Karkadaka Vavu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-25",
+          "name": "First Onam / Milad-i-Sherif* (Birthday of Prophet Muhammed)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Thiruvonam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-27",
+          "name": "Third Onam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Fourth Onam / Sree Narayana Guru Jayanthi / Ayyankali Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Sreekrishna Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Sree Narayana Guru Samadhi Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Mahanavami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Vijayadasami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Ladakh",
+      "slug": "ladakh",
+      "source": "https://www.india.gov.in/calendar/ladakh",
+      "lgd": 37,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Guru Gobind Singh Ji’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Lohri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Shab-i-Miraj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Tangpe Chongya",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Shab-i-Qadr",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumat-ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Nauroz",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Baisakhi / Vaisakhi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Birthday of Dr. B. R. Ambedkar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-ul-Azha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-04",
+          "name": "Eid-e-Ghadeer",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-18",
+          "name": "Martyr’s Day of Guru Arjun Dev Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-05",
+          "name": "Guru Hargobind Singh Ji’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid-i-Milad-ul-Nabi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Friday following Eid-i-Milad-ul-Nabi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Mahanavami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Dev Ji’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-09",
+          "name": "Losar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Lakshadweep",
+      "slug": "lakshadweep",
+      "source": "https://www.india.gov.in/calendar/lakshadweep",
+      "lgd": 31,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Pongal / Makar Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Rajab 27",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami / Sri Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Swami Dayananda Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan / Dolyatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Ramzan 27",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chaithra Sukladi / Gudi Padava / Ugadi / Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Vishu / Meshadi (Tamil New Year)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vaisakhadi (Bengal) / Bahag Bihu (Assam)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Guru Rabindranath Tagore’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day / Naoroz",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam / Milad-un-Nabi / Id-e-Milad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayak Chaturthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Dussehra (Saptami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Mahanavami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Vijay Dashmi)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharshi Valmiki’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karva Chauth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Naraka Chaturdasi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Pratihar Shashthi / Surya Shashthi (Chhath Puja)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Madhya Pradesh",
+      "slug": "madhya-pradesh",
+      "source": "https://www.india.gov.in/calendar/madhya-pradesh",
+      "lgd": 23,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Birthday of Hazrat Ali",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Birthday of Maharshi Guru Gokuldas Ji Maharaj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Pongal",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Martyrdom Day of Hemu Kalani",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Dev Narayan Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Birthday of Swami Ramcharan Ji Maharaj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Shab-e-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Maharshi Dayanand Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Chhatrapati Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Holi (Holika Dahan)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-05",
+          "name": "Bhai Dooj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-18",
+          "name": "Todarmal Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Gudi Padwa",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Cheti Chand",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumat-ul-Vida / Martyrdom Day of Veerangana Avantibai",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Bhagwan Meenesh Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Nishadraj Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-01",
+          "name": "Hatkeshwar Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-11",
+          "name": "Mahatma Jyotiba Phule Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-13",
+          "name": "Vallabhacharya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Sen Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vishu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-20",
+          "name": "Parshuram Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-22",
+          "name": "Shankaracharya Jayanti (National Unity Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Budh Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-15",
+          "name": "Kevat Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-26",
+          "name": "Day Before Eid-ul-Zuha",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-uz-Zuha",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-05",
+          "name": "Ghadeer-e-Khum",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-17",
+          "name": "Maharana Pratap Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-23",
+          "name": "Mahesh Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-24",
+          "name": "Martyrdom Day of Veerangana Durgavati / Youm-e-Ashura",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Moharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Kabir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-29",
+          "name": "Guru Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-13",
+          "name": "Durgadas Rathore Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-17",
+          "name": "Nag Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-19",
+          "name": "Goswami Tulsidas Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-02",
+          "name": "Balaram Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-18",
+          "name": "Nawakhai / Martyrdom Day of Raja Shankar Shah and Raghunath Shah",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Tejaji Maharaj Nirvan Day (Teja Dashmi)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "Dhol Gyaras",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-01",
+          "name": "Birthday of Dr. Syedna Saheb",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-09",
+          "name": "Prannath Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-10",
+          "name": "Sarvapitru Moksha Amavasya",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahanavami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Vijayadashami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharaj Ajmodh Dev Jayanti / Tekchand Ji Maharaj ka Samadhi Utsav",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karva Chauth Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-07",
+          "name": "Diwali (South Indian)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Second Day of Diwali",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Dooj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Bhagwan Sahastrabahu Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-20",
+          "name": "Namdev Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-03",
+          "name": "World Disability Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-04",
+          "name": "Martyrdom Day of Krantisurya Tantya Bhil",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-14",
+          "name": "Martyrdom Day of Guru Teg Bahadur",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-16",
+          "name": "Sant Shri Jinataran Taran Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-18",
+          "name": "Guru Ghasidas Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Dattatreya Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-31",
+          "name": "Balinath Ji Vairwa Jayanti",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Maharashtra",
+      "slug": "maharashtra",
+      "source": "https://www.india.gov.in/calendar/maharashtra",
+      "lgd": 27,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahashivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Chhatrapati Shivaji Maharaj Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi (Second Day)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Gudi Padwa",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Ramzan-Id (Id-Ul-Fitra / Shawal-1)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Janmakalyanak",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. Babasaheb Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Maharashtra Din / Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Bakri Id (Id-Uz-Zuha)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Moharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day / Parsi New Year (Shahenshahi)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Id-E-Milad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dasara",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali Amavasya (Laxmi Pujan)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Diwali (Bali Pratipada)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Manipur",
+      "slug": "manipur",
+      "source": "https://www.india.gov.in/calendar/manipur",
+      "lgd": 14,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year Day / Gaan-Ngai",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Death Anniversary of Maharaja Gambhir Singh",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Uttarayan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Netaji’s Birthday / Saraswati Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Lui-Ngai-Ni",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-16",
+          "name": "Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-25",
+          "name": "Player’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Yaosang (Doljatra)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Yaosang (2nd Day)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-06",
+          "name": "Yaosang (4th Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-08",
+          "name": "Bijoy Govinda Halankar",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Baruni / Shab-e-Qadr",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Sajibu Nongmapanba (Cheiraoba)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-25",
+          "name": "Kongba Leithong Phatpa",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-07",
+          "name": "Hun-Thadou Cultural Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Cheiraoba",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Shilhenba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-23",
+          "name": "Khongjom Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day (Labour Day)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Kang (Rathajatra)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-24",
+          "name": "Kanglen (Punarjatra)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-26",
+          "name": "Harisayan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-13",
+          "name": "Patriot’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-23",
+          "name": "Jhulon Houba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi (Id-e-Milad)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Jhulon Loiba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-19",
+          "name": "Radha Ashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-22",
+          "name": "Heikru Hidongba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-27",
+          "name": "Tarpon Houba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-30",
+          "name": "Jananeta Irawat Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-10",
+          "name": "Tarpon Loiba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Mera Chaoren Houba",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-17",
+          "name": "Kuki Rising Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Ashtami (Bor Numit)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Kwak Jatra (Dussehra)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Mera Houchongba",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-30",
+          "name": "Chaga Ngee",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Kut",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Govardhan Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Ningol Chakkouba",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-18",
+          "name": "Gosta Ashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Jayanti / Mera Waphukpa",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-12",
+          "name": "Nupi-Lal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Post Christmas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-31",
+          "name": "New Year’s Eve",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Meghalaya",
+      "slug": "meghalaya",
+      "source": "https://www.india.gov.in/calendar/meghalaya",
+      "lgd": 17,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B. R. Ambedkar's Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day / Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-09",
+          "name": "Beh Deinkhlam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-17",
+          "name": "Death Anniversary of U Tirot Sing",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Id-E-Milad (Prophet Mohammad's Birthday)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-12",
+          "name": "Tithi of Sri Sri Sankar Dev",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Maha Navami / Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Maha Dashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-13",
+          "name": "Wangala Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-23",
+          "name": "Seng Kut Snem",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-12",
+          "name": "Death Anniversary of Pa-Togan N. Sangma",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-15",
+          "name": "Death Anniversary of U Soso Tham",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Guru Nanak's Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Christmas Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-27",
+          "name": "Christmas Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-30",
+          "name": "Death Anniversary of U Kiang Nongbah",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Mizoram",
+      "slug": "mizoram",
+      "source": "https://www.india.gov.in/calendar/mizoram",
+      "lgd": 15,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-02",
+          "name": "New Year Celebration",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-05",
+          "name": "New Year Celebration",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Missionary Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti / Magha Bihu / Pongal",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Sri Panchami / Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Birthday of Swami Dayananda Saraswati",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Shivaji Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-20",
+          "name": "State Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holika Dahan / Dolyatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Chapchar Kut",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jamat-Ul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Vishu / Mesadi (Tamil New Year)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vaisakhadi (Bengali) / Bahag Bihu (Assam)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Birthday of Guru Rabindranath Tagore",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-15",
+          "name": "YMA Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-30",
+          "name": "Remna Ni",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-06",
+          "name": "MHIP Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year / Navroz",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad (Birthday of Prophet Mohammad)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam / Thiru Onam Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi / Vinayaka Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Dussehra (Saptami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra (Mahanavami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karaka Chaturthi (Karwa Chauth)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Naraka Chaturdasi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Duj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Pratihar Shashthi or Surya Shashthi (Chhath Puja)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Teg Bahadur’s Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Christmas Celebration",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Christmas Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-31",
+          "name": "New Year’s Eve",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Nagaland",
+      "slug": "nagaland",
+      "source": "https://www.india.gov.in/calendar/nagaland",
+      "lgd": 13,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitre",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday & Easter Sunday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Good Friday & Easter Sunday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Good Friday & Easter Sunday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Bakrid / Eid-ul-Adha",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali / Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-01",
+          "name": "State Inauguration Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-22",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-27",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-29",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-30",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-31",
+          "name": "Christmas Holidays",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Odisha",
+      "slug": "odisha",
+      "source": "https://www.india.gov.in/calendar/odisha",
+      "lgd": 21,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-06",
+          "name": "Guru Gobind Singh’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Subash Chandra Bose Jayanti / Veer Surendrasai Jayanti / Basanta Panchami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Dola Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Sab-e-Qadar",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Shree Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-01",
+          "name": "Utkal Divas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Easter Saturday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B. R. Ambedkar Jayanti / Maha Vishuva Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima / Pandit Raghunath Murmu Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-16",
+          "name": "Sabitri Amabasya",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-22",
+          "name": "Birthday of Raja Ram Mohan Roy",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-15",
+          "name": "Raja Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Rath Yatra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-20",
+          "name": "Foundation Day of Brahmo Samaj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Birthday of Prophet Muhammad (Milad-Un-Nabi)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-27",
+          "name": "Jhulana Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-15",
+          "name": "Nuakhai",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-16",
+          "name": "Day following Nuakhai",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-17",
+          "name": "Mahasaptami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Mahanavami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Vijaya Dashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Rahas Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-01",
+          "name": "Prathamashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Puducherry",
+      "slug": "puducherry",
+      "source": "https://www.india.gov.in/calendar/puducherry",
+      "lgd": 34,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Bhogi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Pongal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Pongal (Makara Sankranthi)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Kanuma",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Thiruvalluvar Day / Mattu Pongal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Uzhavar Thirunal / Shab-e-Miraj*",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Kandhoori Festival*",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-Barath*",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahasivarathri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Masi Magam / Holi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-16",
+          "name": "Lailathul Qadr*",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Feast of St. Joseph",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Ramzan (Id-ul-Fitr)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Ramzan (Id-ul-Fitr)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Telugu New Year Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Ugadi / Ramzan (Id-ul-Fitr)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Sri Rama Navami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Tamil New Year / Dr. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vishu 1st Day / Dr. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Vishu 2nd Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Bakrid (Id-ul-Alha)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Bakrid (Id-ul-Alha)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Bakrid (Id-ul-Alha)*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram*",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-25",
+          "name": "Onam 1st Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-25",
+          "name": "Onam 1st Day / Milad-Un-Nabi*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-Un-Nabi*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-Un-Nabi*",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Onam 2nd Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Vinayagar Chathurthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Vinayagar Chathurthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-15",
+          "name": "St. Theresa Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Mahanavami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Mahanavami / Ayudha Pooja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Saraswathi Pooja / Ayudha Pooja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Vijayadasami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Puducherry Liberation Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Puducherry Liberation Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Puducherry Liberation Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-07",
+          "name": "Deepavali Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Punjab",
+      "slug": "punjab",
+      "source": "https://www.india.gov.in/calendar/punjab",
+      "lgd": 3,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Lohri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Nirwan Diwas of Bhagwan Adinath Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami / Birthday of Satguru Ram Singh Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Birthday of Sri Guru Ravidas Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Hola Mohalla",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-08",
+          "name": "International Women’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Shaheedi Diwas of Shaheed Bhagat Singh, Sukhdev & Rajguru",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-08",
+          "name": "Birthday of Sri Guru Nabha Dass Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Vaisakhi / Birthday of Dr. B. R. Ambedkar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Birthday of Lord Parshuram Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-18",
+          "name": "Martyrdom Day of Sri Guru Arjun Dev Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-25",
+          "name": "Nirjala Ekadashi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Death Anniversary of Maharaja Ranjit Singh Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-29",
+          "name": "Kabir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-31",
+          "name": "Martyrdom Day of Shaheed Udham Singh",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Birthday of Prophet Muhammad (Id-e-Milad)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janam Ashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-05",
+          "name": "Birthday of Baba Jiwan Singh Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-12",
+          "name": "Pehla Parkash Utsav Sri Guru Granth Sahib Ji / Saragarhi Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-15",
+          "name": "Samvatsari Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-20",
+          "name": "Birthday of Baba Sri Chand Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-28",
+          "name": "Birthday of S. Bhagat Singh Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Birthday of Mahatma Gandhi Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Maharaja Agrasen Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-16",
+          "name": "Birthday of Baba Banda Singh Bahadur Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Birthday of Maharishi Valmiki Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-27",
+          "name": "Birthday of Sri Guru Ram Dass Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karva Chauth",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "New Punjab Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Pooja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Vishwakarma Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Guru Gaddi Diwas Sri Guru Granth Sahib Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Chhath Pooja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Martyrdom Day of S. Kartar Singh Sarabha Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-20",
+          "name": "Birthday of Sant Nam Dev Ji",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Birthday of Sri Guru Nanak Dev Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-14",
+          "name": "Martyrdom Day of Sri Guru Teg Bahadur Ji",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Shaheedi Sabha, Shri Fatehgarh Sahib",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-27",
+          "name": "Shaheedi Sabha, Shri Fatehgarh Sahib",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Shaheedi Sabha, Shri Fatehgarh Sahib",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Rajasthan",
+      "slug": "rajasthan",
+      "source": "https://www.india.gov.in/calendar/rajasthan",
+      "lgd": 8,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "Christian New Year Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Lohri Festival",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Devnarayan Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Swami Ramanand Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Vishwakarma Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Guru Ravidas Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Shab-e-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Maharshi Dayanand Saraswati Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivaratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-23",
+          "name": "Gadge Maharaj Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Holika Dahan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Dhulandi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Cheti Chand",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Jumatulvida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-11",
+          "name": "Mahatma Jyotiba Phule Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Baisakhi / Sain Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B. R. Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Parashuram Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-17",
+          "name": "Maharana Pratap Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-29",
+          "name": "Guru Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-09",
+          "name": "World Tribal Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Baravafat (from the moon)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-03",
+          "name": "Thattadi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Sri Krishna Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Ganesh Chaturthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-16",
+          "name": "Samvatsari",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-21",
+          "name": "Ramdev Jayanti, Teja Dashami, Khejadli Martyr’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Navratra Sthapana & Maharaja Agrasen Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja (Ashtami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Mahanavami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Vijaya Dashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-29",
+          "name": "Karva Chauth",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Dooj",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Sikkim",
+      "slug": "sikkim",
+      "source": "https://www.india.gov.in/calendar/sikkim",
+      "lgd": 11,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Maghe Sankranti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Sonam Lochhar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-18",
+          "name": "Losar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi / Bhumchu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Ram Navami (Chaite Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B.R. Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Labour Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Shyadar Pidar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-07",
+          "name": "Ubhauli Sakewa",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-16",
+          "name": "State Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-29",
+          "name": "Birthday of Late Tenzing Norgay Sherpa",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-31",
+          "name": "Saga Dawa",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-06",
+          "name": "Birthday of H.H. The Dalai Lama",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-13",
+          "name": "Bhanu Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-18",
+          "name": "Drukpa Tshe-zi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-24",
+          "name": "Guru Rimpoche’s Thungkar Tshechu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-27",
+          "name": "Sarathi (Chalak) Diwas",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-08",
+          "name": "Tendong Lho Rum Faat",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-20",
+          "name": "Nepali Bhasa Manyata Diwas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Pang Lhabsol",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Teej (Haritalika)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-25",
+          "name": "Indrajatra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-05",
+          "name": "Birthday of Late Nar Bahadur Bhandari (Former CM)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja (Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja (Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja (Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-22",
+          "name": "Durga Puja (Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-23",
+          "name": "Durga Puja (Dasain)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-01",
+          "name": "Lhabab Duechen",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Laxmi Puja (Deepawali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-10",
+          "name": "Laxmi Puja (Deepawali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Laxmi Puja (Deepawali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Chhath Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-23",
+          "name": "Birth Anniversary of Shri Satya Sai Baba",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-30",
+          "name": "Sakewa",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-07",
+          "name": "Kagyed Dance",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-09",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-10",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-11",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-12",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-13",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-14",
+          "name": "Losoong / Namsoong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-15",
+          "name": "Nyengpa Guzom / Chasok Tongnam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-16",
+          "name": "Nyengpa Guzom",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Puhgal Parim / Teyongsi Sirijunga Sawan Tongnam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Barahimijong",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-30",
+          "name": "Tamu Lochar",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Tamil Nadu",
+      "slug": "tamil-nadu",
+      "source": "https://www.india.gov.in/calendar/tamil-nadu",
+      "lgd": 33,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Pongal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Thiruvalluvar Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Uzhavar Thirunal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Thai Poosam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Telugu New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Ramzan (Idul Fitr)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahaveer Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Tamil New Year’s Day / Dr. B.R. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Bakrid (Idul Azha)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram (Yaom-E-Shahadath)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi (Prophet’s Birthday)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Krishna Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Vinayakar Chathurthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Vijaya Dasami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Telangana",
+      "slug": "telangana",
+      "source": "https://www.india.gov.in/calendar/telangana",
+      "lgd": 36,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Birthday of Hazrath Ali",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Bhogi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Sankranti / Pongal",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Kanumu",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Shab-e-Meraj",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Sri Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Mahashivarathri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-10",
+          "name": "Shahadat HZT Ali (R.A.)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Jumatul-Vida",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Shab-e-Qader",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Ugadi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Ramzan (Eid-ul-Fitr)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Following day of Ramzan (Eid-ul-Fitr)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Sri Rama Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahaveer Jayanthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B.R. Ambedkar’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Tamil New Year’s Day (General holiday in the view of Dr. B. R. Ambedkar's Birthday)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-20",
+          "name": "Basava Jayanthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Eid-ul-Azha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-04",
+          "name": "Eid-e-Ghadeer",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Moharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Ratha Yathra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-10",
+          "name": "Bonalu",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Parsi New Year",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-21",
+          "name": "Varalakshmi Vratham",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Eid Milad-un-Nabi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Sravana Purnima / Rakhi Purnimi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Sri Krishnashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-14",
+          "name": "Vinayaka Chavithi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-23",
+          "name": "Yazdahum Shareef",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanthi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-18",
+          "name": "Saddula Bathukamma",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Mahanavami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Vijaya Dasami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Following day of Vijaya Dasami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Birthday of Hazrath Syed Mohd. Juvanpuri",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Deepavali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Naraka Chathurdhi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Karthika Pournami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Boxing Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Hazrath Ali Birthday",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Tripura",
+      "slug": "tripura",
+      "source": "https://www.india.gov.in/calendar/tripura",
+      "lgd": 16,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Pous Parban",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Birthday of Netaji Subhash Chandra Bose",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Dol Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Holi",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-25",
+          "name": "Basanti Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Biju / Buisu Festival",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Bengali New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-21",
+          "name": "Garia Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-26",
+          "name": "Birthday of Kazi Nazrul Islam",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-20",
+          "name": "Jamaisasthi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-07-16",
+          "name": "Ratha Yatra",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-07-22",
+          "name": "Kharchi Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-04",
+          "name": "Ker Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-19",
+          "name": "Birthday of Maharaja Bir Bikram Kishore Manikya Bahadur Deb Burman",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Birthday of Prophet Mohammad",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Jhulan Jatra Samapan",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmastami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-11",
+          "name": "Songrongma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-09-18",
+          "name": "Biswakarma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-17",
+          "name": "Maha Saptami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Maha Ashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Maha Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Vijaya Dashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-22",
+          "name": "Holiday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-23",
+          "name": "Holiday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Laxmi Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhratri Dwitiya",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-03",
+          "name": "World Disabled Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        }
+      ]
+    },
+    {
+      "region": "Uttar Pradesh",
+      "slug": "uttar-pradesh",
+      "source": "https://www.india.gov.in/calendar/uttar-pradesh",
+      "lgd": 9,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Hazrat Ali’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Makar Sankranti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Basant Panchami",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Jananayak Karpoori Thakur Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Sant Ravidas Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Shab-e-Barat",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Maha Shivratri",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-02-20",
+          "name": "trial holiday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Holika Dahan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-05",
+          "name": "Holi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Jumat-ul-Vida / Ramadan's last friday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Cheti Chand",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Id-ul-Fitr (Second Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Easter Saturday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Maharshi Kashyap / Nishad Raj Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Dr. B. R. Ambedkar Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-17",
+          "name": "Chandrashekhar Azad Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Parshuram Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Lok Nayak Maharana Pratap Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-28",
+          "name": "Id-ul-Zuha (Second Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-25",
+          "name": "Muharram (Second Day)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-04",
+          "name": "Chehlum",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Id-e-Milad / Barawafat",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-28",
+          "name": "Raksha Bandhan",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-17",
+          "name": "Vishwakarma Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-11",
+          "name": "Maharaja Agrasen Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Dussehra (Mahashtami)",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra / Vijayadashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-26",
+          "name": "Maharishi Valmiki Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-10-31",
+          "name": "Sardar Vallabhbhai Patel and Acharya Narendra Dev Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Narak Chaturdashi",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-09",
+          "name": "Govardhan Puja",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhai Dooj / Chitragupta Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-15",
+          "name": "Chhath Puja",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-16",
+          "name": "Veerangana Uda Devi Martyrdom Day",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti / Kartik Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-16",
+          "name": "Khwaja Moinuddin Chishti Urs",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-23",
+          "name": "Chaudhary Charan Singh Jayanti",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "type": "Restricted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "Uttarakhand",
+      "slug": "uttarakhand",
+      "source": "https://www.india.gov.in/calendar/uttarakhand",
+      "lgd": 5,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Id-ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-ul-Zuha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-26",
+          "name": "Milad-un-Nabi / Id-e-Milad (Birthday of Prophet Mohammad)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami (Vaishnava)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi’s Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Dussehra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-08",
+          "name": "Diwali (Deepavali)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak’s Birthday",
+          "type": "Gazetted"
+        }
+      ]
+    },
+    {
+      "region": "West Bengal",
+      "slug": "west-bengal",
+      "source": "https://www.india.gov.in/calendar/west-bengal",
+      "lgd": 19,
+      "coverage": "published-list",
+      "events": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year’s Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Birthday of Swami Vivekananda",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Netaji Subhas Chandra Bose Birthday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Saraswati Puja (Sree Panchami)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Republic Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Doljatra",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Eid-Ul-Fitr",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Ram Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Mahavir Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Birthday of Dr. B. R. Ambedkar",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Bengali New Year (Nababarsha)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "Buddha Purnima",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-09",
+          "name": "Birthday of Rabindranath Tagore",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-05-27",
+          "name": "Id-Ud-Zoha (Bakrid)",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-06-26",
+          "name": "Muharram",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Independence Day",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-09-04",
+          "name": "Janmashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-02",
+          "name": "Mahatma Gandhi Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-10",
+          "name": "Mahalaya",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-19",
+          "name": "Durga Puja – Maha Ashtami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-20",
+          "name": "Durga Puja – Maha Navami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-10-21",
+          "name": "Durga Puja – Vijayadashami",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Bhratridwitiya",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-11-24",
+          "name": "Guru Nanak Jayanti",
+          "type": "Gazetted"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "type": "Gazetted"
+        }
+      ]
+    }
+  ]
+}
