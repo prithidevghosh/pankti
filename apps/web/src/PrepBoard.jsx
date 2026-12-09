@@ -4,7 +4,7 @@ import { DishHistory } from './DemandChart.jsx';
 import { formatUnits } from './PrepFacts.jsx';
 
 const art = new Set(['chapati', 'bhakri', 'shev-bhaji', 'jira-rice', 'bibdi-papad', 'nagali-papad', 'bharit']);
-function dishArt(name) {
+export function dishArt(name) {
   const key = name.trim().toLowerCase().replace(/\s+/g, '-');
   return '/prep-dishes/' + (art.has(key) ? key : 'casserole') + '.webp';
 }

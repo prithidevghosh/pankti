@@ -15,9 +15,13 @@ async function verifyKitchenPlan(page, origin) {
   assert.ok(initial.nextService.date > initial.nextService.asOf);
   assert.ok(dishes.every(d => Number.isFinite(d.median) && !Object.hasOwn(d, 'actual')));
 
-  await page.getByText('Change batch sizes for all dishes', { exact: true }).click();
-  for (const policy of ['lean', 'buffered', 'balanced']) {
-    await page.getByRole('radio', { name: new RegExp(policy, 'i') }).check();
+  await page.getByText('Customize service', { exact: true }).click();
+  await page.getByText('Compare with past sales', { exact: true }).click();
+  for (const [policy, label] of [['lean', 'Smaller'], ['buffered', 'Extra'], ['balanced', 'Usual']]) {
+    const option = page.getByRole('button', { name: new RegExp('^' + label + ' ') });
+    assert.equal(Number(await option.locator('strong').innerText()), dishes.reduce((total, d) => total + d.plans[policy], 0));
+    await option.click();
+    assert.equal(await option.getAttribute('aria-pressed'), 'true');
     const { excess, shortfall } = initial.scorecard.prepPolicies[policy];
     assert.ok(Number.isFinite(excess) && Number.isFinite(shortfall));
     const tradeoff = page.locator('.prep-policy-evidence');
@@ -28,21 +32,23 @@ async function verifyKitchenPlan(page, origin) {
       assert.equal(Number(await input.inputValue()), dish.plans[policy]);
     }
   }
-  await page.getByRole('radio', { name: /Buffered/ }).check();
+  await page.getByRole('button', { name: /^Extra / }).click();
   const dish = dishes[0];
   const batch = page.getByRole('spinbutton', { name: 'Batch portions for ' + dish.name, exact: true });
   const cost = page.getByRole('spinbutton', { name: 'Cost per portion for ' + dish.name, exact: true });
-  await page.getByText('Service changes', { exact: true }).click();
+  await page.getByText('Add a service note', { exact: true }).click();
   await page.getByLabel('Event name', { exact: true }).fill('Local festival menu');
   const excluded = dishes.at(-1).name;
-  await page.getByRole('checkbox', { name: excluded, exact: true }).check();
+  const menuToggle = page.locator('.service-dishes').getByRole('button', { name: excluded, exact: true });
+  await menuToggle.click();
+  assert.equal(await menuToggle.getAttribute('aria-pressed'), 'false');
   await batch.fill('11');
   await page.getByText('Ingredient costs', { exact: true }).click();
   await cost.fill('18.25');
   // Only the priced dish contributes to the ingredient budget.
   await page.getByText('₹200.75', { exact: true }).waitFor();
   const savedResponse = page.waitForResponse(r => r.url() === endpoint && r.request().method() === 'PUT');
-  await page.getByRole('button', { name: 'Save kitchen plan', exact: true }).click();
+  await page.getByRole('button', { name: 'Save changes', exact: true }).click();
   const response = await savedResponse;
   assert.ok(response.ok(), await response.text());
   const { saved } = await response.json();
@@ -67,8 +73,16 @@ async function verifyKitchenPlan(page, origin) {
   assert.equal(await batch.inputValue(), '11');
   await page.getByText('Ingredient costs', { exact: true }).click();
   assert.equal(Number(await cost.inputValue()), 18.25);
-  await page.getByText('Change batch sizes for all dishes', { exact: true }).click();
-  assert.ok(await page.getByRole('radio', { name: /Buffered/ }).isChecked());
+  await page.getByText('Customize service', { exact: true }).click();
+  assert.equal(await menuToggle.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.getByRole('button', { name: /^Extra / }).getAttribute('aria-pressed'), 'false');
+  if (process.env.PANKTI_PREP_PREVIEW_DIR) {
+    await page.locator('.service-setup').screenshot({ path: process.env.PANKTI_PREP_PREVIEW_DIR + '/service-' + page.viewportSize().width + '.png' });
+  }
+  await page.getByRole('button', { name: /^Extra / }).click();
+  assert.equal(Number(await batch.inputValue()), dish.plans.buffered);
+  await menuToggle.click();
+  assert.equal(await menuToggle.getAttribute('aria-pressed'), 'true');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
   // A rejected write must not replace the earlier owner's valid plan.

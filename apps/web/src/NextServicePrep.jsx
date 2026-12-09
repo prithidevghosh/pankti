@@ -3,13 +3,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
-import { CalendarDays, Check, CookingPot, Printer, Undo2 } from 'lucide-react';
-import { DishRow, ForecastHighlights } from './PrepBoard.jsx';
+import { CalendarDays, Check, CookingPot, Printer, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
+import { dishArt, DishRow, ForecastHighlights } from './PrepBoard.jsx';
 
 const policies = [
-  { id: 'lean', label: 'Lean', detail: 'Less food left over' },
-  { id: 'balanced', label: 'Balanced', detail: 'Typical demand' },
-  { id: 'buffered', label: 'Buffered', detail: 'More ready to serve' },
+  { id: 'lean', label: 'Smaller' },
+  { id: 'balanced', label: 'Usual' },
+  { id: 'buffered', label: 'Extra' },
 ];
 
 function batchFor(dish, policy) {
@@ -60,8 +60,9 @@ function KitchenSheet({ record, onSessionExpired }) {
     setStatus('Unsaved changes');
     setError('');
   }
+  const presetApplied = offered.every(dish => Number(portions[dish.name]) === batchFor(dish, policy));
   function choose(id) {
-    if (policy === id) return;
+    if (policy === id && presetApplied) return;
     setPolicy(id);
     setPortions(suggested(dishes, id));
     edit();
@@ -138,26 +139,49 @@ function KitchenSheet({ record, onSessionExpired }) {
         {error && <p role="alert" className="notice feedback">{error}</p>}
       </aside>
       </div>
-      <details className="prep-drawer"><summary>Change batch sizes for all dishes</summary>
-      <fieldset className="prep-policy" disabled={saving || locked}>
-        <legend>Choose a prep target</legend>
-        <p>Changing the target sets a fresh batch quantity for each dish. You can then adjust individual portions.</p>
-        <div className="prep-policy-options">{policies.map(({ id, label, detail }) =>
-          <label key={id} className={id === policy ? 'selected' : ''}>
-            <input type="radio" name="prep-policy" aria-label={label} checked={policy === id} onChange={() => choose(id)} />
-            <span><strong>{label}</strong><small>{detail}</small></span>
-          </label>)}</div>
-      </fieldset>
-      {evidence && <p className="prep-policy-evidence">In the historical check, this target would have left <strong>{formatUnits(evidence.excess)} extra portions</strong> and fallen <strong>{formatUnits(evidence.shortfall)} portions short</strong> across {scores} scored dish-days. Your edits apply only to this sheet.</p>}
+      <details className="service-setup">
+        <summary className="setup-toggle"><SlidersHorizontal size={19} aria-hidden="true"/>
+          <span>Customize service</span><small>{offered.length} of {dishes.length} dishes on menu</small><ChevronDown size={18} aria-hidden="true"/>
+        </summary>
+        <div className="setup-body">
+          <section className="batch-studio" aria-labelledby="batch-title">
+            <h3 id="batch-title">Batch size</h3>
+            <p>Pick a batch to reset the portions for every dish.</p>
+            <div className="batch-presets" role="group" aria-labelledby="batch-title">{policies.map(({id, label}) => {
+              const amount = offered.reduce((sum, dish) => sum + batchFor(dish, id), 0);
+              return <button key={id} type="button" aria-pressed={id === policy && presetApplied} disabled={saving || locked}
+                onClick={() => choose(id)}>
+                <span className="preset-name">{label}{id === policy && presetApplied && <Check size={15} aria-hidden="true"/>}</span>
+                <strong>{formatUnits(amount)}</strong><span className="preset-unit">portions</span>
+              </button>;
+            })}</div>
+            {evidence && <details className="setup-note prep-policy-evidence"><summary>Compare with past sales</summary>
+              <p>Across {scores} historical dish estimates, this batch would have produced <strong>{formatUnits(evidence.excess)} extra portions</strong> and left the kitchen <strong>{formatUnits(evidence.shortfall)} portions short</strong>.</p>
+            </details>}
+          </section>
+          <section className="menu-studio" aria-labelledby="service-menu-title">
+            <h3 id="service-menu-title">On the menu</h3><p>Tap a dish to take it off or put it back.</p>
+            <div className="service-dishes">{dishes.map(({name}) => {
+              const on = !isExcluded(name);
+              const Mark = on ? Check : Minus;
+              return <button type="button" key={name} aria-label={name} aria-pressed={on} disabled={saving || locked}
+                onClick={() => toggleDish(name, on)}>
+                <img src={dishArt(name)} alt=""/><span>{name}</span><Mark size={14} aria-hidden="true"/>
+              </button>;
+            })}</div>
+            <details className="setup-note event-note"><summary><NotebookPen size={15} aria-hidden="true"/>
+              {service.event ? 'Edit service note' : 'Add a service note'}</summary>
+              <label>Event name<input type="text" value={service.event} placeholder="e.g. Local festival" disabled={saving || locked} maxLength={100}
+                onChange={e => { setService({ ...service, event: e.target.value }); edit(); }}/></label>
+              <small>For the kitchen team. A note leaves the forecast unchanged.</small>
+            </details>
+          </section>
+        </div>
+        <div className="setup-save"><span>{formatUnits(total)} portions to cook</span>
+          <button type="submit" disabled={saving || locked || status !== 'Unsaved changes'}><Check size={16} aria-hidden="true"/>
+            {saving ? 'Saving…' : status === 'Kitchen plan saved' ? 'Changes saved' : 'Save changes'}</button></div>
       </details>
-      <details className="prep-drawer prep-service"><summary>Service changes</summary>
-        <p>Record a local event and confirm any menu changes. An event name alone leaves the model estimates unchanged.</p>
-        <label className="prep-event">Event name<input type="text" value={service.event} disabled={saving || locked} maxLength={100}
-          onChange={e => { setService({ ...service, event: e.target.value }); edit(); }}/></label>
-        <fieldset disabled={saving || locked}><legend>Off menu for this service</legend>{dishes.map(({ name }) =>
-          <label key={name}><input type="checkbox" checked={isExcluded(name)} onChange={e => toggleDish(name, e.target.checked)}/>{name}</label>)}</fieldset>
-      </details>
-      {service.event && <p className="prep-service-note">Service note · {service.event}</p>}
+      {service.event && <p className="service-memo"><NotebookPen size={16} aria-hidden="true"/>{service.event}</p>}
       <details className="prep-drawer"><summary>Ingredient costs</summary>
         <p>Enter the cost of making one portion.</p>
         <div className="prep-costs">{ranked.map(({ name }) => <label key={name}>{name} (₹)

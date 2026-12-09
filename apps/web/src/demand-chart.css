@@ -161,3 +161,64 @@
   .prep-next .portion-stepper input {min-height:24px}
   .cook-print-budget {display:block}
 }
+
+/* The owner can see the batch size before applying it to the kitchen ticket. */
+.prep-next .service-setup {
+  background:var(--sheet);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;
+}
+.prep-next .setup-toggle {
+  list-style:none;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;
+  padding:15px clamp(12px,2vw,24px);font:620 1rem var(--display);
+}
+.setup-toggle::-webkit-details-marker,.event-note summary::-webkit-details-marker {display:none}
+.setup-toggle small {font-size:.78rem;color:var(--slate);font-weight:500}
+.service-setup[open] .setup-toggle {border-bottom:1px solid var(--line)}
+.service-setup[open] .setup-toggle > svg:last-child {transform:rotate(180deg)}
+.setup-toggle:focus-visible,.service-setup button:focus-visible,.setup-note summary:focus-visible {
+  outline:2px solid #906423;outline-offset:-3px;
+}
+.setup-body {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.setup-body > section {min-width:0;padding:clamp(16px,2.3vw,30px)}
+.batch-studio {border-right:1px solid var(--line);background:#f6f3e9}
+.setup-body h3 {margin:0;color:var(--ink);font:400 1.8rem/1.1 'Pankti Wordmark',Georgia,serif}
+.prep-next .setup-body p {margin:6px 0 14px;color:var(--slate);font-size:.85rem}
+.batch-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.batch-presets button {min-width:0;display:grid;justify-items:start;gap:3px;background:var(--sheet);color:var(--ink);
+  border:1px solid #c9cabe;border-radius:9px;padding:10px clamp(8px,.9vw,14px);font-family:var(--display)}
+.batch-presets button[aria-pressed=true] {background:var(--board-blue);color:#fff9e9;border-color:var(--board-blue)}
+.preset-name {width:100%;display:flex;align-items:center;justify-content:space-between;gap:2px;font-weight:620;font-size:.84rem}
+.batch-presets strong {margin-top:8px;font:570 clamp(1.45rem,2.7vw,2rem)/1 system-ui,sans-serif;letter-spacing:-.05em}
+.preset-unit {font-size:.76rem}
+.service-dishes {display:flex;flex-wrap:wrap;gap:7px}
+.service-dishes button {display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;border:1px solid #c0cdbf;
+  border-radius:24px;padding:3px 11px 3px 4px;background:#f3f6ec;color:#294c3f;font:600 .84rem var(--display);overflow-wrap:anywhere}
+.service-dishes img {width:33px;height:33px;object-fit:contain;border-radius:50%;mix-blend-mode:multiply}
+.service-dishes button[aria-pressed=false] {background:transparent;color:#686961;border-style:dashed;border-color:#b7b8ad}
+.service-dishes button[aria-pressed=false] span {text-decoration:line-through}
+.service-dishes button[aria-pressed=false] img {filter:grayscale(1)}
+.prep-next .setup-note {margin:10px 0 0}
+.prep-next .setup-note summary {width:fit-content;padding:12px 0;min-height:44px;color:var(--ink);font:600 .83rem/1.4 var(--display)}
+.event-note summary,.service-memo,.setup-save,.setup-save button {display:flex;align-items:center;gap:8px}
+.event-note label {display:grid;gap:4px;font-size:.82rem}
+.event-note input {width:100%}
+.event-note small {display:block;color:var(--slate);line-height:1.4;margin:5px 0}
+.setup-save {justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 16px;font-size:.84rem}
+.setup-save button {min-height:42px;border:0;border-radius:7px;padding:0 14px;color:var(--sheet);background:var(--ink);font-weight:620}
+.service-memo {overflow-wrap:anywhere}
+@media(hover:hover) {
+  .service-dishes button:enabled:hover,.batch-presets button:enabled:hover {box-shadow:0 0 0 1px var(--board-blue)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .service-dishes button,.batch-presets button,.setup-toggle > svg:last-child {transition:background-color .15s,transform .15s}
+  .service-dishes button:enabled:active,.batch-presets button:enabled:active {transform:scale(.96)}
+}
+@container(max-width:740px) {
+  .setup-body {grid-template-columns:1fr}
+  .batch-studio {border:0;border-bottom:1px solid var(--line)}
+}
+@container(max-width:450px) {
+  .prep-next .setup-toggle {gap:7px;grid-template-columns:auto 1fr auto}
+  .setup-toggle small {grid-column:2;grid-row:2}
+  .setup-toggle > svg:last-child {grid-column:3;grid-row:1/3}
+}
+@media print {.prep-next .service-setup {display:none}}
