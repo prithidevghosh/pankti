@@ -222,16 +222,6 @@
   .setup-toggle > svg:last-child {grid-column:3;grid-row:1/3}
 }
 @media print {.prep-next .service-setup {display:none}}
-.shop-weather {padding:14px 16px;background:#ecf1ef;border-top:1px solid var(--line)}
-.shop-weather header,.weather-readings {display:flex;align-items:center;gap:8px}
-.shop-weather header {font-size:.9rem}
-.shop-weather small {display:block;color:var(--slate);font-size:.76rem;margin-top:5px}
-.prep-next .shop-weather p {font-size:.83rem;margin:7px 0 0}
-.weather-readings {margin-top:10px}
-.weather-readings b {font:600 1.65rem system-ui,sans-serif}
-.weather-readings span {font-size:.77rem}
-@container(max-width:740px) {.shop-weather {border:1px solid var(--line);border-radius:9px}}
-@media print {.shop-weather {display:none}}
 .ledger[data-view=prep] .predict-again {padding:0 12px;border-radius:7px;border:1px solid #b9c6cf;background:var(--sheet,#fffdf7);color:var(--ink)}
 .forecast-feedback {display:block;font-size:.83rem;color:var(--slate);margin:4px 0 10px}
 @media(prefers-reduced-motion:no-preference) {

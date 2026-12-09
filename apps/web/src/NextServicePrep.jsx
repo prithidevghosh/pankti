@@ -230,6 +230,10 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
       <ForecastInputs context={nextService.context}/>
       <Scorecard scores={scorecard}/>
     </details>
+    <footer className="prep-weather-credit"><a href="https://openweathermap.org/" target="_blank" rel="noreferrer">
+      Weather data provided by <img src="/weather-credit.png" alt="OpenWeather"/></a>
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a>
+    </footer>
   </div>;
 }
 
