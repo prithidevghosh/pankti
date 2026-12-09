@@ -43,6 +43,52 @@ export async function openStore(database) {
     );
   return {
     ...openPhoneStore(db, transaction, options),
+    // Each replay day has one durable, restaurant-scoped decision.
+    nextForecast: restaurant => db.collection('prep_forecasts').findOne(
+      { '_id.restaurant': restaurant, channel: 'dine-in' }, { sort: { '_id.date': -1 } },
+    ),
+    async saveKitchenPlan(id, kitchen, source, demo) {
+      try {
+        await db.collection('prep_plans').updateOne(
+          { _id: id, outcome: { $exists: false } },
+          { $set: { kitchen, source, demo, savedAt: new Date() } }, { upsert: true },
+        );
+      } catch (error) {
+        if (error.code === 11000) throw httpError(409, 'This service has a kitchen log. Its saved plan is locked.');
+        throw error;
+      }
+    },
+    recentKitchenPlans: restaurant => db.collection('prep_plans')
+      .find({ '_id.restaurant': restaurant, '_id.mode': 'next', source: { $exists: true } })
+      .sort({ '_id.date': -1, savedAt: -1 }).limit(12).toArray(),
+    recordKitchenOutcome: (id, savedAt, outcome) => db.collection('prep_plans').findOneAndUpdate(
+      { _id: id, savedAt }, { $set: { outcome } }, { returnDocument: 'after' },
+    ),
+    prepPlan: (id) => db.collection('prep_plans').findOne({ _id: id }),
+    async startPrepPlan(id, original, service) {
+      try {
+        await db.collection('prep_plans').insertOne({
+          _id: id, original, service, revealed: false, startedAt: new Date(),
+        });
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+      }
+      return db.collection('prep_plans').findOne({ _id: id });
+    },
+    async revisePrepPlan(id, revised) {
+      await db.collection('prep_plans').updateOne(
+        { _id: id, revised: { $exists: false }, revealed: false },
+        { $set: { revised, revisedAt: new Date() } },
+      );
+      return db.collection('prep_plans').findOne({ _id: id });
+    },
+    async revealPrepPlan(id) {
+      await db.collection('prep_plans').updateOne(
+        { _id: id, revised: { $exists: true }, revealed: false },
+        { $set: { revealed: true, revealedAt: new Date() } },
+      );
+      return db.collection('prep_plans').findOne({ _id: id });
+    },
     close: () => client.close(),
     async finishTurn({id,restaurant,owner,inputHash,transcript}, apply){
       return startTransaction(async session=>{

@@ -1,0 +1,162 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
+import { z } from 'zod';
+import { indiaDay } from '../../shared/menu-availability.mjs';
+import { httpError } from '../errors.mjs';
+
+let snapshot;
+async function loadReplay() {
+  if (!snapshot) {
+    const bytes = await readFile(new URL('../prep-replay.json', import.meta.url)).catch(() => {
+      throw httpError(503, 'The prep replay is unavailable. Generate the forecast snapshot first.');
+    });
+    const replay = JSON.parse(bytes);
+    snapshot = { ...replay, version: createHash('sha256').update(bytes).digest('hex') };
+  }
+  return snapshot;
+}
+
+const serviceSchema = z.object({
+  event: z.string().trim().max(100),
+  excluded: z.array(z.string().min(1).max(256)).max(100),
+}).strict();
+const portionMap = z.record(z.string(), z.number().finite().min(0).max(10000).multipleOf(0.25));
+const kitchenPlan = z.object({
+  date: z.string().date(),
+  version: z.string().length(64),
+  policy: z.enum(['lean', 'balanced', 'buffered']),
+  portions: portionMap,
+  costs: z.record(z.string(), z.number().int().min(0).max(100000000)),
+  service: serviceSchema.optional(),
+}).strict();
+
+const changeSchema = z.object({
+  date: z.string().date(),
+  stage: z.enum(['original', 'revised', 'reveal']),
+  service: serviceSchema.optional(),
+  portions: portionMap.optional(),
+}).strict();
+
+function response(replay, day, stored) {
+  const plan = stored && { original: stored.original, revised: stored.revised, revealed: stored.revealed, service: stored.service };
+  // The blind plan must hide both actual quantities and the forecast ranking.
+  const dishes = day.dishes.map(({ actual, name, method, median, baseline, low, high }) => ({
+    name, ...(plan && { method, median, baseline, low, high }), ...(plan?.revealed && { actual }),
+  }));
+  if (!plan) dishes.sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    source: replay.source, date: day.date, dates: replay.days.map(entry => entry.date),
+    dishes, plan, ...(plan && {
+      defaultMethod: replay.scorecard.defaultMethod, rangeQualified: replay.scorecard.rangeQualified,
+    }),
+    scorecard: plan?.revealed ? replay.scorecard : null,
+  };
+}
+
+export function registerPrep(app, { store, requireRestaurant }) {
+  async function nextContext(req) {
+    const restaurant = requireRestaurant(req);
+    const published = await store.nextForecast(restaurant.id);
+    const forecast = published ?? await loadReplay();
+    if (!forecast.nextService?.dishes?.length)
+      throw httpError(503, 'Generate a next-service forecast before planning this service.');
+    const { version, source, nextService, scorecard } = forecast;
+    return {
+      id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },
+      view: { version, source, nextService, scorecard, demo: !published },
+    };
+  }
+  app.get('/api/prep/next', async (req, res) => {
+    const { id, view } = await nextContext(req);
+    const stored = await store.prepPlan(id);
+    res.json({ ...view, saved: stored?.kitchen ?? null, locked: Boolean(stored?.outcome) });
+  });
+  app.put('/api/prep/next', async (req, res) => {
+    const { id, view } = await nextContext(req);
+    const { date, version, policy, portions, costs, service } = kitchenPlan.parse(req.body);
+    if (date !== id.date || version !== id.version)
+      throw httpError(409, 'A new forecast is available. Refresh before saving.');
+    const names = view.nextService.dishes.map(dish => dish.name);
+    if (Object.keys(portions).length !== names.length || !names.every(name => Object.hasOwn(portions, name)))
+      throw httpError(400, 'Enter a portion count for every dish.');
+    if (Object.keys(costs).some(name => !names.includes(name)))
+      throw httpError(400, 'Enter ingredient costs for dishes on this menu.');
+    const settings = service ?? { event: '', excluded: [] };
+    settings.excluded = [...new Set(settings.excluded)].sort();
+    if (settings.excluded.some(name => !names.includes(name) || portions[name] !== 0))
+      throw httpError(400, 'Off-menu dishes must have zero planned portions.');
+    const saved = { policy, portions, costs, service: settings };
+    await store.saveKitchenPlan(id, saved, view.source, view.demo);
+    res.json({ ...view, saved });
+  });
+  function logEntry(stored) {
+    const { _id, kitchen, source, demo, savedAt, outcome } = stored;
+    return { date: _id.date, version: _id.version, kitchen, source, demo, savedAt, outcome: outcome ?? null };
+  }
+  app.get('/api/prep/log', async (req, res) => {
+    const restaurant = requireRestaurant(req);
+    const items = await store.recentKitchenPlans(restaurant.id);
+    res.json({ entries: items.map(logEntry) });
+  });
+  app.put('/api/prep/log', async (req, res) => {
+    const restaurant = requireRestaurant(req);
+    const { version, date, prepared, discarded } = z.object({
+      version: z.string().length(64), date: z.string().date(), prepared: portionMap, discarded: portionMap,
+    }).strict().parse(req.body);
+    const id = { restaurant: restaurant.id, version, date, mode: 'next' };
+    const stored = await store.prepPlan(id);
+    if (!stored?.kitchen) throw httpError(404, 'Save the kitchen plan before logging service.');
+    if (date > indiaDay()) throw httpError(409, 'Log portions after the service takes place.');
+    const names = Object.keys(stored.kitchen.portions);
+    if (Object.keys(prepared).length !== names.length || Object.keys(discarded).length !== names.length ||
+        !names.every(name => Object.hasOwn(prepared, name) && Object.hasOwn(discarded, name) &&
+          discarded[name] <= prepared[name]))
+      throw httpError(400, 'Enter prepared and discarded portions for each dish. Discards cannot exceed prepared portions.');
+    const item = await store.recordKitchenOutcome(id, stored.savedAt, { prepared, discarded, updatedAt: new Date() });
+    if (!item) throw httpError(409, 'The kitchen plan changed. Refresh the log before saving.');
+    res.json({ entry: logEntry(item) });
+  });
+  async function context(req, date) {
+    const restaurant = requireRestaurant(req);
+    const replay = await loadReplay();
+    const day = date === undefined ? replay.days[0] : replay.days.find(entry => entry.date === date);
+    if (!day) throw httpError(404, 'Choose an available replay date.');
+    return { replay, day, id: { restaurant: restaurant.id, version: replay.version, date: day.date } };
+  }
+  app.get('/api/prep', async (req, res) => {
+    const { replay, day, id } = await context(req, req.query.date);
+    res.json(response(replay, day, await store.prepPlan(id)));
+  });
+  app.post('/api/prep/plan', async (req, res) => {
+    const { date, stage, portions, service } = changeSchema.parse(req.body);
+    const { replay, day, id } = await context(req, date);
+    if (service && stage !== 'original') throw httpError(400, 'Service changes belong to the original plan.');
+    let stored;
+    if (stage === 'reveal') {
+      if (portions !== undefined) throw httpError(400, 'Save the revised quantities before revealing sales.');
+      stored = await store.revealPrepPlan(id);
+      if (!stored?.revealed) throw httpError(409, 'Save both plans before revealing sales.');
+    } else {
+      const names = day.dishes.map(dish => dish.name);
+      if (!portions || Object.keys(portions).length !== names.length || !names.every(name => Object.hasOwn(portions, name)))
+        throw httpError(400, 'Enter portions for every dish on this menu.');
+      if (stage === 'original') {
+        const settings = service ?? { event: '', excluded: [] };
+        if (settings.excluded.some(name => !names.includes(name) || portions[name] !== 0))
+          throw httpError(400, 'Off-menu dishes must have zero planned portions.');
+        settings.excluded = [...new Set(settings.excluded)].sort();
+        stored = await store.startPrepPlan(id, portions, settings);
+        if (!isDeepStrictEqual(stored.service, settings)) throw httpError(409, 'Service changes are already saved.');
+      } else {
+        const current = await store.prepPlan(id);
+        if (current?.service?.excluded.some(name => portions[name] !== 0))
+          throw httpError(400, 'Off-menu dishes must have zero planned portions.');
+        stored = await store.revisePrepPlan(id, portions);
+      }
+      if (!isDeepStrictEqual(stored?.[stage], portions))
+        throw httpError(409, 'This plan could not be saved. Reload the day to see the current decision.');
+    }
+    res.json(response(replay, day, stored));
+  });
+}

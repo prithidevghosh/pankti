@@ -333,3 +333,54 @@ test('bill focus is scoped to the previous shop answer and an explicit number ta
   assert.ok(!(await report('instalment')).changed);
   for(const bill of bills) assert.equal((await call('/bills/'+bill.id)).bill.received,1000);
 });
+
+test('prep replay keeps forecasts blind, decisions tenant-scoped and revealed sales immutable', async t => {
+  const call = await start(t);
+  await call('/prep', { token: null, status: 401 });
+  await call('/prep', { status: 409 });
+  for (const token of ['owner', 'other']) {
+    await call('/workspace', { token, method: 'POST', body: restaurant });
+  }
+  const day = await call('/prep');
+  assert.ok(day.dishes.length >= 2);
+  assert.equal(day.plan, null);
+  assert.equal(day.scorecard, null);
+  assert.ok(day.dishes.every(dish => Object.keys(dish).length === 1 && dish.name));
+  const portions = Object.fromEntries(day.dishes.map(({ name }) => [name, 4]));
+  const updated = { ...portions, [day.dishes[0].name]: 2.25 };
+  const save = (stage, values, status = 200) => call('/prep/plan', {
+    method: 'POST', status, body: { date: day.date, stage, portions: values },
+  });
+  await call('/prep?date=2000-01-01', { status: 404 });
+  await save('reveal', undefined, 409);
+  await save('original', {}, 400);
+  await save('original', { ...updated, [day.dishes[0].name]: -2 }, 400);
+  const [first, retry] = await Promise.all([save('original', portions), save('original', portions)]);
+  assert.deepEqual(first, retry);
+  assert.ok(first.dishes.some(dish => Number.isFinite(dish.median)));
+  assert.ok(first.dishes.every(dish => !('actual' in dish)));
+  await save('original', updated, 409);
+  assert.equal((await call('/prep', { token: 'other' })).plan, null);
+  await save('revised', updated);
+  await save('revised', updated);
+  const revealed = await save('reveal');
+  assert.deepEqual(revealed.plan.revised, updated);
+  assert.ok(revealed.dishes.every(dish => Object.hasOwn(dish, 'actual')));
+  assert.ok(revealed.scorecard.observations > 0);
+  assert.deepEqual(await save('reveal'), revealed);
+  await save('revised', portions, 409);
+  assert.deepEqual(await call('/prep'), revealed);
+  const next = await call('/prep?date=' + day.dates[1]);
+  assert.equal(next.plan, null);
+  const offMenu = next.dishes[0].name;
+  const original = Object.fromEntries(next.dishes.map(({ name }) => [name, name === offMenu ? 0 : 4]));
+  const service = { event: 'Local festival', excluded: [offMenu] };
+  const scenario = await call('/prep/plan', {
+    method: 'POST', body: { date: next.date, stage: 'original', portions: original, service },
+  });
+  assert.deepEqual(scenario.plan.service, service);
+  await call('/prep/plan', {
+    method: 'POST', status: 400,
+    body: { date: next.date, stage: 'revised', portions: { ...original, [offMenu]: 5 } },
+  });
+});

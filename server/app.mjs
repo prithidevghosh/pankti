@@ -1,4 +1,5 @@
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
+import { registerPrep } from './routes/prep.mjs';
 import { registerOverview } from './routes/overview.mjs';
 import { registerBillsRoutes } from './routes/bills.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
@@ -154,6 +155,7 @@ export async function createApp({
   app.delete('/api/phrases/:id', async (req, res) =>
     res.json({ phrases: await store.forgetPhrase(requireRestaurant(req).id, req.params.id) }),
   );
+  registerPrep(app, { store, requireRestaurant });
   registerOverview(app,{ store, requireRestaurant, upload, speech, understand, readAloud });
   registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(app, { store, requireRestaurant });
