@@ -67,7 +67,6 @@ export function Profile({ profile, restaurant, onSaved }) {
               onChange={e => setDraft({ ...draft, serviceHours: { ...hours, [key]: e.target.value } })}/></label>)}</div>
             <p>{validHours ? 'Use whole hours on the same day. Midnight at closing is 24.' : 'Closing hour must be later than opening hour.'}</p></>}
         </fieldset> : <p><strong>Dine-in service hours</strong> · {saved.serviceHours ? saved.serviceHours.start + ':00–' + saved.serviceHours.end + ':00 IST' : 'Full day for weather'}</p>}
-        <small className="profile-weather-source">Weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noreferrer"><img src="/weather-credit.png" alt="OpenWeather"/></a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a>)</small>
         {draft && <footer>
           <button className="profile-save" disabled={busy || locationPending || !validHours || !draft.name.trim() || !draft.businessName.trim()}>{busy ? 'Saving…' : 'Save changes'}</button>
           <button type="button" disabled={busy} onClick={() => { setDraft(null); setMessage(''); }}>Cancel</button>

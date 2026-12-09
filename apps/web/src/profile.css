@@ -19,5 +19,3 @@
   .profile-print { height:clamp(110px,32vw,180px); object-position:50% 37%; }
   .profile-paper { padding:20px; }
 }
-.profile-weather-source {color:var(--soft)}
-.profile-weather-source img {width:60px;vertical-align:middle}

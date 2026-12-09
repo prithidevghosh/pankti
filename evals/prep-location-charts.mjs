@@ -70,6 +70,8 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.getByText('Profile saved.').waitFor();
   await page.reload();
   await page.getByRole('region', { name: 'Shop location' }).getByText('West Bengal', { exact: true }).waitFor();
+  const weatherCredits = page.locator('a[href*="openweathermap.org"], a[href*="opendatacommons.org"], img[alt="OpenWeather"]');
+  assert.equal(await weatherCredits.count(), 0);
   assert.deepEqual((await kitchen()).serviceHours, { start: 12, end: 21 });
   assert.deepEqual((await kitchen()).location, { latitude: 22.57, longitude: 88.36, region: 'West Bengal' });
 
@@ -86,7 +88,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await weatherPanel.getByText(/75% peak rain chance/).waitFor();
   await weatherPanel.getByText('Fewer walk-ins possible').waitFor();
   assert.equal(await weatherPanel.getByRole('link').count(), 0);
-  assert.equal(await page.locator('a[href*="openweathermap.org"], a[href*="opendatacommons.org"]').count(), 0);
+  assert.equal(await weatherCredits.count(), 0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await weatherPanel.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
