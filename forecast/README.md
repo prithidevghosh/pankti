@@ -1,6 +1,6 @@
 # Reproduce the prep replay
 
-The signed-in app reads the saved forecast in server/prep-replay.json. Regeneration runs on CPU and needs Python 3.11, the packages below, and a one-time download of the frozen Amazon Chronos-2 checkpoint. No model download is required by the web server. The importer retrieves the public sales sheet and creates a local daily export. [Dataset notes](DATA-SOURCE.md) · [Model card](https://huggingface.co/amazon/chronos-2)
+The signed-in app opens the shop’s last published forecast, or the Jalgaon example in `server/prep-replay.json` if none exists. Refresh prediction and the operator command both start the CPU publisher. Each needs Python 3.11, the packages below, and the frozen Amazon Chronos-2 checkpoint, which is downloaded on first use. For the local dashboard set `PANKTI_FORECAST_PYTHON` to the interpreter created below and restart the Node server. The importer retrieves the public sales sheet and creates a local daily export. [Dataset notes](DATA-SOURCE.md) · [Model card](https://huggingface.co/amazon/chronos-2)
 
 From the repository root:
 

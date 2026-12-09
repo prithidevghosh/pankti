@@ -43,6 +43,9 @@ services:
       MONGODB_URI: mongodb://mongo:27017/?replicaSet=pankti
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+    volumes:
+      - forecast-cache:/home/node/.cache/huggingface
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 5s
@@ -51,3 +54,4 @@ services:
 
 volumes:
   mongo-data:
+  forecast-cache:

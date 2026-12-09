@@ -14,3 +14,10 @@
 !server/**
 !shared/
 !shared/**
+!forecast/
+!forecast/publish-ledger.mjs
+!forecast/context.mjs
+!forecast/replay.py
+!forecast/requirements.txt
+!forecast/calendars/
+!forecast/calendars/*.json
