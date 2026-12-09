@@ -7,7 +7,15 @@ import { testDatabase } from '../server/test-database.mjs';
 
 test('owner confirms a device location, corrects it in Profile and changes a kitchen batch from the demand chart', async t => {
   const { name } = await testDatabase(t);
-  const { app, close } = await createApp({ database: name, localPhoneOnly: true });
+  let weatherCalls = 0;
+  const { app, close } = await createApp({ database: name, localPhoneOnly: true,
+    readServiceWeather: async ({ location, serviceHours }) => {
+      assert.deepEqual(location, { latitude: 22.57, longitude: 88.36, region: 'West Bengal' });
+      assert.deepEqual(serviceHours, { start: 12, end: 21 });
+      weatherCalls++;
+      return { status: 'available', rainMm: 3, rainProbability: .75, temperatureC: 27 };
+    },
+  });
   app.use(express.static('apps/web/dist'));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
@@ -57,6 +65,18 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.goto(origin + '/#prep');
   const panel = page.getByRole('region', { name: 'Interactive dine-in demand forecast' });
   await panel.waitFor();
+  const weatherPanel = page.getByRole('region', { name: 'Tomorrow’s shop weather' });
+  await weatherPanel.getByText('27°C', { exact: true }).waitFor();
+  await weatherPanel.getByText(/75% peak rain chance/).waitFor();
+  const getRecord = async () => (await page.request.get(origin + '/api/prep/next')).json();
+  const committed = await getRecord();
+  const reload = page.getByRole('button', { name: 'Reload saved prep data' });
+  const reloaded = page.waitForResponse(r => r.url().endsWith('/api/prep/weather'));
+  await reload.click();
+  await reloaded;
+  await weatherPanel.getByText('27°C', { exact: true }).waitFor();
+  assert.deepEqual(await getRecord(), committed);
+  assert.equal(weatherCalls, 1);
   const rows = panel.getByRole('button', { name: /Inspect forecast for/ });
   assert.ok(await rows.count() >= 2);
   const row = rows.nth(1);
@@ -112,5 +132,8 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await panel.getByRole('button', { name: 'Undo adjustment to ' + dish }).click();
   assert.equal(await input.inputValue(), '5.25');
   await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
+  await page.route('**/api/prep/weather', route => route.fulfill({ json: { weather: { status: 'unknown', reason: 'provider_http_401' } } }));
+  await reload.click();
+  await weatherPanel.getByText(/hasn’t accepted the API key/).waitFor();
   assert.deepEqual(errors, []);
 });

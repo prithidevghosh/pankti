@@ -417,9 +417,9 @@ function Ledger({ onSignOut, onSessionExpired }) {
             {(view === 'overview' || view === 'orders') && <ReportingPeriod
               key={view} period={period} date={customDate} max={today()} onPeriod={setPeriod} onDate={setCustomDate}
             />}
-            <button className="ledger-refresh" aria-label="Refresh ledger" disabled={loading}
+            <button className="ledger-refresh" aria-label={view === 'prep' ? 'Reload saved prep data' : 'Refresh ledger'} title={view === 'prep' ? 'Reload saved prep data and check the weather' : undefined} disabled={loading}
               onClick={() => setRevision(value => value + 1)}>
-              <RefreshCw size={15} aria-hidden="true" /><span>Refresh</span>
+              <RefreshCw size={15} aria-hidden="true" /><span>{view === 'prep' ? 'Reload' : 'Refresh'}</span>
             </button>
           </div>
         </div>

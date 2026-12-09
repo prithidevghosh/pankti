@@ -1,3 +1,4 @@
+import { ShopWeather } from './ShopWeather.jsx';
 import { ForecastInputs } from './DemandChart.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
@@ -20,7 +21,7 @@ function suggested(dishes, policy) {
   return Object.fromEntries(dishes.map(dish => [dish.name, batchFor(dish, policy)]));
 }
 
-function KitchenSheet({ record, onSessionExpired }) {
+function KitchenSheet({ record, onSessionExpired, restaurantId, revision }) {
   const { nextService, source, scorecard } = record;
   const { dishes, date, asOf } = nextService;
   const saved = record.saved;
@@ -137,6 +138,7 @@ function KitchenSheet({ record, onSessionExpired }) {
           <button type="button" onClick={() => window.print()}><Printer size={17}/>Print kitchen sheet</button>
           <span role="status">{status}</span></div>
         {error && <p role="alert" className="notice feedback">{error}</p>}
+        <ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/>
       </aside>
       </div>
       <details className="service-setup">
@@ -217,5 +219,5 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired }) {
     return () => controller.abort();
   }, [restaurantId, revision, onSessionExpired]);
   if (!record) return <p className="notice" role={error ? 'alert' : 'status'}>{error || 'Loading the kitchen forecast…'}</p>;
-  return <KitchenSheet record={record} onSessionExpired={onSessionExpired}/>;
+  return <KitchenSheet restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>;
 }
