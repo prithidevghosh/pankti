@@ -9,7 +9,22 @@ import { publishLedger } from '../forecast/publish-ledger.mjs';
 
 test('issue bills, generate a CPU forecast for this shop, open the service sheet and save it', async t => {
   const { name, db } = await testDatabase(t);
-  const { app, close } = await createApp({ database: name, localPhoneOnly: true });
+  const serviceStart = Date.parse('2024-05-17T00:00:00+05:30');
+  let weatherCalls = 0;
+  let rain = 2;
+  const contextOptions = {
+    apiKey: 'fixture-only', now: () => serviceStart - 1,
+    async fetchImpl(url) {
+      assert.equal(url.hostname, 'api.openweathermap.org');
+      assert.equal(url.searchParams.get('lat'), '21');
+      weatherCalls++;
+      return Response.json({ list: Array.from({ length: 8 }, (_, i) => ({
+        dt: (serviceStart + (i + 1) * 10800000) / 1000, main: { temp: 28 }, pop: 0.8, rain: { '3h': rain },
+      })) });
+    },
+  };
+  const forecastOptions = { now: () => serviceStart - 1, python: process.env.PANKTI_FORECAST_PYTHON || 'python3', contextOptions };
+  const { app, close } = await createApp({ database: name, localPhoneOnly: true, forecastOptions });
   app.use(express.static('apps/web/dist'));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
@@ -55,22 +70,9 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
     if (day === 16) quantities['Seasonal special'] = 1;
     await issue(owner, '2024-05-' + String(day).padStart(2, '0') + 'T12:00:00+05:30', quantities);
   }
-  const options = { db, restaurant: owner.restaurant.id, asOf: '2024-05-16', python: process.env.PANKTI_FORECAST_PYTHON || 'python3' };
+  const options = { db, restaurant: owner.restaurant.id, asOf: '2024-05-16', ...forecastOptions };
   // Replay the provider boundary at its original cutoff. This is a transport
   // fixture for integration testing, never used to score the Jalgaon model.
-  const serviceStart = Date.parse('2024-05-17T00:00:00+05:30');
-  let weatherCalls = 0;
-  options.contextOptions = {
-    apiKey: 'fixture-only', now: () => serviceStart - 1,
-    async fetchImpl(url) {
-      assert.equal(url.hostname, 'api.openweathermap.org');
-      assert.equal(url.searchParams.get('lat'), '21');
-      weatherCalls++;
-      return Response.json({ list: Array.from({ length: 8 }, (_, i) => ({
-        dt: (serviceStart + (i + 1) * 10800000) / 1000, main: { temp: 28 }, pop: 0.8, rain: { '3h': 2 },
-      })) });
-    },
-  };
   const first = await publishLedger(options);
   await issue(owner, '2024-05-17T00:00:00+05:30', { 'Daily thali': 99, 'Later special': 70 });
   await issue(other, '2024-05-15T12:00:00+05:30', { 'Unrelated dish': 99 });
@@ -108,6 +110,30 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   await owner.page.getByText('Kitchen plan saved', { exact: true }).waitFor();
   await owner.page.reload();
   assert.equal(await batch.inputValue(), '6.25');
+  // The button must see newly issued dine-in quantities and a fresh weather reply.
+  await issue(owner, '2024-05-16T20:00:00+05:30', { 'Daily thali': 40 });
+  rain = 3;
+  const refresh = owner.page.getByRole('button', { name: 'Refresh prediction' });
+  const result = owner.page.waitForResponse(r => r.url().endsWith('/api/prep/refresh') && r.request().method() === 'POST');
+  await refresh.click();
+  await owner.page.getByRole('button', { name: 'Forecasting…', disabled: true }).waitFor();
+  const refreshed = await result;
+  assert.ok(refreshed.ok(), await refreshed.text());
+  const updated = await refreshed.json();
+  await owner.page.getByText(/Updated .*Chronos-2 forecast/).waitFor();
+  const newDish = updated.nextService.dishes.find(d => d.name === 'Daily thali');
+  const oldDish = record.nextService.dishes.find(d => d.name === 'Daily thali');
+  assert.equal(newDish.method, 'Chronos-2');
+  assert.equal(newDish.history.at(-1).portions, oldDish.history.at(-1).portions + 40);
+  assert.notEqual(newDish.median, oldDish.median);
+  assert.equal(updated.nextService.context.features.rain_mm, 24);
+  assert.equal(weatherCalls, 3);
+  assert.notEqual(updated.version, record.version);
+  assert.equal(Number(await batch.inputValue()), newDish.plans.balanced);
+  assert.equal((await (await owner.page.request.get(endpoint)).json()).version, updated.version);
+  // A saved decision for the earlier version remains in the owner's log.
+  assert.ok((await (await owner.page.request.get(origin + '/api/prep/log')).json()).entries.some(e => e.version === record.version));
+  assert.equal(await db.collection('prep_forecasts').countDocuments(), 1);
   const independent = await (await other.page.request.get(endpoint)).json();
   assert.equal(independent.demo, true);
   assert.equal(independent.saved, null);

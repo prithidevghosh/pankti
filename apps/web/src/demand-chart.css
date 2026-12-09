@@ -232,3 +232,9 @@
 .weather-readings span {font-size:.77rem}
 @container(max-width:740px) {.shop-weather {border:1px solid var(--line);border-radius:9px}}
 @media print {.shop-weather {display:none}}
+.ledger[data-view=prep] .predict-again {padding:0 12px;border-radius:7px;border:1px solid #b9c6cf;background:var(--sheet,#fffdf7);color:var(--ink)}
+.forecast-feedback {display:block;font-size:.83rem;color:var(--slate);margin:4px 0 10px}
+@media(prefers-reduced-motion:no-preference) {
+  .predict-again[aria-busy=true] svg {animation:forecast-turn 1.4s linear infinite}
+  @keyframes forecast-turn {to {transform:rotate(360deg)}}
+}

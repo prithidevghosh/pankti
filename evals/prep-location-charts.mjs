@@ -23,7 +23,8 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   const origin = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ channel: process.env.PANKTI_BROWSER_CHANNEL || undefined });
   t.after(() => browser.close());
-  const context = await browser.newContext({ geolocation: { latitude: 21.01, longitude: 75.56 }, permissions: ['geolocation'] });
+  const bengaluruPin = { latitude: 12.92476, longitude: 77.61568 };
+  const context = await browser.newContext({ geolocation: bengaluruPin, permissions: ['geolocation'] });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
@@ -33,27 +34,42 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.getByLabel('Business name').fill('Location QA');
   await page.getByLabel('Mobile number').fill('9876543210');
   await page.getByRole('button', { name: 'Use my current location' }).click();
-  await page.getByLabel('State or union territory').selectOption('Maharashtra');
-  await page.getByRole('button', { name: 'Confirm shop location' }).click();
+  const pin = page.getByRole('group', { name: 'Shop location' });
+  await pin.getByText('Karnataka', { exact: true }).waitFor();
+  assert.equal(await pin.getByRole('combobox').count(), 0);
+  assert.equal(await pin.getByRole('spinbutton').count(), 0);
+  assert.ok((await pin.getByRole('link', { name: 'View shop pin on map' }).getAttribute('href')).includes('12.92476'));
+  if (process.env.PANKTI_PREP_PREVIEW_DIR) {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 850 });
+      await pin.screenshot({ path: process.env.PANKTI_PREP_PREVIEW_DIR + '/shop-location-' + width + '.png' });
+    }
+    await page.setViewportSize({ width: 1280, height: 850 });
+  }
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
   await page.getByRole('heading', { name: 'Overview', exact: true }).waitFor();
   const kitchen = async () => (await (await page.request.get(origin + '/api/workspace')).json()).restaurant;
-  assert.deepEqual((await kitchen()).location, { latitude: 21.01, longitude: 75.56, region: 'Maharashtra' });
+  assert.deepEqual((await kitchen()).location, { ...bengaluruPin, region: 'Karnataka' });
 
   await page.goto(origin + '/#profile');
   await page.getByRole('button', { name: 'Edit details' }).click();
-  await page.getByRole('button', { name: 'Edit coordinates' }).click();
+  await page.getByRole('button', { name: 'Change pin' }).click();
+  await page.getByLabel('Latitude', { exact: true }).fill('0');
+  await page.getByLabel('Longitude', { exact: true }).fill('0');
+  await page.getByRole('button', { name: 'Use this pin' }).click();
+  await pin.getByText(/match this pin/).waitFor();
+  assert.ok(await page.getByRole('button', { name: 'Save changes' }).isDisabled());
   await page.getByLabel('Latitude', { exact: true }).fill('22.57');
   await page.getByLabel('Longitude', { exact: true }).fill('88.36');
-  await page.getByLabel('State or union territory').selectOption('West Bengal');
-  await page.getByRole('button', { name: 'Confirm shop location' }).click();
+  await page.getByRole('button', { name: 'Use this pin' }).click();
+  await pin.getByText('West Bengal', { exact: true }).waitFor();
   await page.getByLabel('Use the full day for weather').uncheck();
   await page.getByLabel('Opening hour (IST)').fill('12');
   await page.getByLabel('Closing hour (IST)').fill('21');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await page.getByText('Profile saved.').waitFor();
   await page.reload();
-  await page.getByText(/West Bengal \(22.57, 88.36\)/).waitFor();
+  await page.getByRole('region', { name: 'Shop location' }).getByText('West Bengal', { exact: true }).waitFor();
   assert.deepEqual((await kitchen()).serviceHours, { start: 12, end: 21 });
   assert.deepEqual((await kitchen()).location, { latitude: 22.57, longitude: 88.36, region: 'West Bengal' });
 
@@ -70,11 +86,11 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await weatherPanel.getByText(/75% peak rain chance/).waitFor();
   const getRecord = async () => (await page.request.get(origin + '/api/prep/next')).json();
   const committed = await getRecord();
-  const reload = page.getByRole('button', { name: 'Reload saved prep data' });
-  const reloaded = page.waitForResponse(r => r.url().endsWith('/api/prep/weather'));
-  await reload.click();
-  await reloaded;
-  await weatherPanel.getByText('27°C', { exact: true }).waitFor();
+  const refresh = page.getByRole('button', { name: 'Refresh prediction' });
+  const failed = page.waitForResponse(r => r.url().endsWith('/api/prep/refresh'));
+  await refresh.click();
+  assert.equal((await failed).status(), 422);
+  await page.getByRole('alert').filter({hasText: /14/}).waitFor();
   assert.deepEqual(await getRecord(), committed);
   assert.equal(weatherCalls, 1);
   const rows = panel.getByRole('button', { name: /Inspect forecast for/ });
@@ -133,7 +149,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   assert.equal(await input.inputValue(), '5.25');
   await page.getByText('Kitchen plan saved', { exact: true }).waitFor();
   await page.route('**/api/prep/weather', route => route.fulfill({ json: { weather: { status: 'unknown', reason: 'provider_http_401' } } }));
-  await reload.click();
+  await page.reload();
   await weatherPanel.getByText(/hasn’t accepted the API key/).waitFor();
   assert.deepEqual(errors, []);
 });

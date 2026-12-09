@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { RefreshCw } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { request, asRupees } from './api.js';
 import './tomorrow-prep.css';
@@ -182,7 +184,7 @@ function HistoricalPrep({ restaurantId, revision, onSessionExpired }) {
   </div>;
 }
 
-export function TomorrowPrep(props) {
+export function TomorrowPrep({ toolbar, onReload, ...props }) {
   const [view, setView] = useState('next');
   return <>
     <nav className="prep-views" aria-label="Prep workspace">
@@ -190,7 +192,9 @@ export function TomorrowPrep(props) {
       <button type="button" aria-pressed={view === 'log'} onClick={() => setView('log')}>Kitchen log</button>
       <button type="button" aria-pressed={view === 'replay'} onClick={() => setView('replay')}>Past example</button>
     </nav>
-    {view === 'next' && <NextServicePrep {...props}/>}
+    {view !== 'next' && toolbar && createPortal(<button className="ledger-refresh" aria-label="Reload saved prep data" onClick={onReload}>
+      <RefreshCw size={15} aria-hidden="true"/>Reload</button>, toolbar)}
+    {view === 'next' && <NextServicePrep toolbar={toolbar} {...props}/>}
     {view === 'log' && <KitchenLog {...props}/>}
     {view === 'replay' && <HistoricalPrep {...props}/>}
   </>;

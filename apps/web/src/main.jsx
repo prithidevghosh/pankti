@@ -339,6 +339,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
     };
   }, [accountOpen]);
   const [revision, setRevision] = useState(0);
+  const [prepToolbar, setPrepToolbar] = useState(null);
   const [state, setState] = useState({ loading: true });
   const [openBill, setOpenBill] = useState(null);
   const dialog = useRef(null);
@@ -417,10 +418,10 @@ function Ledger({ onSignOut, onSessionExpired }) {
             {(view === 'overview' || view === 'orders') && <ReportingPeriod
               key={view} period={period} date={customDate} max={today()} onPeriod={setPeriod} onDate={setCustomDate}
             />}
-            <button className="ledger-refresh" aria-label={view === 'prep' ? 'Reload saved prep data' : 'Refresh ledger'} title={view === 'prep' ? 'Reload saved prep data and check the weather' : undefined} disabled={loading}
-              onClick={() => setRevision(value => value + 1)}>
-              <RefreshCw size={15} aria-hidden="true" /><span>{view === 'prep' ? 'Reload' : 'Refresh'}</span>
-            </button>
+            {view === 'prep' ? <div ref={setPrepToolbar}/> :
+              <button className="ledger-refresh" aria-label="Refresh ledger" disabled={loading} onClick={() => setRevision(value => value + 1)}>
+                <RefreshCw size={15} aria-hidden="true"/><span>Refresh</span>
+              </button>}
           </div>
         </div>
         </div>
@@ -457,7 +458,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
         {restaurant && <div className="vendor-spread" hidden={view !== 'vendors'}><Vendors revision={revision}/></div>}
         {restaurant && <div hidden={view !== 'bank'}><Bank restaurant={restaurant}
           onSave={restaurant => setState(s => ({...s,restaurant}))}/></div>}
-        {view === 'prep' && restaurant && <TomorrowPrep restaurantId={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
+        {view === 'prep' && restaurant && <TomorrowPrep toolbar={prepToolbar} onReload={() => setRevision(value => value + 1)} restaurantId={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
         <OverviewVoice onMenuChanged={()=>setRevision(v=>v+1)} date={date} days={days} visible={view === 'overview' && !!restaurant}/>
         {!loading && analytics && (
           <>
