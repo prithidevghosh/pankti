@@ -128,14 +128,18 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await page.reload();
   assert.equal(Number(await input.inputValue()), 5.25);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [360, 390, 1280]) {
+  for (const width of [360, 390, 768, 1280, 1619]) {
     await page.setViewportSize({ width, height: 850 });
     assert.equal(await weatherPanel.locator('.weather-air i').first().evaluate(el => getComputedStyle(el).animationName), 'none');
     if (process.env.PANKTI_PREP_PREVIEW_DIR)
       await weatherPanel.screenshot({ path: process.env.PANKTI_PREP_PREVIEW_DIR + '/weather-' + width + '.png' });
     const cover = await page.locator('.ticket-cover').boundingBox();
     const sheet = await panel.boundingBox();
-    assert.ok(width >= 1280 ? cover.x >= sheet.x + sheet.width : cover.y < sheet.y);
+    assert.ok(cover.y + cover.height <= sheet.y);
+    const weatherBounds = await weatherPanel.boundingBox();
+    assert.ok(weatherBounds.y >= sheet.y + sheet.height && weatherBounds.y - sheet.y - sheet.height <= 24);
+    const settings = await page.locator('.service-setup').boundingBox();
+    assert.ok(settings.y >= weatherBounds.y + weatherBounds.height && settings.y - weatherBounds.y - weatherBounds.height <= 24);
     await page.locator('.dish-poster').last().click();
     const last = rows.last();
     assert.equal(await last.getAttribute('aria-expanded'), 'true');
@@ -146,6 +150,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
     if (output) {
       await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.ledger').scrollTop = 0; });
       await page.screenshot({ path: output + '/prep-' + width + '.png', animations: 'disabled' });
+      await page.locator('.prep-next').screenshot({ path: output + '/whole-plan-' + width + '.png', animations: 'disabled' });
     }
   }
   assert.equal(await page.getByRole('button', { name: 'Hear plan' }).count(), 0);
