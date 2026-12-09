@@ -92,31 +92,38 @@ function KitchenSheet({ record, onSessionExpired }) {
     <header className="prep-hero">
       <div className="prep-dateline"><span><CalendarDays size={17}/>{formatDate(date)}</span>
         <span>{record.demo ? 'Jalgaon sample plan' : 'Dine-in forecast'}</span></div>
-      <ForecastHighlights offered={offered} inspect={inspect}/>
     </header>
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
     <form onSubmit={save} onInvalid={event => {
       const drawer = event.target.closest('details');
       if (drawer) drawer.open = true;
     }}>
+      <div className="prep-workbench">
       <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
         <header className="cook-heading"><div><h2>Kitchen prep sheet</h2>
-          <p>Tap a dish for sales. Use + or − to change how much to cook.</p></div>
+          <p>Dishes are ordered by expected sales. Tap one for its recent sales.</p></div>
           <ListenToPlan demo={record.demo} offered={offered} lines={offered.map(({ name }) => [name, Number(portions[name]) || 0])}/>
         </header>
-        <div className="cook-columns"><span>Dish</span><span>Portions to cook</span></div>
+        <div className="cook-columns"><span>Dish &amp; expected sales</span><span>Portions to cook</span></div>
         <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
           register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
           expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}
           value={portions[dish.name]} peak={peak} rangeQualified={scorecard?.rangeQualified} disabled={saving || locked}
           onChange={value => { setPortions(old => ({ ...old, [dish.name]: value })); edit(); }}/>)}</ol>
-        <div className="cook-total"><CookingPot size={24}/><strong>{formatUnits(total)} portions to cook</strong></div>
+      </section>
+      <aside className="prep-ticket" aria-label="Kitchen ticket">
+        <div className="ticket-cover"><h2><CookingPot size={19}/>Kitchen ticket</h2>
+          <div className="cook-total"><strong>{formatUnits(total)}</strong><span>portions to cook</span></div>
+          <img src="/prep-counter.webp" alt=""/>
+        </div>
+        <ForecastHighlights offered={offered} inspect={inspect}/>
         {priced.length > 0 && <small className="cook-print-budget">Ingredient budget {asRupees(budget)} for {priced.length} priced dishes</small>}
         <div className="prep-actions"><button className="prep-primary" disabled={saving || locked}><Check size={17}/>{saving ? 'Saving…' : 'Save kitchen plan'}</button>
           <button type="button" onClick={() => window.print()}><Printer size={17}/>Print kitchen sheet</button>
           <span role="status">{status}</span></div>
         {error && <p role="alert" className="notice feedback">{error}</p>}
-      </section>
+      </aside>
+      </div>
       <details className="prep-drawer"><summary>Change batch sizes for all dishes</summary>
       <fieldset className="prep-policy" disabled={saving || locked}>
         <legend>Choose a prep target</legend>
