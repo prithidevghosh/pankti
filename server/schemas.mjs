@@ -1,4 +1,13 @@
 import { z } from 'zod';
+import { indiaRegions } from '../shared/india-regions.mjs';
+export const shopLocation = z.object({
+  latitude: z.number().finite().min(-90).max(90),
+  longitude: z.number().finite().min(-180).max(180),
+  region: z.enum(indiaRegions),
+}).strict();
+export const serviceHours = z.object({
+  start: z.number().int().min(0).max(23), end: z.number().int().min(1).max(24),
+}).strict().refine(hours => hours.end > hours.start);
 export const availabilityChanges = z.array(z.object({ item: z.uuid(), available: z.boolean() }))
   .min(1).max(200).refine(rows => new Set(rows.map(row => row.item)).size === rows.length);
 export const shortText = z.string().trim().min(1).max(96);

@@ -1,4 +1,4 @@
-import { availabilityChanges, basketSchema } from './schemas.mjs';
+import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
 import { registerOverview } from './routes/overview.mjs';
 import { registerBillsRoutes } from './routes/bills.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
@@ -25,6 +25,8 @@ const workspace = async (restaurant) =>
         id: restaurant.id,
         name: restaurant.name,
         city: restaurant.city,
+        location: restaurant.location ?? null,
+        serviceHours: restaurant.serviceHours ?? null,
         gstBps: restaurant.gstBps ?? 0,
         qr: await renderQr(restaurant.qr),
         payee: restaurant.payee,
@@ -106,7 +108,7 @@ export async function createApp({
     });
   });
   app.put('/api/profile', async (req, res) => {
-    const values = z.object({ name: shortText, businessName: shortText, city: z.string().trim().max(96), gstBps: z.number().int().min(0).max(10000).optional() }).strict().parse(req.body);
+    const values = z.object({ name: shortText, businessName: shortText, city: z.string().trim().max(96), location: shopLocation.optional(), serviceHours: serviceHours.nullish(), gstBps: z.number().int().min(0).max(10000).optional() }).strict().parse(req.body);
     const profile = await store.updateProfile(req.uid, values);
     res.json({ profile, restaurant: await workspace(await store.restaurantFor(req.uid)) });
   });

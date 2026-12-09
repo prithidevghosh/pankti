@@ -1,7 +1,7 @@
 import { phoneEmailNumber } from './phone-email.mjs';
 import { z } from 'zod';
 import { httpError } from './errors.mjs';
-import { shortText } from './schemas.mjs';
+import { shortText, shopLocation } from './schemas.mjs';
 import { sessionAge } from './phone-store.mjs';
 
 const cookie = 'pankti_session';
@@ -103,7 +103,7 @@ export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localP
   });
   if (localPhoneOnly) {
     const loginBody = phoneBody.extend({ client: clientType });
-    const signupBody = loginBody.extend({ name: shortText, businessName: shortText, signupNotes: z.array(z.uuid()).max(100).optional() });
+    const signupBody = loginBody.extend({ name: shortText, businessName: shortText, location: shopLocation.optional(), signupNotes: z.array(z.uuid()).max(100).optional() });
     app.post('/api/auth/signup', async (req, res) => {
       const details = signupBody.parse(req.body);
       respondWithSession(req, res, await store.registerLocalPhone(details), details.client, httpDemoCookie);
@@ -117,7 +117,7 @@ export function registerPhoneAuth(app, store, { otp, requireLegacyImport, localP
   if (phoneEmailClientId) {
     const exchange = phoneBody.extend({
       receipt: z.string().max(2048),
-      signup: z.object({ name: shortText, businessName: shortText, signupNotes: z.array(z.uuid()).max(100).optional() }).optional(),
+      signup: z.object({ name: shortText, businessName: shortText, location: shopLocation.optional(), signupNotes: z.array(z.uuid()).max(100).optional() }).optional(),
     }).strict();
     app.post('/api/auth/phone-email', async (req, res) => {
       const { phone, receipt, signup } = exchange.parse(req.body);

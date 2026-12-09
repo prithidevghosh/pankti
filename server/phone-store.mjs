@@ -39,12 +39,12 @@ export function openPhoneStore(db, transaction, options=()=>({})) {
     const active = await sessions.findOne({ _id: hash(token), ...(requireVerified && { verified: true }), expiresAt: { $gt: new Date() } });
     return active && (await accounts.findOne({ uid: active.uid, disabled: false })) ? active : null;
   }
-  async function createOwner({ phone, name, businessName, signupNotes = [] }, session) {
+  async function createOwner({ phone, name, businessName, location, signupNotes = [] }, session) {
     const uid = randomUUID();
     await accounts.insertOne({ _id: phone, uid, disabled: false }, { session });
     await profiles.insertOne({ _id: uid, name }, { session });
     await restaurants.insertOne(
-      { _id: randomUUID(), owner: uid, name: businessName, city: '', qr: null, payee: null },
+      { _id: randomUUID(), owner: uid, name: businessName, city: '', ...(location && { location }), qr: null, payee: null },
       { session },
     );
     if (signupNotes.length) await db.collection('voice_transcripts').updateMany(
@@ -59,22 +59,22 @@ export function openPhoneStore(db, transaction, options=()=>({})) {
       const profile=await profiles.findOne({_id:uid},options());
       return { name: account?.name || profile?.name || null, phone: account?._id || null };
     },
-    updateProfile(uid, { name, businessName, city, gstBps }) {
+    updateProfile(uid, { name, businessName, city, gstBps, location, serviceHours }) {
       return transaction(async (session) => {
         const account = await accounts.findOneAndUpdate({ uid, disabled: false }, { $set: { name } },
           { session, returnDocument: 'after' });
         if (!account) throw httpError(401, 'Sign in to update your profile.');
         await restaurants.updateOne({ owner: uid }, {
-          $set: { name: businessName, city, ...(gstBps !== undefined && { gstBps }) },
+          $set: { name: businessName, city, ...(serviceHours !== undefined && { serviceHours }), ...(location && { location }), ...(gstBps !== undefined && { gstBps }) },
           $setOnInsert: { _id: randomUUID(), qr: null, payee: null },
         }, { session, upsert: true });
         return { name, phone: account._id };
       });
     },
-    async registerLocalPhone({ phone, name, businessName, signupNotes = [] }) {
+    async registerLocalPhone({ phone, name, businessName, location, signupNotes = [] }) {
       try {
         return await transaction(async (session) => {
-          const uid = await createOwner({ phone, name, businessName, signupNotes }, session);
+          const uid = await createOwner({ phone, name, businessName, location, signupNotes }, session);
           return issue(uid, session);
         });
       } catch (error) {
