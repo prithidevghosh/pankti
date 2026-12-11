@@ -1,4 +1,5 @@
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
+import { startRecipeWorker } from './recipe-jobs.mjs';
 import { registerPrep } from './routes/prep.mjs';
 import { registerOverview } from './routes/overview.mjs';
 import { registerBillsRoutes } from './routes/bills.mjs';
@@ -51,9 +52,12 @@ export async function createApp({
   forecastOptions,
   understand = interpret,
   scan = scanMenu,
+  recipeWorker = false,
+  wakeRecipes,
   readInvoice = scanVendorInvoice,
 }) {
-  const store = await openStore(database);
+  const store = await openStore(database,{wakeRecipes});
+  const stopWorker = recipeWorker ? startRecipeWorker(store) : null;
   const app = express();
   app.disable('x-powered-by');
   app.use('/api', express.json({ limit: '256kb' }), (_req, res, next) => {
@@ -119,6 +123,24 @@ export async function createApp({
   app.post('/api/workspace', async (req, res) => {
     const { name, city } = restaurantSchema.parse(req.body);
     res.json({ restaurant: await workspace(await store.createRestaurant(req.uid, name, city)) });
+  });
+  app.post('/api/menu/recipes/check', async (req,res) => {
+    const shop = requireRestaurant(req).id;
+    const next = await store.checkRecipes(shop);
+    if (next && wakeRecipes) await wakeRecipes(shop,next);
+    res.status(202).json({scheduled:Boolean(next)});
+  });
+  app.get('/api/menu/:id/recipe', async (req,res) => {
+    const row = await store.recipeFor(requireRestaurant(req).id,req.params.id);
+    if (!row) throw httpError(404,'Menu item not found.');
+    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null});
+  });
+  app.post('/api/menu/:id/recipe/retry', async (req,res) => {
+    const shop = requireRestaurant(req).id;
+    const result = await store.retryRecipe(shop,req.params.id);
+    if (!result.matchedCount) throw httpError(409,'This dish is already queued or has a recipe.');
+    if (wakeRecipes) await wakeRecipes(shop,await store.nextRecipeDue(shop));
+    res.status(202).json({status:'queued'});
   });
   app.post('/api/menu', async (req, res) => {
     const restaurant = requireRestaurant(req);
@@ -215,5 +237,5 @@ export async function createApp({
     if (status === 500) console.error(error.name, error.message);
     res.status(status).json({ error: status === 500 ? 'Something went wrong. Try again.' : error.message });
   });
-  return { app, close: store.close };
+  return { app, close: async () => { await stopWorker?.(); await store.close(); } };
 }

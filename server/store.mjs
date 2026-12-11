@@ -6,6 +6,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import { connect, increment } from './db/mongo.mjs';
 import { vendorLedger } from './vendor-edits.mjs';
+import { recipeJobs, queuedRecipe, sameRecipe } from './recipe-jobs.mjs';
 import { inventoryStore } from './inventory-store.mjs';
 import { openPhoneStore } from './phone-store.mjs';
 import { publishLedger } from '../forecast/publish-ledger.mjs';
@@ -22,13 +23,27 @@ const view = (doc) => {
 const issueRange=(start,end)=>({$gte:new Date(start+'T00:00:00+05:30').toISOString(),
   $lt:new Date(Date.parse(end+'T00:00:00+05:30')+86400000).toISOString()});
 
-export async function openStore(database) {
+export async function openStore(database, { wakeRecipes } = {}) {
   const { db, client, transaction:startTransaction } = await connect(database);
   const actionSession=new AsyncLocalStorage();
   const options=()=>({session:actionSession.getStore()});
   const transaction=fn=>actionSession.getStore()?fn(actionSession.getStore()):startTransaction(fn);
   const restaurants = db.collection('restaurants');
   const menu = db.collection('menu');
+  const recipes = recipeJobs(db);
+  const turnNotifications = new AsyncLocalStorage();
+  async function notifyRecipeChanges(restaurant) {
+    if (!wakeRecipes) return;
+    const pending = turnNotifications.getStore();
+    if (pending) { pending.add(restaurant); return; }
+    const next = await recipes.nextRecipeDue(restaurant);
+    if (next) {
+      // Menu changes are committed even if queue delivery is temporarily down.
+      // The next dashboard check redelivers the durable Mongo job.
+      try { await wakeRecipes(restaurant, next); }
+      catch (error) { console.warn('Recipe queue wake failed:', error.name); }
+    }
+  }
   const bills = db.collection('bills');
   const invoices = db.collection('vendor_invoices');
   const invoice = (restaurant, id) => invoices.findOne({ restaurant, _id:id }, {projection:{source:0,restaurant:0}});
@@ -36,7 +51,7 @@ export async function openStore(database) {
   const edits = db.collection('vendor_edits');
   const restaurantFor = async (owner) => view(await restaurants.findOne({ owner },options()));
   const menuFor = async (restaurant) =>
-    (await menu.find({ restaurant },options()).sort({ category: 1, name: 1, variant: 1 }).toArray()).map(view);
+    (await menu.find({ restaurant },{...options(),projection:{recipe:0,recipeWork:0}}).sort({ category: 1, name: 1, variant: 1 }).toArray()).map(view);
   const ledger = async (restaurant, session, correction) =>
     vendorLedger(
       await events.find({ restaurant }, { session }).sort({ id: 1 }).toArray(),
@@ -44,6 +59,7 @@ export async function openStore(database) {
       correction,
     );
   return {
+    ...recipes,
     ...inventoryStore(db, transaction),
     ...openPhoneStore(db, transaction, options),
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
@@ -95,7 +111,9 @@ export async function openStore(database) {
     },
     close: () => client.close(),
     async finishTurn({id,restaurant,owner,inputHash,transcript}, apply){
-      return startTransaction(async session=>{
+      const notifications = new Set();
+      const result = await startTransaction(async session=>{
+        notifications.clear();
         await increment(db,session,'conversation:'+restaurant);
         const history=db.collection('overview_questions');
         const prior=await history.findOne({_id:id},{session});
@@ -104,10 +122,12 @@ export async function openStore(database) {
             throw httpError(409,'This turn identifier was already used.');
           return prior.answer;
         }
-        const answer=await actionSession.run(session,apply);
+        const answer=await turnNotifications.run(notifications, () => actionSession.run(session,apply));
         await history.insertOne({_id:id,restaurant,owner,inputHash,transcript,answer,createdAt:new Date()},{session});
         return answer;
       });
+      for (const shop of notifications) await notifyRecipeChanges(shop);
+      return result;
     },
     overviewReply(restaurant,id) {
       return db.collection('overview_questions').findOne({_id:id,restaurant},{projection:{answer:1,inputHash:1,transcript:1}});
@@ -133,14 +153,22 @@ export async function openStore(database) {
     },
     saveQr: (id, qr, payee) => restaurants.updateOne({ _id: id }, { $set: { qr, payee } }),
     async saveMenu(restaurant, entries) {
-      await transaction(async (session) => {
-        for (const entry of entries)
-          await menu.updateOne(
-            { restaurant, label_key: labelKey(entry) },
-            { $set: entry, $setOnInsert: { _id: randomUUID() } },
-            { upsert: true, session },
-          );
+      const changed = await transaction(async (session) => {
+        let queued = false;
+        for (const entry of entries) {
+          const filter = {restaurant, label_key: labelKey(entry)};
+          const previous = await menu.findOne(filter, {session, projection:{name:1,category:1,variant:1,recipeWork:1}});
+          const reset = !sameRecipe(previous,entry) || !previous?.recipeWork;
+          await menu.updateOne(filter, {
+            $set:{...entry,...(reset ? {recipeWork:queuedRecipe()} : {})},
+            ...(reset ? {$unset:{recipe:''}} : {}),
+            $setOnInsert:{_id:randomUUID()},
+          },{upsert:true,session});
+          queued ||= reset;
+        }
+        return queued;
       });
+      if (changed) await notifyRecipeChanges(restaurant);
       return menuFor(restaurant);
     },
     async importMenu(restaurant, entries) {
@@ -151,11 +179,12 @@ export async function openStore(database) {
         const added = entries.flatMap((entry, i) =>
           review[i].duplicate || review[i].conflict
             ? []
-            : [{ ...entry, restaurant, _id: randomUUID(), label_key: labelKey(entry) }],
+            : [{ ...entry, restaurant, _id: randomUUID(), label_key: labelKey(entry), recipeWork:queuedRecipe() }],
         );
         if (added.length) await menu.insertMany(added, { session });
         return { added: added.length, review };
       });
+      if (result.added) await notifyRecipeChanges(restaurant);
       return { ...result, menu: await menuFor(restaurant) };
     },
     async setAvailability(restaurant, changes) {
@@ -171,9 +200,19 @@ export async function openStore(database) {
     },
     async editMenu(restaurant, id, entry) {
       try {
-        return (
-          await menu.updateOne({ restaurant, _id: id }, { $set: { ...entry, label_key: labelKey(entry) } },options())
-        ).matchedCount;
+        const result = await transaction(async session => {
+          const filter = {restaurant,_id:id};
+          const previous = await menu.findOne(filter,{session});
+          if (!previous) return null;
+          const changed = !sameRecipe(previous,entry) || !previous.recipeWork;
+          await menu.updateOne(filter, {
+            $set:{...entry,label_key:labelKey(entry),...(changed ? {recipeWork:queuedRecipe()} : {})},
+            ...(changed ? {$unset:{recipe:''}} : {}),
+          },{session});
+          return {changed};
+        });
+        if (result?.changed) await notifyRecipeChanges(restaurant);
+        return result ? 1 : 0;
       } catch (error) {
         if (error.code === 11000) throw httpError(409, 'A menu item already has this name and portion.');
         throw error;

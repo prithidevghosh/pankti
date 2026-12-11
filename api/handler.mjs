@@ -1,5 +1,6 @@
 import express from 'express';
 import { createApp } from '../server/app.mjs';
+import { wakeRecipes } from '../server/recipe-queue.mjs';
 import { databaseName } from '../server/db/mongo.mjs';
 import { twilioVerify } from '../server/phone-auth.mjs';
 
@@ -21,6 +22,7 @@ app.use(async (req, res, next) => {
     otp: twilioVerify(),
     phoneEmailClientId: localPhoneOnly ? undefined : process.env.PHONE_EMAIL_CLIENT_ID?.trim(),
     localPhoneOnly,
+    wakeRecipes,
     allowHostedPhoneOnly: localPhoneOnly,
   }).then(({ app: application }) => {
     // Vercel supplies the client IP at its ingress for the OTP rate limit.

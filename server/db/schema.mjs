@@ -150,8 +150,14 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 7) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 7) return;
+  if (latest?._id > 8) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 8) return;
+  if (latest?._id !== 7) await installThroughSeven(db, history, latest);
+  await db.collection('menu').createIndex({'recipeWork.dueAt':1}, {sparse:true});
+  await history.updateOne({_id:8},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+
+async function installThroughSeven(db, history, latest) {
   await db.collection('inventory_items').createIndex({ restaurant: 1, name: 1 });
   await db.collection('inventory_entries').createIndex({ restaurant: 1, version: -1 }, {unique: true});
   if (latest?._id === 6) {
