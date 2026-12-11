@@ -43,6 +43,23 @@ function numericText(text) {
     .replace(/(\d+)\s+(0\.\d+)/g, (_, a, b) => String(Number(a) + Number(b)))
     .trim();
 }
+export function ingredientName(label) {
+  const line = numericText(label);
+  const measured = head.exec(line);
+  const name = (
+    measured
+      ? measured[3]
+          .trim()
+          .replace(unitPattern, '')
+          .replace(/^\s*of\s+/i, '')
+          .trim()
+      : line
+  )
+    .replace(/,.*$/, '')
+    .replace(/\s+(?:to taste|for garnish|to finish)$/i, '')
+    .trim();
+  return name || label.trim();
+}
 export function publisherMeasure(raw, name = '') {
   const fallback = { quantity: null, unit: null, note: raw };
   const match = head.exec(numericText(raw));

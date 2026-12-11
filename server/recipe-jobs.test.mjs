@@ -257,8 +257,12 @@ test('publisher recipe cards preserve the complete ingredient list and yield', (
 });
 
 test('source quantities and printed batch yields are preserved before scaling a single portion', async () => {
-  const { publisherMeasure, printedServings } = await import('./services/recipe-measures.mjs');
+  const { ingredientName, publisherMeasure, printedServings } = await import(
+    './services/recipe-measures.mjs'
+  );
   assert.equal(printedServings('4 / 4 servings'), 4);
+  assert.equal(ingredientName('150 g rice, short or medium grain'), 'rice');
+  assert.equal(ingredientName('½ tsp turmeric'), 'turmeric');
   for (const [s, q, u] of [
     ['95 g rice', 95, 'g'],
     ['1½ cups dal', 1.5, 'cups'],
