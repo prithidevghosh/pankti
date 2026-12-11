@@ -1,6 +1,7 @@
 import { v4 as randomUUID } from 'uuid';
 import React, { useRef, useState } from 'react';
 import { useIndiaDay } from '../../../shared/use-india-day.js';
+import { MenuRecipe } from './MenuRecipe.jsx';
 import { Pencil } from 'lucide-react';
 import { asRupees } from './api.js';
 import './menu-pages.css';
@@ -125,6 +126,7 @@ export function MenuPages({ rows, draft = false, active, setActive, busy, onSave
                     onClick={() => onAvailability(item, item.soldOutDay === day)}>
                     <span aria-hidden="true" />{item.soldOutDay === day ? 'Sold out today' : 'Available'}
                   </button>}
+                  {!draft && <MenuRecipe key={JSON.stringify([item.id,item.name,item.variant,item.category])} item={item}/>}
                   {expanded && (
                     <DishEditor
                       row={draft ? item : editableDish(item)}

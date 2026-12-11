@@ -375,6 +375,22 @@ function Ledger({ onSignOut, onSessionExpired }) {
   }
 
   const { restaurant, analytics, error } = state;
+  const shopId = restaurant?.id;
+  useEffect(() => {
+    if (!shopId) return;
+    const controller = new AbortController();
+    let timer, attempts = 0;
+    async function check() {
+      try {
+        await request('/menu/recipes/check', {method:'POST',signal:controller.signal});
+      } catch (error) {
+        if (!controller.signal.aborted && error.status !== 401 && ++attempts < 4)
+          timer = setTimeout(check, attempts * 10000);
+      }
+    }
+    void check();
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [shopId,revision]);
   const loading = state.loading || date !== state.date || days !== state.days || revision !== state.revision;
   return (
     <div className="layout">

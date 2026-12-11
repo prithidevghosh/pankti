@@ -322,3 +322,19 @@
 .dish-availability[aria-checked="true"] > span { background: var(--ink); }
 .dish-availability[aria-checked="true"] > span::before { transform: translateX(11px); }
 .dish-availability[aria-checked="false"] { color: #824733; }
+
+.menu-recipe { clear: both; margin: 2px 0 10px; }
+.menu-recipe-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-size: .8rem; color: #315c50; background: transparent; border: 0; }
+.menu-recipe-toggle[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.menu-recipe-card { background: #f3f2e6; border-left: 3px solid #7c9877; padding: 12px 14px; margin: 3px 0 8px; font-size: .87rem; overflow-wrap: anywhere; }
+.menu-recipe-card h4 { margin: 0 0 4px; font: 400 1.48rem/1.1 'Pankti Wordmark', Georgia, serif; }
+.menu-recipe-card p { margin: 0; line-height: 1.45; }
+.menu-recipe-card dl { margin: 10px 0; }
+.menu-recipe-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid #d8d9c7; }
+.menu-recipe-card dd { margin: 0; text-align:right; }
+.menu-recipe-card small,.menu-recipe-card a { display: block; }
+.menu-recipe-card a { color:#315c50; font-weight:600; }
+
+.recipe-portion-toggle { display:inline-flex; gap:2px; padding:2px; margin-top:8px; border:1px solid #bdc7b5; border-radius:6px; }
+.recipe-portion-toggle button { border:0; border-radius:4px; padding:6px 9px; color:#315c50; background:transparent; font-size:.8rem; }
+.recipe-portion-toggle button[aria-pressed="true"] { color:white; background:#315c50; }
