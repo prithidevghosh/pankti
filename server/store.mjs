@@ -6,6 +6,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
 import { connect, increment } from './db/mongo.mjs';
 import { vendorLedger } from './vendor-edits.mjs';
+import { inventoryStore } from './inventory-store.mjs';
 import { openPhoneStore } from './phone-store.mjs';
 import { publishLedger } from '../forecast/publish-ledger.mjs';
 import { httpError } from './errors.mjs';
@@ -43,6 +44,7 @@ export async function openStore(database) {
       correction,
     );
   return {
+    ...inventoryStore(db, transaction),
     ...openPhoneStore(db, transaction, options),
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
     // Each replay day has one durable, restaurant-scoped decision.

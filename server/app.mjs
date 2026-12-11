@@ -2,6 +2,7 @@ import { availabilityChanges, shopLocation, serviceHours, basketSchema } from '.
 import { registerPrep } from './routes/prep.mjs';
 import { registerOverview } from './routes/overview.mjs';
 import { registerBillsRoutes } from './routes/bills.mjs';
+import { registerInventory } from './routes/inventory.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
 import { registerVendorsRoutes } from './routes/vendors.mjs';
 import { interpretRecording } from './services/voice.mjs';
@@ -159,6 +160,7 @@ export async function createApp({
   );
   registerPrep(app, { store, requireRestaurant, readServiceWeather, forecastOptions });
   registerOverview(app,{ store, requireRestaurant, upload, speech, understand, readAloud });
+  registerInventory(app, { store, requireRestaurant, upload, speech, understand });
   registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(app, { store, requireRestaurant });
   app.post('/api/voice/:task', upload.single('audio'), async (req, res) => {

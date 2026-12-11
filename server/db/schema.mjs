@@ -150,8 +150,14 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 6) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 6) return;
+  if (latest?._id > 7) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 7) return;
+  await db.collection('inventory_items').createIndex({ restaurant: 1, name: 1 });
+  await db.collection('inventory_entries').createIndex({ restaurant: 1, version: -1 }, {unique: true});
+  if (latest?._id === 6) {
+    await history.updateOne({_id:7},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+    return;
+  }
   if (!latest || latest._id < 4) {
     if (latest && latest._id >= 2) {
       for (const name of ['restaurants', 'bills']) {
@@ -197,4 +203,5 @@ export async function ensureSchema(db) {
   } catch(error) { if(error.code!==48) throw error; }
   await db.collection('overview_questions').createIndex({restaurant:1,createdAt:-1});
   await history.updateOne({_id:6},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+  await history.updateOne({_id:7},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
 }
