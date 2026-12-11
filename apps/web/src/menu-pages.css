@@ -338,3 +338,7 @@
 .recipe-portion-toggle { display:inline-flex; gap:2px; padding:2px; margin-top:8px; border:1px solid #bdc7b5; border-radius:6px; }
 .recipe-portion-toggle button { border:0; border-radius:4px; padding:6px 9px; color:#315c50; background:transparent; font-size:.8rem; }
 .recipe-portion-toggle button[aria-pressed="true"] { color:white; background:#315c50; }
+
+.recipe-source-measures { margin:8px 0; }
+.recipe-source-measures summary { color:#315c50; cursor:pointer; }
+.recipe-source-measures p { margin:4px 0; }

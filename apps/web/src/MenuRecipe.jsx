@@ -56,6 +56,14 @@ export function MenuRecipe({ item }) {
   }
   const r = data?.recipe;
   const portions = single ? 1 : r?.portions;
+  function measure(i) {
+    if (i.quantity == null) return single && i.sourceMeasure ? 'Batch measure · ' + i.note : i.note;
+    const divisor = single ? r.portions : 1;
+    const range = i.maxQuantity == null ? '' : '–' + amount.format(i.maxQuantity / divisor);
+    return (
+      amount.format(i.quantity / divisor) + range + ' ' + i.unit + (i.note ? ' · ' + i.note : '')
+    );
+  }
   return (
     <div className="menu-recipe">
       <button
@@ -97,17 +105,19 @@ export function MenuRecipe({ item }) {
                 {r.ingredients.map((i, k) => (
                   <div key={k}>
                     <dt>{i.name}</dt>
-                    <dd>
-                      {i.quantity == null
-                        ? i.note
-                        : amount.format(single ? i.quantity / r.portions : i.quantity) +
-                          ' ' +
-                          i.unit +
-                          (i.note ? ' · ' + i.note : '')}
-                    </dd>
+                    <dd>{measure(i)}</dd>
                   </div>
                 ))}
               </dl>
+              {r.sourceYield && (
+                <details className="recipe-source-measures">
+                  <summary>Publisher’s batch measures</summary>
+                  <p>Published yield · {r.sourceYield}</p>
+                  {r.ingredients.map((i, k) => (
+                    <p key={k}>{i.sourceMeasure}</p>
+                  ))}
+                </details>
+              )}
               <small>Published recipe estimate</small>
               <a href={r.source.url} target="_blank" rel="noreferrer">
                 {r.source.title} <ExternalLink size={12} />
