@@ -10,12 +10,16 @@ const live = process.env.PANKTI_LIVE_RECIPE_TEST === '1';
 test('menu photo to published recipe, including refresh and saved portion mapping', async (t) => {
   const { name, db } = await testDatabase(t);
   const dish = { name: 'Dal khichdi', category: 'Indian mains', variant: '', price: 9500 };
-  let wakes=0;
+  let wakes = 0;
   const { app, close } = await createApp({
     database: name,
     localPhoneOnly: true,
     recipeWorker: live,
-    wakeRecipes: live ? undefined : async()=>{wakes++;},
+    wakeRecipes: live
+      ? undefined
+      : async () => {
+          wakes++;
+        },
     scan: async () => [dish],
   });
   app.use(express.static('apps/web/dist'));
@@ -30,7 +34,8 @@ test('menu photo to published recipe, including refresh and saved portion mappin
     channel: process.env.PANKTI_BROWSER_CHANNEL || undefined,
   });
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   const signup = await page.request.post(origin + '/api/auth/signup', {
     data: { phone: '+919000006861', name: 'Tester', businessName: 'Recipe QA', client: 'web' },
   });
@@ -54,28 +59,47 @@ test('menu photo to published recipe, including refresh and saved portion mappin
   await checked;
   assert.deepEqual((await jobs.nextRecipeDue(stored.restaurant)).dueAt, stored.recipeWork.dueAt);
   if (!live) {
-    let entered,release,calls=0;
-    const active=new Promise(resolve=>{entered=resolve;});
-    const gate=new Promise(resolve=>{release=resolve;});
-    const run=jobs.runRecipe({
-      restaurant:stored.restaurant,now:()=>stored.recipeWork.dueAt,
-      lookup:async()=>{
-        calls++;entered();await gate;
-        return {portions:2,portion:'Bowl',ingredients:[{name:'Rice',quantity:100,unit:'g',note:null}],
-          source:{title:'Test source',url:'https://example.org/recipe'}};
+    let entered,
+      release,
+      calls = 0;
+    const active = new Promise((resolve) => {
+      entered = resolve;
+    });
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    const run = jobs.runRecipe({
+      restaurant: stored.restaurant,
+      now: () => stored.recipeWork.dueAt,
+      lookup: async () => {
+        calls++;
+        entered();
+        await gate;
+        return {
+          portions: 2,
+          portion: 'Bowl',
+          ingredients: [{ name: 'Rice', quantity: 100, unit: 'g', note: null }],
+          source: { title: 'Test source', url: 'https://example.org/recipe' },
+        };
       },
     });
     await active;
-    const previous=wakes;
-    const second=await page.context().newPage();
+    const previous = wakes;
+    const second = await context.newPage();
     try {
-      const checks=[page,second].map(tab=>tab.waitForResponse(r=>r.url().endsWith('/menu/recipes/check') && r.status()===202));
-      await Promise.all([page.reload(),second.goto(origin+'/#menu')]);
-      const results=await Promise.all(checks);
-      for(const result of results) assert.equal((await result.json()).scheduled,false);
-      assert.equal(wakes,previous);
-    } finally { release();await run;await second.close(); }
-    assert.equal(calls,1);
+      const checks = [page, second].map((tab) =>
+        tab.waitForResponse((r) => r.url().endsWith('/menu/recipes/check') && r.status() === 202),
+      );
+      await Promise.all([page.reload(), second.goto(origin + '/#menu')]);
+      const results = await Promise.all(checks);
+      for (const result of results) assert.equal((await result.json()).scheduled, false);
+      assert.equal(wakes, previous);
+    } finally {
+      release();
+      await run;
+      await second.close();
+    }
+    assert.equal(calls, 1);
   }
   await toggle.click();
   await page
