@@ -1,6 +1,7 @@
 import { ShopLocation } from './ShopLocation.jsx';
 import { openPhoneVerification } from './phone-email.js';
 import { OverviewVoice } from './OverviewVoice.jsx';
+import { Inventory } from './Inventory.jsx';
 import { TomorrowPrep } from './TomorrowPrep.jsx';
 import { ReportingPeriod } from './ReportingPeriod.jsx';
 import { Profile } from './Profile.jsx';
@@ -8,7 +9,7 @@ import { Wordmark } from './Wordmark.jsx';
 import { BillReceipt } from './BillReceipt.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Menu as MenuIcon, UserRound, Banknote, BookOpen, ClipboardList, Truck, ArrowRight, ArrowUpRight, ChartNoAxesColumn, LogOut, ReceiptText, RefreshCw, Utensils } from 'lucide-react';
+import { Boxes, Menu as MenuIcon, UserRound, Banknote, BookOpen, ClipboardList, Truck, ArrowRight, ArrowUpRight, ChartNoAxesColumn, LogOut, ReceiptText, RefreshCw, Utensils } from 'lucide-react';
 import '@fontsource-variable/bricolage-grotesque';
 import './style.css';
 import { SignupVoice } from './SignupVoice.jsx';
@@ -282,7 +283,7 @@ function HourlyChart({ values }) {
 
 const destinations = [
   ['overview','Overview', ChartNoAxesColumn], ['orders','Orders', ReceiptText],
-  ['prep','Tomorrow’s Prep', ClipboardList], ['vendors','Vendors', Truck], ['menu','Menu', BookOpen], ['bank','Bank details', Banknote],
+  ['prep','Tomorrow’s Prep', ClipboardList], ['inventory','Inventory', Boxes], ['vendors','Vendors', Truck], ['menu','Menu', BookOpen], ['bank','Bank details', Banknote],
 ];
 function currentView() {
   const hash = window.location.hash.slice(1);
@@ -458,6 +459,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
         {restaurant && <div className="vendor-spread" hidden={view !== 'vendors'}><Vendors revision={revision}/></div>}
         {restaurant && <div hidden={view !== 'bank'}><Bank restaurant={restaurant}
           onSave={restaurant => setState(s => ({...s,restaurant}))}/></div>}
+        {view === 'inventory' && restaurant && <Inventory key={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
         {view === 'prep' && restaurant && <TomorrowPrep toolbar={prepToolbar} onReload={() => setRevision(value => value + 1)} restaurantId={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
         <OverviewVoice onMenuChanged={()=>setRevision(v=>v+1)} date={date} days={days} visible={view === 'overview' && !!restaurant}/>
         {!loading && analytics && (
