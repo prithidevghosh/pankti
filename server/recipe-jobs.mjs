@@ -1,3 +1,4 @@
+import { priorHouseholdWeights } from './services/household-measure.mjs';
 import { batchDraft } from './services/house-batch.mjs';
 import {
   metricRecipe,
@@ -37,7 +38,11 @@ export function recipeJobs(db) {
     if (!targets.length && !recipe.ingredients.some((i) => i.estimate)) return null;
     const key = measureKey(recipe, targets);
     const prior = recipe.measureReview;
-    if (prior?.key === key && (!prior.retryAt || +prior.retryAt > +now)) return null;
+    if (
+      prior?.key === key &&
+      (!prior.retryAt || (prior.conversionVersion === 3 && +prior.retryAt > +now))
+    )
+      return null;
     return { ...queuedRecipe(now), kind: 'measures', key };
   }
   return {
@@ -259,12 +264,37 @@ export function recipeJobs(db) {
               recipe,
               job.name,
               await pantryFor(restaurant),
-              enrich,
+              async (request) => {
+                if (!request.targets.some((t) => t.volumeMl > 0)) return enrich(request);
+                const history = await menu
+                  .find(
+                    {
+                      restaurant,
+                      _id: { $ne: job._id },
+                      'recipe.ingredients.estimate.kind': 'reference',
+                    },
+                    { projection: { 'recipe.ingredients': 1 } },
+                  )
+                  .toArray();
+                const convert = priorHouseholdWeights(history.map((d) => d.recipe));
+                const known = request.targets.map(convert).filter(Boolean);
+                const rest = request.targets.filter((t) => !known.some((r) => r.index === t.index));
+                return rest.length
+                  ? known.concat(await enrich({ ...request, targets: rest }))
+                  : known;
+              },
               now,
             );
+            const nextWork = filled.measureReview.remaining.length
+              ? {
+                  ...queuedRecipe(now()),
+                  kind: 'measures',
+                  focused: Boolean(job.recipeWork.focused),
+                }
+              : { status: 'ready' };
             const saved = await menu.updateOne(
               { ...owner, recipe: job.recipe },
-              { $set: { recipe: filled, recipeWork: { status: 'ready' } } },
+              { $set: { recipe: filled, recipeWork: nextWork } },
             );
             if (!saved.matchedCount)
               await menu.updateOne(owner, {

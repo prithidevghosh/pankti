@@ -1,3 +1,4 @@
+import { householdMeasure } from './household-measure.mjs';
 import { z } from 'zod';
 import { recipeProvider } from './recipe-research.mjs';
 import {
@@ -55,20 +56,8 @@ export async function researchMeasures(
   { dish, portions, targets, source },
   { fetcher = fetch } = {},
 ) {
-  // Bound structured output size and keep the shop worker's searches sequential.
-  if (targets.length > 8) {
-    const estimates = [];
-    for (let offset = 0; offset < targets.length; offset += 8) {
-      estimates.push(
-        ...(await researchMeasures(
-          { dish, portions, targets: targets.slice(offset, offset + 8), source },
-          { fetcher },
-        )),
-      );
-    }
-    return estimates;
-  }
-  const response = recipeProvider(fetcher);
+  // Up to four requests share a 180 second worker invocation.
+  const response = recipeProvider(fetcher, 40000);
   const input = JSON.stringify({
     dish,
     portions,
@@ -161,7 +150,9 @@ export async function researchMeasures(
   for (const target of targets) {
     const line = answers['line_' + target.index];
     if (line === null) continue;
-    const row = entry.parse(line);
+    const parsed = entry.safeParse(line);
+    if (!parsed.success) continue;
+    const row = parsed.data;
     if (powderedForm(target.name) && row.form !== 'solid') continue;
     const unit = row.form === 'solid' || target.preferred === 'g' ? 'g' : 'ml';
     if (row.unit !== unit || (row.source != null && !sources[row.source])) continue;
@@ -196,6 +187,119 @@ export async function researchMeasures(
       stockItem: target.stockUnit === unit ? target.stockItem : null,
     });
   }
+  const remaining = targets.filter((t) => !accepted.some((r) => r.index === t.index));
+  if (remaining.length) {
+    // Ask specifically about the omitted lines. Keep the scale on the server so
+    // a batch amount cannot accidentally become grams per teaspoon.
+    try {
+      const retry = await response({
+        instructions:
+          'Search specifically for each unresolved ingredient, including regional synonyms and preparation. For a supplied non-null volumeMl find grams per level teaspoon for this ingredient (or preserve volume for a liquid/paste). For other rows find a reasonable metric amount for the given FULL batch including optional seasonings when used. If exact evidence is unavailable, give a plausible ingredient-specific planning estimate with its assumption. Distinguish missing evidence from ambiguous ingredient identity. Never use a generic water density. Cite sources.',
+        input: JSON.stringify({
+          dish,
+          portions,
+          ingredients: remaining.map(({ stockItem, ...t }) => t),
+        }),
+        tools: [{ type: 'web_search' }],
+        tool_choice: 'required',
+        max_output_tokens: 3000,
+      });
+      if (!retry.some((i) => i.type === 'web_search_call' && i.status === 'completed'))
+        throw Error('Ingredient measure search did not complete');
+      const findings = retry
+        .flatMap((i) => i.content || [])
+        .filter((p) => p.type === 'output_text');
+      const modes = ['gramsPerTeaspoon', 'keepVolume', 'batchGrams', 'batchMl', 'unquantified'];
+      const decision = {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          form: { type: 'string', enum: ['solid', 'liquid', 'paste'] },
+          method: { type: 'string', enum: modes },
+          value: { type: 'number' },
+          basis: { type: 'string' },
+        },
+        required: ['form', 'method', 'value', 'basis'],
+      };
+      const fields = Object.fromEntries(
+        remaining.map((t) => [
+          'line_' + t.index,
+          { $ref: '#/$defs/decision' },
+        ]),
+      );
+      const result = await response({
+        instructions:
+          'Use the supplied search findings to make provisional kitchen estimates. For known volumes use gramsPerTeaspoon (grams for exactly ONE 5 ml teaspoon of that ingredient) for solids or weight-stocked liquids. Otherwise keepVolume for liquids or pastes. For a count or pinch give the full batch grams or ml. Include the ingredient-specific assumption. Never output the batch grams as a density. Use unquantified only when the identity or use is too ambiguous for a plausible quantity.',
+        input: JSON.stringify({
+          dish,
+          portions,
+          ingredients: remaining.map(({ stockItem, ...t }) => t),
+          findings: findings.map((p) => p.text),
+        }),
+        text: {
+          format: {
+            name: 'ingredient_conversion',
+            type: 'json_schema',
+            strict: true,
+            schema: {
+              type: 'object',
+              additionalProperties: false,
+              $defs: { decision },
+              properties: fields,
+              required: Object.keys(fields),
+            },
+          },
+        },
+        max_output_tokens: 3500,
+      });
+      const raw = result.flatMap((i) => i.content || []).find((p) => p.type === 'output_text');
+      const decisions = JSON.parse(raw?.text || '{}');
+      for (const t of remaining) {
+        const r = decisions['line_' + t.index];
+        if (!r || typeof r.basis !== 'string' || !r.basis.trim()) continue;
+        if (
+          !['solid', 'liquid', 'paste'].includes(r.form) ||
+          (powderedForm(t.name) && r.form !== 'solid')
+        )
+          continue;
+        const mass = t.preferred === 'g' || r.form === 'solid';
+        let quantity, unit;
+        if (t.volumeMl != null && r.method === 'gramsPerTeaspoon' && r.value > 0 && r.value <= 30) {
+          quantity = (t.volumeMl * r.value) / 5;
+          unit = 'g';
+        } else if (t.volumeMl != null && r.method === 'keepVolume' && !mass) {
+          quantity = t.volumeMl;
+          unit = 'ml';
+        } else if (
+          t.volumeMl == null &&
+          (r.method === 'batchGrams' || (r.method === 'batchMl' && !mass))
+        ) {
+          quantity = r.value;
+          unit = r.method === 'batchGrams' ? 'g' : 'ml';
+        } else continue;
+        if (
+          !Number.isFinite(quantity) ||
+          quantity < 0.000001 ||
+          quantity > 1e7 ||
+          quantity / portions > 10000
+        )
+          continue;
+        accepted.push({
+          index: t.index,
+          quantity: Number(quantity.toPrecision(6)),
+          unit,
+          form: r.form,
+          basis: r.basis.slice(0, 650),
+          kind: r.method === 'keepVolume' ? 'published' : 'planning',
+          source: null,
+          stockItem: t.stockUnit === unit ? t.stockItem : null,
+        });
+      }
+    } catch (error) {
+      if (!accepted.length) throw error;
+      console.warn('Partial ingredient measure repair:', error.message);
+    }
+  }
   return accepted;
 }
 
@@ -219,14 +323,35 @@ export async function fillRecipeMeasures(recipe, dish, pantry, enrich, now) {
     }
     return true;
   });
-  const found = missing.length
-    ? await enrich({
+  const found = [];
+  const online = missing.filter((t) => {
+    const match = householdMeasure(
+      recipe.ingredients[t.index],
+      t.stockUnit === 'g' ? 'kg' : t.stockUnit === 'ml' ? 'L' : null,
+    );
+    if (!match) return true;
+    found.push({
+      ...match,
+      index: t.index,
+      stockItem: t.stockUnit === match.unit ? t.stockItem : null,
+    });
+    return false;
+  });
+  const continuation = recipe.measureReview?.key === key && recipe.measureReview.remaining;
+  const queued = continuation?.length
+    ? online.filter((t) => continuation.includes(t.index))
+    : online;
+  const batch = queued.slice(0, 8);
+  const remaining = queued.slice(8).map((t) => t.index);
+  if (batch.length)
+    found.push(
+      ...(await enrich({
         dish,
         source: recipe.source,
         portions: recipe.portions,
-        targets: missing,
-      })
-    : [];
+        targets: batch,
+      })),
+    );
   const ingredients = recipe.ingredients.map((i, index) => {
     if (reusable.has(index))
       return { ...i, estimate: { ...i.estimate, targetKey: fingerprints.get(index) } };
@@ -244,6 +369,13 @@ export async function fillRecipeMeasures(recipe, dish, pantry, enrich, now) {
     }
     return i;
   });
-  const retryAt = missing.length > found.length ? new Date(+now() + 24 * 60 * 60 * 1000) : null;
-  return { ...recipe, ingredients, measureReview: { key, retryAt } };
+  const unresolved = targets.filter((t) => !ingredients[t.index].estimate);
+  const delayMinutes = unresolved.some((t) => t.volumeMl != null) ? 15 : 24 * 60;
+  const retryAt =
+    !remaining.length && unresolved.length ? new Date(+now() + delayMinutes * 60000) : null;
+  return {
+    ...recipe,
+    ingredients,
+    measureReview: { key, retryAt, conversionVersion: 3, remaining },
+  };
 }

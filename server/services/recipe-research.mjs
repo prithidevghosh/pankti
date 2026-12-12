@@ -150,7 +150,7 @@ export async function researchRecipe(
   };
 }
 
-export function recipeProvider(fetcher = fetch) {
+export function recipeProvider(fetcher = fetch, timeoutMs = 65000) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw Error('OpenAI key unavailable');
   const model = process.env.RECIPE_MODEL || 'gpt-4.1';
@@ -158,7 +158,7 @@ export function recipeProvider(fetcher = fetch) {
     const res = await fetcher('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(65000),
+      signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({ model, store: false, ...params }),
     });
     if (!res.ok) {

@@ -1,3 +1,4 @@
+import { priorHouseholdWeights } from './services/household-measure.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -52,10 +53,7 @@ test('refresh fills an existing recipe once; the active draft or confirmed kitch
       calls++;
       assert.deepEqual(
         targets.map((t) => [t.name, t.preferred]),
-        [
-          ['Onions', 'g'],
-          ['Cloves', 'g'],
-        ],
+        [['Cloves', 'g']],
       );
       entered();
       await gate;
@@ -191,7 +189,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
   assert.equal(targets.length, 5);
   assert.deepEqual(
     batchDraft(recipe).lines.map((r) => r.quantity),
-    [null, null, null, null, null, 3],
+    [null, null, 30, 5, null, 3],
   );
   for (const target of targets)
     structured.push({
@@ -207,6 +205,31 @@ test('research distinguishes cited conversions and planning allowances and rejec
     });
   const fetcher = async (_url, init) => {
     const req = JSON.parse(init.body);
+    if (req.text?.format?.name === 'ingredient_conversion') {
+      for (const slot of Object.values(req.text.format.schema.properties))
+        assert.deepEqual(Object.keys(slot), ['$ref']);
+      return Response.json({
+        status: 'completed',
+        output: [
+          {
+            content: [
+              {
+                type: 'output_text',
+                text: JSON.stringify({
+                  line_4: {
+                    form: 'solid',
+                    method: 'gramsPerTeaspoon',
+                    value: 2,
+                    basis: 'Comparable ground spice.',
+                  },
+                  line_19: { method: 'unquantified', value: 0, basis: 'Unknown ingredient.' },
+                }),
+              },
+            ],
+          },
+        ],
+      });
+    }
 
     return Response.json({
       status: 'completed',
@@ -269,6 +292,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
       [1, 0.5, 'g', 'reference', null],
       [2, 30, 'ml', 'published', null],
       [3, 5, 'ml', 'published', null],
+      [4, 6, 'g', 'planning', null],
     ],
   );
   assert.deepEqual(
@@ -312,5 +336,69 @@ test('refresh preserves a researched piece weight and rechecks a legacy spice vo
   assert.deepEqual(
     batchDraft(cached).lines.map((i) => i.quantity),
     [0.4, 2.4],
+  );
+});
+
+test('household conversions recover legacy ranges and milligrams and resume large searches', async () => {
+  const old = {
+    metricVersion: 2,
+    portions: 2,
+    ingredients: [
+      {
+        name: 'Turmeric powder',
+        sourceMeasure: '¼ or ½ teaspoon turmeric powder',
+        quantity: null,
+        unit: null,
+      },
+      { name: 'Saffron', sourceMeasure: '125 milligrams saffron', quantity: null, unit: null },
+      ...Array.from({ length: 10 }, (_, i) => ({ name: 'Blend ' + i, quantity: 5, unit: 'ml' })),
+    ],
+  };
+  const recipe = metricRecipe(old);
+  assert.deepEqual(
+    batchDraft(recipe)
+      .lines.slice(0, 2)
+      .map((i) => [i.quantity, i.unit]),
+    [
+      [1.125, 'g'],
+      [0.125, 'g'],
+    ],
+  );
+  const calls = [];
+  const enrich = async ({ targets }) => {
+    calls.push(targets.map((t) => t.index));
+    return targets
+      .filter((t) => t.index !== 2)
+      .map((t) => ({ index: t.index, quantity: 2, unit: 'g', form: 'solid' }));
+  };
+  const first = await fillRecipeMeasures(recipe, 'Test', [], enrich, () => new Date(0));
+  assert.deepEqual(first.measureReview.remaining, [10, 11]);
+  const second = await fillRecipeMeasures(first, 'Test', [], enrich, () => new Date(0));
+  assert.deepEqual(calls, [
+    [2, 3, 4, 5, 6, 7, 8, 9],
+    [10, 11],
+  ]);
+  assert.equal(+second.measureReview.retryAt, 15 * 60000);
+});
+
+test('reuse a cited teaspoon weight across dishes only when the preparation matches', () => {
+  const line = {
+    name: 'House blend',
+    sourceMeasure: '1 tsp house blend, roasted',
+    quantity: 5,
+    unit: 'ml',
+    estimate: {
+      kind: 'reference',
+      form: 'solid',
+      quantity: 2.5,
+      unit: 'g',
+      source: { url: 'https://example.org/blend' },
+    },
+  };
+  const convert = priorHouseholdWeights([{ ingredients: [line] }]);
+  assert.equal(convert({ ...line, volumeMl: 15 }).quantity, 7.5);
+  assert.equal(
+    convert({ ...line, sourceMeasure: '1 tbsp house blend, packed', volumeMl: 15 }),
+    null,
   );
 });
