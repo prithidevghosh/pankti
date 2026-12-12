@@ -1,4 +1,4 @@
-import { metricRecipe, recipeRevision, stockBase } from './services/metric-recipe.mjs';
+import { metricRecipe, metricVersion, recipeRevision, stockBase } from './services/metric-recipe.mjs';
 import { httpError } from './errors.mjs';
 import { randomUUID } from 'node:crypto';
 import { researchRecipe } from './services/recipe-research.mjs';
@@ -58,7 +58,7 @@ export function recipeJobs(db) {
           },
         },
       );
-      if (row?.recipe && row.recipe.metricVersion !== 1) {
+      if (row?.recipe && row.recipe.metricVersion !== metricVersion) {
         const normalized = metricRecipe(row.recipe);
         const changed = await menu.updateOne(
           { _id: id, restaurant, recipe: row.recipe },
@@ -72,7 +72,7 @@ export function recipeJobs(db) {
     async setKitchenMeasure(restaurant, id, index, input) {
       const row = await this.recipeFor(restaurant, id),
         recipe = row?.recipe;
-      if (!recipe?.ingredients[index] || recipeRevision(recipe) !== input.revision)
+      if (recipe?.house || !recipe?.ingredients[index] || recipeRevision(recipe) !== input.revision)
         throw httpError(409, 'This recipe changed. Reopen the slip.');
       if (input.stockItem) {
         const item = await db

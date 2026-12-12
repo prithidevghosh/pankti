@@ -45,7 +45,7 @@ test('menu writes debounce and cached recipes survive refresh, duplicates, avail
   assert.equal(await run(+original - 1), false);
   await Promise.all([run(+original), run(+original)]);
   assert.equal(calls, 1);
-  assert.deepEqual((await store.recipeFor('a', id)).recipe, {...mapping, metricVersion: 1});
+  assert.deepEqual((await store.recipeFor('a', id)).recipe, {...mapping, metricVersion: 2});
   assert.equal(await store.recipeFor('b', id), null);
   await store.editMenu('a', id, { ...dish, price: 12000 });
   await store.setAvailability('a', [{ item: id, available: false }]);

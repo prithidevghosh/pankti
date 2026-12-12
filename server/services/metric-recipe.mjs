@@ -1,3 +1,4 @@
+import { publisherMeasure } from './recipe-measures.mjs';
 import { createHash } from 'node:crypto';
 
 const measures = new Map();
@@ -27,20 +28,47 @@ export const stockBase = (unit) => stockUnits.get(unit);
 // “2 cups (250 grams) flour”. A container's individual weight is ambiguous.
 const equivalent =
   /^[\d\s./¼½¾⅐-⅞]+(?:cups?|tablespoons?|teaspoons?|tbsps?|tsps?)\.?\s*\(\s*(\d+(?:\.\d+)?)\s*([a-z]+)\s*\)/i;
+export const metricVersion = 2;
+const heading =
+  /^(?:for (?:the )?(?:paratha |parota |pizza )?(?:dough|filling|stuffing|gravy|batter|topping|garnish)|to serve|for serving)\s*:?$/i;
 function metricLine(line) {
+  if (line.kitchen) return line;
+
   const raw =
     line.sourceMeasure || line.note || [line.quantity, line.unit].filter(Boolean).join(' ');
-  const dual = raw.match(equivalent);
-  const printedUnit = dual && measures.get(dual[2].toLowerCase());
-  const printed = printedUnit?.factor === 1 && !line.maxQuantity && !/\b(?:each|per)\b/i.test(raw);
+  // Substitutions in parentheses must not invalidate the primary quantity.
+  const primary = raw.split(/\s*\(\s*(?:\(+\s*)?or\b|\s+or an equal weight of\b/i)[0].trim();
+  let measureText = primary
+    .replace(/^(\d+)\s*[-–]\s*(\d+\/\d+)\b/, '$1 $2')
+    .replace(/^(\d+) or (\d+) (?=[a-z])/i, '$1 to $2 ');
+  const trailing = /^(cups?|tsp|tbsp) of (.+?):\s*([\d. /¼½¾⅐-⅞]+)$/i.exec(measureText);
+  if (trailing) measureText = trailing[3] + ' ' + trailing[1] + ' ' + trailing[2];
+  const recovered = publisherMeasure(measureText, line.name);
+  const dual = measureText.match(equivalent);
+  // A weight explicitly printed for the whole ingredient can replace a count.
+  const wholeWeight =
+    !/\b(?:each|per|or|plus|cans?|tins?|packs?|bags?|bottles?)\b|[+×]/i.test(primary) &&
+    (primary.match(/,\s*(?:about\s+)?(\d+(?:\.\d+)?)\s*(g|grams?|kg|kilograms?)\b/i) ||
+      primary.match(
+        /^[\d\s./¼½¾⅐-⅞]+(?:[a-z -]+)?\s*\(\s*(\d+(?:\.\d+)?)\s*(g|grams?|kg|kilograms?)\s*\)/i,
+      ));
+  const weight = dual || wholeWeight;
+
+  const printedUnit = weight && measures.get(weight[2].toLowerCase());
+  const printed =
+    printedUnit?.factor === 1 && !recovered.maxQuantity && !/\b(?:each|per)\b/i.test(primary);
   const measure = printed
     ? printedUnit
-    : measures.get(String(line.unit).toLowerCase().replace(/\.$/, ''));
-  const quantity = printed ? Number(dual[1]) : line.quantity;
+    : measures.get(
+        String(recovered.unit || line.unit)
+          .toLowerCase()
+          .replace(/\.$/, ''),
+      );
+  const quantity = printed ? Number(weight[1]) : (recovered.quantity ?? line.quantity);
   if (
     !measure ||
     !(Number.isFinite(quantity) && quantity > 0) ||
-    /(?:\+|\bplus\b)\s*[\d¼½¾⅐-⅞]/i.test(raw)
+    (!printed && /(?:\+|\bplus\b)\s*[\d¼½¾⅐-⅞]/i.test(primary))
   ) {
     return {
       ...line,
@@ -56,14 +84,22 @@ function metricLine(line) {
     quantity: quantity * measure.factor,
     unit: measure.unit,
     note: null,
-    ...(line.maxQuantity != null && { maxQuantity: line.maxQuantity * measure.factor }),
+    ...((recovered.maxQuantity ?? line.maxQuantity) != null && {
+      maxQuantity: (recovered.maxQuantity ?? line.maxQuantity) * measure.factor,
+    }),
     ...((printed || measure.factor !== 1) && { sourceMeasure: raw }),
     ...(measure.unit === 'ml' && measure.factor !== 1 && { convertedVolume: true }),
   };
 }
 export function metricRecipe(recipe) {
-  if (!recipe || recipe.metricVersion === 1) return recipe;
-  return { ...recipe, metricVersion: 1, ingredients: recipe.ingredients.map(metricLine) };
+  if (!recipe || recipe.metricVersion === metricVersion) return recipe;
+  return {
+    ...recipe,
+    metricVersion,
+    ingredients: recipe.ingredients
+      .filter((i) => i.kitchen || !heading.test((i.sourceMeasure || i.note || i.name).trim()))
+      .map(metricLine),
+  };
 }
 export function recipeRevision(recipe) {
   return createHash('sha256').update(JSON.stringify(recipe)).digest('hex');
