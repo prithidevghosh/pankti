@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { testDatabase } from './test-database.mjs';
 import { openStore } from './store.mjs';
+import { batchDraft } from './services/house-batch.mjs';
 import { recipeRevision } from './services/metric-recipe.mjs';
 
 test('a bill consumes stock once across retries, concurrent sales, later payments and kitchen edits', async (t) => {
@@ -54,6 +55,8 @@ test('a bill consumes stock once across retries, concurrent sales, later payment
   );
   await store.setKitchenMeasure(shop, a, 1, edit);
   await assert.rejects(store.setKitchenMeasure(shop, a, 1, edit), /recipe changed/);
+  const edited=(await store.recipeFor(shop,a)).recipe;
+  await store.confirmBatch(shop,a,{revision:recipeRevision(edited),batch:batchDraft(edited)});
   const req = randomUUID(),
     basket = [
       { item: a, quantity: 2 },

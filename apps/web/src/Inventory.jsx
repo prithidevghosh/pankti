@@ -1,3 +1,4 @@
+import {OrderReconciliation} from './OrderReconciliation.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownLeft,
@@ -29,7 +30,7 @@ const stateOf = (i) =>
   i.quantity === 0 ? 'empty' : i.threshold !== null && i.quantity <= i.threshold ? 'low' : 'ready';
 const stateName = { empty: 'Out of stock', low: 'Running low', ready: 'On hand' };
 const motionLabel = (entry) =>
-  entry.source === 'order' ? 'Order #' + entry.orderNumber : entry.source === 'bill'
+  entry.source === 'recipe-correction' ? 'Correction · Order #' + entry.orderNumber : entry.source === 'order' ? 'Order #' + entry.orderNumber : entry.source === 'bill'
     ? entry.vendor || 'Vendor bill'
     : { receive: 'Received', use: 'Used in kitchen', count: 'Shelf count' }[entry.mode];
 const changeAmount = (c) => (c.delta > 0 ? '+' : '') + stockMeasure(c.delta,c.unit);
@@ -140,6 +141,7 @@ export function Inventory({ revision, onSessionExpired }) {
           </button>
         </p>
       )}
+      {data && <OrderReconciliation version={data.version} onChanged={refresh}/>}
       {data && <InventoryDashboard items={items} activity={activity} stale={Boolean(error)} />}
       {data && (
         <div className="inv-register">
@@ -293,8 +295,10 @@ export function Inventory({ revision, onSessionExpired }) {
                               ? 'Bill ' + (a.billNumber || '')
                               : a.source === 'voice'
                                 ? 'Voice entry'
-                                : a.source === 'order' ? 'Recipe usage' : 'Manual entry'}
+                                : a.source === 'recipe-correction' ? 'Reviewed batch difference' : a.source === 'order' ? 'Recipe usage' : 'Manual entry'}
                           </small>
+                          {a.mode==='count' && a.changes.map((c,k)=><p key={k}>{c.opening?'Opening count':'Shelf check'} · {c.name} · {c.opening?'Counted '+stockMeasure(c.after,c.unit):'Expected '+stockMeasure(c.before,c.unit)+' · counted '+stockMeasure(c.after,c.unit)+' · difference '+changeAmount(c)}</p>)}
+                          {a.reviewVersion && <small>Reviewed · see correction in the stock diary</small>}
                           {a.changes.slice(0, 2).map((c, index) => (
                             <span key={index}>
                               {c.name} <b>{changeAmount(c)}</b>

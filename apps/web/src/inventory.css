@@ -611,3 +611,10 @@
     transition: none !important;
   }
 }
+.inventory-reconcile {margin:16px 0;border-block:1px solid var(--rule);padding:12px 0;color:var(--ink)}
+.inventory-reconcile summary {cursor:pointer;font-weight:600}
+.inventory-reconcile form,.review-orders,.review-dish {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.inventory-reconcile input {width:6em;padding:6px}
+.inventory-reconcile article {max-width:40rem;border-left:2px solid var(--ink);padding:6px 14px}
+.inventory-reconcile :is(h3,h4,p) {margin:8px 0}
+.inventory-reconcile button:not(.menu-recipe-toggle,.recipe-ticket button) {border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);padding:6px 10px;cursor:pointer}

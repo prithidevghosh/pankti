@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { metricRecipe, stockBase } from './services/metric-recipe.mjs';
+import { recipeRevision, stockBase } from './services/metric-recipe.mjs';
 import { stockPrintStore } from './services/stock-print.mjs';
 import { englishStockLines } from './services/stock-language.mjs';
 import { normalizeLegacyInventory } from './services/legacy-stock.mjs';
@@ -60,69 +60,142 @@ function stockIdentity(shop, name, unit) {
   return { ...normalized, itemId: hash(shop, name.toLowerCase(), normalized.unit) };
 }
 
-// The caller owns the bill transaction. A retry either sees the issued bill or
-// replays both writes after an aborted attempt.
-export async function recordOrderUsage(db, session, bill, menu) {
-  const { restaurant, created } = bill;
-  const stock = db.collection('inventory_items');
+// Calculate theoretical usage in the pantry's base units. Matching a volume to a
+// weight requires the kitchen's own batch measure, never a universal density.
+function orderPlan(bill, menu) {
   const issues = [],
-    changes = [],
     required = new Map();
   for (const line of bill.lines) {
-    const recipe = metricRecipe(menu.get(line.item)?.recipe);
-    if (!(recipe?.portions > 0)) {
-      issues.push(line.name + ' · no recipe yield recorded');
+    const batch = menu.get(line.item)?.recipe?.house;
+    if (!batch) {
+      issues.push(line.name + ' · confirm the kitchen batch');
       continue;
     }
-    for (const ingredient of recipe.ingredients) {
-      const base = stockBase(ingredient.unit);
-      const label = line.name + ' · ' + ingredient.name;
-      if (!base || !(ingredient.quantity > 0) || ingredient.maxQuantity > ingredient.quantity) {
-        issues.push(label + ' · set a batch measure on the recipe slip');
+    for (const ingredient of batch.lines) {
+      if (ingredient.mode === 'omit') continue;
+      if (ingredient.mode === 'pending') {
+        issues.push(line.name + ' · set a batch measure for ' + ingredient.name);
         continue;
       }
-      const [unit, factor] = base;
+      const [unit, factor] = stockBase(ingredient.unit);
       const name = ingredient.name.normalize('NFKC').trim().replace(/\s+/g, ' ');
-      const id = ingredient.stockItem || stockIdentity(restaurant, name, unit).itemId;
-      const target = required.get(id) || { name, unit, quantity: 0 };
-      target.quantity += (ingredient.quantity * factor * line.quantity) / recipe.portions;
-      required.set(id, target);
+      const itemId = ingredient.stockItem || stockIdentity(bill.restaurant, name, unit).itemId;
+      const target = required.get(itemId) || { itemId, name, unit, needed: 0 };
+      target.needed += (ingredient.quantity * factor * line.quantity) / batch.portions;
+      required.set(itemId, target);
     }
   }
-  const version = await increment(db, session, 'inventory:' + restaurant);
-  for (const [itemId, target] of required) {
-    const row = await stock.findOne({ restaurant, _id: itemId, unit: target.unit }, { session });
-    const needed = round(target.quantity);
-    if (!row) {
-      issues.push(
-        target.name +
-          ' · link a stock item on the recipe slip (' +
-          needed +
-          ' ' +
-          target.unit +
-          ' needed)',
-      );
+  const targets = [...required.values()].map((t) => ({ ...t, needed: round(t.needed) }));
+  const recipes = bill.lines.map((l) => ({
+    dish: l.item,
+    batch: menu.get(l.item)?.recipe?.houseVersion ?? null,
+  }));
+  return { issues, targets, recipes };
+}
+
+async function stockDifference(db, session, restaurant, targets, previous, orderVersion, issues) {
+  const changes = [],
+    balances = [],
+    notes = [];
+  const next = new Map(targets.map((t) => [t.itemId, t]));
+  for (const old of previous) {
+    if (!next.has(old.itemId)) next.set(old.itemId, { ...old, needed: 0 });
+  }
+  const ids = [...next.keys()];
+  const rows = await db
+    .collection('inventory_items')
+    .find({ restaurant, _id: { $in: ids } }, { session })
+    .toArray();
+  const pantry = new Map(rows.map((r) => [r._id, r]));
+  for (const t of targets)
+    if (pantry.get(t.itemId)?.unit !== t.unit)
+      issues.push(t.name + ' · link a stock item measured in ' + t.unit);
+  const partial = issues.length > 0;
+  const countedItems = new Set(
+    orderVersion == null || !ids.length
+      ? []
+      : await db.collection('inventory_entries').distinct(
+          'changes.itemId',
+          {
+            restaurant,
+            mode: 'count',
+            version: { $gt: orderVersion },
+            'changes.itemId': { $in: ids },
+          },
+          { session },
+        ),
+  );
+  for (const t of next.values()) {
+    const old = previous.find((p) => p.itemId === t.itemId);
+    const prior = old?.needed ?? 0,
+      booked = old?.booked ?? 0;
+    // An unresolved recipe may still refer to this ingredient. Defer credits
+    // until the complete replacement recipe is known.
+    const needed = partial ? Math.max(prior, t.needed) : t.needed;
+    if (partial && prior > t.needed)
+      notes.push(t.name + ' · credit deferred until all ingredients are resolved');
+    const difference = round(needed - prior);
+    const stock = pantry.get(t.itemId);
+    if (!stock || stock.unit !== t.unit) {
+      if (old) balances.push(old);
       continue;
     }
-    const before = row.quantity,
-      after = round(Math.max(0, before - needed));
-    if (before < needed)
-      issues.push(row.name + ' · short by ' + round(needed - before) + ' ' + row.unit);
-    if (before === after) continue;
-    await stock.updateOne(
-      { restaurant, _id: itemId },
-      { $set: { quantity: after, updated: created } },
-      { session },
-    );
-    changes.push({
-      itemId,
-      name: row.name,
-      unit: row.unit,
-      before,
-      after,
-      delta: round(after - before),
+    const counted = difference !== 0 && countedItems.has(t.itemId);
+    const delta = counted
+      ? 0
+      : difference >= 0
+        ? -Math.min(stock.quantity, difference)
+        : Math.max(0, round(booked - needed));
+    if (counted) notes.push(stock.name + ' · covered by a later shelf count');
+    if (difference > 0 && !counted && stock.quantity < difference)
+      notes.push(
+        stock.name + ' · short by ' + round(difference - stock.quantity) + ' ' + stock.unit,
+      );
+    if (delta)
+      changes.push({
+        itemId: t.itemId,
+        name: stock.name,
+        unit: stock.unit,
+        before: stock.quantity,
+        after: round(stock.quantity + delta),
+        delta: round(delta),
+      });
+    balances.push({
+      itemId: t.itemId,
+      name: stock.name,
+      unit: stock.unit,
+      needed,
+      booked: round(booked - delta),
     });
   }
+  return { changes, balances, notes };
+}
+async function applyDifference(db, session, restaurant, created, changes) {
+  if (changes.length)
+    await db.collection('inventory_items').bulkWrite(
+      changes.map((c) => ({
+        updateOne: {
+          filter: { _id: c.itemId, restaurant },
+          update: { $set: { quantity: c.after, updated: created } },
+        },
+      })),
+      { session },
+    );
+}
+export async function recordOrderUsage(db, session, bill, menu) {
+  const { restaurant, created } = bill;
+  const version = await increment(db, session, 'inventory:' + restaurant);
+  const { issues, targets, recipes } = orderPlan(bill, menu);
+  const { changes, balances, notes } = await stockDifference(
+    db,
+    session,
+    restaurant,
+    targets,
+    [],
+    null,
+    issues,
+  );
+  await applyDifference(db, session, restaurant, created, changes);
   await db.collection('inventory_entries').insertOne(
     {
       _id: 'order:' + bill._id,
@@ -131,9 +204,12 @@ export async function recordOrderUsage(db, session, bill, menu) {
       version,
       source: 'order',
       mode: 'use',
+      recipes,
       orderNumber: bill.number,
       changes,
-      issues,
+      issues: [...issues, ...notes],
+      pending: issues.length > 0,
+      balances,
     },
     { session },
   );
@@ -144,6 +220,105 @@ export function inventoryStore(db, transaction) {
     history = db.collection('inventory_entries');
   const invoices = db.collection('vendor_invoices');
   return {
+    pendingOrders: (restaurant, before = Number.MAX_SAFE_INTEGER) =>
+      history
+        .find(
+          {
+            restaurant,
+            source: 'order',
+            orderNumber: { $lt: before },
+            $or: [
+              { pending: true },
+              { pending: { $exists: false }, 'issues.0': { $exists: true } },
+            ],
+          },
+          { projection: { orderNumber: 1, issues: 1 } },
+        )
+        .sort({ orderNumber: -1 })
+        .limit(31)
+        .toArray(),
+    reviewOrder: (restaurant, number, token) =>
+      transaction(async (session) => {
+        const bill = await db.collection('bills').findOne({ restaurant, number }, { session });
+        if (!bill) throw httpError(404, 'Order not found.');
+        const entry = await history.findOne({ _id: 'order:' + bill._id, restaurant }, { session });
+        if (!entry)
+          throw httpError(
+            409,
+            'This order predates inventory tracking. Use a shelf count to establish its balance.',
+          );
+        const items = await db
+          .collection('menu')
+          .find({ restaurant, _id: { $in: bill.lines.map((l) => l.item) } }, { session })
+          .toArray();
+        const { issues, targets, recipes } = orderPlan(bill, new Map(items.map((r) => [r._id, r])));
+        const previous =
+          entry.balances ||
+          entry.changes.map((c) => ({ ...c, needed: -c.delta, booked: -c.delta }));
+        const result = await stockDifference(
+          db,
+          session,
+          restaurant,
+          targets,
+          previous,
+          entry.version,
+          issues,
+        );
+        const revision = recipeRevision([entry._id, entry.reviewVersion, recipes, issues, result]);
+        const response = {
+          number,
+          issues,
+          notes: result.notes,
+          posted: previous
+            .filter((i) => i.booked > 0)
+            .map(({ name, unit, booked }) => ({ name, unit, booked })),
+          changes: result.changes,
+          revision,
+          dishes: bill.lines.map((l) => ({ id: l.item, name: l.name, quantity: l.quantity })),
+          changed:
+            recipeRevision(previous) !== recipeRevision(result.balances) ||
+            JSON.stringify(issues) !== JSON.stringify(entry.pendingIssues ?? entry.issues),
+        };
+        if (!token || !response.changed) return response;
+        const receipt = await history.findOne(
+          { _id: 'review:' + token, restaurant, orderNumber: number },
+          { session },
+        );
+        if (receipt) return { ...response, duplicate: true };
+        if (revision !== token)
+          throw httpError(409, 'Stock or the recipe changed. Review the new difference.');
+        const version = await increment(db, session, 'inventory:' + restaurant),
+          created = new Date().toISOString();
+        await applyDifference(db, session, restaurant, created, result.changes);
+        await history.insertOne(
+          {
+            _id: 'review:' + token,
+            restaurant,
+            created,
+            version,
+            source: 'recipe-correction',
+            mode: 'use',
+            orderNumber: number,
+            recipes,
+            changes: result.changes,
+            issues: [...issues, ...result.notes],
+          },
+          { session },
+        );
+        await history.updateOne(
+          { _id: entry._id, restaurant },
+          {
+            $set: {
+              balances: result.balances,
+              pending: issues.length > 0,
+              pendingIssues: issues,
+              reviewVersion: version,
+            },
+          },
+          { session },
+        );
+        return { ...response, saved: true };
+      }),
     stockPrint: stockPrintStore(db),
     englishStockLines: (shop, lines, understand) => englishStockLines(db, shop, lines, understand),
     ensureEnglishInventory: (shop, understand) =>
@@ -280,7 +455,15 @@ export function inventoryStore(db, transaction) {
             },
             { upsert: true, session },
           );
-          changes.push({ itemId, name, unit, before, after, delta: round(after - before) });
+          changes.push({
+            itemId,
+            name,
+            unit,
+            before,
+            after,
+            delta: round(after - before),
+            ...(data.mode === 'count' && { opening: !old }),
+          });
         }
         await history.insertOne(
           {

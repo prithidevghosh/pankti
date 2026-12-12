@@ -20,6 +20,12 @@ export function registerInventory(
       ),
     ),
   );
+  app.get('/api/inventory/orders/pending',async(req,res)=>{
+    const rows=await store.pendingOrders(requireRestaurant(req).id,z.coerce.number().int().positive().optional().parse(req.query.before));
+    res.json({orders:rows.slice(0,30),next:rows.length>30?rows[29].orderNumber:null});
+  });
+  app.get('/api/inventory/orders/:number',async(req,res)=>res.json(await store.reviewOrder(requireRestaurant(req).id,z.coerce.number().int().positive().parse(req.params.number))));
+  app.post('/api/inventory/orders/:number',async(req,res)=>res.json(await store.reviewOrder(requireRestaurant(req).id,z.coerce.number().int().positive().parse(req.params.number),z.string().length(64).parse(req.body.revision))));
   app.get('/api/inventory', async (req, res) => {
     const shop = requireRestaurant(req).id;
     await store.ensureEnglishInventory(shop, understand);

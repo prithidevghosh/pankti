@@ -150,8 +150,15 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 9) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 9) return;
+  if (latest?._id > 10) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 10) return;
+  if (latest?._id !== 9) await installThroughNine(db,history,latest);
+  const movements=db.collection('inventory_entries');
+  await movements.createIndex({restaurant:1,source:1,orderNumber:-1});
+  await movements.createIndex({restaurant:1,'changes.itemId':1,version:-1},{partialFilterExpression:{mode:'count'}});
+  await history.updateOne({_id:10},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+async function installThroughNine(db,history,latest) {
   await db.collection('whatsapp_staff').createIndex({restaurant:1,name:1});
   await db.collection('whatsapp_inbox').createIndex({availableAt:1,stage:1});
   await db.collection('whatsapp_inbox').createIndex({restaurant:1,posted:1,completedAt:-1});
