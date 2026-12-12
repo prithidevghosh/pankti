@@ -5,7 +5,7 @@ const bandCount = 36;
 
 // The centre is a flat, two-colour rosette drawn like a woven kolam.
 function printCentre(ctx) {
-  for (const [rotation, ink, petalCount] of [[0,'#ecb569',8],[Math.PI/8,'#f8e9c9',8]]) {
+  for (const [rotation, ink, petalCount] of [[0,'#c58c47',8],[Math.PI/8,'#284869',8]]) {
     ctx.save();
     ctx.rotate(rotation);
     ctx.fillStyle=ink;
@@ -21,7 +21,7 @@ function printCentre(ctx) {
     }
     ctx.restore();
   }
-  ctx.fillStyle='#e8ae66';
+  ctx.fillStyle='#a9672f';
   ctx.beginPath();
   ctx.arc(0,0,4,0,tau);
   ctx.fill();
@@ -45,6 +45,25 @@ function soundRing(ctx, bands, radius, reach, ink) {
   ctx.stroke();
 }
 
+// Fine echoes taper into the page on either side of the printed centre.
+function printEchoes(ctx, halfWidth) {
+  const wash=ctx.createLinearGradient(-halfWidth,0,halfWidth,0);
+  wash.addColorStop(0,'#516f7c00');
+  wash.addColorStop(.27,'#516f7c48');
+  wash.addColorStop(.67,'#516f7c52');
+  wash.addColorStop(1,'#516f7c00');
+  ctx.strokeStyle=wash;
+  ctx.lineWidth=.9;
+  for(let i=0;i<6;i++){
+    ctx.beginPath();
+    ctx.moveTo(-halfWidth,18+i*2.1);
+    ctx.bezierCurveTo(-115,33+i*2,-107,51+i*3,-82,43+i*2.2);
+    ctx.moveTo(72+i*.9,-54-i*2);
+    ctx.bezierCurveTo(104,-27-i*4,119,-4-i*5,halfWidth, -34-i*2);
+    ctx.stroke();
+  }
+}
+
 export function ConversationOrb({phase,call}) {
   const canvas=useRef(null);
   const active=phase!=='Idle';
@@ -55,21 +74,26 @@ export function ConversationOrb({phase,call}) {
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     let frame,last=-100;
     function draw() {
-      const pixels=Math.max(1,Math.round(el.clientWidth*Math.min(devicePixelRatio,2)));
-      if(el.width!==pixels || el.height!==pixels){el.width=pixels;el.height=pixels;}
-      ctx.setTransform(pixels/220,0,0,pixels/220,pixels/2,pixels/2);
-      ctx.clearRect(-110,-110,220,220);
+      const density=Math.min(devicePixelRatio,2);
+      const width=Math.max(1,Math.round(el.clientWidth*density));
+      const height=Math.max(1,Math.round(el.clientHeight*density));
+      if(el.width!==width || el.height!==height){el.width=width;el.height=height;}
+      const scale=height/220, halfWidth=width/(2*scale);
+      ctx.setTransform(scale,0,0,scale,width/2,height/2);
+      ctx.clearRect(-halfWidth,-110,2*halfWidth,220);
+      if(halfWidth>135)printEchoes(ctx,halfWidth);
       if(active && !reduce.matches)call.current?.readVoiceBands(user,pankti);
       else {user.fill(0);pankti.fill(0);}
-      ctx.strokeStyle='#e1ca9e80';
+      ctx.strokeStyle='#49677766';
       for(let i=0;i<96;i++) {
-        const a=tau*i/96;
+        if(i%48>=32)continue;
+        const a=tau*i/96+.18;
         const r=i%8===0?94:97;
         ctx.beginPath();ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);
         ctx.lineTo(Math.cos(a)*99,Math.sin(a)*99);ctx.lineWidth=i%8===0?1.6:.8;ctx.stroke();
       }
-      soundRing(ctx,user,79,14,'#91cecc');
-      soundRing(ctx,pankti,65,12,'#edbb72');
+      soundRing(ctx,user,79,14,'#397a79');
+      soundRing(ctx,pankti,65,12,'#b57932');
       printCentre(ctx);
     }
     function animate(time){

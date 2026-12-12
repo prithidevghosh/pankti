@@ -70,12 +70,12 @@ try{
   // Measure the painted rings so a UI that ignores its audio analysers fails the check.
   async function ringRadius(rgb){
     return page.locator('.conversation-orb').evaluate((canvas,colour)=>{
-      const w=canvas.width, pixels=canvas.getContext('2d').getImageData(0,0,w,w).data;
+      const w=canvas.width, h=canvas.height, pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
       let radius=0;
       for(let i=0;i<pixels.length;i+=4){
         if(colour.some((v,k)=>Math.abs(v-pixels[i+k])>12)||pixels[i+3]<160)continue;
         const pos=i/4;
-        radius=Math.max(radius,Math.hypot((pos%w+.5)/w-.5,(Math.floor(pos/w)+.5)/w-.5)*220);
+        radius=Math.max(radius,Math.hypot(pos%w+.5-w/2,Math.floor(pos/w)+.5-h/2)*220/h);
       }
       return radius;
     },rgb);
@@ -85,14 +85,14 @@ try{
     while(Date.now()<deadline){if(await ringRadius(rgb)>limit)return;await new Promise(r=>setTimeout(r,40));}
     assert.fail('Expected the voice spectrum to move its ring');
   }
-  if(panel)await ringReacts([237,187,114],68);
+  if(panel)await ringReacts([181,121,50],68);
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
     if(panel){
       await page.getByRole('heading',{name:'I’m listening'}).waitFor();
-      await ringReacts([145,206,204],82);
+      await ringReacts([57,122,121],82);
     }
     const response=await reported;const report=await response.json();
     if(panel){
