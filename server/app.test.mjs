@@ -500,3 +500,26 @@ test('Menu availability reads the owner’s daily switches for each portion', as
   await call('/menu/availability', {method:'PUT',body:[{item:small.id,available:true}]});
   assert.equal((await read()).soldOutCount, 0);
 });
+
+test('opening audio is checked before any conversation turn is saved',async t=>{
+  const {name:database,db}=await testDatabase(t);
+  let transcript='Oh.';
+  const call=await start(t,{database,speech:async()=>({transcript,language:'en-IN'}),understand:async(task,text,ctx)=>{
+    assert.equal(task,'openingInterruption');
+    assert.ok(ctx.greeting.includes('Pankti'));
+    return {addressed:text==='How much rice is left?'};
+  }});
+  await call('/workspace',{method:'POST',body:restaurant});
+  const check=()=>{
+    const body=new FormData();
+    body.append('audio',new Blob(['fixture'],{type:'audio/wav'}),'opening.wav');
+    body.append('language','en-IN');
+    return call('/overview/live/opening-input',{method:'POST',body});
+  };
+  assert.deepEqual(await check(),{addressed:false});
+  transcript='What would you like to check?';
+  assert.deepEqual(await check(),{addressed:false});
+  transcript='How much rice is left?';
+  assert.deepEqual(await check(),{addressed:true,transcript,inputLanguage:'en-IN'});
+  assert.equal(await db.collection('overview_questions').countDocuments(),0);
+});

@@ -1,6 +1,6 @@
 import {voiceInput} from '../services/voice-input.mjs';
 import {createHash,randomUUID} from 'node:crypto';
-import {greetingFor} from '../services/overview-greeting.mjs';
+import {greetingFor,openingWords,repeatsOpening} from '../services/overview-greeting.mjs';
 import { z } from 'zod';
 import { overviewAnswer,speechLanguages } from '../services/overview-question.mjs';
 import { httpError } from '../errors.mjs';
@@ -10,6 +10,17 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
   app.post('/api/overview/live/greeting',async(req,res)=>{
     requireRestaurant(req);
     res.json(await greet(z.string().max(40).optional().parse(req.body.language)));
+  });
+  app.post('/api/overview/live/opening-input',upload.single('audio'),async(req,res)=>{
+    requireRestaurant(req);
+    if(!req.file?.size || !req.file.mimetype.startsWith('audio/'))throw httpError(422,'Record your question first.');
+    const {text:greeting}=openingWords(z.string().max(40).optional().parse(req.body.language));
+    let heard;
+    try{heard=await voiceInput(speech,req.file,[],'transcribe');}
+    catch(error){if(error.status===422)return res.json({addressed:false});throw error;}
+    if(repeatsOpening(heard.transcript,greeting))return res.json({addressed:false});
+    const {addressed}=await understand('openingInterruption',heard.transcript,{greeting,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+    res.json(addressed===true ? {addressed:true,...heard} : {addressed:false});
   });
   app.post('/api/overview/live',async(req,res)=>{
     requireRestaurant(req);
@@ -28,7 +39,8 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       if(saved.inputHash!==inputHash) throw httpError(409,'This turn identifier was already used.');
       return respond(saved.answer,saved.transcript);
     }
-    const heard=req.file && await voiceInput(speech,req.file,[],'transcribe');
+    const heard=req.file ? await voiceInput(speech,req.file,[],'transcribe') :
+      z.object({inputLanguage:z.string().max(40).optional(),englishGloss:z.string().max(1600).optional()}).parse(req.body);
     const {question,date,days,previousId}=z.object({question:z.string().trim().min(1).max(1200),date:z.iso.date(),days:z.enum(['1','7','14','30']),previousId:z.uuid().optional()}).parse({
       ...req.body,question:heard?.transcript || req.body.question,
     });
