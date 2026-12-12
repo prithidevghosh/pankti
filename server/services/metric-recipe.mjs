@@ -24,6 +24,16 @@ const stockUnits = new Map([
 ]);
 export const stockBase = (unit) => stockUnits.get(unit);
 
+export const midpoint = (line) =>
+  line.maxQuantity > line.quantity ? (line.quantity + line.maxQuantity) / 2 : line.quantity;
+export const volumeMl = (line) =>
+  line.quantity != null && stockBase(line.unit)?.[0] === 'L'
+    ? midpoint(line) * (line.unit === 'L' ? 1000 : 1)
+    : null;
+// An explicit powder label also protects against a contradictory model classification.
+export const powderedForm = (name) =>
+  /\bpowders?$/i.test(name.trim()) || /^powdered\s/i.test(name.trim());
+
 const pantryName = (name) => name.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
 export function matchingPantryItem(name, pantry, unit) {
   const label = pantryName(name);

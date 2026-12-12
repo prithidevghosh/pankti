@@ -5,6 +5,9 @@ import {
   recipeRevision,
   metricRecipe,
   matchingPantryItem,
+  midpoint,
+  volumeMl,
+  powderedForm,
 } from './metric-recipe.mjs';
 import { httpError } from '../errors.mjs';
 
@@ -54,10 +57,15 @@ export function batchDraft(recipe, pantry = []) {
     portions: recipe?.portions || 1,
     lines: (metricRecipe(recipe)?.ingredients || []).map((i) => {
       const estimate = i.kitchen ? null : i.estimate;
-      const quantity =
-        estimate?.quantity ??
-        (i.maxQuantity > i.quantity ? (i.quantity + i.maxQuantity) / 2 : (i.quantity ?? null));
-      const unit = estimate?.unit ?? i.unit ?? null;
+      const uncheckedVolume =
+        !i.kitchen &&
+        !estimate?.form &&
+        (volumeMl(i) != null || stockBase(estimate?.unit)?.[0] === 'L');
+      const needsWeight =
+        !i.kitchen && powderedForm(i.name) && stockBase(estimate?.unit ?? i.unit)?.[0] !== 'kg';
+      const pending = needsWeight || (uncheckedVolume && stockBase(estimate?.unit)?.[0] !== 'kg');
+      const quantity = pending ? null : (estimate?.quantity ?? midpoint(i) ?? null);
+      const unit = pending ? null : (estimate?.unit ?? i.unit ?? null);
       const matched = unit && matchingPantryItem(i.name, pantry, stockBase(unit)?.[0]);
       return {
         name: i.name,

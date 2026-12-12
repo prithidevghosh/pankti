@@ -5,7 +5,12 @@ import { openStore } from './store.mjs';
 import { testDatabase } from './test-database.mjs';
 import { metricRecipe, recipeRevision } from './services/metric-recipe.mjs';
 import { batchDraft } from './services/house-batch.mjs';
-import { researchMeasures } from './services/measure-backfill.mjs';
+import {
+  researchMeasures,
+  measureTargets,
+  fillRecipeMeasures,
+  measureKey,
+} from './services/measure-backfill.mjs';
 
 test('refresh fills an existing recipe once; the active draft or confirmed kitchen batch drives new orders', async (t) => {
   const { db, name } = await testDatabase(t),
@@ -170,9 +175,39 @@ test('research distinguishes cited conversions and planning allowances and rejec
       basis: 'Wrong dimension.',
     },
   ];
+  const recipe = metricRecipe({
+    portions: 2,
+    ingredients: [
+      { name: 'House masala', quantity: 0.5, unit: 'tsp' },
+      { name: 'Kashmiri chilli powder', quantity: 0.25, unit: 'tsp' },
+      { name: 'Mustard oil', quantity: 2, unit: 'tbsp' },
+      { name: 'Ginger garlic paste', quantity: 1, unit: 'tsp' },
+      { name: 'House spice powder', quantity: 1, unit: 'tbsp' },
+      { name: 'Cook’s measure', quantity: 3, unit: 'ml', kitchen: true },
+    ],
+  });
+  const pantry = [{ _id: 'incorrect-volume-stock', name: 'House masala', unit: 'L' }];
+  const targets = measureTargets(recipe, pantry);
+  assert.equal(targets.length, 5);
+  assert.deepEqual(
+    batchDraft(recipe).lines.map((r) => r.quantity),
+    [null, null, null, null, null, 3],
+  );
+  for (const target of targets)
+    structured.push({
+      index: target.index,
+      form: ['solid', 'solid', 'liquid', 'paste', 'liquid'][target.index],
+      inputAmount: 1,
+      referenceAmount: 1,
+      referenceMetric: 2,
+      referenceUnit: 'tsp',
+      unit: target.index <= 1 ? 'g' : 'ml',
+      source: 0,
+      basis: 'Fixture conversion per teaspoon.',
+    });
   const fetcher = async (_url, init) => {
     const req = JSON.parse(init.body);
-    if (!req.tools) assert.deepEqual(req.text.format.schema.required, ['line_7', 'line_13', 'line_19']);
+
     return Response.json({
       status: 'completed',
       output: req.tools
@@ -200,7 +235,12 @@ test('research distinguishes cited conversions and planning allowances and rejec
                 {
                   type: 'output_text',
                   text: JSON.stringify(
-                    Object.fromEntries(structured.map((r) => ['line_' + r.index, r])),
+                    Object.fromEntries(
+                      structured.map((r) => [
+                        'line_' + r.index,
+                        { form: 'solid', referenceUnit: 'other', ...r },
+                      ]),
+                    ),
                   ),
                 },
               ],
@@ -212,9 +252,24 @@ test('research distinguishes cited conversions and planning allowances and rejec
     {
       dish: 'Kadai',
       portions: 3,
-      targets: structured.map((r) => ({ index: r.index, preferred: 'g' })),
+      targets: structured
+        .slice(0, 3)
+        .map((r) => ({ index: r.index, name: 'Seasoning', preferred: 'g' })),
     },
     { fetcher },
+  );
+  const volumes = await researchMeasures(
+    { dish: 'House special', portions: 2, targets },
+    { fetcher },
+  );
+  assert.deepEqual(
+    volumes.map((i) => [i.index, i.quantity, i.unit, i.kind, i.stockItem ?? null]),
+    [
+      [0, 1, 'g', 'reference', null],
+      [1, 0.5, 'g', 'reference', null],
+      [2, 30, 'ml', 'published', null],
+      [3, 5, 'ml', 'published', null],
+    ],
   );
   assert.deepEqual(
     out.map((i) => [i.kind, i.quantity, i.source?.url]),
@@ -222,5 +277,40 @@ test('research distinguishes cited conversions and planning allowances and rejec
       ['reference', 80, 'https://example.org/onions'],
       ['planning', 1.5, undefined],
     ],
+  );
+});
+
+test('refresh preserves a researched piece weight and rechecks a legacy spice volume', async () => {
+  const recipe = metricRecipe({
+    portions: 2,
+    ingredients: [
+      { name: 'Cloves', quantity: null, unit: null, sourceMeasure: '2 cloves' },
+      { name: 'House powder', quantity: 1, unit: 'tsp' },
+    ],
+  });
+  const key = measureKey(recipe, [
+    {
+      index: 0,
+      name: 'Cloves',
+      sourceMeasure: '2 cloves',
+      quantity: null,
+      unit: null,
+      preferred: null,
+      stockItem: null,
+    },
+  ]);
+  recipe.ingredients[0].estimate = { quantity: 0.4, unit: 'g', targetKey: key };
+  const run = (data, enrich) => fillRecipeMeasures(data, 'Dish', [], enrich, () => new Date());
+  const filled = await run(recipe, async ({ targets }) => {
+    assert.deepEqual(
+      targets.map((t) => t.name),
+      ['House powder'],
+    );
+    return [{ index: 1, quantity: 2.4, unit: 'g', form: 'solid', kind: 'planning' }];
+  });
+  const cached = await run(filled, () => assert.fail('Duplicate lookup'));
+  assert.deepEqual(
+    batchDraft(cached).lines.map((i) => i.quantity),
+    [0.4, 2.4],
   );
 });

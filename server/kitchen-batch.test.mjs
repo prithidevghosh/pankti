@@ -34,14 +34,19 @@ test('draft recovers real publisher formats and preserves a previously measured 
       { name: 'oil', kitchen: true, unit: 'g', quantity: 19, sourceMeasure: '1 tablespoon oil' },
     ],
   });
+  // The publisher’s volume is preserved for research; inventory waits for the ingredient form.
+  assert.deepEqual(
+    recipe.ingredients.filter((i) => i.unit === 'ml').map((i) => i.quantity),
+    [5, 15, 120],
+  );
   const draft = batchDraft(recipe);
   assert.deepEqual(
     draft.lines.map((i) => [i.name, i.quantity, i.unit]),
     [
-      ['paste', 5, 'ml'],
+      ['paste', null, null],
       ['flour', 250, 'g'],
-      ['cream', 22.5, 'ml'],
-      ['capsicum', 120, 'ml'],
+      ['cream', null, null],
+      ['capsicum', null, null],
       ['cloves', null, null],
       ['salt', null, null],
       ['mushrooms', 225, 'g'],
