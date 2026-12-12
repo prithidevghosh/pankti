@@ -1,12 +1,14 @@
 // Protected, read-only release check. The service sees only data before the held-out date.
-import { readFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
 import { calendarWindow } from './outlet-context.mjs';
 import { hostedForecast } from './hosted-runtime.mjs';
 
 export async function productionCheck() {
   const asOf = '2024-03-31';
   const date = '2024-04-01';
-  const csv = await readFile(new URL('./fixtures/jalgaon-release.csv', import.meta.url), 'utf8');
+  const encoded = process.env.PANKTI_FORECAST_CHECK_GZIP;
+  if (!encoded) throw Error('The release-check dataset has not been provisioned.');
+  const csv = gunzipSync(Buffer.from(encoded, 'base64'), { maxOutputLength: 64000 }).toString('utf8');
   const lines = csv.trim().split(/\r?\n/);
   const input = lines.filter((line, i) => i === 0 || line.slice(0, 10) <= asOf).join('\n');
   const actual = new Map(lines.filter(line => line.startsWith(date + ',')).map(line => {
