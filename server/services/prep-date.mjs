@@ -11,7 +11,7 @@ function weekdayProjection(dish, date) {
   const mean = values.reduce((sum, n) => sum + n, 0) / values.length;
   const upper = values[Math.ceil(values.length * .85) - 1];
   return { ...dish, baseline: mean, median: values[Math.floor((values.length - 1) / 2)],
-    pointEstimate: mean, expectedPortions: mean, method: 'Historical weekday estimate',
+    pointEstimate: mean, expectedPortions: mean, method: 'Matching weekday estimate',
     typicalMethod: matched.length ? 'Mean for matching weekdays' : 'Mean for recorded services',
     low: null, high: null, autoOrderAllowed: false,
     plans: { lean: Math.floor(mean), balanced: Math.round(mean), buffered: Math.ceil(Math.max(mean, upper)) } };

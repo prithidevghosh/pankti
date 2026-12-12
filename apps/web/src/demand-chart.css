@@ -253,3 +253,31 @@
   .predict-again[aria-busy=true] svg {animation:forecast-turn 1.4s linear infinite}
   @keyframes forecast-turn {to {transform:rotate(360deg)}}
 }
+
+.prep-next .prep-hero {background:#e9eee5;border:0;border-radius:18px;padding:14px 20px;margin:0 0 18px}
+.prep-dateline {display:flex;justify-content:space-between;gap:12px}
+.prep-date-choice {display:flex;align-items:center;gap:10px;font-weight:600}
+.prep-date-choice input {font:inherit;color:var(--ink);background:#fffdf7;border:1px solid #b8c2af;border-radius:9px;padding:7px}
+.prep-next .prep-ticket,.prep-next .cook-sheet {border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sheet)}
+.prep-next .prep-ticket {margin-bottom:18px}
+.prep-next .prep-ticket>p {grid-column:1/-1;margin:0;padding:9px 18px;font-size:.82rem}
+.prep-next .cook-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 20px}
+.prep-page-nav {display:flex;align-items:center;gap:9px;font-size:.85rem}
+.prep-page-nav button {display:grid;place-items:center;border:1px solid var(--line);background:#fffdf7;border-radius:50%;width:36px;height:36px}
+.prep-page-nav button:disabled {opacity:.35}
+.prep-dish-rail {display:flex;align-items:flex-start;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a8b89e transparent}
+.prep-dish-rail>.cook-list {flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start}
+.prep-impact {padding:20px clamp(15px,3vw,30px);border-radius:18px;border:1px solid #d8dfcf;background:#f1f4ec;margin:20px 0}
+.prep-impact h2,.prep-impact p {margin:0 0 10px}
+.prep-impact p {font-size:.88rem;line-height:1.5;max-width:82ch}
+.prep-impact summary {cursor:pointer;font-weight:600;padding:8px 0}
+.prep-basis {padding:0 10px;line-height:1.5}
+@media print {
+  .prep-dish-rail {display:block;overflow:visible}
+  .prep-next .cook-sheet {overflow:visible}
+  .prep-page-nav,.prep-impact,.prep-date-choice,.prep-basis {display:none}
+}
+.prep-impact table {width:100%; border-collapse:collapse; margin:12px 0;font-variant-numeric:tabular-nums}
+.prep-impact :is(td,th) {padding:10px 6px;text-align:right;border-bottom:1px solid #cfd8c8}
+.prep-impact th:first-child {text-align:left}
+.prep-impact thead th {color:#52604d;font-size:.8rem}

@@ -24,14 +24,14 @@ export function ForecastHighlights({ offered, inspect }) {
   const different = typicalDemand(first) !== typicalDemand(last);
   const cards = different ? [first, last] : [first];
   return <div className="prep-highlights">{cards.map((dish, i) => {
-    const tied = known.filter(d => typicalDemand(d) === typicalDemand(dish)).length > 1;
+    const tiedCount = known.filter(d => typicalDemand(d) === typicalDemand(dish)).length;
     const label = known.length === 1 ? 'Typical sales' : !different ? 'All dishes forecast alike'
-      : (tied ? 'Joint ' : 'Likely ') + (i ? 'slowest seller' : 'bestseller');
+      : (tiedCount > 1 ? 'Joint ' : 'Likely ') + (i ? 'slowest seller' : 'bestseller');
     const Icon = i ? ArrowDownRight : ArrowUpRight;
     return <button type="button" className={'dish-poster ' + (i ? 'quiet' : 'busy')} key={dish.name}
       onClick={() => inspect(dish.name)} aria-label={label + ', ' + dish.name + '. Show dish details'}>
       <span className="poster-copy"><span className="poster-label"><Icon size={18}/>{label}</span>
-        <strong>{dish.name}</strong><span className="poster-estimate">{demandLabel(dish)}</span></span>
+        <strong>{dish.name}</strong><span className="poster-estimate">{demandLabel(dish)}{different && tiedCount > 1 && ` · ${tiedCount} dishes tied`}</span></span>
       <img src={dishArt(dish.name)} alt=""/>
     </button>;
   })}</div>;

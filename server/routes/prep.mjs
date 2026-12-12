@@ -102,7 +102,7 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const swaad = published && restaurant.localSimulation?.id === 'local-swaad-all-20261212';
     const prices = swaad ? new Map(nextService.dishes.map(d => [d.itemId, 34700])) :
       new Map((published ? await store.menuFor(restaurant.id) : []).map(item => [item.id, item.price]));
-    const savings = { estimate:serviceImpact(nextService,prices), benchmark:swaad ? swaadBenchmark() : null,
+    const savings = { estimate:serviceImpact(nextService,prices), benchmark:swaad ? swaadBenchmark(restaurant.localSimulation.shiftDays) : null,
       priceBasis:swaad ? '₹347 per portion' : 'current menu prices' };
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },

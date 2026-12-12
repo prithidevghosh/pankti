@@ -1,11 +1,13 @@
-import { createPortal } from 'react-dom';
 import { ShopWeather } from './ShopWeather.jsx';
+import { usePageWheel } from './usePageWheel.js';
+import { PrepSavings } from './PrepSavings.jsx';
+import { createPortal } from 'react-dom';
 import { ForecastInputs } from './DemandChart.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
-import { CalendarDays, ChartNoAxesColumn, Check, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
+import { CalendarDays, ChartNoAxesColumn, Check, ChevronLeft, ChevronRight, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
 import { dishArt, DishRow, ForecastHighlights, typicalDemand } from './PrepBoard.jsx';
 
 const policies = [
@@ -22,7 +24,7 @@ function suggested(dishes, policy) {
   return Object.fromEntries(dishes.map(dish => [dish.name, batchFor(dish, policy)]));
 }
 
-function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolbar, onUpdated }) {
+function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, restaurantId, revision, toolbar, onUpdated }) {
   const { nextService, source, scorecard } = record;
   const { dishes, date, asOf } = nextService;
   const saved = record.saved;
@@ -37,7 +39,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState('');
   const job = useRef(null);
-  const busy = saving || refreshing;
+  const busy = saving || refreshing || changingDate;
   useEffect(() => () => job.current?.abort(), []);
   async function refresh() {
     if (busy || job.current) return;
@@ -47,7 +49,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
     setRefreshing(true);
     setRefreshError('');
     try {
-      const updated = await request('/prep/refresh', { method: 'POST', signal: controller.signal });
+      const updated = await request('/prep/refresh' + (record.demo ? '?upcoming=1' : '?date=' + date), { method: 'POST', signal: controller.signal });
       if (!controller.signal.aborted) onUpdated(updated);
     } catch (err) {
       if (controller.signal.aborted) return;
@@ -73,7 +75,19 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
   const [expanded, setExpanded] = useState(null);
   const rowButtons = useRef(new Map());
   const peak = Math.max(1, ...offered.map(dish => typicalDemand(dish) ?? 0));
+  const rail = useRef(null);
+  const [sheetPage, setSheetPage] = useState(0);
+  const size = 4;
+  const pages = Array.from({ length: Math.ceil(ranked.length / size) }, (_, i) => ranked.slice(i * size, (i + 1) * size));
+  usePageWheel(rail, pages.length);
+  function turn(index, instant = false) {
+    const page = rail.current?.children[index];
+    if (!page) return;
+    rail.current.scrollTo({left:page.offsetLeft,behavior:instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    if (instant) setSheetPage(index);
+  }
   function inspect(name) {
+    turn(Math.floor(ranked.findIndex(d => d.name === name) / size), true);
     setExpanded(name);
     const button = rowButtons.current.get(name);
     button?.focus({ preventScroll: true });
@@ -108,7 +122,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
         costs: Object.fromEntries(dishes.filter(({ name }) => enteredCost(name)).map(({ name }) => [name, Math.round(Number(costs[name]) * 100)])),
         service: { event: service.event.trim(), excluded: service.excluded },
       };
-      await request('/prep/next', { method: 'PUT', body });
+      await request('/prep/next' + (date === record.firstDate ? '' : '?date=' + date), { method: 'PUT', body });
       setLastAdjustment(null);
       setStatus('Kitchen plan saved');
     } catch (err) {
@@ -124,11 +138,16 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
     </button>, toolbar)}
     <header className="prep-hero">
       <div className="prep-dateline"><span><CalendarDays size={17}/>{formatDate(date)}</span>
+        <label className="prep-date-choice">Forecast date<input type="date" aria-label="Forecast date" min={record.firstDate} value={date} disabled={busy}
+          onChange={e => {
+            if (e.target.value && e.target.validity.valid && (status !== 'Unsaved changes' || window.confirm('Leave your unsaved portion edits?'))) selectDate(e.target.value);
+          }}/></label>
         <span>{record.demo ? 'Jalgaon sample plan' : 'Dine-in forecast'}</span></div>
       {refreshing ? <p className="forecast-feedback" role="status">Updating tomorrow’s portions from your latest dine-in bills and local conditions…</p> :
         refreshError ? <p className="forecast-feedback" role="alert">{refreshError}</p> :
         record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST · Daily item forecast</small>}
     </header>
+    {nextService.basis === 'weekday-outlook' && <p className="prep-basis">Long-range outlook based on matching weekdays in the available sales history. Refresh closer to service for the seven-day model forecast.</p>}
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
     <form onSubmit={save} onInvalid={event => {
       const drawer = event.target.closest('details');
@@ -145,7 +164,11 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
       </section>
       <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
         <header className="cook-heading"><h2>Kitchen prep sheet</h2>
-          <p>Select a dish for its sales history. Adjust the quantity to cook.</p>
+          {pages.length > 1 && <nav className="prep-page-nav" aria-label="Dish pages">
+            <button type="button" aria-label="Previous dishes" disabled={sheetPage===0} onClick={()=>turn(sheetPage-1)}><ChevronLeft size={18}/></button>
+            <span aria-live="polite">{sheetPage+1} / {pages.length}</span>
+            <button type="button" aria-label="Next dishes" disabled={sheetPage>=pages.length-1} onClick={()=>turn(sheetPage+1)}><ChevronRight size={18}/></button>
+          </nav>}
           {lastAdjustment && <button type="button" className="portion-undo" disabled={busy || locked}
             aria-label={'Undo adjustment to ' + lastAdjustment.name} onClick={() => {
               setPortions(old => ({ ...old, [lastAdjustment.name]: lastAdjustment.before }));
@@ -155,7 +178,13 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
           <span className="prep-sr" role="status">{lastAdjustment && lastAdjustment.name + ', ' + portions[lastAdjustment.name] + ' portions to cook'}</span>
         </header>
         <div className="cook-columns"><span>Dish</span><span>Typical sales</span><span>To cook</span></div>
-        <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
+        <div ref={rail} className="prep-dish-rail" tabIndex={0} role="group" aria-label="Browse dishes"
+          onScroll={e => { const node=e.currentTarget; if(node.clientWidth) setSheetPage(Math.round(node.scrollLeft/node.clientWidth)); }}
+          onKeyDown={e => { if(e.target!==e.currentTarget) return;
+            const keys={ArrowLeft:sheetPage-1,ArrowRight:sheetPage+1,Home:0,End:pages.length-1};
+            if(e.key in keys){ e.preventDefault();turn(keys[e.key]); }
+          }}>
+        {pages.map((group, i) => <ol className="cook-list" key={i} start={i*size+1}>{group.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
           register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
           expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}
           value={portions[dish.name]} peak={peak} rangeQualified={scorecard?.rangeQualified} disabled={busy || locked}
@@ -164,13 +193,14 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
             setLastAdjustment({ name: dish.name, before, priorStatus: status });
             setStatus('Unsaved changes');
             setError('');
-          }}/>)}</ol>
+          }}/>)}</ol>)}
+        </div>
         <div className="prep-actions"><button className="prep-primary" disabled={busy || locked}><Check size={17}/>{saving ? 'Saving…' : 'Save kitchen plan'}</button>
           <button type="button" onClick={() => window.print()}><Printer size={17}/>Print kitchen sheet</button>
           <span role="status">{status}</span></div>
         {error && <p role="alert" className="notice feedback">{error}</p>}
       </section>
-      <ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/>
+
       <details className="service-setup">
         <summary className="setup-toggle"><SlidersHorizontal size={19} aria-hidden="true"/>
           <span>Customize service</span><small>{offered.length} of {dishes.length} dishes on menu</small><ChevronDown size={18} aria-hidden="true"/>
@@ -188,7 +218,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
               </button>;
             })}</div>
             {evidence && <details className="setup-note prep-policy-evidence"><summary>Compare with past sales</summary>
-              <p>Across {scores} historical dish estimates, this batch would have produced <strong>{formatUnits(evidence.excess)} extra portions</strong> and left the kitchen <strong>{formatUnits(evidence.shortfall)} portions short</strong>.</p>
+              <p>Across {scores} recorded dish estimates, this batch would have produced <strong>{formatUnits(evidence.excess)} extra portions</strong> and left the kitchen <strong>{formatUnits(evidence.shortfall)} portions short</strong>.</p>
             </details>}
           </section>
           <section className="menu-studio" aria-labelledby="service-menu-title">
@@ -223,6 +253,8 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
         <p>Ingredient budget <strong>{priced.length ? asRupees(budget) : '—'}</strong> · {priced.length} of {offered.length} dishes priced</p>
       </details>
     </form>
+    <PrepSavings savings={record.savings} date={date}/>
+    <details className="prep-drawer"><summary>Upcoming local weather</summary><ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/></details>
     <details className="prep-drawer"><summary><ChartNoAxesColumn size={17} aria-hidden="true"/>How we estimated sales<ChevronDown size={16} aria-hidden="true"/></summary>
       <p>{source}. Dine-in sales through {formatDate(asOf)}.</p>
       {record.demo && <a href="https://github.com/dnyaneshwarimahajan/BDM-project" target="_blank" rel="noreferrer">Jalgaon case study</a>}
@@ -232,22 +264,33 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
   </div>;
 }
 
-export function NextServicePrep({ restaurantId, revision, onSessionExpired, toolbar }) {
+export function NextServicePrep({ restaurantId, revision, onSessionExpired, toolbar, onExampleChange }) {
   const [record, setRecord] = useState(null);
   const [error, setError] = useState('');
-  useEffect(() => {
+  useEffect(() => { if (record) onExampleChange?.(record.demo); }, [record, onExampleChange]);
+  const pending = useRef(null);
+  const [changingDate,setChangingDate] = useState(false);
+  async function load(date) {
+    pending.current?.abort();
     const controller = new AbortController();
-    setRecord(null);
+    pending.current = controller;
+    setChangingDate(true);
     setError('');
-    request('/prep/next', { signal: controller.signal }).then(result => {
+    try {
+      const result=await request('/prep/next?' + (date ? 'date=' + encodeURIComponent(date) : 'upcoming=1'), {signal:controller.signal});
       if (!controller.signal.aborted) setRecord(result);
-    }).catch(err => {
+    } catch(err) {
       if (controller.signal.aborted) return;
-      if (err.status === 401) onSessionExpired();
-      else setError(err.message);
-    });
-    return () => controller.abort();
+      if(err.status===401) onSessionExpired(); else setError(err.message);
+    } finally { if(!controller.signal.aborted) setChangingDate(false); }
+  }
+  useEffect(() => {
+    setRecord(null);
+    void load();
+    return () => pending.current?.abort();
   }, [restaurantId, revision, onSessionExpired]);
   if (!record) return <p className="notice" role={error ? 'alert' : 'status'}>{error || 'Loading the kitchen forecast…'}</p>;
-  return <KitchenSheet key={record.version} toolbar={toolbar} onUpdated={setRecord} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>;
+  return <>{error && <p className="notice" role="alert">{error}</p>}
+    <KitchenSheet key={record.version + record.nextService.date} selectDate={load} changingDate={changingDate} toolbar={toolbar}
+      onUpdated={setRecord} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/></>;
 }

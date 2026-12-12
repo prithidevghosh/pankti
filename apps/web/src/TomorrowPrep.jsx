@@ -164,7 +164,7 @@ function HistoricalPrep({ restaurantId, revision, onSessionExpired }) {
             </div>
             {saved && <div className="prep-estimate"><small>{offMenu ? 'Scenario portions' : 'Expected portions'}</small><strong>{offMenu ? '0' : formatUnits(estimate(dish))}</strong>
               {range && <small>Range {formatUnits(low)}–{formatUnits(high)}</small>}</div>}
-            {revealed ? <div className="prep-actual"><strong>{offMenu ? 'Historical sales' : 'Sold'} {formatUnits(actual)}</strong>
+            {revealed ? <div className="prep-actual"><strong>{offMenu ? 'Recorded sales' : 'Sold'} {formatUnits(actual)}</strong>
               <small>Plan {formatUnits(plan.original[name])} → {formatUnits((plan.revised || plan.original)[name])}</small></div> :
               <label className="prep-input">{saved ? 'Revised portions' : 'Original portions'}
                 <input required type="number" min="0" step="0.25" max="10000" disabled={saving || revised || offMenu} aria-label={(saved ? 'Revised portions for ' : 'Original portions for ') + name}
@@ -186,15 +186,16 @@ function HistoricalPrep({ restaurantId, revision, onSessionExpired }) {
 
 export function TomorrowPrep({ toolbar, onReload, ...props }) {
   const [view, setView] = useState('next');
+  const [showExample, setShowExample] = useState(false);
   return <>
     <nav className="prep-views" aria-label="Prep workspace">
       <button type="button" aria-pressed={view === 'next'} onClick={() => setView('next')}>Prep plan</button>
       <button type="button" aria-pressed={view === 'log'} onClick={() => setView('log')}>Kitchen log</button>
-      <button type="button" aria-pressed={view === 'replay'} onClick={() => setView('replay')}>Past example</button>
+      {showExample && <button type="button" aria-pressed={view === 'replay'} onClick={() => setView('replay')}>Past example</button>}
     </nav>
     {view !== 'next' && toolbar && createPortal(<button className="ledger-refresh" aria-label="Reload saved prep data" onClick={onReload}>
       <RefreshCw size={15} aria-hidden="true"/>Reload</button>, toolbar)}
-    {view === 'next' && <NextServicePrep toolbar={toolbar} {...props}/>}
+    {view === 'next' && <NextServicePrep onExampleChange={setShowExample} toolbar={toolbar} {...props}/>}
     {view === 'log' && <KitchenLog {...props}/>}
     {view === 'replay' && <HistoricalPrep {...props}/>}
   </>;

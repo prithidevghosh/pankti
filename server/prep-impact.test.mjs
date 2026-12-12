@@ -17,6 +17,9 @@ test('Swaad figures reconcile to matched outlet and service rows in both reports
     assert.equal(outlet[served],subset.reduce((s,r)=>s+Number(r.filled),0));
     assert.equal(outlet[surplus],subset.reduce((s,r)=>s+Number(r[key]),0));
   }
+  const mapped=swaadBenchmark(679);
+  assert.equal(mapped.through,'2026-12-10');
+  assert.equal(mapped.outlets.find(o=>o.outlet==='Shahdara').serviceDates[0],'2026-11-12');
   assert.equal(Math.round(result.netPaise),7014952);
   assert.equal(Number(result.kg.toFixed(1)),333.6);
   assert.ok(impact(0,1,34700).netPaise<0);

@@ -11,10 +11,13 @@ export function impact(surplusAvoided, fewerServed, pricePaise) {
     lostSalesPaise:fewerServed * pricePaise, netPaise:ingredientPaise-profitLostPaise};
 }
 
-export function swaadBenchmark() {
+export function swaadBenchmark(shiftDays = 0) {
   const totals = Object.fromEntries(['habitServed','habitSurplus','forecastServed','forecastSurplus','habitSold','forecastSold']
     .map(k=>[k,swaadOutlets.reduce((sum,r)=>sum+r[k],0)]));
-  return {...totals,outlets:swaadOutlets,...impact(totals.habitSurplus-totals.forecastSurplus,totals.habitServed-totals.forecastServed,34700)};
+  const outlets = swaadOutlets.map(outlet => ({...outlet,serviceDates:outlet.serviceDates.map(date =>
+    new Date(Date.parse(date) + shiftDays * 86400000).toISOString().slice(0,10))}));
+  const through = outlets.flatMap(outlet => outlet.serviceDates).sort().at(-1);
+  return {...totals,outlets,through,...impact(totals.habitSurplus-totals.forecastSurplus,totals.habitServed-totals.forecastServed,34700)};
 }
 
 // Estimate a future service by playing both fixed plans against observed sales on

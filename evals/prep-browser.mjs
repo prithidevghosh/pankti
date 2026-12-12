@@ -139,6 +139,25 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     const link = page.locator('a[href="#prep"]:visible').last();
     await link.click();
     await verifyKitchenPlan(page, origin);
+    await page.getByRole('button', { name:'Prep plan',exact:true }).click();
+    const future = '2027-03-01';
+    const datePicker = page.getByLabel('Forecast date', {exact:true});
+    await datePicker.fill(future);
+    await page.getByText(/Long-range outlook/).waitFor();
+    const futureURL = origin + '/api/prep/next?date=' + future;
+    const planning = await (await page.request.get(futureURL)).json();
+    assert.equal(planning.saved,null);
+    assert.equal(planning.nextService.date,future);
+    const total = planning.nextService.dishes.reduce((n,d)=>n+d.plans.balanced,0);
+    assert.equal(Number(await page.locator('.cook-total strong').innerText()),total);
+    await page.getByRole('button',{name:'Next dishes'}).click();
+    await page.locator('.prep-page-nav span').filter({hasText:'2 /'}).waitFor();
+    await page.getByRole('button',{name:'Previous dishes'}).click();
+    await page.getByRole('button',{name:'Save kitchen plan'}).click();
+    await page.getByText('Kitchen plan saved',{exact:true}).first().waitFor();
+    assert.equal((await (await page.request.get(futureURL)).json()).saved.policy,'balanced');
+    assert.ok((await (await page.request.get(origin+'/api/prep/next')).json()).locked);
+
     await page.getByRole('button', { name: 'Past example', exact: true }).click();
     const form = page.locator('.prep-page');
     await form.getByText('Your original prep plan', { exact: true }).waitFor();
