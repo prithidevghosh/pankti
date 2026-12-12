@@ -2,8 +2,10 @@
 
 import argparse
 import hashlib
+import json
 import sys
 import zipfile
+from io import BytesIO
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -185,14 +187,32 @@ def jalgaon():
     return rows
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--kolkata", type=Path, required=True)
-    p.add_argument("--bistro", type=Path, required=True)
-    p.add_argument("--weekly-only", action="store_true")
-    opts = p.parse_args()
+def check_dhaka():
+    with zipfile.ZipFile(ROOT / "dhaka.zip") as archive:
+        workbook = archive.read("dataset.xlsx")
+    table = pd.read_excel(BytesIO(workbook))
+    products = table.filter(regex=r"^Product-[A-E]$").dropna(how="all")
+    dated = [str(c) for c in table if "date" in str(c).lower()]
+    if products.shape[1] != 5 or dated:
+        raise ValueError(
+            "Dhaka workbook schema changed. Recheck its business date and units before scoring."
+        )
+    evidence = dict(
+        source="Dhaka Sugar & Spice",
+        sha256=hashlib.sha256(workbook).hexdigest(),
+        product_columns=products.columns.tolist(),
+        populated_product_rows=len(products),
+        date_columns=dated,
+        portion_units_verified=False,
+        status="No scoreable dated dish quantities",
+    )
+    (OUT / "dhaka-schema.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    return len(products)
+
+
+def run(kolkata, bistro, weekly_only=False):
     OUT.mkdir(exist_ok=True, parents=True)
-    if not opts.weekly_only:
+    if not weekly_only:
         sys.path.insert(
             0, str(Path(__file__).resolve().parent / "benchmarks" / "kolkata")
         )
@@ -207,11 +227,11 @@ def main():
                 file="daily.csv",
                 sha256=digest(Path("forecast/daily.csv")),
             ),
-            dict(source="kolkata", file=opts.kolkata.name, sha256=digest(opts.kolkata)),
+            dict(source="kolkata", file=kolkata.name, sha256=digest(kolkata)),
         ]
         for source, shop, adapter, path in [
-            ("kolkata", "Royale Place", load_sales, opts.kolkata),
-            ("bistro", "Anonymized bistro", food_history, opts.bistro),
+            ("kolkata", "Royale Place", load_sales, kolkata),
+            ("bistro", "Anonymized bistro", food_history, bistro),
         ]:
             panel = adapter(path)[0]
             r, c = compare_panel(source, shop, panel)
@@ -222,7 +242,7 @@ def main():
             print(source, panel.shape, flush=True)
         inputs.extend(
             dict(source="bistro", file=f.name, sha256=digest(f))
-            for f in sorted(opts.bistro.glob("*.xlsx"))
+            for f in sorted(bistro.glob("*.xlsx"))
         )
         pd.DataFrame(inputs).to_csv(OUT / "earlier-input-hashes.csv", index=False)
     with zipfile.ZipFile(ROOT / "genpact.zip") as archive:
@@ -240,20 +260,20 @@ def main():
         r, _ = compare_panel("genpact", centre, panel, step=7)
         results.extend(r)
     pd.DataFrame(results).to_csv(OUT / "genpact-weekly-prep.csv", index=False)
-    dhaka = (
-        pd.read_excel(ROOT / "dhaka.xlsx")
-        .filter(regex=r"^Product-[A-E]$")
-        .dropna(how="all")
-    )
-    assert dhaka.shape[1] == 5
+    populated_rows = check_dhaka()
     print(
         "Weekly centres:",
         df.center_id.nunique(),
         "; Dhaka populated product rows:",
-        len(dhaka),
+        populated_rows,
         flush=True,
     )
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser()
+    p.add_argument("--kolkata", type=Path, required=True)
+    p.add_argument("--bistro", type=Path, required=True)
+    p.add_argument("--weekly-only", action="store_true")
+    opts = p.parse_args()
+    run(opts.kolkata, opts.bistro, opts.weekly_only)

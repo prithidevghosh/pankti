@@ -1,5 +1,6 @@
 """Publish the complete dataset matrix. A missing source cannot silently pass the check."""
 
+import json
 import numpy as np
 import pandas as pd
 from rare_backtest import OUT
@@ -28,6 +29,9 @@ def write(out=OUT, require_serving=True):
     )
     prep = pd.concat(all_prep, ignore_index=True)
     assert set(prep.dataset) == set(NAMES)
+    dhaka = json.loads((out / "dhaka-schema.json").read_text())
+    if dhaka["date_columns"] or dhaka["portion_units_verified"]:
+        raise ValueError("Recheck Dhaka eligibility before producing this report.")
     records = []
     for (ds, policy), g in prep.groupby(["dataset", "policy"]):
         sites = g.groupby("outlet")[["filled", "demand"]].sum()
@@ -122,7 +126,7 @@ def write(out=OUT, require_serving=True):
         "",
         f"Jalgaon has 31 recorded service days, below the service’s 42-day training minimum. On its final seven recorded dates the actual short-history service issued {int(j.issued)} dish forecasts, covered {int(j.filled)} of {int(j.demand)} portions ({j.fill:.2%}) and left {int(j.surplus)} extra. This tests the fallback. The rare-dish rule could not activate.",
         "",
-        "Dhaka Sugar & Spice has 15 populated aggregate rows for five products. The workbook supplies neither dated dish-level order quantities nor verified portion units. A prep fill rate cannot be calculated. Genpact’s weekly centre counts are positive wherever reported. Missing meal-weeks were kept unknown, so the weekly comparison tests quantity planning only. Daily and weekly quantities are reported separately.",
+        f"Dhaka Sugar & Spice has {dhaka['populated_product_rows']} populated aggregate rows for five products. The workbook supplies neither dated dish-level order quantities nor verified portion units. A prep fill rate cannot be calculated. Genpact’s weekly centre counts are positive wherever reported. Missing meal-weeks were kept unknown, so the weekly comparison tests quantity planning only. Daily and weekly quantities are reported separately.",
         "",
         "## Rare-dish calibration",
         "",
@@ -179,6 +183,19 @@ def write(out=OUT, require_serving=True):
     (out / "README.md").write_text("\n".join(lines))
 
 
+def check_target():
+    summary = pd.read_csv(OUT / "summary.csv")
+    eligible = summary[summary.policy.eq("target") & summary.dataset.ne("genpact")]
+    failed = eligible[
+        eligible.fill.lt(0.83) | eligible.outlets_at_target.lt(eligible.outlets)
+    ]
+    if not failed.empty:
+        raise SystemExit(
+            "83% rollout check failed at one or more outlets: "
+            + ", ".join(failed.dataset)
+        )
+
+
 if __name__ == "__main__":
     import argparse
 
@@ -187,13 +204,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     write()
     if args.check_target:
-        summary = pd.read_csv(OUT / "summary.csv")
-        eligible = summary[summary.policy.eq("target") & summary.dataset.ne("genpact")]
-        failed = eligible[
-            eligible.fill.lt(0.83) | eligible.outlets_at_target.lt(eligible.outlets)
-        ]
-        if not failed.empty:
-            raise SystemExit(
-                "83% rollout check failed at one or more outlets: "
-                + ", ".join(failed.dataset)
-            )
+        check_target()

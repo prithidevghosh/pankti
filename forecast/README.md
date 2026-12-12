@@ -8,14 +8,10 @@ The [rare-dish backtest](reports/2026-12-12-rare/README.md) compares measured sa
 
 Evaluate every forecast change on Delhi NCR, London takeaway, Indonesian POS, Balaji, Royale Place Kolkata, the anonymized bistro, and Jalgaon. Keep the short Jalgaon cold-start replay separate. Include Genpact at weekly frequency and record Dhaka’s data limitations until dated portion counts are available. Report aggregate and per-outlet results. A Delhi pass alone does not establish that the rule meets the 83% target across kitchens.
 
-After the [original and revised benchmarks](reports/2026-12-12-revision/README.md), run the following from the repository root. Set the two input paths to the [Kolkata and bistro source workbooks](benchmarks/kolkata/README.md). Generate the ignored Jalgaon daily input using the checked source importer if it is absent. Raw workbooks and order lines stay local.
+Run the complete matrix from the repository root. The runner verifies the six guide sources and imports the Jalgaon snapshot when needed. Place local copies of the [Kolkata workbook and bistro order folder](benchmarks/kolkata/README.md) in `.data/rebuild/earlier/kolkata.xlsx` and `.data/rebuild/earlier/bistro-orders/`, or supply `--kolkata` and `--bistro`. Raw workbooks and order lines stay local.
 
 ```sh
-.data/forecast-env/bin/python forecast/import_jalgaon.py
-.data/forecast-env/bin/python forecast/rare_backtest.py
-.data/forecast-env/bin/python forecast/rare_other_sources.py --kolkata "$KOLKATA_WORKBOOK" --bistro "$BISTRO_ORDER_FOLDER"
-.data/forecast-env/bin/python forecast/rare_serving_replay.py
-.data/forecast-env/bin/python forecast/rare_report.py
+.data/forecast-env/bin/python forecast/all_datasets.py
 ```
 
 The optional `--check-target` switch on the report command exits unsuccessfully if any established daily dataset, separate Delhi check, or individual outlet misses 83% on the reported portions. The report is still written. Use `PANKTI_FORECAST_DEVICE=mps` on supported Macs for accelerated inference.
