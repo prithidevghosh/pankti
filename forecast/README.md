@@ -22,7 +22,7 @@ Run the active evaluation from the repository root with the existing Delhi CSV a
 .data/forecast-env/bin/python forecast/all_datasets.py
 ```
 
-The active runner scores the ordinary command’s next-service JSON and saves results under `.data/forecast-evaluation/`. The dashboard and local command use the restored dish forecast described above. The [sale-decision study](reports/dish-sale-decisions/README.md) records results for the retired Chronos sale-size trial.
+The [fresh rollback backtest](reports/restored-dish-forecast/README.md) covers seven services per outlet. The active runner scores the ordinary command’s next-service JSON and saves results under `.data/forecast-evaluation/`. The dashboard and local command use the restored dish forecast described above. The [sale-decision study](reports/dish-sale-decisions/README.md) records results for the retired Chronos sale-size trial.
 
 ## Rare dishes and the historical cross-country study
 
