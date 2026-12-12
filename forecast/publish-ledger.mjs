@@ -28,7 +28,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
   if (!Number.isInteger(cutoffHour) || cutoffHour < 0 || cutoffHour > 23) throw Error('Invalid business-day cutoff hour.');
   if (asOf > indiaDay(started - (24 + cutoffHour) * 3600000))
     throw httpError(422, 'Choose a completed business date.');
-  onProgress("Reading menu and dine-in bills");
+  onProgress("Reading menu and dine-in bills", {stage:"sales", firstService});
   const menu = await db.collection('menu').find({ restaurant }, { projection: { name: 1, variant: 1, category: 1 } }).toArray();
   const labels = new Map();
   const counts = new Map();
@@ -71,7 +71,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
       csv.push(date + ',"' + dish.replaceAll('"', '""') + '",' + quantity);
   }
   const date = firstService ?? indiaDay(midnight + DAY);
-  onProgress("Read " + days.length + " service days of dish sales");
+  onProgress("Read " + days.length + " service days of dish sales", {stage:"sales", serviceDays:days.length});
   const work = await mkdtemp(join(tmpdir(), 'pankti-ledger-'));
   try {
     const input = join(work, 'daily.csv');
@@ -80,7 +80,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     const orderPath = join(work, 'orders.csv');
     await writeFile(orderPath, ['date,orders', ...[...orders].map(([d,n]) => d + ',' + n)].join('\n'), { mode: 0o600 });
     const settings = join(work, 'settings.json');
-    onProgress("Checking outlet weather and calendar coverage");
+    onProgress("Checking outlet weather and calendar coverage", {stage:"context"});
     const {settings: contextSettings, context, contexts} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather, true);
     const calendarDays = contextSettings.dashboard_days.filter(day => day.date >= date).length;
     onProgress(calendarDays ? "Holiday calendar supplied for " + calendarDays + " forecast days" : "No outlet holiday calendar available for these dates");
@@ -89,7 +89,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     await writeFile(settings, JSON.stringify({ ...contextSettings, first_service:date, availability, cutoff: cutoffHour, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
     if (availability.length) onProgress("Loaded menu availability records");
-    onProgress("Requesting seven days of dish predictions from Chronos-2");
+    onProgress("Requesting seven days of dish predictions from Chronos-2", {stage:"model"});
     let bytes;
     try {
       if (process.env.VERCEL === '1') {
@@ -112,7 +112,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     }
     const result = JSON.parse(bytes);
     if (result.nextService?.engine !== 'Chronos-2') throw Error('Unexpected forecast engine');
-    onProgress('Chronos-2 returned predictions for ' + result.nextService.dishes.length + ' dishes');
+    onProgress('Chronos-2 returned predictions for ' + result.nextService.dishes.length + ' dishes', {stage:'model', dishes:result.nextService.dishes.length});
     result.nextService.contexts = contexts;
     result.nextService.context = context;
     const version = createHash('sha256').update(JSON.stringify(result)).digest('hex');
@@ -120,7 +120,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
       throw httpError(422, 'The current menu needs an item with seven open days of sales history.');
     if (result.nextService?.date !== date)
       throw Error('The model did not return a forecast for the requested service.');
-    onProgress("Saving the kitchen forecast");
+    onProgress("Saving the kitchen forecast", {stage:"saving"});
     const snapshots = db.collection('prep_forecasts');
     await snapshots.createIndex({ '_id.restaurant': 1, '_id.date': -1 });
     const id = { restaurant, date };

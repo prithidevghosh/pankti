@@ -12,7 +12,7 @@ test('live refresh streams actual worker events while running and shares concurr
     async refreshForecast(id, asOf, {firstService,onProgress}) {
       started++;
       assert.equal(firstService,'2026-12-14');
-      onProgress('Reading menu and dine-in bills');
+      onProgress('Reading menu and dine-in bills',{stage:'sales',firstService});
       await gate;
       onProgress('Chronos-2 returned predictions for 1 dishes');
     },
@@ -32,6 +32,8 @@ test('live refresh streams actual worker events while running and shares concurr
   finish();
   const rows = (await second.text()).trim().split('\n').map(JSON.parse);
   assert.deepEqual(rows.map(e=>e.type),['progress','progress','result']);
+  assert.equal(rows[0].firstService,'2026-12-14');
+  assert.equal(rows[0].stage,'sales');
   assert.equal(started,1);
   assert.equal(rows.at(-1).record.nextService.engine,'Chronos-2');
   store.refreshForecast = async()=>{throw Object.assign(Error('Model unavailable'),{status:503});};

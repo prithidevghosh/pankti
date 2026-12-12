@@ -139,8 +139,8 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     let run = refreshes.get(key);
     if (!run) {
       run = {events:[], listeners:new Set()};
-      const onProgress = message => {
-        const event = {type:'progress', message};
+      const onProgress = (message, detail) => {
+        const event = {type:'progress', message, ...detail};
         run.events.push(event);
         for (const listener of run.listeners) listener(event);
       };
