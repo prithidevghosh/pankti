@@ -477,3 +477,26 @@ test('Overview receives the verified quantities on a supplier bill once and pres
   assert.deepEqual(saved.portions,{...portions,[dish]:8});
   assert.deepEqual(saved.costs,costs);
 });
+
+test('Menu availability reads the owner’s daily switches for each portion', async t => {
+  const call = await start(t);
+  for (const token of ['owner', 'other']) {
+    await call('/workspace', {token, method:'POST', body:restaurant});
+  }
+  const read = () => call('/menu/availability');
+  assert.equal((await read()).total, 0);
+  const {menu} = await call('/menu', {method:'POST', body:[
+    {...samosa,variant:'Small'}, {...samosa,variant:'Large'},
+  ]});
+  const small = menu.find(item => item.variant === 'Small');
+  await call('/menu/availability', {method:'PUT',body:[{item:small.id,available:false}]});
+  const status = await read();
+  assert.deepEqual(status.soldOut.map(item=>item.id), [small.id]);
+  assert.deepEqual(status.available.map(item=>item.variant), ['Large']);
+  assert.equal(status.total, 2);
+  assert.equal(status.soldOutCount, 1);
+  assert.equal(status.availableCount, 1);
+  assert.equal((await call('/menu/availability', {token:'other'})).total, 0);
+  await call('/menu/availability', {method:'PUT',body:[{item:small.id,available:true}]});
+  assert.equal((await read()).soldOutCount, 0);
+});
