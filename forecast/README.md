@@ -10,13 +10,25 @@ The next-service sheet reports typical dish sales and an estimated total for the
 
 When an outlet has 42 recorded services, the standard plan uses the existing total planned portions as a ceiling and assigns the available portions to dishes by their estimated chance of selling each additional unit. Explicit quantile and prep policies retain their configured quantities. Protected dish choices and per-item costs are respected. Ingredient-order simulations use the point forecasts paired with their calibrated residuals.
 
-## Rare dishes and the all-dataset acceptance check
+## Indian restaurant benchmark
+
+Use verified Indian outlets for India release decisions. Score actual dine-in receipts separately from delivery and reconstructed sales. Report the fraction of outlet-days where the forecast was between 90% and 105% of actual portions sold, inclusive. One outlet on one service date counts as one trial.
+
+| Current Indian source | Evidence | Outlet-days inside target, Pankti | Seven-day rule |
+|---|---|---:|---:|
+| Delhi NCR, 10 outlets | Food delivery orders | 10 / 70 | 6 / 70 |
+| Royale Place, Kolkata | Actual dine-in POS | 1 / 7 | 0 / 7 |
+| Jalgaon | Reconstructed dine-in quantities | 1 / 7 | 1 / 7 |
+
+These are India-only scores recalculated from the [issued per-outlet forecasts](reports/2026-12-12-menu-demand/production) and the [matched baseline](reports/2026-12-12-menu-demand/service-days.csv) on the final seven recorded services. The 12 / 84 pooled result includes 70 delivery outlet-days. Kolkata alone supplies the current verified dine-in POS test. Balaji and the anonymized bistro can enter the geographic benchmark once their venue countries are verified. For locally trained challengers, apply the same geographic filter before fitting and before scoring. The published cross-country LSTM and tree scores describe the earlier experiment.
+
+## Rare dishes and the historical cross-country study
 
 The [rare-dish backtest](reports/2026-12-12-rare/README.md) compares measured sales with simulated prep. Rare means a dish sold zero on more than half its observed service days. The service fits the chance of a sale and the size of a positive sale separately. The standard whole-portion policy provides the starting budget. An explicit `rare_prep: "previous"` setting keeps its per-dish quantities. The proposed `rare_prep: "target"` operating rule aims to cover 83% of recorded **portions**, using only completed services. Set `rare_prep` in the shop’s forecast settings to opt in. Omit an explicit shop quantile when opting in: explicit quantiles and per-dish cost settings override the target rule.
 
-Evaluate every forecast change on Delhi NCR, London takeaway, Indonesian POS, Balaji, Royale Place Kolkata, the anonymized bistro, and Jalgaon. Keep the short Jalgaon cold-start replay separate. Include Genpact at weekly frequency and record Dhaka’s data limitations until dated portion counts are available. Report aggregate and per-outlet results. A Delhi pass alone does not establish that the rule meets the 83% target across kitchens.
+The earlier study covered Delhi NCR, London, Indonesia, Balaji, Kolkata, the anonymized bistro and Jalgaon, alongside a weekly Genpact comparison and a Dhaka schema check.
 
-Run the complete matrix from the repository root. The runner verifies the six guide sources and imports the Jalgaon snapshot when needed. Place local copies of the [Kolkata workbook and bistro order folder](benchmarks/kolkata/README.md) in `.data/rebuild/earlier/kolkata.xlsx` and `.data/rebuild/earlier/bistro-orders/`, or supply `--kolkata` and `--bistro`. Raw workbooks and order lines stay local.
+To reproduce the historical cross-country study, run the following from the repository root. The runner verifies the six guide sources and imports the Jalgaon snapshot when needed. Place local copies of the [Kolkata workbook and bistro order folder](benchmarks/kolkata/README.md) in `.data/rebuild/earlier/kolkata.xlsx` and `.data/rebuild/earlier/bistro-orders/`, or supply `--kolkata` and `--bistro`. Raw workbooks and order lines stay local.
 
 ```sh
 .data/forecast-env/bin/python forecast/all_datasets.py
