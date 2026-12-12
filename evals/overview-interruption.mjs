@@ -34,6 +34,12 @@ try {
       window.testTrack = sink.stream.getAudioTracks()[0];
       return sink.stream;
     };
+    window.stoppedPlayback = 0;
+    const stop = AudioBufferSourceNode.prototype.stop;
+    AudioBufferSourceNode.prototype.stop = function (...args) {
+      if (this.context !== mic) window.stoppedPlayback++;
+      return stop.apply(this, args);
+    };
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
       if (mic && this.context !== mic && window.room === 'echo') {
@@ -69,6 +75,16 @@ try {
   await page.route('**/overview/live/greeting', (route) =>
     route.fulfill({ json: { text: 'Greeting', audio: fixture.toString('base64') } }),
   );
+  let intentional = false,
+    checks = 0;
+  await page.route('**/overview/live/opening-input', (route) => {
+    checks++;
+    return route.fulfill({
+      json: intentional
+        ? { addressed: true, transcript: 'How much rice is left?', inputLanguage: 'en-IN' }
+        : { addressed: false },
+    });
+  });
   await page.route('**/overview/live/report', (route) => {
     if (reports > 0) assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
     reports++;
@@ -81,12 +97,14 @@ try {
     route.fulfill({ json: { audio: fixture.toString('base64') } }),
   );
   await page.goto(origin);
-  for (const room of ['quiet', 'knock', 'echo']) {
+  for (const room of ['quiet', 'knock', 'echo', 'filler']) {
     await page.evaluate((room) => {
       window.room = room;
     }, room);
+    const stopped = await page.evaluate(() => window.stoppedPlayback);
     await start();
     await state('Speaking').waitFor();
+    if (room === 'filler') await page.evaluate(() => window.roomSound(0.42));
     if (room === 'knock') await page.evaluate(() => window.roomSound(0.09));
     await page.getByRole('button', { name: 'Refresh ledger' }).click();
     await page.waitForTimeout(400);
@@ -94,13 +112,19 @@ try {
     await state('Listening').waitFor();
     await page.waitForTimeout(1000);
     assert.equal(reports, 0, room + ' generated an unsolicited turn');
+    assert.equal(
+      await page.evaluate(() => window.stoppedPlayback),
+      stopped,
+      room + ' stopped playback before its natural end',
+    );
     assert.equal(await page.evaluate(() => window.testTrack.readyState), 'live');
     await end();
   }
+  assert.ok(checks > 0, 'The sustained filler reached the first-turn check');
+  intentional = true;
   await start();
   await state('Speaking').waitFor();
   await page.evaluate(() => window.roomSound(0.55));
-  await state('Listening to you').waitFor();
   await page.getByText('Heard 1', { exact: true }).waitFor();
   await state('Speaking').waitFor();
   await state('Listening').waitFor();

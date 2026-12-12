@@ -59,7 +59,7 @@ try{
       if(process.env.PANKTI_QA_SCREENSHOTS)await section.screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/idle-'+width+'.png'});
     }
     await page.getByRole('button',{name:'Start conversation'}).click();
-    await page.getByRole('heading',{name:'Speak now'}).waitFor();
+    await page.getByRole('heading',{name:'Starting the conversation…'}).waitFor();
     if(process.env.PANKTI_QA_SCREENSHOTS)await page.locator('.conversation-panel').screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/ready.png'});
     release();
   }else {await page.goto(origin);await page.getByRole('button',{name:'Start conversation'}).click();}
@@ -91,7 +91,6 @@ try{
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
     if(panel){
-      await page.getByRole('heading',{name:'I’m listening'}).waitFor();
       await ringReacts([57,122,121],82);
     }
     const response=await reported;const report=await response.json();
