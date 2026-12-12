@@ -783,6 +783,7 @@
 .conversation-start {background:#253b53;border-color:#253b53;color:#fffbf0;}
 .conversation-control:hover {background:#ede8dd;}
 .conversation-start:hover {background:#354e68;}
+.conversation-control + .conversation-control {margin-inline-start:6px;}
 .conversation-control:active {transform:translateY(1px);}
 .conversation-control:focus-visible {outline:2px solid var(--ink);outline-offset:4px;}
 .conversation-compact {grid-template-columns:minmax(0,1fr) 95px;margin-block:16px;}

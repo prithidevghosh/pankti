@@ -133,6 +133,15 @@ try {
   await page.evaluate(() => window.roomSound(0.35));
   await page.getByText('Heard 2', { exact: true }).waitFor();
   assert.equal(reports, 2);
+  await state('Speaking').waitFor();
+  await state('Listening').waitFor();
+  // Supply continuous sound: sending must work before the automatic endpoint.
+  await page.evaluate(() => window.roomSound(2));
+  await page.getByRole('button',{name:'Send question',exact:true}).click();
+  await page.getByText('Heard 3',{exact:true}).waitFor();
+  await state('Speaking').waitFor();
+  await state('Listening').waitFor();
+  assert.equal(reports,3,'manual send must post the captured question exactly once');
   await end();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
   console.log(

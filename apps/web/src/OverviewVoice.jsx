@@ -9,7 +9,7 @@ const stages = {
   'Opening microphone': ['Opening your mic…', 'If your browser asks, choose Allow.'],
   'Opening greeting': ['Starting the conversation…', 'You can ask your question during the greeting.'],
   Listening: ['Speak now', 'Your mic is on. Ask your question.'],
-  'Listening to you': ['I’m listening', 'Pause when you’ve finished your question.'],
+  'Listening to you': ['I’m listening', 'Pause to send, or tap Send question.'],
   'Checking your shop': ['Checking your shop…', 'Pankti is working on your answer.'],
   'Preparing voice': ['Your answer is ready', 'Getting the spoken reply ready.'],
   Speaking: ['Pankti is speaking', 'You can speak to interrupt.'],
@@ -47,6 +47,7 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
         <p>{hint}</p>
       </div>
       {error && <p role="alert" className="conversation-error">{error}</p>}
+      {phase==='Listening to you' && <button type="button" className="conversation-control conversation-start" onClick={()=>call.current?.sendQuestion()}>Send question</button>}
       <button type="button" className={'conversation-control'+(active?'':' conversation-start')} onClick={active?end:start}>
         {active?<PhoneOff size={16}/>:<AudioLines size={19}/>}
         {active?'End conversation':'Start conversation'}
