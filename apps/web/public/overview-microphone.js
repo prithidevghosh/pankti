@@ -52,6 +52,41 @@ class PlaybackReference {
   }
 }
 
+// Measure the room in short RMS windows. Learn a stable background even
+// during a turn, when waiting for absolute silence would keep it open.
+class RoomLevel {
+  constructor() {
+    this.floor = 0;
+    this.elapsed = 0;
+    this.count = 0;
+    this.energy = 0;
+    this.minimum = Infinity;
+    this.maximum = 0;
+    this.steady = 0;
+  }
+  observe(energy, size) {
+    this.elapsed += size;
+    this.count += size;
+    this.energy += energy;
+    if (this.count < sampleRate * .015) return;
+    const rms = Math.sqrt(this.energy / this.count);
+    let low = Math.min(this.minimum, rms), high = Math.max(this.maximum, rms);
+    if (high > low * 1.3 + .0005) {
+      low = high = rms;
+      this.steady = 0;
+    }
+    this.steady += this.count;
+    this.minimum = low;
+    this.maximum = high;
+    // At mic startup establish the floor before the first onset. Later
+    // require a longer steady interval so individual syllables don't raise it.
+    const warmup = this.elapsed < sampleRate * .12 && high < .055;
+    if (this.steady >= sampleRate * (warmup ? .042 : .65)) this.floor = low;
+    else if (rms < this.floor) this.floor += (rms - this.floor) * .25;
+    this.count = this.energy = 0;
+  }
+}
+
 class OverviewMicrophone extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -61,9 +96,15 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.onset = 0;
     this.floor = 0.001;
     this.playback = new PlaybackReference();
+    this.room = new RoomLevel();
     this.guardInterruption = true;
+    this.waitForRelease = false;
     this.port.onmessage = ({ data }) => {
-      this.guardInterruption = data.guardInterruption;
+      if (data.finish && this.frames.length) {
+        this.finish();
+        this.waitForRelease = true;
+      }
+      if (typeof data.guardInterruption === 'boolean') this.guardInterruption = data.guardInterruption;
     };
   }
   process(inputs) {
@@ -74,7 +115,16 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     let sum = 0;
     for (const x of frame) sum += x * x;
     const level = Math.sqrt(sum / frame.length);
-    const threshold = Math.max(0.006, Math.min(0.065, this.floor * 3.5));
+    this.room.observe(sum, frame.length);
+    const threshold = this.room.floor >= .004
+      ? this.room.floor * 1.9
+      : Math.max(.006, Math.min(.065, this.floor * 3.5));
+    if (this.waitForRelease) {
+      if (level <= threshold * .75) this.quiet += frame.length;
+      else this.quiet = 0;
+      if (this.quiet >= sampleRate * .12) this.waitForRelease = false;
+      return true;
+    }
     if (!this.frames.length) {
       this.pre.push(frame);
       if (this.pre.length > Math.ceil((sampleRate * 0.32) / frame.length)) this.pre.shift();
@@ -95,15 +145,18 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     } else this.frames.push(frame);
     this.quiet = level > threshold * 0.75 ? 0 : this.quiet + frame.length;
     if (this.quiet >= sampleRate * 0.72 || this.frames.length * frame.length >= sampleRate * 27) {
-      const pcm = new Int16Array(this.frames.length * frame.length);
-      let index = 0;
-      for (const block of this.frames)
-        for (const x of block) pcm[index++] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
-      this.port.postMessage({ type: 'end', pcm, rate: sampleRate }, [pcm.buffer]);
-      this.frames = [];
-      this.onset = 0;
+      this.finish();
     }
     return true;
+  }
+  finish() {
+    const pcm = new Int16Array(this.frames.length * this.frames[0].length);
+    let index = 0;
+    for (const block of this.frames)
+      for (const x of block) pcm[index++] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+    this.port.postMessage({ type: 'end', pcm, rate: sampleRate }, [pcm.buffer]);
+    this.frames = [];
+    this.onset = this.quiet = 0;
   }
 }
 registerProcessor('overview-microphone', OverviewMicrophone);

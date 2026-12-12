@@ -24,7 +24,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js?v=3');
+    await this.context.audioWorklet.addModule('/overview-microphone.js?v=4');
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -76,6 +76,9 @@ export class LiveOverviewCall {
         start=end;
       }
     }
+  }
+  sendQuestion(){
+    if(!this.abort.signal.aborted)this.processor?.port.postMessage({finish:true});
   }
   guardInterruption(enabled){
     if(!this.abort.signal.aborted)this.processor?.port.postMessage({guardInterruption:enabled});

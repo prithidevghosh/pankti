@@ -7,7 +7,8 @@ import {createApp} from '../server/app.mjs';
 import {testDatabase} from '../server/test-database.mjs';
 import {randomUUID} from 'node:crypto';
 
-const panel=process.argv[2]==='--panel';
+const noisy=process.argv[2]==='--room';
+const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
 const wavs=await Promise.all(process.argv.slice(confirmation || bengali || panel?3:2).map(path=>readFile(path)));
@@ -22,11 +23,22 @@ const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
 try{
   const page=await browser.newPage({viewport:{width:390,height:844}});
-  await page.addInitScript(()=>{
+  await page.addInitScript(noisyRoom=>{
     navigator.mediaDevices.getUserMedia=async()=>{
       const ctx=new AudioContext(), dest=ctx.createMediaStreamDestination();
       const floor=ctx.createOscillator(),gain=ctx.createGain();
       gain.gain.value=.0003;floor.connect(gain).connect(dest);floor.start();
+      if(noisyRoom){
+        // Simulate persistent motor rumble and broadband airflow *after* any device suppression.
+        floor.frequency.value=85;gain.gain.value=.024;
+        const buffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate), samples=buffer.getChannelData(0);
+        let seed=7;
+        for(let i=0;i<samples.length;i++){
+          seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+          samples[i]=.012*(2*seed/2**32-1);
+        }
+        const fan=ctx.createBufferSource();fan.buffer=buffer;fan.loop=true;fan.connect(dest);fan.start();
+      }
       await ctx.resume();
       window.testMic=dest.stream;
       window.sayFixture=async bytes=>{
@@ -36,7 +48,7 @@ try{
       };
       return dest.stream;
     };
-  });
+  },noisy);
   const post=async(path,data)=>(await page.request.post(origin+'/api'+path,{data})).json();
   await post('/auth/signup',{phone:'+919000001777',name:'QA',businessName:'Test Counter',client:'web'});
   if(!panel){
@@ -86,13 +98,19 @@ try{
     assert.fail('Expected the voice spectrum to move its ring');
   }
   if(panel)await ringReacts([181,121,50],68);
+  if(noisy){
+    await page.getByRole('heading',{name:'Speak now'}).waitFor();
+    await page.waitForTimeout(500);
+  }
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
+    const sent=noisy && page.waitForRequest(r=>r.url().endsWith('/live/report'),{timeout:9000});
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
     if(panel){
       await ringReacts([57,122,121],82);
     }
+    if(sent)await sent;
     const response=await reported;const report=await response.json();
     if(panel){
       assert.match(report.text,/12[.]5|twelve and a half/i);
