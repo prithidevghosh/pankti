@@ -19,7 +19,7 @@ export const toolsForShop = {
   ],
   inventory: [
     'GET /api/inventory',
-    'Live items, quantities, units, thresholds, version, recent movements and pending issues.',
+    'Live kitchen stock, thresholds, version, movements and issues. For a remaining-quantity answer use the item’s localized spokenQuantity, including when suggesting a similar item. Use exact quantity and unit for arithmetic, edits or an explicit request for full precision. Distinct ingredients with similar names require clarification.',
   ],
   history: [
     'local',

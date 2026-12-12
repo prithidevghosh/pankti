@@ -80,6 +80,10 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   if(plan.period==='calendar') {start=plan.start;end=plan.end;}
   if (!start || !end || end < start || end > today || Date.parse(end)-Date.parse(start) >= 366*86400000)
     throw httpError(422,'Choose a past or current period of up to one year.');
+  // The simple stock lookup has a single ingredient selector. Resolve comparisons
+  // against actual rows so two names cannot collapse into a whole-inventory list.
+  if(plan.metrics.filter(metric=>metric.key==='stockQuantity').length>1)
+    return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:false});
   const requested=[...new Set(plan.metrics.map(m=>m.key))];
   const details=await operationalDetails(store,restaurant,requested,start,end,today,language,plan.vendorName,understand);
   const keys=new Set(requested.filter(key=>!detailKeys.includes(key) && !stockMetrics.includes(key)));

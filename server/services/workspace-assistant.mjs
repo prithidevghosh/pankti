@@ -1,3 +1,4 @@
+import {spokenStockMeasure} from './overview-stock-answer.mjs';
 import { z } from 'zod';
 import actionWords from '../locales/shop-actions.json' with { type: 'json' };
 import { toolsForShop } from './workspace-tools.mjs';
@@ -342,7 +343,8 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : op === 'history'
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
-        const view = op === 'vendors' ? spokenVendorLedger(data,language) :
+        const view = op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :
+          op === 'vendors' ? spokenVendorLedger(data,language) :
           op === 'prep' && !args.section
             ? {
                 version: data.version,
