@@ -1,3 +1,5 @@
+import { metricRecipe, recipeRevision, stockBase } from './services/metric-recipe.mjs';
+import { httpError } from './errors.mjs';
 import { randomUUID } from 'node:crypto';
 import { researchRecipe } from './services/recipe-research.mjs';
 
@@ -42,9 +44,9 @@ export function recipeJobs(db) {
         dueAt: new Date(Math.max(+row.recipeWork.dueAt, +(lease?.until ?? 0))),
       };
     },
-    recipeFor(restaurant, id) {
-      return menu.findOne(
-        { restaurant, _id: id },
+    async recipeFor(restaurant, id) {
+      const row = await menu.findOne(
+        { _id: id, restaurant },
         {
           projection: {
             _id: 0,
@@ -56,6 +58,44 @@ export function recipeJobs(db) {
           },
         },
       );
+      if (row?.recipe && row.recipe.metricVersion !== 1) {
+        const normalized = metricRecipe(row.recipe);
+        const changed = await menu.updateOne(
+          { _id: id, restaurant, recipe: row.recipe },
+          { $set: { recipe: normalized } },
+        );
+        if (!changed.matchedCount) return this.recipeFor(restaurant, id);
+        row.recipe = normalized;
+      }
+      return row;
+    },
+    async setKitchenMeasure(restaurant, id, index, input) {
+      const row = await this.recipeFor(restaurant, id),
+        recipe = row?.recipe;
+      if (!recipe?.ingredients[index] || recipeRevision(recipe) !== input.revision)
+        throw httpError(409, 'This recipe changed. Reopen the slip.');
+      if (input.stockItem) {
+        const item = await db
+          .collection('inventory_items')
+          .findOne({ _id: input.stockItem, restaurant });
+        if (!item || item.unit !== stockBase(input.unit)[0])
+          throw httpError(422, 'Choose a stock item measured in the same weight or volume.');
+      }
+      const line = {
+        ...recipe.ingredients[index],
+        quantity: input.quantity,
+        unit: input.unit,
+        maxQuantity: null,
+        note: null,
+        kitchen: true,
+        convertedVolume: false,
+        stockItem: input.stockItem ?? null,
+      };
+      const changed = await menu.updateOne(
+        { _id: id, restaurant, recipe },
+        { $set: { ['recipe.ingredients.' + index]: line } },
+      );
+      if (!changed.matchedCount) throw httpError(409, 'This recipe changed. Reopen the slip.');
     },
     async retryRecipe(restaurant, id) {
       return menu.updateOne(
@@ -130,7 +170,7 @@ export function recipeJobs(db) {
         }
         await menu.updateOne(owner, {
           $set: mapping
-            ? { recipe: mapping, recipeWork: { status: 'ready' } }
+            ? { recipe: metricRecipe(mapping), recipeWork: { status: 'ready' } }
             : { recipeWork: { status: 'needs-review' } },
         });
         return true;

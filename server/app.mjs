@@ -1,4 +1,5 @@
 import { startWeatherCapture } from '../forecast/outlet-context.mjs';
+import {metricUnits,recipeRevision} from './services/metric-recipe.mjs';
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
 import { startRecipeWorker } from './recipe-jobs.mjs';
 import { registerPrep } from './routes/prep.mjs';
@@ -160,7 +161,13 @@ export async function createApp({
   app.get('/api/menu/:id/recipe', async (req,res) => {
     const row = await store.recipeFor(requireRestaurant(req).id,req.params.id);
     if (!row) throw httpError(404,'Menu item not found.');
-    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null});
+    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null, revision:row.recipe?recipeRevision(row.recipe):null});
+  });
+  app.put('/api/menu/:id/recipe/ingredients/:index',async(req,res)=>{
+    const shop=requireRestaurant(req).id;
+    const input=z.object({revision:z.string().length(64),quantity:z.number().positive().max(1e8),unit:z.enum(metricUnits),stockItem:z.string().length(64).nullish()}).parse(req.body);
+    await store.setKitchenMeasure(shop,req.params.id,z.coerce.number().int().min(0).parse(req.params.index),input);
+    res.json({saved:true});
   });
   app.post('/api/menu/:id/recipe/retry', async (req,res) => {
     const shop = requireRestaurant(req).id;

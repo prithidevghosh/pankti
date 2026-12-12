@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openStore } from './store.mjs';
 import { testDatabase } from './test-database.mjs';
+import { metricRecipe } from './services/metric-recipe.mjs';
 import { menuDelay } from './recipe-jobs.mjs';
 import { readRecipeCards } from './services/recipe-card.mjs';
 import { researchRecipe } from './services/recipe-research.mjs';
@@ -44,7 +45,7 @@ test('menu writes debounce and cached recipes survive refresh, duplicates, avail
   assert.equal(await run(+original - 1), false);
   await Promise.all([run(+original), run(+original)]);
   assert.equal(calls, 1);
-  assert.deepEqual((await store.recipeFor('a', id)).recipe, mapping);
+  assert.deepEqual((await store.recipeFor('a', id)).recipe, {...mapping, metricVersion: 1});
   assert.equal(await store.recipeFor('b', id), null);
   await store.editMenu('a', id, { ...dish, price: 12000 });
   await store.setAvailability('a', [{ item: id, available: false }]);
@@ -277,4 +278,34 @@ test('source quantities and printed batch yields are preserved before scaling a 
   assert.equal(publisherMeasure('1 to 2 tsp chilli').maxQuantity, 2);
   assert.equal(publisherMeasure('Salt to taste').quantity, null);
   assert.equal(publisherMeasure('2 x 400g cans').quantity, null);
+});
+
+test('publisher equivalents, kitchen volume conventions, ranges and unweighed pieces', () => {
+  const rows = [
+    { name: 'Flour', quantity: 2, unit: 'cups', sourceMeasure: '2 cups (250 grams) flour' },
+    { name: 'Milk', quantity: 0.5, unit: 'cup' },
+    { name: 'Oil', quantity: 1, unit: 'tablespoon' },
+    { name: 'Salt', quantity: 0.5, maxQuantity: 1, unit: 'teaspoon' },
+    { name: 'Onion', quantity: 2, unit: 'pcs' },
+    { name: 'Rice', quantity: 1, unit: 'kg' },
+    { name: 'Water', quantity: 1, unit: 'L' },
+    { name: 'Oil', quantity: 1, unit: 'cup', sourceMeasure: '1 cup plus 2 tablespoons oil' },
+  ];
+  const recipe = metricRecipe({ ingredients: rows });
+  assert.deepEqual(
+    recipe.ingredients.map((i) => [i.quantity, i.unit]),
+    [
+      [250, 'g'],
+      [120, 'ml'],
+      [15, 'ml'],
+      [2.5, 'ml'],
+      [null, null],
+      [1, 'kg'],
+      [1, 'L'],
+      [null, null],
+    ],
+  );
+  assert.equal(recipe.ingredients[3].maxQuantity, 5);
+  assert.equal(recipe.ingredients[4].sourceMeasure, '2 pcs');
+  assert.deepEqual(metricRecipe(recipe), recipe);
 });
