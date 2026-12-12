@@ -24,17 +24,18 @@ export class LiveOverviewCall {
     await request('/overview/live',{body:{},signal:this.abort.signal});
     await this.context.audioWorklet.addModule('/overview-microphone.js');
     if(this.abort.signal.aborted) return;
+    this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
     if(this.abort.signal.aborted){mic.getTracks().forEach(t=>t.stop());return;}
     this.mic=mic;
     this.input=this.context.createAnalyser();
-    this.input.fftSize=256;
+    this.input.fftSize=2048;
     this.source=this.context.createMediaStreamSource(mic);
     this.source.connect(this.input);
     this.output=this.context.createAnalyser();
-    this.output.fftSize=256;
+    this.output.fftSize=this.input.fftSize;
     this.output.connect(this.context.destination);
-    this.samples=new Uint8Array(256);
+    this.frequencies=new Uint8Array(this.input.frequencyBinCount);
     this.processor=new AudioWorkletNode(this.context,'overview-microphone');
     this.source.connect(this.processor);
     this.processor.connect(this.context.destination); // The processor outputs silence.
@@ -43,7 +44,7 @@ export class LiveOverviewCall {
     try{language=localStorage.getItem('pankti.voice.language') || language;}catch{}
     const turn=this.turn;
     this.pending=new AbortController();
-    this.phase('Preparing voice');
+    this.phase('Listening');
     try{
       const greeting=await request('/overview/live/greeting',{body:{language},signal:this.pending.signal});
       if(this.turn!==turn || this.abort.signal.aborted) return;
@@ -54,12 +55,20 @@ export class LiveOverviewCall {
       if(this.turn===turn && !this.abort.signal.aborted) this.phase('Listening');
     }
   }
-  level() {
-    const analyser=this.playing?this.output:this.input;
-    if(!analyser || !this.samples) return 0;
-    analyser.getByteTimeDomainData(this.samples);
-    let sum=0;for(const n of this.samples) sum+=((n-128)/128)**2;
-    return Math.min(1,Math.sqrt(sum/this.samples.length)*4);
+  readVoiceBands(input,output) {
+    if(!this.frequencies){input.fill(0);output.fill(0);return;}
+    const hzPerBin=this.context.sampleRate/this.input.fftSize;
+    for(const [analyser,bands] of [[this.input,input],[this.output,output]]){
+      analyser.getByteFrequencyData(this.frequencies);
+      let start=Math.max(1,Math.floor(80/hzPerBin));
+      for(let i=0;i<bands.length;i++){
+        const end=Math.min(this.frequencies.length,Math.max(start+1,Math.ceil(80*60**((i+1)/bands.length)/hzPerBin)));
+        let peak=0;
+        for(let bin=start;bin<end;bin++)peak=Math.max(peak,this.frequencies[bin]);
+        bands[i]=peak/255;
+        start=end;
+      }
+    }
   }
   silence(){
     this.turn++;
