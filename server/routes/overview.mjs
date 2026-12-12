@@ -74,6 +74,18 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     if(!reply) throw httpError(404,'Answer not found.');
     if(!speechLanguages.has(reply.answer.language) || reply.answer.text.length>2500)
       throw httpError(422,'Audio is unavailable for this answer.');
-    res.json({audio:await readAloud(reply.answer.text,reply.answer.language)});
+    await store.markPlayback(shop.id,req.params.id,'requested');
+    let audio;
+    try{audio=await readAloud(reply.answer.text,reply.answer.language);}
+    catch(error){await store.markPlayback(shop.id,req.params.id,'synthesisFailed');throw error;}
+    await store.markPlayback(shop.id,req.params.id,'generated');
+    res.json({audio});
+  });
+  app.post('/api/overview/:id/playback',async(req,res)=>{
+    const shop=requireRestaurant(req);
+    const stage=z.enum(['started','finished','interrupted','failed']).parse(req.body.stage);
+    const exists=await store.markPlayback(shop.id,z.uuid().parse(req.params.id),stage);
+    if(!exists)throw httpError(404,'Answer not found.');
+    res.json({ok:true});
   });
 }

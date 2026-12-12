@@ -250,6 +250,11 @@ test('overview speaks only server-rendered answers saved for the signed-in shop'
   await call(path,{token:'other',method:'POST',status:404});
   await call(path,{method:'POST',body:{text:'four'}});
   assert.deepEqual(spoken,[answer.text]);
+  const pathPlayback='/overview/'+answer.id+'/playback';
+  await call(pathPlayback,{token:'other',method:'POST',body:{stage:'finished'},status:404});
+  await call(pathPlayback,{method:'POST',body:{stage:'finished'}});
+  const {playback}=await db.collection('overview_questions').findOne({_id:answer.id});
+  for(const stage of ['requested','generated','finished'])assert.ok(playback[stage] instanceof Date);
   const audio=new FormData();
   audio.append('audio',new Blob(['echo'],{type:'audio/wav'}),'input.wav');
   audio.append('replyId',answer.id);

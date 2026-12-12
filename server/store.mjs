@@ -146,6 +146,12 @@ export async function openStore(database, { wakeRecipes } = {}) {
       for (const shop of notifications) await notifyRecipeChanges(shop);
       return result;
     },
+    async markPlayback(restaurant,id,stage){
+      const result=await db.collection('overview_questions').updateOne(
+        {_id:id,restaurant},{$currentDate:{['playback.'+stage]:true}},
+      );
+      return result.matchedCount>0;
+    },
     overviewReply(restaurant,id) {
       return db.collection('overview_questions').findOne({_id:id,restaurant},{projection:{answer:1,inputHash:1,transcript:1}});
     },
