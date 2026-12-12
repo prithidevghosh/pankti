@@ -11,15 +11,6 @@ const newRow = (source = {}) => ({
   threshold: '',
   ...source,
 });
-const billRows = (bill) =>
-  bill.lines.map((line, index) => {
-    const received = bill.check?.rows[index]?.received;
-    return newRow({
-      name: line.name,
-      quantity: (received ? received.quantity : line.quantity) ?? '',
-      unit: (received ? received.unit : line.unit) ?? '',
-    });
-  });
 const billTitle = (bill) => [bill.vendor || 'Vendor bill', bill.number].filter(Boolean).join(' · ');
 function serialize(lines) {
   return lines.map(({ name, quantity, unit, threshold }) => {
@@ -138,12 +129,31 @@ export function InventoryEntry({ kind, item, data, onClose, onSaved, onChanged }
     el.showModal();
     return () => el.close();
   }, []);
-  const addBill = (bill) =>
+  async function addBill(bill) {
+    const { revision, lines } = await request(
+      '/inventory/bill/' + encodeURIComponent(bill._id) + '/lines',
+      { body: {} },
+    );
+    const rows = lines.map((line) =>
+      newRow({ name: line.name, unit: line.unit ?? '', quantity: line.quantity ?? '' }),
+    );
     setSelected((prev) =>
       prev.some((b) => b._id === bill._id)
         ? prev
-        : [...prev, { ...bill, rows: billRows(bill), request: crypto.randomUUID() }],
+        : [...prev, { ...bill, revision, rows, request: crypto.randomUUID() }],
     );
+  }
+  async function openPending(bill) {
+    setBusy(true);
+    setError('');
+    try {
+      await addBill(bill);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
   const selectRows = (id, newRows) =>
     setSelected((prev) => prev.map((b) => (b._id === id ? { ...b, rows: newRows } : b)));
   async function readFiles(files) {
@@ -158,7 +168,7 @@ export function InventoryEntry({ kind, item, data, onClose, onSaved, onChanged }
           form.append('bill', file);
           const bill = await request('/vendor-invoices', { body: form });
           if (bill.inventoryReceipt) messages.push(file.name + ' was already added.');
-          else addBill(bill);
+          else await addBill(bill);
         } catch (err) {
           messages.push(file.name + ' · ' + err.message);
         }
@@ -182,13 +192,28 @@ export function InventoryEntry({ kind, item, data, onClose, onSaved, onChanged }
     );
     form.append('mode', mode);
     const draft = await request('/inventory/voice', { body: form });
+    const existing = rows.filter((r) => r.quantity !== '');
+    if (existing.length && draft.mode !== mode)
+      throw new Error(
+        'Save or clear the current lines before recording a different type of stock change.',
+      );
+    setMode(draft.mode);
     setTranscript(draft.transcript);
-    setRows((prev) => [
-      ...prev.filter((r) => r.name || r.unit || r.quantity !== ''),
-      ...draft.lines.map((r) =>
-        newRow({ name: r.name, quantity: r.quantity ?? '', unit: r.unit ?? '' }),
-      ),
-    ]);
+    const next = draft.lines.map((r) =>
+      newRow({ name: r.name, quantity: r.quantity ?? '', unit: r.unit ?? '' }),
+    );
+    const dimension = (u) =>
+      ({ g: 'kg', ml: 'l' })[u.trim().toLowerCase()] ?? u.trim().toLowerCase();
+    const keep = existing.filter(
+      (r) =>
+        draft.mode !== 'count' ||
+        !next.some(
+          (n) =>
+            n.name.toLowerCase() === r.name.trim().toLowerCase() &&
+            dimension(n.unit) === dimension(r.unit),
+        ),
+    );
+    setRows([...keep, ...next]);
     setSource('voice');
   }
   async function save(e) {
@@ -290,7 +315,7 @@ export function InventoryEntry({ kind, item, data, onClose, onSaved, onChanged }
                 <div className="inv-pending">
                   <h3>Saved bills</h3>
                   {pending.map((b) => (
-                    <button type="button" key={b._id} onClick={() => addBill(b)}>
+                    <button type="button" key={b._id} onClick={() => openPending(b)}>
                       <FileText size={16} />
                       {billTitle(b)} <Plus size={15} />
                     </button>

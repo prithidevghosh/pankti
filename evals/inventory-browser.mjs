@@ -17,10 +17,14 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
       recordings++;
       return 'Two litres of milk';
     },
-    understand: async (kind, transcript) => {
+    drawIngredient: async () =>
+      Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA', 'base64'),
+    understand: async (kind, transcript, context) => {
+      if (kind === 'inventoryLabels')
+        return { labels: context.labels.map((l) => ({ ...l, category: 'packaged' })) };
       assert.equal(kind, 'inventory');
       assert.equal(transcript, 'Two litres of milk');
-      return { lines: [{ name: 'Milk', quantity: 2, unit: 'L' }] };
+      return { mode: 'receive', lines: [{ name: 'Milk', quantity: 2, unit: 'L' }] };
     },
     readInvoice: async (file) => {
       scans++;
@@ -62,15 +66,10 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await page.getByRole('link', { name: 'Inventory', exact: true }).click();
   await page.getByRole('heading', { name: 'No ingredients recorded yet' }).waitFor();
   const dashboard = page.getByRole('region', { name: 'Stock dashboard' });
-  await dashboard.getByText('Example pantry', { exact: true }).waitFor();
-  await dashboard.getByRole('button', { name: 'Rice, 18 kg, on hand' }).click();
-  const sampleSlider = dashboard.getByRole('slider', { name: 'Explore Rice stock changes' });
-  await sampleSlider.press('Home');
-  await dashboard.getByText('Example entry 1 · Balance 10 kg').waitFor();
-  await dashboard.getByLabel('Shelf unit').selectOption('L');
-  await dashboard.getByRole('button', { name: 'Oil, 4 L, on hand' }).waitFor();
-  assert.equal(await page.locator('.inv-item-head').count(), 0);
-  await dashboard.getByLabel('Shelf unit').selectOption('kg');
+  await dashboard
+    .getByText('Your first count will appear here with its quantity and stock history.')
+    .waitFor();
+  assert.equal(await dashboard.getByRole('button').count(), 0);
   await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
   await page.getByText('Your first stock change will appear here.').waitFor();
   await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
@@ -86,7 +85,11 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await rice.getByText('5 kg', { exact: true }).waitFor();
   await dashboard.getByText('Live inventory', { exact: true }).waitFor();
   await dashboard.getByRole('button', { name: 'Rice, 5 kg, on hand' }).waitFor();
-  assert.equal(await dashboard.getByText('Example pantry', { exact: true }).count(), 0);
+  const art = dashboard.locator('.stock-portrait img');
+  await art.waitFor();
+  const artBox = await art.boundingBox(),
+    numberBox = await dashboard.locator('.stock-food-value').boundingBox();
+  assert.ok(artBox.y + artBox.height <= numberBox.y, 'Portrait must clear its quantity');
   const second = await context.newPage();
   await second.goto(origin + '/#inventory');
   await second.locator('.inv-item-head').getByText('5 kg', { exact: true }).waitFor();
@@ -141,6 +144,9 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   assert.equal(await page.locator('.inv-item-head').count(), 1);
   const liveRice = second.getByRole('button', { name: 'Rice, 1 kg, running low' });
   await liveRice.waitFor({ timeout: 22000 });
+  await second.getByLabel('Shelf unit').selectOption('L');
+  await second.getByRole('button', { name: 'Milk, 2 L, on hand' }).waitFor();
+  await second.getByLabel('Shelf unit').selectOption('all');
   await liveRice.click();
   await second.locator('.stock-reading').getByText('Used 5 kg').waitFor();
   const riceSlider = second.getByRole('slider', { name: 'Explore Rice stock changes' });

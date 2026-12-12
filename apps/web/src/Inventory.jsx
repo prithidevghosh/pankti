@@ -13,6 +13,7 @@ import {
 import { request } from './api.js';
 import { InventoryEntry } from './InventoryEntry.jsx';
 import './inventory.css';
+import { stockMeasure } from './stock-measure.js';
 import { InventoryDashboard } from './InventoryDashboard.jsx';
 
 const amount = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
@@ -31,7 +32,7 @@ const motionLabel = (entry) =>
   entry.source === 'bill'
     ? entry.vendor || 'Vendor bill'
     : { receive: 'Received', use: 'Used in kitchen', count: 'Shelf count' }[entry.mode];
-const changeAmount = (c) => (c.delta > 0 ? '+' : '') + amount.format(c.delta) + ' ' + c.unit;
+const changeAmount = (c) => (c.delta > 0 ? '+' : '') + stockMeasure(c.delta,c.unit);
 
 export function Inventory({ revision, onSessionExpired }) {
   const [data, setData] = useState(null),
@@ -205,7 +206,7 @@ export function Inventory({ revision, onSessionExpired }) {
                         </span>
                         <span className="inv-leader" aria-hidden="true" />
                         <span className="inv-quantity">
-                          {amount.format(i.quantity)} <small>{i.unit}</small>
+                          {stockMeasure(i.quantity,i.unit)}
                         </span>
                         <ChevronDown size={16} />
                       </button>

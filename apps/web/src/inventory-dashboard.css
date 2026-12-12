@@ -72,7 +72,7 @@
 .stock-hint {
   margin: 6px 0 15px;
 }
-.stock-jars {
+.stock-shelf-foods {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -80,9 +80,9 @@
   border-bottom: 4px double var(--ink);
   padding: 2px 0 7px;
 }
-.stock-jar {
+.stock-food {
   display: grid;
-  grid-template-rows: auto 100px auto auto;
+  grid-template-rows: 100px auto auto auto;
   align-content: start;
   justify-items: center;
   min-width: 0;
@@ -91,92 +91,76 @@
   border-radius: 5px;
   background: none;
   color: var(--ink);
-  --jar-fill: #7893ae;
-  --seed: #405b7a;
 }
-.stock-jar.low {
-  --jar-fill: #d9ac62;
-  --seed: #865c26;
-}
-.stock-jar.empty {
-  --jar-fill: #b57960;
-}
-.stock-jar:hover,
-.stock-jar[aria-pressed='true'] {
+.stock-food:hover,
+.stock-food[aria-pressed='true'] {
   background: #f5f0e5;
 }
-.stock-jar[aria-pressed='true'] {
+.stock-food[aria-pressed='true'] {
   border-color: #a9a18e;
 }
-.stock-jar-value {
+.stock-food-value {
   font:
     400 clamp(1.15rem, 2.1vw, 1.7rem) / 1 'Pankti Wordmark',
     Georgia,
     serif;
-  margin-bottom: 8px;
+  margin: 5px 0;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.stock-jar-value small {
+.stock-food-value small {
   font: 500 0.73rem system-ui;
 }
-.stock-canister {
-  width: min(88%, 64px);
-  height: 92px;
+.stock-portrait {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  filter: drop-shadow(1px 2px 0 #293d6412);
-}
-.stock-lid {
-  width: 89%;
-  height: 8px;
-  border: 1.5px solid var(--ink);
-  border-radius: 3px 3px 1px 1px;
-  background: repeating-linear-gradient(90deg, #a2b3c7 0 2px, var(--nav-paper) 2px 5px);
-}
-.stock-glass {
-  position: relative;
-  overflow: hidden;
   width: 100%;
-  flex: 1;
-  border: 1.5px solid var(--ink);
-  border-radius: 8px 8px 10px 10px;
-  background: #fffdf7;
+  height: 100px;
+  min-width: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
 }
-.stock-fill {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  background-color: var(--jar-fill);
-  background-image: radial-gradient(ellipse at center, var(--seed) 0 0.7px, transparent 1px);
-  background-size: 6px 5px;
-  transition: height 0.5s ease-out;
+.stock-portrait img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease-out;
 }
-.stock-ticks {
-  position: absolute;
-  top: 14%;
-  bottom: 10%;
-  right: 0;
-  width: 7px;
-  background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 13px);
+.stock-food:hover .stock-portrait img {
+  transform: translateY(-3px) rotate(-2deg);
 }
-.stock-jar strong,
-.stock-jar .stock-state {
+.stock-portrait svg {
+  height: 50px;
+  width: 50px;
+  color: var(--ink);
+}
+.stock-dashboard-empty {
+  display: block;
+}
+.stock-dashboard-empty .stock-shelf-foods,
+.stock-dashboard-empty .stock-shelf-footer,
+.stock-shelf-footer:empty {
+  display: none;
+}
+.stock-food strong,
+.stock-food .stock-state {
   font: 600 0.83rem/1.25 system-ui;
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-.stock-jar .stock-state {
+.stock-food .stock-state {
   font-size: 0.69rem;
   font-weight: 450;
   color: var(--soft);
   margin-top: 3px;
 }
-.stock-jar.low .stock-state {
+.stock-food.low .stock-state {
   color: #795115;
 }
-.stock-jar.empty .stock-state {
+.stock-food.empty .stock-state {
   color: #883f2f;
 }
 .stock-shelf-footer {
@@ -316,10 +300,10 @@
     border-left: 0;
     border-top: 1px solid #c4ccd6;
   }
-  .stock-jar {
-    grid-template-rows: auto 83px auto auto;
+  .stock-food {
+    grid-template-rows: 76px auto auto auto;
   }
-  .stock-canister {
+  .stock-portrait {
     height: 76px;
   }
   .stock-trend .stock-plot svg {
@@ -327,7 +311,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stock-fill {
+  .stock-portrait img {
     transition: none;
   }
 }

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Activity, ChevronLeft, ChevronRight } from 'lucide-react';
+import { StockPortrait } from './StockPortrait.jsx';
+import { stockMeasure } from './stock-measure.js';
 import './inventory-dashboard.css';
 
-const format = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
 const stamp = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata',
   day: 'numeric',
@@ -11,32 +12,6 @@ const stamp = new Intl.DateTimeFormat('en-IN', {
   minute: '2-digit',
 });
 const shelfSize = 5;
-const sampleItems = [
-  ['rice', 'Rice', 'kg', 18, 6],
-  ['atta', 'Atta', 'kg', 9, 4],
-  ['dal', 'Toor dal', 'kg', 3, 4],
-  ['sugar', 'Sugar', 'kg', 6, 2],
-  ['salt', 'Salt', 'kg', 0, 1],
-  ['oil', 'Oil', 'L', 4, 2],
-].map(([_id, name, unit, quantity, threshold]) => ({ _id, name, unit, quantity, threshold }));
-const sampleBalances = [
-  [10, 5, 6, 3, 2, 2],
-  [22, 12, 8, 8, 3, 6],
-  [19, 10, 5, 7, 1, 5],
-  [18, 9, 3, 6, 0, 4],
-];
-const sampleActivity = sampleBalances
-  .map((balances, index) => ({
-    _id: 'sample-' + index,
-    mode: index < 2 ? 'receive' : 'use',
-    changes: sampleItems.map((item, i) => ({
-      itemId: item._id,
-      before: sampleBalances[index - 1]?.[i] ?? 0,
-      after: balances[i],
-    })),
-  }))
-  .reverse();
-
 function movementSeries(item, activity) {
   return activity
     .slice()
@@ -58,7 +33,7 @@ function movementSeries(item, activity) {
     });
 }
 
-function BalanceChart({ item, activity, example }) {
+function BalanceChart({ item, activity }) {
   const points = movementSeries(item, activity);
   const [pinned, setPinned] = useState(null);
   const selected = points.find((p) => p.id === pinned) ?? points.at(-1);
@@ -88,11 +63,7 @@ function BalanceChart({ item, activity, example }) {
     ? { receive: 'Received', use: 'Used', count: 'Counted' }[selected.mode]
     : '';
   const movement = selected
-    ? (selected.mode === 'count'
-        ? verb + ' ' + format.format(selected.after)
-        : verb + ' ' + format.format(Math.abs(delta))) +
-      ' ' +
-      unit
+    ? verb + ' ' + stockMeasure(selected.mode === 'count' ? selected.after : Math.abs(delta), unit)
     : '';
   return (
     <aside className="stock-trend" aria-label={'Balance history for ' + item.name}>
@@ -100,9 +71,7 @@ function BalanceChart({ item, activity, example }) {
         <h3>{item.name}</h3>
         <span>On hand</span>
       </div>
-      <div className="stock-now">
-        {format.format(item.quantity)} <small>{unit}</small>
-      </div>
+      <div className="stock-now">{stockMeasure(item.quantity, unit)}</div>
       {points.length ? (
         <>
           <div className="stock-plot">
@@ -132,8 +101,8 @@ function BalanceChart({ item, activity, example }) {
               <circle cx={x(index + 1)} cy={y(selected.after)} r="4" className="stock-plot-point" />
             </svg>
             <div className="stock-axis">
-              <span>Opening balance</span>
-              <span>Latest entry</span>
+              <span>From {stockMeasure(points[0].before, unit)}</span>
+              <span>Now {stockMeasure(item.quantity, unit)}</span>
             </div>
           </div>
           {points.length > 1 && (
@@ -144,7 +113,7 @@ function BalanceChart({ item, activity, example }) {
               max={points.length - 1}
               value={index}
               aria-label={'Explore ' + item.name + ' stock changes'}
-              aria-valuetext={movement + ', balance ' + format.format(selected.after) + ' ' + unit}
+              aria-valuetext={movement + ', balance ' + stockMeasure(selected.after, unit)}
               onChange={(e) => {
                 const i = Number(e.target.value);
                 setPinned(i === points.length - 1 ? null : points[i].id);
@@ -154,8 +123,7 @@ function BalanceChart({ item, activity, example }) {
           <div className="stock-reading" aria-live="polite">
             <strong>{movement}</strong>
             <span>
-              {example ? 'Example entry ' + (index + 1) : stamp.format(new Date(selected.time))} ·
-              Balance {format.format(selected.after)} {unit}
+              {stamp.format(new Date(selected.time))} · Balance {stockMeasure(selected.after, unit)}
             </span>
           </div>
         </>
@@ -167,7 +135,7 @@ function BalanceChart({ item, activity, example }) {
       {item.threshold != null && (
         <div className="stock-threshold">
           <i aria-hidden="true" />
-          Restock at {format.format(item.threshold)} {unit}
+          Restock at {stockMeasure(item.threshold, unit)}
         </div>
       )}
     </aside>
@@ -175,35 +143,29 @@ function BalanceChart({ item, activity, example }) {
 }
 
 export function InventoryDashboard({ items, activity, stale }) {
-  const example = !items.length;
-  const stock = example ? sampleItems : items;
-  const movements = example ? sampleActivity : activity;
+  const stock = items;
   const [unitChoice, setUnit] = useState(''),
     [choice, setChoice] = useState(null);
   const units = [...new Set(stock.map((i) => i.unit))];
-  const unit = units.includes(unitChoice) ? unitChoice : units.includes('kg') ? 'kg' : units[0];
-  const group = stock.filter((i) => i.unit === unit);
+  const unit = units.includes(unitChoice) ? unitChoice : 'all';
+  const group = unit === 'all' ? stock : stock.filter((i) => i.unit === unit);
   const active =
     group.find((i) => i._id === choice) ??
     group.find((i) => i.quantity > 0 && i.threshold != null && i.quantity <= i.threshold) ??
     group[0];
   const start = Math.floor(group.indexOf(active) / shelfSize) * shelfSize;
   const visible = group.slice(start, start + shelfSize);
-  const groupIds = new Set(group.map((i) => i._id));
-  let peak = group.reduce((largest, i) => Math.max(largest, i.quantity, i.threshold ?? 0), 0);
-  for (const entry of movements) {
-    for (const change of entry.changes) {
-      if (groupIds.has(change.itemId)) peak = Math.max(peak, change.before, change.after);
-    }
-  }
   return (
-    <section className="stock-dashboard" aria-label="Stock dashboard">
+    <section
+      className={'stock-dashboard' + (!active ? ' stock-dashboard-empty' : '')}
+      aria-label="Stock dashboard"
+    >
       <div className="stock-shelf-panel">
         <header className="stock-dash-heading">
           <div>
             <div className="stock-source">
               <Activity size={14} />
-              {example ? 'Example pantry' : stale ? 'Last available stock' : 'Live inventory'}
+              {stale ? 'Last available stock' : 'Live inventory'}
             </div>
             <h2>Stock on the shelf</h2>
           </div>
@@ -217,6 +179,7 @@ export function InventoryDashboard({ items, activity, stale }) {
                 setChoice(null);
               }}
             >
+              <option value="all">All units</option>
               {units.map((u) => (
                 <option key={u}>{u}</option>
               ))}
@@ -224,11 +187,11 @@ export function InventoryDashboard({ items, activity, stale }) {
           </label>
         </header>
         <p className="stock-hint">
-          {example
-            ? 'Explore a sample shelf. Your first stock entry replaces this example.'
-            : 'Select an ingredient to see how its balance changed.'}
+          {items.length
+            ? 'Select a food to see what arrived, what was used, and what remains.'
+            : 'Your first count will appear here with its quantity and stock history.'}
         </p>
-        <div className="stock-jars" role="group" aria-label={'Stock levels in ' + unit}>
+        <div className="stock-shelf-foods" role="group" aria-label="Ingredient shelf">
           {visible.map((i) => {
             const status =
               i.quantity === 0
@@ -244,28 +207,15 @@ export function InventoryDashboard({ items, activity, stale }) {
                 aria-label={
                   i.name +
                   ', ' +
-                  format.format(i.quantity) +
-                  ' ' +
-                  unit +
+                  stockMeasure(i.quantity, i.unit) +
                   ', ' +
                   { empty: 'out of stock', low: 'running low', ready: 'on hand' }[status]
                 }
-                className={'stock-jar ' + status}
+                className={'stock-food ' + status}
                 onClick={() => setChoice(i._id)}
               >
-                <span className="stock-jar-value">
-                  {format.format(i.quantity)} <small>{unit}</small>
-                </span>
-                <span className="stock-canister" aria-hidden="true">
-                  <span className="stock-lid" />
-                  <span className="stock-glass">
-                    <span
-                      className="stock-fill"
-                      style={{ height: (peak ? (100 * i.quantity) / peak : 0) + '%' }}
-                    />
-                    <span className="stock-ticks" />
-                  </span>
-                </span>
+                <StockPortrait item={i} />
+                <span className="stock-food-value">{stockMeasure(i.quantity, i.unit)}</span>
                 <strong>{i.name}</strong>
                 <small className="stock-state">
                   {{ empty: 'Empty', low: 'Low', ready: 'On hand' }[status]}
@@ -275,9 +225,6 @@ export function InventoryDashboard({ items, activity, stale }) {
           })}
         </div>
         <div className="stock-shelf-footer">
-          <span>
-            Jar scale · 0–{format.format(peak)} {unit}
-          </span>
           {group.length > shelfSize && (
             <div>
               <button
@@ -301,7 +248,7 @@ export function InventoryDashboard({ items, activity, stale }) {
           )}
         </div>
       </div>
-      <BalanceChart key={active._id} item={active} activity={movements} example={example} />
+      {active && <BalanceChart key={active._id} item={active} activity={activity} />}
     </section>
   );
 }
