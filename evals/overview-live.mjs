@@ -10,7 +10,8 @@ import {randomUUID} from 'node:crypto';
 const shared=process.argv[2]==='--shared';
 const stockUpdate=process.argv[2]==='--stock-update';
 const compound=process.argv[2]==='--compound';
-const noisy=compound || stockUpdate || shared || process.argv[2]==='--room';
+const peakDay=process.argv[2]==='--peak-day';
+const noisy=peakDay || compound || stockUpdate || shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -108,6 +109,12 @@ try{
     const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}, ...(stockUpdate || compound?[{name:'Cauliflower',quantity:2,unit:'kg'}]:[])]});
     assert.ok(!seeded.error,JSON.stringify(seeded));
     assert.ok((await (await page.request.get(origin+'/api/inventory')).json()).items.some(i=>i.name==='Rice' && i.quantity===12.5));
+    if(peakDay){
+      const {menu}=await post('/menu',[{name:'Tea',price:3500,category:'Drinks',variant:''}]);
+      await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:2}]});
+      const {bill}=await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
+      await db.collection('bills').updateOne({_id:bill.id},{$set:{created:new Date(Date.now()-86400000).toISOString()}});
+    }
     if(compound){
       const {menu}=await post('/menu',[{name:'Masala Dosa',price:7000,category:'Breakfast',variant:''}]);
       const disabled=await page.request.put(origin+'/api/menu/availability',{data:[{item:menu[0].id,available:false}]});
@@ -159,8 +166,8 @@ try{
     await page.waitForTimeout(roomAudio ? 4000 : 500);
     if(roomAudio) assert.equal(await db.collection('overview_questions').countDocuments(),0,'Background audio triggered an unsolicited answer');
   }
-  if(shared){
-    assert.equal(wavs.length,3,'Supply an incomplete Hindi phrase, its continuation, and a second speaker’s question');
+  if(shared || peakDay){
+    assert.equal(wavs.length,peakDay?2:3,'Supply an incomplete Hindi phrase, its continuation, and a second speaker’s question');
     const partial=page.waitForResponse(r=>r.url().endsWith('/turn-input') && r.ok());
     await page.evaluate(bytes=>window.sayFixture(bytes),wavs.shift().toString('base64'));
     assert.equal((await (await partial).json()).decision,'waiting');
@@ -189,6 +196,12 @@ try{
         assert.equal(replay.id, report.id);
         assert.equal((await inventory()).version, before.version);
         console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
+      } else if(peakDay){
+        const peak=report.facts.find(f=>f.key==='peakSalesDay');
+        assert.match(peak?.value || '',/₹105/);
+        assert.deepEqual(peak.dates,[new Date(Date.now()-86400000+19800000).toISOString().slice(0,10)]);
+        assert.equal(report.language,'hi-IN');
+        assert.match(report.text,/105/);
       } else if(compound){
         assert.equal(report.language,'hi-IN');
         assert.equal(report.facts.find(f=>f.key==='inventoryCount')?.value,'2',JSON.stringify(report));
