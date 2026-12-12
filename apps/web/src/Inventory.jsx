@@ -297,6 +297,7 @@ export function Inventory({ revision, onSessionExpired }) {
                                 ? 'Voice entry'
                                 : a.source === 'recipe-correction' ? 'Reviewed batch difference' : a.source === 'order' ? 'Recipe usage' : 'Manual entry'}
                           </small>
+                          {a.recipes?.some(r=>r.basis==='draft') && <small>Includes Pankti draft quantities</small>}
                           {a.mode==='count' && a.changes.map((c,k)=><p key={k}>{c.opening?'Opening count':'Shelf check'} · {c.name} · {c.opening?'Counted '+stockMeasure(c.after,c.unit):'Expected '+stockMeasure(c.before,c.unit)+' · counted '+stockMeasure(c.after,c.unit)+' · difference '+changeAmount(c)}</p>)}
                           {a.reviewVersion && <small>Reviewed · see correction in the stock diary</small>}
                           {a.changes.slice(0, 2).map((c, index) => (

@@ -114,7 +114,7 @@ export function OrderReconciliation({ version, onChanged }) {
           <article>
             <h3>Order #{review.number}</h3>
             <p>
-              Compare this sale with the kitchen batches currently on file. Apply the difference
+              Compare this sale with the current kitchen batches or Pankti drafts. Apply the difference
               only if those batches match what was cooked.
             </p>
             {review.dishes.map((d, k) => (

@@ -1,3 +1,4 @@
+import { batchDraft } from './services/house-batch.mjs';
 import { createHash } from 'node:crypto';
 import { recipeRevision, stockBase } from './services/metric-recipe.mjs';
 import { stockPrintStore } from './services/stock-print.mjs';
@@ -60,15 +61,26 @@ function stockIdentity(shop, name, unit) {
   return { ...normalized, itemId: hash(shop, name.toLowerCase(), normalized.unit) };
 }
 
-// Calculate theoretical usage in the pantry's base units. Matching a volume to a
-// weight requires the kitchen's own batch measure, never a universal density.
-function orderPlan(bill, menu) {
+// Calculate order usage from the active batch in the pantry’s base units.
+async function orderPlan(db, session, bill, menu) {
+  const pantry = await db
+    .collection('inventory_items')
+    .find({ restaurant: bill.restaurant }, { session, projection: { name: 1, unit: 1 } })
+    .toArray();
   const issues = [],
     required = new Map();
+  const recipes = [];
   for (const line of bill.lines) {
-    const batch = menu.get(line.item)?.recipe?.house;
-    if (!batch) {
-      issues.push(line.name + ' · confirm the kitchen batch');
+    const recipe = menu.get(line.item)?.recipe;
+    const batch = recipe && batchDraft(recipe, pantry);
+    const basis = recipe?.house ? 'kitchen' : batch?.lines.length ? 'draft' : 'missing';
+    recipes.push({
+      dish: line.item,
+      basis,
+      batch: recipe?.houseVersion || (basis === 'draft' ? recipeRevision(batch) : null),
+    });
+    if (!batch?.lines.length || !(batch.portions > 0)) {
+      issues.push(line.name + ' · recipe unavailable');
       continue;
     }
     for (const ingredient of batch.lines) {
@@ -86,10 +98,6 @@ function orderPlan(bill, menu) {
     }
   }
   const targets = [...required.values()].map((t) => ({ ...t, needed: round(t.needed) }));
-  const recipes = bill.lines.map((l) => ({
-    dish: l.item,
-    batch: menu.get(l.item)?.recipe?.houseVersion ?? null,
-  }));
   return { issues, targets, recipes };
 }
 
@@ -185,7 +193,7 @@ async function applyDifference(db, session, restaurant, created, changes) {
 export async function recordOrderUsage(db, session, bill, menu) {
   const { restaurant, created } = bill;
   const version = await increment(db, session, 'inventory:' + restaurant);
-  const { issues, targets, recipes } = orderPlan(bill, menu);
+  const { issues, targets, recipes } = await orderPlan(db, session, bill, menu);
   const { changes, balances, notes } = await stockDifference(
     db,
     session,
@@ -251,7 +259,12 @@ export function inventoryStore(db, transaction) {
           .collection('menu')
           .find({ restaurant, _id: { $in: bill.lines.map((l) => l.item) } }, { session })
           .toArray();
-        const { issues, targets, recipes } = orderPlan(bill, new Map(items.map((r) => [r._id, r])));
+        const { issues, targets, recipes } = await orderPlan(
+          db,
+          session,
+          bill,
+          new Map(items.map((r) => [r._id, r])),
+        );
         const previous =
           entry.balances ||
           entry.changes.map((c) => ({ ...c, needed: -c.delta, booked: -c.delta }));
