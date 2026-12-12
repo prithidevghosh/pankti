@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { indiaDay } from '../../shared/menu-availability.mjs';
 import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
-import { serviceImpact, swaadBenchmark } from '../services/prep-impact.mjs';
+import { savingsWeek, swaadBenchmark } from '../services/prep-impact.mjs';
 import { sheetForDate } from '../services/prep-date.mjs';
 import { httpError } from '../errors.mjs';
 
@@ -106,7 +106,8 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const swaad = published && restaurant.localSimulation?.id === 'local-swaad-all-20261212';
     const prices = swaad ? new Map(nextService.dishes.map(d => [d.itemId, 34700])) :
       new Map((published ? await store.menuFor(restaurant.id) : []).map(item => [item.id, item.price]));
-    const savings = { estimate:serviceImpact(nextService,prices), benchmark:swaad ? swaadBenchmark(restaurant.localSimulation.shiftDays) : null,
+    const week = savingsWeek(forecast.nextService,nextService,prices);
+    const savings = { week, estimate:week.find(day=>day.date === date)?.estimate ?? null, benchmark:swaad ? swaadBenchmark(restaurant.localSimulation.shiftDays) : null,
       priceBasis:swaad ? '₹347 per portion' : 'current menu prices' };
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },

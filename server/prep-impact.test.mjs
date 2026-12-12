@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { impact, serviceImpact, swaadBenchmark } from './services/prep-impact.mjs';
+import { impact, serviceImpact, swaadBenchmark, savingsWeek } from './services/prep-impact.mjs';
 
 test('Swaad figures reconcile to matched outlet and service rows in both reports',()=>{
   function rows(file,method) {
@@ -28,4 +28,17 @@ test('future impact can show a loss and skips missing observations',()=>{
  const history=Array.from({length:14},(_,i)=>({date:'2026-12-'+String(i+1).padStart(2,'0'),portions:2}));
  const result=serviceImpact({date:'2026-12-21',asOf:'2026-12-14',dishes:[{itemId:'a',pointEstimate:0,history}]},new Map([['a',34700]]));
  assert.equal(result.days,2);assert.equal(result.fewerServed,2);assert.equal(result.kg,0);assert.ok(result.netPaise<0);
+});
+
+test('weekly charts preserve signed amounts, selected date, missing prices and missing history',()=>{
+  const history=Array.from({length:14},(_,i)=>({date:'2026-12-'+String(i+1).padStart(2,'0'),portions:2}));
+  const sheet={date:'2026-12-21',asOf:'2026-12-14',dishes:[{itemId:'a',pointEstimate:0,history}]};
+  const week=savingsWeek(sheet,sheet,new Map([['a',34700]]));
+  assert.equal(week.length,7);assert.ok(week[0].estimate.netPaise<0);
+  assert.equal(week[0].estimate.kg,0);assert.equal(week.at(-1).date,'2026-12-27');
+  const unpriced=serviceImpact(sheet,new Map());
+  assert.equal(unpriced.kg,0);assert.equal(unpriced.netPaise,null);
+  assert.equal(serviceImpact({...sheet,dishes:[]},new Map()),null);
+  const all=swaadBenchmark(679);
+  for (const field of ['kg','netPaise']) assert.ok(Math.abs(all.outlets.reduce((sum,o)=>sum+o[field],0)-all[field])<1e-6);
 });
