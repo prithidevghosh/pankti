@@ -1,0 +1,15 @@
+{
+  "source": "Dhaka Sugar & Spice",
+  "sha256": "02d31e4b7087c309001ae7d79d3c8a53f84a5a9479e7ac9f4aa33132b34735b5",
+  "product_columns": [
+    "Product-A",
+    "Product-B",
+    "Product-C",
+    "Product-D",
+    "Product-E"
+  ],
+  "populated_product_rows": 15,
+  "date_columns": [],
+  "portion_units_verified": false,
+  "status": "No scoreable dated dish quantities"
+}

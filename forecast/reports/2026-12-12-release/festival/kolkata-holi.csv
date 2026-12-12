@@ -1,0 +1,3 @@
+variant,date,n,demand,predicted,mae,filled,surplus,next_day_methods
+published holiday calendar,2025-03-14,152,79.0,0.3578430910905202,0.5220910729677007,34.0,45.0,weekday_mean_4 / ets_or_arima
+weekday and month only,2025-03-14,152,79.0,0.3578430910905202,0.5220910729677007,34.0,45.0,weekday_mean_4 / ets_or_arima

@@ -1,0 +1,10 @@
+{
+  "model": "Pankti daily demand",
+  "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "date": "2024-04-01",
+  "dishes": 17,
+  "mae": 1.2803275085547392,
+  "demand": 32,
+  "filled": 27,
+  "surplus": 34
+}

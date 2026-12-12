@@ -1,0 +1,134 @@
+dataset,outlet,date,scored,filled,surplus,demand
+Balaji,Balaji,2023-03-23,7,32.0,42.0,36.0
+Balaji,Balaji,2023-03-24,7,2.0,81.0,2.0
+Balaji,Balaji,2023-03-25,7,26.0,54.0,29.0
+Balaji,Balaji,2023-03-26,7,9.0,74.0,12.0
+Balaji,Balaji,2023-03-27,7,18.0,59.0,40.0
+Balaji,Balaji,2023-03-29,7,14.0,68.0,27.0
+Balaji,Balaji,2023-03-30,7,11.0,72.0,14.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,67,20.0,42.0,25.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,67,47.0,12.0,102.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,67,39.0,62.0,45.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,67,13.0,94.0,16.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,67,36.0,68.0,37.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,67,26.0,78.0,26.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,67,18.0,65.0,20.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,69,50.0,84.0,52.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,69,93.0,45.0,199.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,69,56.0,109.0,59.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,69,29.0,133.0,30.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,69,39.0,122.0,43.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,69,35.0,120.0,35.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,69,29.0,122.0,29.0
+Delhi,Aura Pizzas - Sector 135,2025-01-24,67,19.0,31.0,25.0
+Delhi,Aura Pizzas - Sector 135,2025-01-25,67,30.0,21.0,50.0
+Delhi,Aura Pizzas - Sector 135,2025-01-26,67,14.0,43.0,16.0
+Delhi,Aura Pizzas - Sector 135,2025-01-27,67,6.0,55.0,11.0
+Delhi,Aura Pizzas - Sector 135,2025-01-28,68,19.0,44.0,24.0
+Delhi,Aura Pizzas - Sector 135,2025-01-29,68,13.0,47.0,15.0
+Delhi,Aura Pizzas - Sector 135,2025-01-30,68,7.0,52.0,10.0
+Delhi,Aura Pizzas - Sector 4,2025-01-24,68,53.0,82.0,71.0
+Delhi,Aura Pizzas - Sector 4,2025-01-25,68,88.0,45.0,161.0
+Delhi,Aura Pizzas - Sector 4,2025-01-26,68,60.0,97.0,68.0
+Delhi,Aura Pizzas - Sector 4,2025-01-27,68,34.0,126.0,36.0
+Delhi,Aura Pizzas - Sector 4,2025-01-28,68,37.0,124.0,40.0
+Delhi,Aura Pizzas - Sector 4,2025-01-29,68,40.0,119.0,40.0
+Delhi,Aura Pizzas - Sector 4,2025-01-30,68,47.0,96.0,51.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,58,5.0,63.0,8.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,58,23.0,44.0,34.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,59,24.0,22.0,35.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,59,9.0,61.0,9.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,59,14.0,56.0,18.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,60,11.0,62.0,11.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,60,6.0,68.0,6.0
+Delhi,Swaad - DLF Phase 1,2025-01-24,86,8.0,29.0,10.0
+Delhi,Swaad - DLF Phase 1,2025-01-25,86,8.0,31.0,11.0
+Delhi,Swaad - DLF Phase 1,2025-01-26,86,7.0,32.0,9.0
+Delhi,Swaad - DLF Phase 1,2025-01-27,86,4.0,36.0,7.0
+Delhi,Swaad - DLF Phase 1,2025-01-28,86,5.0,30.0,6.0
+Delhi,Swaad - DLF Phase 1,2025-01-29,86,6.0,27.0,7.0
+Delhi,Swaad - DLF Phase 1,2025-01-30,86,4.0,26.0,8.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,90,24.0,60.0,28.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,90,26.0,58.0,27.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,90,23.0,57.0,29.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,90,10.0,68.0,10.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,90,25.0,40.0,31.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,91,22.0,42.0,26.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,91,18.0,45.0,22.0
+Delhi,Swaad - Sector 135,2025-01-23,64,4.0,19.0,6.0
+Delhi,Swaad - Sector 135,2025-01-24,64,5.0,20.0,6.0
+Delhi,Swaad - Sector 135,2025-01-25,65,3.0,22.0,6.0
+Delhi,Swaad - Sector 135,2025-01-26,66,9.0,19.0,15.0
+Delhi,Swaad - Sector 135,2025-01-28,66,2.0,30.0,2.0
+Delhi,Swaad - Sector 135,2025-01-29,66,9.0,15.0,13.0
+Delhi,Swaad - Sector 135,2025-01-30,66,2.0,25.0,2.0
+Delhi,Swaad - Sector 4,2025-01-24,85,14.0,41.0,17.0
+Delhi,Swaad - Sector 4,2025-01-25,85,13.0,42.0,17.0
+Delhi,Swaad - Sector 4,2025-01-26,85,23.0,30.0,30.0
+Delhi,Swaad - Sector 4,2025-01-27,85,13.0,47.0,13.0
+Delhi,Swaad - Sector 4,2025-01-28,85,13.0,38.0,17.0
+Delhi,Swaad - Sector 4,2025-01-29,85,11.0,41.0,12.0
+Delhi,Swaad - Sector 4,2025-01-30,85,13.0,41.0,15.0
+Delhi,Swaad - Shahdara,2025-01-02,67,7.0,22.0,11.0
+Delhi,Swaad - Shahdara,2025-01-03,67,2.0,26.0,4.0
+Delhi,Swaad - Shahdara,2025-01-04,67,11.0,17.0,18.0
+Delhi,Swaad - Shahdara,2025-01-05,67,4.0,28.0,5.0
+Delhi,Swaad - Shahdara,2025-01-06,67,3.0,32.0,3.0
+Delhi,Swaad - Shahdara,2025-01-07,67,4.0,30.0,6.0
+Delhi,Swaad - Shahdara,2025-01-08,67,2.0,25.0,3.0
+Indonesia,SHOP001,2025-09-24,94,111.0,133.0,125.0
+Indonesia,SHOP001,2025-09-25,94,111.0,137.0,119.0
+Indonesia,SHOP001,2025-09-26,94,99.0,151.0,104.0
+Indonesia,SHOP001,2025-09-27,94,117.0,135.0,129.0
+Indonesia,SHOP001,2025-09-28,94,91.0,170.0,96.0
+Indonesia,SHOP001,2025-09-29,94,99.0,160.0,106.0
+Indonesia,SHOP001,2025-09-30,94,101.0,156.0,105.0
+Indonesia,SHOP002,2025-09-24,94,42.0,108.0,46.0
+Indonesia,SHOP002,2025-09-25,94,33.0,119.0,37.0
+Indonesia,SHOP002,2025-09-26,94,29.0,120.0,32.0
+Indonesia,SHOP002,2025-09-27,94,35.0,112.0,39.0
+Indonesia,SHOP002,2025-09-28,94,41.0,107.0,50.0
+Indonesia,SHOP002,2025-09-29,94,32.0,116.0,41.0
+Indonesia,SHOP002,2025-09-30,94,34.0,119.0,38.0
+Indonesia,SHOP003,2025-09-24,94,56.0,131.0,60.0
+Indonesia,SHOP003,2025-09-25,94,64.0,122.0,66.0
+Indonesia,SHOP003,2025-09-26,94,65.0,125.0,69.0
+Indonesia,SHOP003,2025-09-27,94,53.0,135.0,55.0
+Indonesia,SHOP003,2025-09-28,94,73.0,114.0,77.0
+Indonesia,SHOP003,2025-09-29,94,56.0,135.0,57.0
+Indonesia,SHOP003,2025-09-30,94,69.0,124.0,70.0
+London,London 1,2019-07-28,248,108.0,128.0,133.0
+London,London 1,2019-07-29,248,53.0,187.0,57.0
+London,London 1,2019-07-30,248,64.0,182.0,83.0
+London,London 1,2019-07-31,248,76.0,171.0,87.0
+London,London 1,2019-08-01,248,55.0,203.0,65.0
+London,London 1,2019-08-02,248,111.0,151.0,132.0
+London,London 1,2019-08-03,248,122.0,123.0,162.0
+London,London 2,2019-07-28,302,136.0,159.0,182.0
+London,London 2,2019-07-29,302,57.0,257.0,67.0
+London,London 2,2019-07-30,302,78.0,245.0,85.0
+London,London 2,2019-07-31,302,26.0,290.0,29.0
+London,London 2,2019-08-01,302,88.0,217.0,99.0
+London,London 2,2019-08-02,302,147.0,147.0,168.0
+London,London 2,2019-08-03,302,188.0,104.0,302.0
+Jalgaon,Jalgaon,2024-03-25,17,11.0,43.0,11.0
+Jalgaon,Jalgaon,2024-03-26,17,8.0,32.0,16.0
+Jalgaon,Jalgaon,2024-03-27,17,14.0,26.0,14.0
+Jalgaon,Jalgaon,2024-03-28,17,20.0,19.0,27.0
+Jalgaon,Jalgaon,2024-03-29,17,16.0,22.0,16.0
+Jalgaon,Jalgaon,2024-03-30,17,3.0,38.0,3.0
+Jalgaon,Jalgaon,2024-04-01,17,22.0,17.0,32.0
+Kolkata,Royale Place,2025-03-25,153,12.0,29.0,25.0
+Kolkata,Royale Place,2025-03-26,153,1.0,38.0,2.0
+Kolkata,Royale Place,2025-03-27,154,1.0,39.0,2.0
+Kolkata,Royale Place,2025-03-28,154,1.0,32.0,9.0
+Kolkata,Royale Place,2025-03-29,154,15.0,22.0,35.0
+Kolkata,Royale Place,2025-03-30,156,14.0,29.0,51.0
+Kolkata,Royale Place,2025-03-31,156,11.0,30.0,20.0
+Bistro,Bistro,2024-12-25,687,209.0,166.0,321.0
+Bistro,Bistro,2024-12-26,687,139.0,266.0,203.0
+Bistro,Bistro,2024-12-27,687,195.0,218.0,266.0
+Bistro,Bistro,2024-12-28,687,225.0,208.0,338.0
+Bistro,Bistro,2024-12-29,687,264.0,180.0,424.0
+Bistro,Bistro,2024-12-30,687,181.0,298.0,231.0
+Bistro,Bistro,2024-12-31,687,279.0,230.0,438.0
