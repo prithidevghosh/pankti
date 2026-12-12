@@ -80,7 +80,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       if (this.pre.length > Math.ceil((sampleRate * 0.32) / frame.length)) this.pre.shift();
       const guarded = this.guardInterruption || this.playback.tail > 0;
       this.onset =
-        level > threshold ? this.onset + frame.length : Math.max(0, this.onset - 2 * frame.length);
+        level > threshold ? this.onset + frame.length : guarded ? Math.max(0, this.onset - 2 * frame.length) : 0;
       if (!this.onset) this.floor += (level - this.floor) * 0.005;
       if (this.onset < sampleRate * (guarded ? 0.16 : 0.055)) return true;
       if (this.playback.matchesMic()) {

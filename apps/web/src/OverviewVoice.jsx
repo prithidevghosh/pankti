@@ -7,6 +7,7 @@ const stages = {
   Idle: ['Talk to Pankti', 'Ask about your menu, kitchen stock or tomorrow’s prep.'],
   Connecting: ['Connecting…', 'Getting your conversation ready.'],
   'Opening microphone': ['Opening your mic…', 'If your browser asks, choose Allow.'],
+  'Opening greeting': ['Starting the conversation…', 'You can ask your question during the greeting.'],
   Listening: ['Speak now', 'Your mic is on. Ask your question.'],
   'Listening to you': ['I’m listening', 'Pause when you’ve finished your question.'],
   'Checking your shop': ['Checking your shop…', 'Pankti is working on your answer.'],

@@ -16,13 +16,15 @@ export class LiveOverviewCall {
     Object.assign(this,{phase,message,caption,period,changed});
     this.abort=new AbortController();
     this.turn=0;
+    this.opening=true;
+    this.openingTailUntil=0;
   }
   async start() {
     this.context=new AudioContext();
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js?v=2');
+    await this.context.audioWorklet.addModule('/overview-microphone.js?v=3');
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -44,9 +46,10 @@ export class LiveOverviewCall {
     this.processor.port.onmessage=({data})=>this.handle(data).catch(e=>this.recover(e));
     let language=navigator.language;
     try{language=localStorage.getItem('pankti.voice.language') || language;}catch{}
+    this.openingLanguage=language;
     const turn=this.turn;
     this.pending=new AbortController();
-    this.phase('Listening');
+    this.phase('Opening greeting');
     try{
       const greeting=await request('/overview/live/greeting',{body:{language},signal:this.pending.signal});
       if(this.turn!==turn || this.abort.signal.aborted) return;
@@ -56,7 +59,7 @@ export class LiveOverviewCall {
     }catch{
       if(this.turn===turn && !this.abort.signal.aborted) this.phase('Listening');
     }finally{
-      if(!this.playing)this.guardInterruption(false);
+      if(!this.playing){this.opening=false;this.guardInterruption(false);}
     }
   }
   readVoiceBands(input,output) {
@@ -86,19 +89,48 @@ export class LiveOverviewCall {
   async handle(event) {
     if(this.abort.signal.aborted) return;
     if(event.type==='start'){
+      this.openingCapture=this.opening || performance.now()<this.openingTailUntil;
+      if(this.openingCapture){
+        if(!this.opening && !this.checking)this.phase('Listening to you');
+        return;
+      }
       this.silence();this.message('');this.phase('Listening to you');
     } else if(event.type==='end'){
+        const clip=wave(event.pcm,event.rate);
+        const fields={turnId:randomUUID(),...this.period(),...(this.previousId && {previousId:this.previousId})};
+        let body;
+        if(this.openingCapture){
+          this.openingCapture=false;
+          const epoch=this.turn;
+          const audio=new FormData();
+          audio.append('audio',clip,'opening.wav');audio.append('language',this.openingLanguage);
+          let heard;
+          try{heard=await request('/overview/live/opening-input',{body:audio,signal:this.abort.signal});}
+          catch(error){
+            if(epoch===this.turn && !this.abort.signal.aborted){
+              this.message(error.message);
+              if(!this.opening && !this.checking)this.phase('Listening');
+            }
+            return;
+          }
+          if(epoch!==this.turn || this.abort.signal.aborted)return;
+          if(!heard.addressed){
+            if(!this.opening && !this.checking)this.phase('Listening');
+            return;
+          }
+          this.opening=false;this.silence();
+          body={...fields,question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
+        }else{
+          body=new FormData();
+          body.append('audio',clip,'question.wav');
+          for(const [key,value] of Object.entries(fields))body.append(key,value);
+        }
         const turn=this.turn;
         const controller=new AbortController();this.pending=controller;
-        this.phase('Checking your shop');
-        const body=new FormData();
-        body.append('turnId',randomUUID());
-        body.append('audio',wave(event.pcm,event.rate),'question.wav');
-        for(const [key,value] of Object.entries(this.period())) if(value) body.append(key,value);
-        if(this.previousId) body.append('previousId',this.previousId);
+        this.checking=true;this.phase('Checking your shop');
         const report=await request('/overview/live/report',{body,signal:controller.signal});
         if(turn!==this.turn || this.abort.signal.aborted) return;
-        this.previousId=report.id;
+        this.checking=false;this.previousId=report.id;
         this.caption(report.text,!report.voiceId,report.sections || []);
         try{localStorage.setItem('pankti.voice.language',report.language);}catch{}
         if(report.menuChanged || report.changed) this.changed();
@@ -116,11 +148,15 @@ export class LiveOverviewCall {
     this.playing=this.context.createBufferSource();
     this.playing.buffer=buffer;
     this.playing.connect(this.output);
-    this.playing.onended=()=>{this.playing?.disconnect();this.playing=null;this.guardInterruption(false);this.phase('Listening');};
+    this.playing.onended=()=>{
+      this.playing?.disconnect();this.playing=null;
+      if(this.opening)this.openingTailUntil=performance.now()+320;
+      this.opening=false;this.guardInterruption(false);this.phase('Listening');
+    };
     this.guardInterruption(true);
     this.phase('Speaking');this.playing.start();
   }
-  recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.message(e.message);this.phase('Listening');}}
+  recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.checking=false;this.message(e.message);this.phase('Listening');}}
   fail(text){this.close();this.message(text);this.phase('Idle');}
   close(){
     this.abort.abort();this.silence();
