@@ -71,7 +71,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
     // Each replay day has one durable, restaurant-scoped decision.
     nextForecast: restaurant => db.collection('prep_forecasts').findOne(
-      { '_id.restaurant': restaurant, channel: 'dine-in' }, { sort: { '_id.date': -1 } },
+      { '_id.restaurant': restaurant, channel: 'dine-in', model: 'Pankti daily demand' }, { sort: { '_id.date': -1 } },
     ),
     async saveKitchenPlan(id, kitchen, source, demo) {
       try {

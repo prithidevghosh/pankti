@@ -121,6 +121,9 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   // A saved decision for the earlier version remains in the owner's log.
   assert.ok((await (await owner.page.request.get(origin + '/api/prep/log')).json()).entries.some(e => e.version === record.version));
   assert.equal(await db.collection('prep_forecasts').countDocuments(), 1);
+  // A pre-release prediction stays in history and cannot be shown as the current service.
+  await db.collection('prep_forecasts').insertOne({_id:{restaurant:other.restaurant.id,date:'2024-05-17'},
+    channel:'dine-in',version:'old-replay',nextService:{date:'2024-05-17',dishes:[{name:'Legacy item'}]}});
   const independent = await (await other.page.request.get(endpoint)).json();
   assert.equal(independent.demo, true);
   assert.equal(independent.saved, null);
