@@ -17,6 +17,7 @@
     "eval:counter": "node --env-file-if-exists=.env evals/counter.mjs",
     "eval:vendor-edits": "node --env-file-if-exists=.env evals/vendor-corrections.mjs",
     "db:import-sqlite": "node --env-file-if-exists=.env server/import-sqlite.mjs",
+    "voice:log": "node --env-file-if-exists=.env server/read-voice-log.mjs",
     "eval:voice": "node --env-file-if-exists=.env evals/voice-workflows.mjs",
     "prep:publish": "node --env-file-if-exists=.env forecast/publish-ledger.mjs",
     "qa:prep-browser": "node --test evals/prep-browser.mjs",

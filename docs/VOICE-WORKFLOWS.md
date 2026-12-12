@@ -22,3 +22,18 @@ Payment intents carry the bill number and explicitly spoken amounts in rupees. T
 - `npm run eval:voice` checks live interpretation. Pass an audio directory to include live transcription. Supply one WAV per case using the names in evals/voice-workflows.mjs.
 - Run `node --env-file=.env evals/signup-phone.mjs` for live signup interpretation on transcript fixtures in all 23 locales.
 - Seven audio cases passed with synthesized Hindi, Bengali, Tamil, Kannada, Telugu and English speech. This checks routing and amounts on those samples. Restaurant noise, natural accents and the remaining supported languages require field recordings.
+
+## Reading the speech log
+
+Run these commands from the project root with the same database configuration as the running server. The first lists shop names and IDs. The second prints the newest entries for one shop as JSON lines. Times use UTC. Add `--task inventory` to filter by feature, or use `--unclaimed-signup` to inspect signup recordings that have yet to be linked to a shop.
+
+```sh
+npm run voice:log -- --shops
+npm run voice:log -- --shop SHOP_ID --limit 30
+```
+
+Each recognition request records the original words, the detected language when available, and any translation returned to the interpreter. This includes Overview pause checks and staff WhatsApp notes. When recognition returns no words, the entry has a status such as `noSpeech` or `transcriptionFailed`. A `transcribing` entry means the server received the recording and has yet to record a result. Multiple pause checks can share an `attempt` as someone continues speaking.
+
+For a silent Overview call, look for microphone activity followed by a pause decision, a saved turn, and playback. A `waiting` entry includes the phrase Pankti thought was unfinished. A `generated` reply means synthesis completed. The `turnPlayback` timestamps show whether the browser reported starting, finishing, or interrupting playback for that answer. Replays share the saved answer's playback timestamps. Microphone events cover the most recent activity for that shop.
+
+The debug collection `voice_log` stores text, including recognized background speech during an active recording. It keeps shop entries for 30 days and unclaimed signup entries for 24 hours. Access requires database credentials. Raw audio is not archived by this logger. Earlier saved questions and replies remain in `overview_questions`, and earlier signup, menu, order, and vendor transcripts remain in `voice_transcripts`. Earlier unrecorded speech cannot be recovered.
