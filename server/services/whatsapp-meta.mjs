@@ -45,6 +45,15 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     if (!response.ok) throw Error('WhatsApp provider HTTP ' + response.status);
     return response;
   }
+  async function send(phone, id, message) {
+    const response = await graph(base + '/' + phoneId + '/messages', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: phone.slice(1), context: { message_id: id }, ...message }),
+    });
+    const sent = (await response.json()).messages?.[0]?.id;
+    if (!sent) throw Error('WhatsApp did not accept the reply');
+    return sent;
+  }
   return {
     ready,
     phoneId,
@@ -79,21 +88,34 @@ export function metaChannel(env = process.env, fetcher = fetch) {
       return { buffer, size, mimetype: mime, originalname: 'whatsapp.' + formats.get(mime) };
     },
     async reply(phone, id, body) {
-      const response = await graph(base + '/' + phoneId + '/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messaging_product: 'whatsapp',
-          to: phone.slice(1),
-          context: { message_id: id },
-          type: 'text',
-          text: {
-            body:
-              body.length > 4096 ? body.slice(0, 4040) + '… See the full entry in Pankti.' : body,
-          },
-        }),
-      });
-      return (await response.json()).messages?.[0]?.id;
+      return send(phone, id, { type: 'text', text: { body: body.length > 4096 ? body.slice(0, 4040) + '… See the full entry in Pankti.' : body } });
+    },
+    async receipt(phone, id, bill, pdf, caption) {
+      const filename = 'Pankti-Bill-' + String(bill.number).padStart(4, '0') + '.pdf';
+      const form = new FormData();
+      form.append('messaging_product', 'whatsapp');
+      form.append('file', new Blob([pdf], { type: 'application/pdf' }), filename);
+      const upload = await graph(base + '/' + phoneId + '/media', { method: 'POST', body: form });
+      const media = (await upload.json()).id;
+      if (!media) throw Error('WhatsApp did not accept the receipt');
+      const document = { id: media, filename };
+      if (bill.paid) return send(phone, id, { type: 'document', document: { ...document, caption } });
+      return send(phone, id, { type: 'interactive', interactive: {
+        type: 'button', header: { type: 'document', document },
+        body: { text: caption + '\nHow did the customer pay? Choose once payment is received.' },
+        action: { buttons: ['cash', 'upi'].map(method => ({ type: 'reply',
+          reply: { id: 'pay:' + bill.id + ':' + method, title: method === 'cash' ? 'Cash' : 'UPI' } })) },
+      } });
     },
   };
+}
+
+export async function acknowledgeVoice(store, channel, id) {
+  const row = await store.claimAcknowledgement(id);
+  if (!row || !(await store.whatsappMember(row))) return;
+  try {
+    await channel.reply(row.phone, row._id, 'Got your voice note. I’m listening now.');
+  } catch {
+    await store.retryAcknowledgement(id);
+  }
 }

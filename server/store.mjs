@@ -74,7 +74,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
       return (await restaurants.updateOne({_id:restaurant,qr:oldQr},{$set:{qr,payee}},options())).matchedCount===1;
     },
     ...whatsappStore(db,transaction,(session,apply)=>actionSession.run(session,apply),options),
-    staffShop:restaurant=>restaurants.findOne({_id:restaurant},{projection:{gstBps:1}}),
+    staffShop:restaurant=>restaurants.findOne({_id:restaurant},{projection:{gstBps:1,name:1,city:1,qr:1,payee:1}}),
     ...inventoryStore(db, transaction),
     ...houseBatchStore(db, transaction),
     ...openPhoneStore(db, transaction, options),

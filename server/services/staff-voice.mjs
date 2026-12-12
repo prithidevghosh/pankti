@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { acknowledgeVoice } from './whatsapp-meta.mjs';
+import { receiptPdf } from './whatsapp-receipt.mjs';
 import { voiceInput } from './voice-input.mjs';
 import { basketSchema, vendorEntries } from '../schemas.mjs';
 import {stockVoiceMode} from './stock-language.mjs';
@@ -23,13 +25,51 @@ const intentSchema = z.object({
   method: z.enum(['cash', 'upi']).nullable(),
   itemized: z.boolean(),
 });
+const guide = 'Hi, this is Pankti. Send me a voice note with your order, vendor payment, or stock update.';
+const billLabel = bill => 'Bill #' + String(bill.number).padStart(4, '0');
+async function paymentMethod(text, understand) {
+  const simple = text.trim().toLowerCase();
+  if (simple === 'cash' || simple === 'upi') return simple;
+  if (/^(hi|hello|heelo|hey)[!. ]*$/i.test(simple)) return null;
+  const result = await understand('staffSettlement', text, {});
+  return z.enum(['cash','upi']).nullable().parse(result.method);
+}
+function settle(store, row, method) {
+  return async () => {
+    const receipts = await store.paymentReceipts(row);
+    if (receipts.length !== 1) return { summary: 'Tap Cash or UPI on the specific bill you want to settle.' };
+    const bill = await store.billFor(row.restaurant, receipts[0].receiptBill);
+    if (!bill) return { summary: 'This bill is unavailable. Check Orders in Pankti.' };
+    if (bill.paid) {
+      await store.closePaymentPrompt(row, bill.id);
+      return { summary: billLabel(bill) + ' is already paid by ' + bill.method.toUpperCase() + '. Balance due: ₹0.' };
+    }
+    // A dashboard edit after this receipt was issued makes its full-payment buttons stale.
+    if (bill.paymentRevision) {
+      await store.closePaymentPrompt(row, bill.id);
+      return { summary: billLabel(bill) + ' has a newer payment entry. Review it in Orders before settling.' };
+    }
+    const saved = await store.recordPayment(row.restaurant, bill.id, method, { received: bill.total, revision: 0 });
+    await store.closePaymentPrompt(row, bill.id);
+    return { posted: true, summary: billLabel(saved) + ' · ' + money(saved.total) + ' paid by ' + method.toUpperCase() + '. Balance due: ₹0.' };
+  };
+}
+async function planText(deps, row) {
+  if (row.kind === 'payment') return settle(deps.store, row, row.method);
+  const receipts = await deps.store.paymentReceipts(row);
+  if (receipts.length) {
+    const method = await paymentMethod(row.text, deps.understand);
+    if (method) return settle(deps.store, row, method);
+    if (row.replyTo) return () => ({ summary: 'This bill is unchanged. Tap Cash or UPI after full payment, or use Orders for a partial payment.' });
+  }
+  return () => ({ summary: guide });
+}
 export async function planStaffVoice({ store, understand, speech, channel }, row) {
   const shop = row.restaurant;
   const previous = row.replyTo ? await store.staffSaleReview(row) : null;
   if (previous && previous.review.status !== 'open')
     return () => ({ summary: 'This sale review has already been closed.' });
-  if (row.replyTo && !previous)
-    return unclear('To complete a sale, reply to the original sale awaiting dish details.');
+
   const file = await channel.audio(row.media);
   const menu = (await store.menuFor(shop)).map(({ id, name, variant, soldOutDay, price }) => ({
     id,
@@ -49,6 +89,15 @@ export async function planStaffVoice({ store, understand, speech, channel }, row
   const intent = intentSchema.parse(
     await parse('staffIntent', previous ? { saleReview: previous.review } : {}),
   );
+  if (!previous && (intent.action === 'unclear' || row.replyTo)) {
+    const receipts = await store.paymentReceipts(row);
+    if (receipts.length) {
+      const method = await paymentMethod(transcript, understand);
+      if (method) return settle(store, row, method);
+    }
+    if (row.replyTo && !receipts.length)
+      return unclear('Reply to the original sale or bill, or send a new voice note for a new entry.');
+  }
   if (previous && intent.action !== 'sale')
     return unclear(
       'Please reply to the original sale with just the dishes and quantities for that sale.',
@@ -127,14 +176,10 @@ export async function planStaffVoice({ store, understand, speech, channel }, row
       summary:
         'Sale' +
         (detail ? ' of ' + detail : '') +
-        ' is awaiting dish details. Reply to your original voice note with the dish names, quantities and payment method.',
+        ' is awaiting dish details. Reply to your original voice note with the dish names and quantities.',
       review: { status: 'open', amount: intent.amount, method: intent.method },
     });
   }
-  if (intent.action === 'sale' && !intent.method)
-    return unclear(
-      'Say which dishes were sold, their quantities and whether payment was by cash or UPI.',
-    );
   if (intent.action === 'order' || intent.action === 'sale') {
     const draft = await parse('order', {
       menu,
@@ -168,21 +213,11 @@ export async function planStaffVoice({ store, understand, speech, channel }, row
         'dine-in',
       );
       if (!bill) throw httpError(422, 'A dish is no longer on the menu.');
-      if (intent.action === 'sale') await store.recordPayment(shop, bill.id, intent.method);
+      const paid = intent.action === 'sale' && intent.method;
+      if (paid) await store.recordPayment(shop, bill.id, intent.method);
       return {
-        posted: true,
-        resolves: previous?._id,
-        summary:
-          'Bill #' +
-          bill.number +
-          ' · ' +
-          bill.lines
-            .map((l) => l.quantity + ' × ' + l.name + (l.variant ? ' ' + l.variant : ''))
-            .join(', ') +
-          ' · ' +
-          money(bill.total) +
-          (intent.action === 'sale' ? ' paid by ' + intent.method.toUpperCase() : ' unpaid') +
-          '.',
+        posted: true, resolves: previous?._id, receiptBill: bill.id, awaitingPayment: !paid,
+        summary: billLabel(bill) + ' · ' + money(bill.total) + (paid ? ' paid by ' + intent.method.toUpperCase() : ' unpaid') + '.',
       };
     };
   }
@@ -201,12 +236,22 @@ export async function processStaffMessage(deps, id) {
       return true;
     }
     if (row.stage === 'reply') {
-      const replyId = await channel.reply(row.phone, row._id, row.summary);
+      let replyId;
+      if (row.receiptBill) {
+        const bill = await store.billFor(row.restaurant, row.receiptBill);
+        const pdf = await receiptPdf(bill, await store.staffShop(row.restaurant));
+        const caption = billLabel(bill) + ' · ' + money(bill.total) + (bill.paid ? ' paid by ' + bill.method.toUpperCase() : '');
+        replyId = await channel.receipt(row.phone, row._id, bill, pdf, caption);
+      } else {
+        replyId = await channel.reply(row.phone, row._id, row.summary);
+      }
       await store.releaseWhatsApp(row, true, replyId);
       return true;
     }
     try {
-      const apply = await planStaffVoice(deps, row);
+      const audio = row.kind === 'audio' || (!row.kind && row.media);
+      if (audio && !row.acknowledged) await acknowledgeVoice(store, channel, row._id);
+      const apply = audio ? await planStaffVoice(deps, row) : await planText(deps, row);
       await store.finishWhatsApp(row, apply);
     } catch (error) {
       if (error instanceof z.ZodError || [400, 404, 409, 422].includes(error.status)) {

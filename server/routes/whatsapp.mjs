@@ -1,6 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
-import { equalToken, genuineWebhook } from '../services/whatsapp-meta.mjs';
+import { acknowledgeVoice, equalToken, genuineWebhook } from '../services/whatsapp-meta.mjs';
 import { indiaPhone } from '../phone-auth.mjs';
 import { httpError } from '../errors.mjs';
 
@@ -55,7 +55,11 @@ export function registerMetaWebhook(app, { store, channel, dispatch }) {
                 continue;
               let content;
               if (m.type === 'text' && typeof m.text?.body === 'string' && m.text.body.trim()) {
-                content = { kind: 'text' };
+                content = { kind: 'text', text: m.text.body.slice(0, 4096) };
+              } else if (m.type === 'interactive' && m.interactive?.type === 'button_reply') {
+                const parts = /^pay:([0-9a-f-]{36}):(cash|upi)$/.exec(m.interactive.button_reply?.id);
+                if (!parts) continue;
+                content = { kind: 'payment', targetBill: parts[1], method: parts[2] };
               } else if (m.type === 'audio' && typeof m.audio?.id === 'string' && /^\d{1,64}$/.test(m.audio.id)) {
                 content = { kind: 'audio', media: m.audio.id };
               } else {
@@ -69,7 +73,10 @@ export function registerMetaWebhook(app, { store, channel, dispatch }) {
                 ...(typeof m.context?.id === 'string' &&
                   m.context.id.length <= 512 && { replyTo: m.context.id }),
               });
-              if (id) ids.add(id);
+              if (id) {
+                if (content.kind === 'audio') await acknowledgeVoice(store, channel, id);
+                ids.add(id);
+              }
             }
           }
       for (const id of ids) await dispatch?.(id);

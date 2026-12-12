@@ -59,9 +59,7 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
               ...extra,
               timestamp,
               request: randomUUID(),
-              ...(kind === 'text'
-                ? { stage: 'reply', summary: "Hi, this is Pankti. Send me a voice note with your order, vendor payment, or stock update." }
-                : { stage: 'queued' }),
+              stage: 'queued',
               attempts: 0,
               availableAt: new Date(),
               expiresAt: new Date(timestamp * 1000 + 30 * 86400000),
@@ -88,6 +86,28 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
         { sort: { availableAt: 1 }, returnDocument: 'after' },
       );
     },
+    async paymentReceipts(row) {
+      const filter = { restaurant: row.restaurant, memberId: row.memberId, receiptBill: { $exists: true } };
+      if (row.targetBill) filter.receiptBill = row.targetBill;
+      if (!row.targetBill && row.replyTo) filter.$or = [{ replyId: row.replyTo }, { _id: row.replyTo }];
+      if (!row.targetBill && !row.replyTo) {
+        filter.timestamp = { $gte: row.timestamp - 86400, $lte: row.timestamp };
+        filter.replyId = { $exists: true };
+        const latest = await inbox.findOne(filter, { ...options(), sort: { completedAt: -1 } });
+        // A bare 'cash' after a newer paid receipt must never settle an older unpaid bill.
+        if (!latest?.awaitingPayment) return latest ? [latest] : [];
+        filter.awaitingPayment = true;
+      }
+      return inbox.find(filter, options()).limit(2).toArray();
+    },
+    async closePaymentPrompt(row, billId) {
+      await inbox.updateOne({ receiptBill: billId, memberId: row.memberId, restaurant: row.restaurant },
+        { $set: { awaitingPayment: false } }, options());
+    },
+    claimAcknowledgement: id => inbox.findOneAndUpdate(
+      { _id: id, media: { $exists: true }, stage: 'queued', acknowledged: { $ne: true } },
+      { $set: { acknowledged: true } }, { returnDocument: 'after' }),
+    retryAcknowledgement: id => inbox.updateOne({ _id: id, stage: 'queued' }, { $unset: { acknowledged: 1 } }),
     staffSaleReview: (row) =>
       inbox.findOne({
         restaurant: row.restaurant,
@@ -123,7 +143,7 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
           await inbox.updateOne(guard, { $set: { stage: 'done' } }, { session });
           return;
         }
-        const { summary, posted = false, review, resolves } = await inSession(session, apply);
+        const { summary, posted = false, review, resolves, receiptBill, awaitingPayment } = await inSession(session, apply);
         if (resolves) {
           const updated = await inbox.updateOne(
             {
@@ -152,6 +172,7 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
               summary,
               posted,
               ...(review && { review }),
+              ...(receiptBill && { receiptBill, awaitingPayment }),
               attempts: 0,
               availableAt: new Date(),
               completedAt: new Date(),

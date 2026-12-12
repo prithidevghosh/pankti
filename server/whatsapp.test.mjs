@@ -15,6 +15,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
     enqueued = [];
   let failSend = false,
     onSpeech;
+  const acknowledgements = [], receipts = [];
   const channel = {
     ready: true,
     phoneId: '1234',
@@ -26,12 +27,21 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
       return { media };
     },
     reply: async (phone, id, text) => {
+      if (text.startsWith('Got your voice note')) { acknowledgements.push(id); return 'ack.' + id; }
       if (failSend) {
         failSend = false;
         throw Error('temporary');
       }
       replies.push(text);
       repliesTo.push(phone);
+      return 'reply.' + id;
+    },
+    receipt: async (phone, id, bill, pdf, caption) => {
+      assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+      receipts.push(bill);
+      replies.push(caption);
+      repliesTo.push(phone);
+      return 'receipt.' + id;
     },
   };
   const speech = async (file) => {
@@ -40,6 +50,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   };
   let dish;
   const understand = async (kind, msg, context) => {
+    if (kind === 'staffSettlement') return { method: null };
     if (kind === 'inventoryLabels')
       return { labels: context.labels.map((l) => ({ ...l, category: 'grain' })) };
     const action = {
@@ -53,13 +64,15 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
       8: 'sale',
       9: 'sale',
       10: 'vendor',
+      11: 'sale',
+      12: 'order',
     }[msg];
     if (kind === 'staffIntent')
       return {
         action,
         mode: action === 'inventory' ? 'receive' : null,
-        method: action === 'sale' ? 'cash' : null,
-        itemized: action === 'order' || ['7', '8', '9'].includes(msg),
+        method: action === 'sale' && msg !== '11' ? 'cash' : null,
+        itemized: action === 'order' || ['7', '8', '9', '11'].includes(msg),
         amount: msg === '4' ? 18000 : null,
       };
     if (kind === 'order')
@@ -135,7 +148,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   );
   async function hook(
     media,
-    { sender = phone, id = 'wamid.' + media, number = '1234', signed = true, replyTo, text } = {},
+    { sender = phone, id = 'wamid.' + media, number = '1234', signed = true, replyTo, text, button } = {},
   ) {
     const b = JSON.stringify({
       object: 'whatsapp_business_account',
@@ -150,7 +163,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
                   {
                     id,
                     context: { id: replyTo },
-                    ...(text === undefined
+                    ...(button ? { type: 'interactive', interactive: { type: 'button_reply', button_reply: { id: button } } } : text === undefined
                       ? { type: 'audio', audio: { id: media } }
                       : { type: 'text', text: { body: text } }),
                     from: sender.slice(1),
@@ -185,6 +198,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   assert.equal(audio.length, 0);
   for (const id of ['1', '2', '3', '4', '5', '7']) {
     await Promise.all([hook(id), hook(id)]);
+    assert.equal(acknowledgements.filter(x => x === 'wamid.' + id).length, 1);
     await Promise.all([work(id), work(id)]);
     await work(id);
     await hook(id);
@@ -253,12 +267,40 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   const audioCount = audio.length;
   await Promise.all([hook(greeting, { text: 'heelo' }), hook(greeting, { text: 'heelo' })]);
   await Promise.all([work(greeting), work(greeting)]);
+  await work(greeting);
   await hook(greeting, { text: 'heelo' });
   assert.equal(await work(greeting), false);
   assert.equal(replies.length, before + 1);
   assert.match(replies.at(-1), /send me a voice note/i);
   assert.equal(repliesTo.at(-1), phone);
   assert.equal(audio.length, audioCount);
+  await hook('11');
+  await work('11');
+  await work('11');
+  const bill = receipts.at(-1);
+  assert.equal(bill.paid, null);
+  assert.equal((await req('/bills/' + bill.id)).bill.total, bill.total);
+  const button = 'pay:' + bill.id + ':upi';
+  await hook('wrong-member', { button, sender: second, replyTo: 'receipt.wamid.11' });
+  assert.equal(await work('wrong-member'), false);
+  await hook('pay', { button, replyTo: 'receipt.wamid.11' });
+  await work('pay'); await work('pay');
+  await hook('pay', { button, replyTo: 'receipt.wamid.11' });
+  assert.equal(await work('pay'), false);
+  let updated = (await req('/bills/' + bill.id)).bill;
+  assert.equal(updated.method, 'upi');
+  assert.equal(updated.movements.length, 1);
+  await hook('12'); await work('12'); await work('12');
+  await hook('ambiguous', { text: 'cash' }); await work('ambiguous'); await work('ambiguous');
+  assert.match(replies.at(-1), /specific bill/);
+  await hook('cash', { text: 'cash', replyTo: 'receipt.wamid.12' }); await work('cash'); await work('cash');
+  updated = (await req('/bills/' + receipts.at(-1).id)).bill;
+  assert.equal(updated.method, 'cash');
+  assert.equal(updated.movements.length, 1);
+  await hook('late-cash', { text: 'cash' });
+  await work('late-cash'); await work('late-cash');
+  assert.match(replies.at(-1), /already paid/);
+  assert.equal((await req('/bills/' + receipts[0].id)).bill.paid, null);
   assert.ok(shop);
 });
 
@@ -289,4 +331,25 @@ test('Meta transport retrieves scoped audio and rejects untrusted download hosts
   bad = true;
   await assert.rejects(meta.audio('890'), /host/);
   assert.equal(calls.length, 3);
+});
+
+test('WhatsApp sends the PDF and bill-specific payment choices together and omits choices for paid bills', async () => {
+  const sends = [];
+  const meta = metaChannel({
+    WHATSAPP_PHONE_NUMBER_ID: '123', WHATSAPP_ACCESS_TOKEN: 'test', WHATSAPP_APP_SECRET: 'test', WHATSAPP_VERIFY_TOKEN: 'test',
+  }, async (url, options) => {
+    if (url.endsWith('/media')) {
+      assert.equal(options.body.get('file').type, 'application/pdf');
+      return Response.json({ id: '123456' });
+    }
+    sends.push(JSON.parse(options.body));
+    return Response.json({ messages: [{ id: 'wamid.reply' }] });
+  });
+  const bill = { id: 'test-bill', number: 3 };
+  await meta.receipt('+919000001111', 'wamid.voice', bill, Buffer.from('%PDF'), 'Bill #0003');
+  assert.equal(sends[0].context.message_id, 'wamid.voice');
+  assert.equal(sends[0].interactive.header.document.filename, 'Pankti-Bill-0003.pdf');
+  assert.deepEqual(sends[0].interactive.action.buttons.map(b => b.reply.id), ['pay:test-bill:cash', 'pay:test-bill:upi']);
+  await meta.receipt('+919000001111', 'wamid.paid', { ...bill, paid: true }, Buffer.from('%PDF'), 'Paid');
+  assert.equal(sends[1].document.id, '123456');
 });

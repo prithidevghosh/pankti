@@ -13,7 +13,7 @@ COPY package*.json ./
 RUN npm ci --workspaces=false --omit=dev --no-audit --no-fund
 COPY forecast/requirements.txt forecast/requirements.txt
 ENV PANKTI_FORECAST_PYTHON=/opt/forecast/bin/python
-RUN apt-get update && apt-get install -y --no-install-recommends python3-venv \
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/forecast \
     && grep '^torch==' forecast/requirements.txt > /tmp/torch-requirement \
