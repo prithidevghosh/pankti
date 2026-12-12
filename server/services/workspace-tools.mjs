@@ -5,6 +5,10 @@ export const toolsForShop = {
     'GET /api/workspace',
     'Shop profile, location, service hours, GST, menu and pending bill.',
   ],
+  menuAvailability: [
+    'GET /api/menu/availability',
+    'Live availability switches for every dish/variant on today’s menu. Includes total, availableCount, soldOutCount, available and soldOut lists. For a named dish choose section available or soldOut and match its name.',
+  ],
   paymentSetup: [
     'local',
     'Actual saved UPI ID and payee. Bank balance, IFSC and account number are unavailable unless a bank integration supplies them.',

@@ -1,3 +1,4 @@
+import {menuStatus} from '../shared/menu-availability.mjs';
 import {dashboardBridge} from './services/workspace-tools.mjs';
 import { startWeatherCapture } from '../forecast/outlet-context.mjs';
 import {batchSave,voiceChanges} from './services/house-batch.mjs';
@@ -219,6 +220,9 @@ export async function createApp({
     requireRestaurant(req);
     if (!req.file?.size) throw httpError(400, 'Choose a menu photo.');
     res.json({ entries: await scan(req.file.buffer) });
+  });
+  dashboard.get('/api/menu/availability', async (req,res) => {
+    res.json(menuStatus(await store.menuFor(requireRestaurant(req).id)));
   });
   app.put('/api/menu/availability', async (req, res) => {
     const restaurant = requireRestaurant(req);

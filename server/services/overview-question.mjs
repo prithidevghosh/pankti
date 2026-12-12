@@ -6,7 +6,7 @@ import {locale,voiceLanguages} from '../../shared/overview-languages.mjs';
 import {scopeReply,speakFacts} from './overview-speech.mjs';
 import labels from '../locales/overview.json' with { type: 'json' };
 import { z } from 'zod';
-import { indiaDay } from '../../shared/menu-availability.mjs';
+import { indiaDay, menuStatus } from '../../shared/menu-availability.mjs';
 import { httpError } from '../errors.mjs';
 
 const shopFields = ['menuCount','businessName','ownerName','phone','city','gst','payee','upi'];
@@ -81,7 +81,7 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
     values.vendorDue=ledger.balances.reduce((n,b)=>n+Math.max(0,b.due),0);
   }
   if(keys.has('soldOut')){
-    const disabled=(await store.menuFor(restaurant)).filter(i=>i.soldOutDay===today);
+    const {soldOut:disabled}=menuStatus(await store.menuFor(restaurant),today);
     values.soldOut=disabled.map(i=>[i.name,i.variant].filter(Boolean).join(' '));
     details.menuRefs.push(...disabled.map(i=>i.id));
   }
