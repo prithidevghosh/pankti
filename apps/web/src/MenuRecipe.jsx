@@ -188,10 +188,15 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                     <div key={k}>
                       <dt>
                         {i.name}
-                        {!house && i.quantity == null && i.sourceMeasure && (
-                          <small>{i.sourceMeasure}</small>
-                        )}
-                        {!house && i.estimate && !i.kitchen ? (
+                        {!house &&
+                          (i.quantity == null ||
+                            (i.estimate?.unit === 'g' && ['ml', 'L'].includes(i.unit))) &&
+                          i.sourceMeasure && <small>{i.sourceMeasure}</small>}
+                        {!house &&
+                        i.estimate &&
+                        i.estimate.kind !== 'published' &&
+                        !i.kitchen &&
+                        data.draft.lines[k].mode === 'track' ? (
                           <small>
                             {i.estimate.kind === 'planning'
                               ? 'Kitchen planning estimate'
@@ -219,8 +224,7 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                               t.index === k && t.preferred === 'g' && ['ml', 'L'].includes(i.unit),
                           ) && (
                             <small>
-                              Your pantry tracks weight. Enter a batch weight or use the gram
-                              estimate once available.
+                              Enter a batch weight or use Pankti’s gram estimate once available.
                             </small>
                           )}
                         {i.kitchen && <small>Kitchen measure</small>}
@@ -236,7 +240,7 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                   <small>
                     {house
                       ? 'Confirmed kitchen batch'
-                      : r.ingredients.some((i) => i.estimate)
+                      : r.ingredients.some((i) => i.estimate && i.estimate.kind !== 'published')
                         ? 'Pankti working estimate'
                         : 'Published recipe estimate'}
                   </small>

@@ -22,7 +22,7 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
       if (kind === 'inventoryLabels')
         return { labels: ctx.labels.map((l, index) => ({ ...l, index, category: 'produce' })) };
       assert.equal(kind, 'kitchenBatch');
-      assert.deepEqual(ctx.ingredients, ['Button mushrooms', 'Cloves', 'Cream']);
+      assert.deepEqual(ctx.ingredients, ['Button mushrooms', 'Cloves', 'Cream', 'Turmeric powder']);
       return {
         portions: 4,
         question: null,
@@ -99,6 +99,7 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
               unit: null,
               sourceMeasure: '1 or 2 tablespoons cream',
             },
+            { name: 'Turmeric powder', quantity: 0.25, unit: 'tsp' },
           ],
         },
       },
@@ -112,6 +113,7 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
     lines: [
       { name: 'Button mushrooms', quantity: 2, unit: 'kg' },
       { name: 'Kadai masala', quantity: 100, unit: 'g' },
+      { name: 'Turmeric powder', quantity: 100, unit: 'g' },
     ],
   });
   const order = { request: randomUUID(), basket: [{ item: dish.id, quantity: 2 }] };
@@ -121,21 +123,30 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   await panel.getByRole('button', { name: 'Order #1', exact: true }).click();
   await panel.getByRole('button', { name: 'Recipe for Mushroom Kadai' }).click();
   const slip = page.getByRole('dialog');
-  await slip.getByText('Looking up…', { exact: true }).waitFor();
+  await slip.getByText('Looking up…', { exact: true }).first().waitFor();
   const saved = await db.collection('menu').findOne({ _id: dish.id });
   await recipeJobs(db).runRecipe({
     restaurant: saved.restaurant,
     enrich: async ({ targets }) =>
-      targets.map((t) => ({
-        index: t.index,
-        quantity: 0.4,
-        unit: 'g',
-        kind: 'planning',
-        source: null,
-        basis: 'Test planning allowance for two whole cloves.',
-        stockItem: null,
-      })),
+      targets.map((t) => {
+        if (t.name === 'Cream')
+          return { index: t.index, quantity: 22.5, unit: 'ml', form: 'liquid', kind: 'published' };
+        const powder = t.name === 'Turmeric powder';
+        return {
+          index: t.index,
+          quantity: powder ? 0.8 : 0.4,
+          unit: 'g',
+          form: 'solid',
+          kind: 'planning',
+          basis: powder
+            ? 'Fixture mass per teaspoon of ground turmeric.'
+            : 'Test planning allowance for two whole cloves.',
+          stockItem: t.stockItem,
+        };
+      }),
   });
+  await slip.getByText('0.8 g', { exact: true }).waitFor({ timeout: 15000 });
+  await slip.getByText('22.5 ml', { exact: true }).waitFor();
   await slip.getByText('0.4 g', { exact: true }).waitFor({ timeout: 15000 });
   await slip.getByText(/Kitchen planning estimate · Test planning allowance/).waitFor();
   await slip.getByRole('button', { name: 'Review kitchen batch' }).click();
@@ -166,13 +177,13 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   let stock = await inventory();
   assert.deepEqual(
     stock.items.map((i) => i.quantity),
-    [1.85, 0.094],
+    [1.85, 0.094, 0.0996],
   );
   await post('bills', { ...order, request: randomUUID() });
   stock = await inventory();
   assert.deepEqual(
     stock.items.map((i) => i.quantity),
-    [1.7, 0.088],
+    [1.7, 0.088, 0.0992],
   );
   await post('inventory/entries', {
     request: randomUUID(),

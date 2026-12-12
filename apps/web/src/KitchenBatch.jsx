@@ -151,7 +151,7 @@ export function KitchenBatch({ data, path, onSaved, onCancel }) {
                   />
                 </label>
                 {source?.sourceMeasure && <small>Publisher · {source.sourceMeasure}</small>}
-                {!data.recipe?.house && source?.estimate && <small>Suggested · {source.estimate.basis}</small>}
+                {!data.recipe?.house && source?.estimate && source.estimate.kind !== 'published' && data.draft.lines[k]?.mode === 'track' && <small>Suggested · {source.estimate.basis}</small>}
                 {!data.recipe?.house && !source?.estimate && source && source.maxQuantity > source.quantity && (
                   <small>
                     Suggested midpoint · {(source.quantity + source.maxQuantity) / 2} {source.unit}
