@@ -186,9 +186,24 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         if(this.probe.final){
           if(data.decision==='ready')this.acceptVerdict(data);
           else this.discard('Please ask again, or tap Send question when you finish.');
-        }else if(this.probe.changed){
-          // Check the complete utterance next. At most one server check is in flight.
-          this.probe=null;
+        }else if(this.probe.changed || this.probe.provisional){
+          const read = data.decision==='ready' && data.heard?.separableRead && data.heard.transcript;
+          if(read && ((!this.probe.provisional && this.probe.settled) || read === this.previousReadyRead)){
+            // A complete read can be answered while a later utterance is checked.
+            // Retain every frame received since the classified snapshot.
+            const tail=this.frames.slice(this.probe.frameCount);
+            const quiet=this.quiet;
+            this.port.postMessage({type:'end',heard:data.heard,splitRead:true});
+            this.resetTurn();
+            this.frames=tail;
+            this.quiet=quiet;
+            this.announcedSpeech=true;
+            this.port.postMessage({type:'start'});
+          }else{
+            this.previousReadyRead=read || null;
+            this.recheckAt=this.frames.length;
+            this.probe=null;
+          }
         }else if(this.burst || this.quiet < this.probe.minQuiet)this.probe.verdict=data;
         else this.acceptVerdict(data);
       }
@@ -231,8 +246,15 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     const detected = this.foreground?.observe(frame);
     const neural = this.neural?.current;
     const voiced = neural ? this.neural.streak >= 4 : detected;
-    const audible = level > Math.max(.001, this.room.floor * 1.15);
-    const speaking = neural ? this.neural.voice :
+    // Learn the level of a changing restaurant crowd between voiced frames.
+    // A steady-fan estimate alone stays near zero in speech-shaped babble.
+    if(neural && !this.neural.voice){
+      const weight=1-Math.exp(-frame.length/(sampleRate*.45));
+      this.ambient=(this.ambient || 0)+(level-(this.ambient || 0))*weight;
+    }
+    const ambient=Math.max(this.room.floor,this.ambient || 0);
+    const audible=level>Math.max(.001,ambient*1.20);
+    const speaking = neural ? audible && this.neural.voice :
       level > threshold * .75 && (!this.foreground || voiced || this.foreground.recentVoice);
     if (this.waitForRelease) {
       if (!speaking) this.quiet += frame.length;
@@ -249,7 +271,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       if (!this.onset) this.floor += (level - this.floor) * 0.005;
       // A loud clink cannot open an utterance while a speech classifier is available.
       if (neural) {
-        if (!audible || (guarded ? !voiced : !this.neural.voice)) return true;
+        if (!audible || level < ambient*1.65 || (guarded || ambient>.02 ? !voiced : !this.neural.voice)) return true;
       } else if (this.foreground && !(guarded ? voiced : this.foreground.recentVoice || voiced)) {
         return true;
       }
@@ -274,6 +296,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     // bridges short gaps within a word. Energy alone is the compatibility fallback.
     this.burst = speaking ? this.burst + frame.length : 0;
     this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
+    if(this.probe && !this.probe.changed && this.quiet >= sampleRate * .45) this.probe.settled=true;
     if (this.probe && !this.probe.changed && this.burst >= sampleRate * (neural ? .064 : .12)) {
       if(this.probe.waiting || this.probe.verdict)this.probe=null;
       else this.probe.changed=true;
@@ -292,6 +315,12 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       // Overlap recognition with the hesitation window. Only a complete,
       // still-current verdict can reach the shop after the full quiet window.
       this.checkTurn(false, neural ? sampleRate * .45 : 0);
+    }else if (neural && !this.probe && (this.frames.length-(this.recheckAt || 0))*frame.length >=
+      sampleRate*(this.previousReadyRead ? 1.2 : 3.5)) {
+      // Babble can keep the VAD active past the last word. Ask for a provisional
+      // transcript even then. Only an independently confirmed, repeated read can
+      // be released without a quiet endpoint, and the subsequent audio is kept.
+      this.checkTurn(false, sampleRate*.45, true);
     }else if(this.probe?.waiting && !this.probe.prompted && this.quiet >= sampleRate * 2) {
       this.probe.prompted = true;
       this.announcedSpeech = false;
@@ -301,16 +330,17 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     }
     return true;
   }
-  checkTurn(final, minQuiet = 0) {
-    this.probe={id:++this.sequence,final,minQuiet};
+  checkTurn(final, minQuiet = 0, provisional = false) {
+    this.probe={id:++this.sequence,final,minQuiet,provisional,frameCount:this.frames.length};
     const pcm=this.samples();
-    this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
+    this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate,quietMs:Math.round(1000*this.quiet/sampleRate)},[pcm.buffer]);
   }
   discard(hint) {
     this.port.postMessage({type:'discard',hint});
     this.resetTurn();
   }
   resetTurn() {
+    this.previousReadyRead=null;this.recheckAt=0;
     this.retried=false;
     this.announcedSpeech=false;
     this.frames=[];

@@ -9,7 +9,8 @@ import {randomUUID} from 'node:crypto';
 
 const shared=process.argv[2]==='--shared';
 const stockUpdate=process.argv[2]==='--stock-update';
-const noisy=stockUpdate || shared || process.argv[2]==='--room';
+const compound=process.argv[2]==='--compound';
+const noisy=compound || stockUpdate || shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -25,6 +26,11 @@ const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
 try{
   const page=await browser.newPage({locale:'en-IN',viewport:{width:390,height:844}});
+  if(process.env.PANKTI_QA_TRACE)page.on('response',async response=>{
+    if(/overview\/live\/(turn-input|opening-input|reply-input|report)$/.test(response.url())){
+      try{const data=await response.json();console.log(new URL(response.url()).pathname,response.status(),data.decision || data.text,data.transcript || '');}catch{}
+    }
+  });
   // Verify the exact frontend served by a running local Pankti instance.
   // API calls still use the isolated shop, including real speech providers.
   if (process.env.PANKTI_QA_WEB_ORIGIN) {
@@ -85,9 +91,14 @@ try{
     await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
   }
   if(panel){
-    const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}, ...(stockUpdate?[{name:'Cauliflower',quantity:2,unit:'kg'}]:[])]});
+    const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}, ...(stockUpdate || compound?[{name:'Cauliflower',quantity:2,unit:'kg'}]:[])]});
     assert.ok(!seeded.error,JSON.stringify(seeded));
     assert.ok((await (await page.request.get(origin+'/api/inventory')).json()).items.some(i=>i.name==='Rice' && i.quantity===12.5));
+    if(compound){
+      const {menu}=await post('/menu',[{name:'Masala Dosa',price:7000,category:'Breakfast',variant:''}]);
+      const disabled=await page.request.put(origin+'/api/menu/availability',{data:[{item:menu[0].id,available:false}]});
+      assert.ok(disabled.ok());
+    }
     // Keep startup pending long enough to assert the mic becomes ready before the greeting.
     let release;
     const held=new Promise(resolve=>{release=resolve;});
@@ -138,6 +149,8 @@ try{
     const partial=page.waitForResponse(r=>r.url().endsWith('/turn-input') && r.ok());
     await page.evaluate(bytes=>window.sayFixture(bytes),wavs.shift().toString('base64'));
     assert.equal((await (await partial).json()).decision,'waiting');
+    // A provisional check can return before playback of the opening clause ends.
+    await page.waitForFunction(()=>performance.now()>=window.lastWordAt+150);
     assert.equal(await db.collection('overview_questions').countDocuments(),0,'A partial question was submitted');
     console.log('The classifier waited for the unfinished Hindi question.');
   }
@@ -149,8 +162,8 @@ try{
     if(panel){
       await ringReacts([57,122,121],82);
     }
-    if(sent)await sent;
-    const response=await reported;const report=await response.json();
+    const [,response]=await Promise.all([sent,reported]);
+    const report=await response.json();
     if(panel){
       if (stockUpdate) {
         assert.ok(report.changed, JSON.stringify(report));
@@ -161,6 +174,11 @@ try{
         assert.equal(replay.id, report.id);
         assert.equal((await inventory()).version, before.version);
         console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
+      } else if(compound){
+        assert.equal(report.language,'hi-IN');
+        assert.equal(report.facts.find(f=>f.key==='inventoryCount')?.value,'2',JSON.stringify(report));
+        assert.match(report.facts.find(f=>f.key==='soldOut')?.value || '',/Masala Dosa/);
+        assert.match(report.text,/Masala Dosa/);
       } else assert.match(report.text,/12[.]5|१२[.]५|twelve and a half|साढ़े बारह/i);
       const finished=page.waitForResponse(r=>r.url().endsWith('/'+report.id+'/playback') && r.request().postDataJSON()?.stage==='finished' && r.ok());
       await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
@@ -170,6 +188,7 @@ try{
       const row=await db.collection('overview_questions').findOne({_id:report.id});
       for(const stage of ['requested','generated','started','finished'])assert.ok(row.playback[stage],stage);
       assert.ok(!row.playback.interrupted && !row.playback.failed);
+      assert.ok(row.playback.timing?.speechEndToPlaybackMs>0 && row.playback.timing.firstPauseToPlaybackMs>0);
       const latency=await page.evaluate(()=>Math.round(window.replyLatencyMs));
       assert.ok(latency>0,'Expected spoken answer after the last word');
       console.log('Last input speech to first answer audio:',latency,'ms');
@@ -260,6 +279,10 @@ try{
     await page.getByRole('button',{name:'Start conversation'}).waitFor();
   }
   console.log(panel?'Startup, both voice spectra, spoken reply and microphone release passed.':'Two turns, server voice playback, and microphone release passed.');
+} catch (error) {
+  if(process.env.PANKTI_QA_TRACE) console.log(await db.collection('voice_log').find(
+    {task:'overviewPause'}).project({_id:0,status:1,transcript:1}).toArray());
+  throw error;
 } finally {
   await browser.close();await new Promise(r=>server.close(r));await close();
   for(const f of cleanup) await f();

@@ -43,7 +43,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    const [vadModule]=await Promise.all([loadVad(),this.context.audioWorklet.addModule('/overview-microphone.js?v=11')]);
+    const [vadModule]=await Promise.all([loadVad(),this.context.audioWorklet.addModule('/overview-microphone.js?v=12')]);
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -150,10 +150,12 @@ export class LiveOverviewCall {
   activity(stage){
     void request('/overview/live/activity',{body:{attempt:this.captureId,stage}}).catch(()=>{});
   }
-  mark(id,stage){
-    void request('/overview/'+id+'/playback',{body:{stage}}).catch(()=>{});
+  mark(id,stage,timing){
+    void request('/overview/'+id+'/playback',{body:{stage,...(timing && {timing})}}).catch(()=>{});
   }
   async checkPause(event){
+    const pauseAt=performance.now();
+    this.firstPauseAt ??= pauseAt;
     const controller=new AbortController();
     this.pauseRequest?.abort();
     this.pauseRequest=controller;
@@ -172,7 +174,7 @@ export class LiveOverviewCall {
       const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
       const heard=await request('/overview/live/'+endpoint,{body,signal});
       if(!controller.signal.aborted){
-        this.processor.port.postMessage({id:event.id,decision:heard.decision,heard});
+        this.processor.port.postMessage({id:event.id,decision:heard.decision,heard:{...heard,estimatedSpeechEndAt:pauseAt-(event.quietMs || 0)}});
       }
     }catch{
       if(!controller.signal.aborted && !this.abort.signal.aborted){
@@ -203,6 +205,7 @@ export class LiveOverviewCall {
       return;
     }
     if(event.type==='start'){
+      this.firstPauseAt=null;
       this.captureId=randomUUID();this.activity('speechDetected');
       const tail=performance.now()<this.playbackTailUntil;
       if(this.opening || this.protectReply || tail){
@@ -248,10 +251,13 @@ export class LiveOverviewCall {
     }
     if(this.capture===capture)this.capture=null;
     if(capture){this.opening=false;this.silence();}
+    this.replyClock=Number.isFinite(heard?.estimatedSpeechEndAt) ? {
+      id:attempt, end:heard.estimatedSpeechEndAt, firstPause:this.firstPauseAt,
+    } : null;
     const fields={turnId:attempt,...this.period(),...(this.previousId && {previousId:this.previousId})};
     let body;
     if(heard){
-      body={...fields,question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
+      body={...fields,...(event.splitRead && {splitRead:true}),question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
     }else{
       body=new FormData();
       body.append('audio',clip,'question.wav');
@@ -319,7 +325,7 @@ export class LiveOverviewCall {
     }catch(error){
       if(!this.current(turn))return;
       if(this.playing){this.playing.onended=null;this.playing.stop();this.playing.disconnect();this.playing=null;this.playingReplyId=null;}
-      this.mark(id,'failed');
+      this.replyClock=null;this.mark(id,'failed');
       this.message('Your answer is saved. Tap Play reply to hear it.');
       this.listen();
     }
@@ -342,7 +348,16 @@ export class LiveOverviewCall {
       this.opening=false;this.listen();
     };
     this.playing=source;this.playingReplyId=id;
-    if(id)this.mark(id,'started');
+    if(id){
+      let timing;
+      if(this.replyClock?.id===id){
+        const now=performance.now();
+        timing={speechEndToPlaybackMs:Math.round(now-this.replyClock.end),
+          firstPauseToPlaybackMs:Math.round(now-this.replyClock.firstPause)};
+        this.replyClock=null;
+      }
+      this.mark(id,'started',timing);
+    }
     this.guardInterruption(true);this.phase('Speaking');
     if(this.capture?.foreground)this.holdPlayback();
   }

@@ -30,7 +30,7 @@ function microphone(rate, autoReady = true, guarded = false, useVad = guarded) {
   return {
     events,
     id:()=>probeId,
-    decide:(id,decision)=>processor.port.onmessage({data:{id,decision}}),
+    decide:(id,decision,heard)=>processor.port.onmessage({data:{id,decision,heard}}),
     neural: voice => {processor.neural = {observe() {}, current:true, voice, streak:voice ? 4 : 0};},
     detector: (voiced)=>{processor.foreground={observe:()=>voiced};},
     send: () => processor.port.onmessage({ data: { finish: true } }),
@@ -202,4 +202,31 @@ test('early recognition cannot commit an edit if the user resumes during the hes
   assert.equal(mic.events.at(-1).type, 'pause');
   mic.feed(.25);
   assert.deepEqual(mic.events.map(e => e.type), ['start', 'pause', 'pause', 'end']);
+});
+
+test('a confirmed read is released once while later speech is captured as a new turn', () => {
+  const mic=microphone(16000,false);
+  mic.neural(true); mic.feed(.7,{speech:true});
+  mic.neural(false); mic.feed(.55);
+  const first=mic.id();
+  mic.neural(true); mic.feed(.4,{speech:true});
+  mic.decide(first,'ready',{transcript:'How many ingredients are in stock?',separableRead:true});
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','end','start']);
+  mic.neural(false); mic.feed(.55);
+  mic.decide(mic.id(),'ready',{transcript:'Which dishes are unavailable?'});
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','end','start','pause','end']);
+});
+
+test('persistent speech-like room noise cannot hold a twice-confirmed read or submit a partial edit', () => {
+  const mic=microphone(16000,false);
+  mic.neural(true); mic.feed(3.7,{speech:true});
+  const read={transcript:'How many ingredients?',separableRead:true};
+  mic.decide(mic.id(),'ready',read);
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause']);
+  mic.feed(1.4,{speech:true}); mic.decide(mic.id(),'ready',read);
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','pause','end','start']);
+  mic.feed(3.7,{speech:true}); mic.decide(mic.id(),'ready',{transcript:'Set rice to'});
+  assert.equal(mic.events.at(-1).type,'pause');
+  mic.neural(false); mic.feed(.6); mic.decide(mic.id(),'ready',{transcript:'Set rice to two kilos'});
+  assert.equal(mic.events.at(-1).type,'end');
 });
