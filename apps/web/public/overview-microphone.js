@@ -110,6 +110,7 @@ class ForegroundSpeech {
       if (this.index < this.pcm.length) continue;
       this.index = 0;
       const speech = this.vad.fvad_process(this.handle, this.ptr, this.pcm.length) === 1;
+      this.recentVoice = speech;
       this.voiced = speech ? Math.min(10,this.voiced+1) : Math.max(0,this.voiced-2);
     }
     return this.voiced >= 8;
@@ -158,10 +159,17 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     } else if (data.decision === 'background') this.discard();
     else this.probe.waiting = true;
   }
+  hearsPlayback(){
+    if(this.echoHold)return true;
+    if(!this.playback.matchesMic())return false;
+    this.echoHold=sampleRate*.065;
+    return true;
+  }
   process(inputs) {
     const samples = inputs[0]?.[0];
     if (!samples?.length || this.probe?.final) return true;
     this.playback.record(samples, inputs[1]?.[0]);
+    this.echoHold=Math.max(0,(this.echoHold || 0)-samples.length);
     const frame = Float32Array.from(samples);
     let sum = 0;
     for (const x of frame) sum += x * x;
@@ -185,7 +193,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         level > threshold ? this.onset + frame.length : guarded ? Math.max(0, this.onset - 2 * frame.length) : 0;
       if (!this.onset) this.floor += (level - this.floor) * 0.005;
       if (this.onset < sampleRate * (guarded ? 0.16 : 0.055) && !(guarded && voiced && level > threshold * .75)) return true;
-      if (this.playback.matchesMic()) {
+      if (this.hearsPlayback()) {
         // Recheck shortly: a real speaker can begin talking over an echo.
         this.onset = sampleRate * 0.12;
         return true;
@@ -195,14 +203,14 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.quiet = 0;
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
-    if (this.guardInterruption && voiced && !this.announcedSpeech && level > threshold * .75 && !this.playback.matchesMic()) {
+    if (this.guardInterruption && voiced && !this.announcedSpeech && level > threshold * .75 && !this.hearsPlayback()) {
       this.announcedSpeech = true;
       this.port.postMessage({type:'foregroundSpeech'});
     }
     // Loud non-speech can persist for seconds in a kitchen. Use the local speech
     // detector on the captured turn as well as during playback. Its history
     // bridges short gaps within a word. Energy alone is the compatibility fallback.
-    const speaking = level > threshold * .75 && (this.foreground ? voiced : true);
+    const speaking = level > threshold * .75 && (!this.foreground || voiced || this.foreground.recentVoice);
     this.burst = speaking ? this.burst + frame.length : 0;
     this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
     if (this.probe && !this.probe.changed && this.burst >= sampleRate * .12) {
