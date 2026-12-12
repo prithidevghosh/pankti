@@ -1,7 +1,18 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Mic,PhoneOff} from 'lucide-react';
+import {AudioLines,Mic,PhoneOff,Volume2,LoaderCircle} from 'lucide-react';
 import {ConversationOrb} from './ConversationOrb.jsx';
 import {LiveOverviewCall} from './LiveOverviewCall.js';
+
+const stages = {
+  Idle: ['Talk to Pankti', 'Ask about your menu, kitchen stock or tomorrow’s prep.'],
+  Connecting: ['Connecting…', 'Getting your conversation ready.'],
+  'Opening microphone': ['Opening your mic…', 'If your browser asks, choose Allow.'],
+  Listening: ['Speak now', 'Your mic is on. Ask your question.'],
+  'Listening to you': ['I’m listening', 'Pause when you’ve finished your question.'],
+  'Checking your shop': ['Checking your shop…', 'Pankti is working on your answer.'],
+  'Preparing voice': ['Your answer is ready', 'Getting the spoken reply ready.'],
+  Speaking: ['Pankti is speaking', 'You can speak to interrupt.'],
+};
 
 export function OverviewVoice({date,days,visible,onMenuChanged}) {
   const [phase,setPhase]=useState('Idle'),[error,setError]=useState(''),[reply,setReply]=useState('');
@@ -24,21 +35,29 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
     catch(e){if(call.current===session&&!session.abort.signal.aborted)session.fail(e.name==='NotAllowedError'?'Allow microphone access to start a conversation.':e.message);}
   }
   if(!visible&&!active) return null;
-  return <section data-active={active} className={'conversation-panel'+(!visible?' conversation-compact':'')} aria-label="Business conversation">
-    <div className="conversation-visual"><ConversationOrb phase={phase} call={call}/></div>
+  const [title,hint]=stages[phase];
+  const userTurn=phase==='Listening'||phase==='Listening to you';
+  const StatusIcon=userTurn?Mic:phase==='Speaking'?Volume2:LoaderCircle;
+  return <section data-active={active} data-phase={phase} className={'conversation-panel'+(!visible?' conversation-compact':'')} aria-label="Business conversation">
+    <div className="conversation-visual">
+      <ConversationOrb phase={phase} call={call}/>
+      <div className="conversation-legend" aria-hidden="true"><span>You</span><span>Pankti</span></div>
+    </div>
     <div className="conversation-copy">
-      <h2>{active?'In conversation':'Talk to Pankti'}</h2>
-      {active ? <p className="conversation-state" role="status"><i/>{phase}</p>
-        : <p>Ask about stock, suppliers or tomorrow’s prep, or tell Pankti what to update.</p>}
+      <div className="conversation-state" role="status" aria-atomic="true">
+        {active && <StatusIcon aria-hidden="true" size={19}/>}
+        <h2>{title}</h2>
+        <p>{hint}</p>
+      </div>
       {reply && <p className="conversation-reply" aria-live="polite">{reply}</p>}
       {sections.filter(s=>s.rows.length>3 || s.clipped).map(s=><details key={s.key} className="conversation-results">
         <summary>{s.title} ({s.rows.length})</summary>
         <ul>{s.rows.map((row,i)=><li key={i}>{row}</li>)}</ul>
       </details>)}
-      {active && textOnly && <p>Listening. For a spoken reply, ask me to answer in a language such as Hindi or English.</p>}
+      {active && textOnly && <p>For a spoken reply, ask Pankti to answer in Hindi or English.</p>}
       {error && <p role="alert" className="conversation-error">{error}</p>}
       <button type="button" className={'conversation-control'+(active?'':' conversation-start')} onClick={active?end:start}>
-        {active?<PhoneOff size={16}/>:<span className="conversation-start-seal"><Mic size={18} strokeWidth={1.6}/></span>}
+        {active?<PhoneOff size={16}/>:<AudioLines size={19}/>}
         {active?'End conversation':'Start conversation'}
       </button>
     </div>
