@@ -47,7 +47,12 @@ export function MenuRecipe({ item, onConfirmed, label }) {
         if (!abort.signal.aborted) setError(e.message);
       }
     }
-    void read();
+    // Prioritize the open slip within the same shop queue used by refresh.
+    request(path + '/measures/check', { method: 'POST', signal: abort.signal })
+      .catch(() => {})
+      .finally(() => {
+        if (!abort.signal.aborted) void read();
+      });
     return () => {
       abort.abort();
       clearTimeout(timer);
@@ -69,6 +74,8 @@ export function MenuRecipe({ item, onConfirmed, label }) {
   const r = house
     ? { ...published, portions: house.portions, portion: 'Kitchen batch', ingredients: house.lines }
     : published;
+  const lookingUp =
+    data?.workKind === 'measures' && ['queued', 'researching', 'retrying'].includes(data.status);
   const editor = data && (
     <KitchenBatch
       data={data}
@@ -83,7 +90,8 @@ export function MenuRecipe({ item, onConfirmed, label }) {
   );
   function measure(i) {
     if (i.mode === 'omit') return 'Skipped';
-    if (i.quantity == null || i.mode === 'pending') return 'Measure needed';
+    if (i.quantity == null || i.mode === 'pending')
+      return lookingUp ? 'Looking up…' : 'Kitchen measure needed';
     const d = single ? r.portions : 1;
     return (
       amount.format(i.quantity / d) +
@@ -157,6 +165,20 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                     </button>
                   </div>
                 )}
+                {!house && (
+                  <p className="recipe-yield">
+                    Orders use this draft until you confirm your kitchen batch.
+                  </p>
+                )}
+                {lookingUp && <p role="status">Finding ingredient measures…</p>}
+                {data.workKind === 'measures' && data.status === 'failed' && (
+                  <p role="status">
+                    Measure lookup interrupted. Available draft quantities still apply.{' '}
+                    <button disabled={busy} onClick={retry}>
+                      Retry measures
+                    </button>
+                  </p>
+                )}
                 <div className="slip-columns">
                   <span>Ingredient</span>
                   <span>{single ? 'Per portion' : 'Batch qty'}</span>
@@ -169,18 +191,41 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                         {!house && i.quantity == null && i.sourceMeasure && (
                           <small>{i.sourceMeasure}</small>
                         )}
-                        {!house && i.maxQuantity > i.quantity && (
+                        {!house && i.estimate && !i.kitchen ? (
                           <small>
-                            Suggested{' '}
-                            {amount.format(
-                              (i.quantity + i.maxQuantity) / 2 / (single ? r.portions : 1),
-                            )}{' '}
-                            {i.unit} · midpoint
+                            {i.estimate.kind === 'planning'
+                              ? 'Kitchen planning estimate'
+                              : 'Reference estimate'}{' '}
+                            · {i.estimate.basis}
+                            {i.estimate.source && (
+                              <a href={i.estimate.source.url} target="_blank" rel="noreferrer">
+                                {i.estimate.source.title}
+                              </a>
+                            )}
                           </small>
+                        ) : (
+                          !house &&
+                          i.maxQuantity > i.quantity && (
+                            <small>
+                              Suggested midpoint of {amount.format(i.quantity)}–
+                              {amount.format(i.maxQuantity)} {i.unit} for {r.portions} portions
+                            </small>
+                          )
                         )}
+                        {!house &&
+                          !i.estimate &&
+                          data.targets?.some(
+                            (t) =>
+                              t.index === k && t.preferred === 'g' && ['ml', 'L'].includes(i.unit),
+                          ) && (
+                            <small>
+                              Your pantry tracks weight. Enter a batch weight or use the gram
+                              estimate once available.
+                            </small>
+                          )}
                         {i.kitchen && <small>Kitchen measure</small>}
                       </dt>
-                      <dd>{measure(i)}</dd>
+                      <dd>{measure(house ? i : data.draft.lines[k])}</dd>
                     </div>
                   ))}
                 </dl>
@@ -188,8 +233,14 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                   {house ? 'Edit kitchen batch' : 'Review kitchen batch'}
                 </button>
                 <footer>
-                  <small>{house ? 'Confirmed kitchen batch' : 'Published recipe estimate'}</small>
-                  {!house && <p>Review this batch to start deducting stock for orders.</p>}
+                  <small>
+                    {house
+                      ? 'Confirmed kitchen batch'
+                      : r.ingredients.some((i) => i.estimate)
+                        ? 'Pankti working estimate'
+                        : 'Published recipe estimate'}
+                  </small>
+
                   {r.source && (
                     <a href={r.source.url} target="_blank" rel="noreferrer">
                       {r.source.title} <ExternalLink size={12} />

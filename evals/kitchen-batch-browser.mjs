@@ -1,3 +1,4 @@
+import { recipeJobs } from '../server/recipe-jobs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -120,6 +121,23 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   await panel.getByRole('button', { name: 'Order #1', exact: true }).click();
   await panel.getByRole('button', { name: 'Recipe for Mushroom Kadai' }).click();
   const slip = page.getByRole('dialog');
+  await slip.getByText('Looking up…', { exact: true }).waitFor();
+  const saved = await db.collection('menu').findOne({ _id: dish.id });
+  await recipeJobs(db).runRecipe({
+    restaurant: saved.restaurant,
+    enrich: async ({ targets }) =>
+      targets.map((t) => ({
+        index: t.index,
+        quantity: 0.4,
+        unit: 'g',
+        kind: 'planning',
+        source: null,
+        basis: 'Test planning allowance for two whole cloves.',
+        stockItem: null,
+      })),
+  });
+  await slip.getByText('0.4 g', { exact: true }).waitFor({ timeout: 15000 });
+  await slip.getByText(/Kitchen planning estimate · Test planning allowance/).waitFor();
   await slip.getByRole('button', { name: 'Review kitchen batch' }).click();
   assert.equal(await slip.getByLabel('Batch quantity for Button mushrooms').inputValue(), '225');
   await slip.getByRole('button', { name: 'Describe your batch' }).click();
@@ -139,9 +157,9 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
     });
   assert.equal(await slip.getByLabel('Portions made per batch').inputValue(), '4');
   assert.equal(await slip.getByLabel('Tracking for Cloves').inputValue(), 'omit');
-  assert.equal((await inventory()).items[0].quantity, 2);
+  assert.equal((await inventory()).items[0].quantity, 1.85);
   await slip.getByRole('button', { name: 'Confirm kitchen batch' }).click();
-  await panel.getByText('Button mushrooms · 2 kg → 1.85 kg').waitFor();
+  await panel.getByText('Kadai masala · 100 g → 94 g').waitFor();
   await panel.getByRole('button', { name: 'Apply reviewed difference' }).click();
   await panel.getByText('Stock diary updated.').waitFor();
   await post('bills', order);

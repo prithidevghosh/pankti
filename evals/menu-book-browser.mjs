@@ -137,7 +137,7 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
     await book.screenshot({ path: process.env.PANKTI_MENU_PREVIEW + '-mobile.png' });
   await book.getByRole('button', { name: 'Recipe for Dal khichdi' }).click();
   const slip = page.getByRole('dialog', { name: 'Recipe slip for Dal khichdi' });
-  await slip.getByText('Measure needed').waitFor();
+  await slip.getByText('Looking up…').waitFor();
   if (process.env.PANKTI_MENU_PREVIEW)
     await slip.screenshot({ path: process.env.PANKTI_MENU_PREVIEW + '-slip.png' });
   await slip.getByRole('button', { name: 'Review kitchen batch' }).click();

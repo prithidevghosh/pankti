@@ -121,7 +121,7 @@ export function KitchenBatch({ data, path, onSaved, onCancel }) {
               .join(' · ')}
           </p>
           {draft.lines.map((i, k) => {
-            const source = data.recipe?.ingredients.find((p) => p.name === i.name);
+            const source = data.recipe?.ingredients[k]?.name===i.name ? data.recipe.ingredients[k] : null;
             const choices = stock.filter((s) => s.unit === base(i.unit));
             const same = stock.find((s) => s.name.toLowerCase() === i.name.toLowerCase());
             return (
@@ -151,7 +151,8 @@ export function KitchenBatch({ data, path, onSaved, onCancel }) {
                   />
                 </label>
                 {source?.sourceMeasure && <small>Publisher · {source.sourceMeasure}</small>}
-                {!data.recipe?.house && source && source.maxQuantity > source.quantity && (
+                {!data.recipe?.house && source?.estimate && <small>Suggested · {source.estimate.basis}</small>}
+                {!data.recipe?.house && !source?.estimate && source && source.maxQuantity > source.quantity && (
                   <small>
                     Suggested midpoint · {(source.quantity + source.maxQuantity) / 2} {source.unit}
                   </small>
