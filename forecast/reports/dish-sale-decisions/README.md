@@ -2,6 +2,12 @@
 
 Chronos's p95 sale decision is the default for eligible next-day dish estimates. This study changes only the decision to predict a sale. Every candidate uses the same positive quantity from the existing Chronos estimator. The final week covers ten Delhi NCR delivery outlets and the reconstructed Jalgaon dine-in outlet. A hit is a prediction between 85% and 105% of actual sales, inclusive, on an eligible positive dish-day. Every positive portion predicted for a dish that sold zero counts against the zero-sale measure.
 
+## Fresh default-service replay
+
+We ran the ordinary forecast command with no mode flag for all 77 outlet-services. For each service the runner wrote the previous sales to the input file, computed the forecast, read the next-service JSON, checked the date, dish IDs and method, and compared each point estimate with recorded sales. Delhi scored 503/985 (51.1%) and Jalgaon scored 12/44 (27.3%). All 77 per-service scores matched the earlier local trial. The previous default had scored 157/985 (15.9%) and 9/44 (20.5%). [Default service scores](default-service-scores.csv) · [All 77 services](default-service-days.csv)
+
+## Decision-rule experiments
+
 | Dataset and rule | Hits / positive dish-days | Portions predicted when sales were zero | Zero-sale dish-days with a positive forecast |
 |---|---:|---:|---:|
 | Delhi, default | 503/985 (51.1%) | 2,774 | 2,275 |
