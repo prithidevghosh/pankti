@@ -1,0 +1,2241 @@
+dataset,outlet,date,policy,rare,n,demand,filled,surplus,shortages
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,simple,True,51,6.0,6.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,simple,False,11,15.0,12.0,39.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,previous,True,51,6.0,6.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,previous,False,11,15.0,12.0,39.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,target,True,51,6.0,6.0,55.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,target,False,11,15.0,12.0,44.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,weekly guard,True,51,6.0,6.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-03,weekly guard,False,11,15.0,12.0,47.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,simple,True,51,15.0,14.0,55.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,simple,False,11,22.0,22.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,previous,True,51,15.0,14.0,55.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,previous,False,11,22.0,22.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,target,True,51,15.0,13.0,47.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,target,False,11,22.0,22.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,weekly guard,True,51,15.0,14.0,59.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-04,weekly guard,False,11,22.0,22.0,41.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,simple,True,51,9.0,8.0,58.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,simple,False,11,16.0,16.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,previous,True,51,9.0,8.0,58.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,previous,False,11,16.0,16.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,target,True,51,9.0,9.0,47.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,target,False,11,16.0,16.0,37.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,weekly guard,True,51,9.0,9.0,52.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-05,weekly guard,False,11,16.0,16.0,40.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,simple,True,51,6.0,6.0,59.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,simple,False,12,7.0,7.0,46.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,previous,True,51,6.0,6.0,59.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,previous,False,12,7.0,7.0,46.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,target,True,51,6.0,6.0,45.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,target,False,12,7.0,7.0,50.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,weekly guard,True,51,6.0,6.0,51.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-06,weekly guard,False,12,7.0,7.0,54.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,simple,True,53,11.0,10.0,54.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,simple,False,11,11.0,11.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,previous,True,53,11.0,10.0,54.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,previous,False,11,11.0,11.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,target,True,53,11.0,10.0,45.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,target,False,11,11.0,11.0,45.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,weekly guard,True,53,11.0,10.0,50.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-07,weekly guard,False,11,11.0,11.0,48.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,simple,True,53,5.0,4.0,61.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,simple,False,11,24.0,23.0,25.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,previous,True,53,5.0,4.0,61.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,previous,False,11,24.0,23.0,25.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,target,True,53,5.0,4.0,51.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,target,False,11,24.0,22.0,34.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,weekly guard,True,53,5.0,4.0,52.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-08,weekly guard,False,11,24.0,22.0,34.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,simple,True,53,9.0,9.0,58.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,simple,False,11,14.0,14.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,previous,True,53,9.0,9.0,58.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,previous,False,11,14.0,14.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,target,True,53,9.0,8.0,46.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,target,False,11,14.0,14.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,weekly guard,True,53,9.0,8.0,51.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-09,weekly guard,False,11,14.0,14.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,simple,True,53,12.0,11.0,57.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,simple,False,11,11.0,11.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,previous,True,53,12.0,11.0,57.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,previous,False,11,11.0,11.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,target,True,53,12.0,12.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,target,False,11,11.0,11.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,weekly guard,True,53,12.0,12.0,45.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-10,weekly guard,False,11,11.0,11.0,49.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,simple,True,54,5.0,5.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,simple,False,11,13.0,13.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,previous,True,54,5.0,5.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,previous,False,11,13.0,13.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,target,True,54,5.0,5.0,47.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,target,False,11,13.0,13.0,43.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,weekly guard,True,54,5.0,5.0,56.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-11,weekly guard,False,11,13.0,13.0,48.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,simple,True,54,19.0,15.0,51.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,simple,False,11,13.0,13.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,previous,True,54,19.0,15.0,51.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,previous,False,11,13.0,13.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,target,True,54,19.0,13.0,33.0,5
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,target,False,11,13.0,12.0,35.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,weekly guard,True,54,19.0,14.0,38.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-12,weekly guard,False,11,13.0,12.0,42.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,simple,True,54,10.0,10.0,59.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,simple,False,11,9.0,9.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,previous,True,54,10.0,10.0,59.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,previous,False,11,9.0,9.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,target,True,54,10.0,8.0,41.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,target,False,11,9.0,9.0,40.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,weekly guard,True,54,10.0,9.0,46.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-13,weekly guard,False,11,9.0,9.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,simple,True,55,29.0,18.0,52.0,6
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,simple,False,11,28.0,24.0,22.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,previous,True,55,29.0,18.0,52.0,6
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,previous,False,11,28.0,24.0,22.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,target,True,55,29.0,18.0,33.0,6
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,target,False,11,28.0,26.0,26.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,weekly guard,True,55,29.0,19.0,38.0,5
+delhi,Aura Pizzas - DLF Phase 1,2025-01-14,weekly guard,False,11,28.0,26.0,32.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,simple,True,55,9.0,9.0,65.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,simple,False,11,10.0,10.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,previous,True,55,9.0,9.0,65.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,previous,False,11,10.0,10.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,target,True,55,9.0,9.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,target,False,11,10.0,10.0,43.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,weekly guard,True,55,9.0,9.0,45.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-15,weekly guard,False,11,10.0,10.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,simple,True,55,12.0,12.0,58.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,simple,False,11,14.0,14.0,31.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,previous,True,55,12.0,12.0,58.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,previous,False,11,14.0,14.0,31.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,target,True,55,12.0,10.0,38.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,target,False,11,14.0,14.0,37.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,weekly guard,True,55,12.0,11.0,47.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-16,weekly guard,False,11,14.0,14.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,simple,True,55,14.0,13.0,58.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,simple,False,11,19.0,19.0,26.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,previous,True,55,14.0,13.0,58.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,previous,False,11,19.0,19.0,26.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,target,True,55,14.0,10.0,38.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,target,False,11,19.0,19.0,29.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,weekly guard,True,55,14.0,10.0,43.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-17,weekly guard,False,11,19.0,19.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,simple,True,56,13.0,10.0,63.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,simple,False,11,13.0,13.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,previous,True,56,13.0,10.0,63.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,previous,False,11,13.0,13.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,target,True,56,13.0,9.0,42.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,target,False,11,13.0,13.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,weekly guard,True,56,13.0,10.0,48.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-18,weekly guard,False,11,13.0,13.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,simple,True,56,10.0,10.0,61.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,simple,False,11,7.0,7.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,previous,True,56,10.0,10.0,61.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,previous,False,11,7.0,7.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,target,True,56,10.0,10.0,37.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,target,False,11,7.0,7.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,weekly guard,True,56,10.0,10.0,44.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-19,weekly guard,False,11,7.0,7.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,simple,True,56,4.0,3.0,68.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,simple,False,11,11.0,11.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,previous,True,56,4.0,3.0,68.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,previous,False,11,11.0,11.0,33.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,target,True,56,4.0,2.0,38.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,target,False,11,11.0,11.0,32.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,weekly guard,True,56,4.0,2.0,52.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-20,weekly guard,False,11,11.0,11.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,simple,True,56,11.0,7.0,61.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,simple,False,11,10.0,10.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,previous,True,56,11.0,7.0,61.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,previous,False,11,10.0,10.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,target,True,56,11.0,7.0,35.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,target,False,11,10.0,10.0,40.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,weekly guard,True,56,11.0,7.0,45.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-21,weekly guard,False,11,10.0,10.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,simple,True,56,11.0,9.0,58.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,simple,False,11,16.0,16.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,previous,True,56,11.0,9.0,58.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,previous,False,11,16.0,16.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,target,True,56,11.0,9.0,33.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,target,False,11,16.0,16.0,32.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,weekly guard,True,56,11.0,9.0,39.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-22,weekly guard,False,11,16.0,16.0,35.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,simple,True,56,7.0,7.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,simple,False,11,6.0,6.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,previous,True,56,7.0,7.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,previous,False,11,6.0,6.0,39.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,target,True,56,7.0,5.0,35.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,target,False,11,6.0,6.0,40.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,weekly guard,True,56,7.0,6.0,49.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-23,weekly guard,False,11,6.0,6.0,46.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,simple,True,56,7.0,6.0,62.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,simple,False,11,16.0,16.0,29.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,previous,True,56,7.0,6.0,62.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,previous,False,11,16.0,16.0,29.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,target,True,56,7.0,7.0,35.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,target,False,11,16.0,16.0,30.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,weekly guard,True,56,7.0,7.0,42.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-24,weekly guard,False,11,16.0,16.0,35.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,simple,True,56,47.0,35.0,34.0,9
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,simple,False,11,50.0,37.0,7.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,previous,True,56,47.0,35.0,34.0,9
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,previous,False,11,50.0,37.0,7.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,target,True,56,47.0,30.0,10.0,14
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,target,False,11,50.0,36.0,9.0,5
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,weekly guard,True,56,47.0,33.0,16.0,12
+delhi,Aura Pizzas - DLF Phase 1,2025-01-25,weekly guard,False,11,50.0,40.0,10.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,simple,True,56,22.0,20.0,53.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,simple,False,11,22.0,21.0,25.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,previous,True,56,22.0,20.0,53.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,previous,False,11,22.0,21.0,25.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,target,True,56,22.0,18.0,29.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,target,False,11,22.0,22.0,24.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,weekly guard,True,56,22.0,18.0,36.0,3
+delhi,Aura Pizzas - DLF Phase 1,2025-01-26,weekly guard,False,11,22.0,22.0,29.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,simple,True,56,7.0,5.0,70.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,simple,False,11,8.0,8.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,previous,True,56,7.0,5.0,70.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,previous,False,11,8.0,8.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,target,True,56,7.0,5.0,44.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,target,False,11,8.0,8.0,36.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,weekly guard,True,56,7.0,5.0,51.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-27,weekly guard,False,11,8.0,8.0,43.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,simple,True,56,20.0,18.0,50.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,simple,False,11,17.0,17.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,previous,True,56,20.0,18.0,50.0,2
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,previous,False,11,17.0,17.0,28.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,target,True,56,20.0,16.0,34.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,target,False,11,17.0,17.0,32.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,weekly guard,True,56,20.0,16.0,43.0,4
+delhi,Aura Pizzas - DLF Phase 1,2025-01-28,weekly guard,False,11,17.0,17.0,34.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,simple,True,56,8.0,8.0,65.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,simple,False,11,18.0,18.0,27.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,previous,True,56,8.0,8.0,65.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,previous,False,11,18.0,18.0,27.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,target,True,56,8.0,8.0,38.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,target,False,11,18.0,18.0,29.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,weekly guard,True,56,8.0,8.0,41.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-29,weekly guard,False,11,18.0,18.0,30.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,simple,True,56,7.0,7.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,simple,False,11,13.0,13.0,32.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,previous,True,56,7.0,7.0,63.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,previous,False,11,13.0,13.0,32.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,target,True,56,7.0,6.0,34.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,target,False,11,13.0,13.0,25.0,0
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,weekly guard,True,56,7.0,6.0,34.0,1
+delhi,Aura Pizzas - DLF Phase 1,2025-01-30,weekly guard,False,11,13.0,13.0,26.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,simple,True,48,3.0,3.0,73.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,simple,False,17,16.0,16.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,previous,True,48,3.0,3.0,73.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,previous,False,17,16.0,16.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,target,True,48,3.0,3.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,target,False,17,16.0,16.0,74.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,weekly guard,True,48,3.0,3.0,69.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,weekly guard,False,17,16.0,16.0,85.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,simple,True,48,17.0,17.0,55.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,simple,False,17,37.0,37.0,45.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,previous,True,48,17.0,17.0,55.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,previous,False,17,37.0,37.0,45.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,target,True,48,17.0,15.0,45.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,target,False,17,37.0,37.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,weekly guard,True,48,17.0,16.0,56.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,weekly guard,False,17,37.0,37.0,69.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,simple,True,49,15.0,12.0,61.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,simple,False,17,26.0,26.0,54.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,previous,True,49,15.0,12.0,61.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,previous,False,17,26.0,26.0,54.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,target,True,49,15.0,10.0,45.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,target,False,17,26.0,26.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,weekly guard,True,49,15.0,11.0,54.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,weekly guard,False,17,26.0,26.0,70.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,simple,True,48,10.0,9.0,61.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,simple,False,18,17.0,17.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,previous,True,48,10.0,9.0,61.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,previous,False,18,17.0,17.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,target,True,48,10.0,10.0,45.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,target,False,18,17.0,17.0,68.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,weekly guard,True,48,10.0,10.0,59.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,weekly guard,False,18,17.0,17.0,79.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,simple,True,49,13.0,12.0,62.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,simple,False,17,20.0,20.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,previous,True,49,13.0,12.0,62.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,previous,False,17,20.0,20.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,target,True,49,13.0,11.0,46.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,target,False,17,20.0,20.0,72.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,weekly guard,True,49,13.0,11.0,52.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,weekly guard,False,17,20.0,20.0,79.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,simple,True,49,12.0,12.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,simple,False,17,20.0,19.0,61.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,previous,True,49,12.0,12.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,previous,False,17,20.0,19.0,61.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,target,True,49,12.0,11.0,46.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,target,False,17,20.0,18.0,70.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,weekly guard,True,49,12.0,11.0,51.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,weekly guard,False,17,20.0,18.0,78.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,simple,True,49,8.0,8.0,63.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,simple,False,17,28.0,28.0,51.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,previous,True,49,8.0,8.0,63.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,previous,False,17,28.0,28.0,51.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,target,True,49,8.0,8.0,46.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,target,False,17,28.0,28.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,weekly guard,True,49,8.0,8.0,55.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,weekly guard,False,17,28.0,28.0,66.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,simple,True,48,11.0,11.0,57.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,simple,False,18,58.0,53.0,27.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,previous,True,48,11.0,11.0,57.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,previous,False,18,58.0,53.0,27.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,target,True,48,11.0,11.0,37.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,target,False,18,58.0,49.0,31.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,weekly guard,True,48,11.0,11.0,50.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,weekly guard,False,18,58.0,51.0,44.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,simple,True,48,19.0,17.0,49.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,simple,False,18,33.0,32.0,49.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,previous,True,48,19.0,17.0,49.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,previous,False,18,33.0,32.0,49.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,target,True,48,19.0,17.0,34.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,target,False,18,33.0,33.0,57.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,weekly guard,True,48,19.0,17.0,42.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,weekly guard,False,18,33.0,33.0,69.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,simple,True,48,19.0,17.0,52.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,simple,False,18,32.0,32.0,50.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,previous,True,48,19.0,17.0,52.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,previous,False,18,32.0,32.0,50.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,target,True,48,19.0,15.0,34.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,target,False,18,32.0,32.0,48.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,weekly guard,True,48,19.0,17.0,40.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,weekly guard,False,18,32.0,32.0,64.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,simple,True,49,6.0,6.0,65.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,simple,False,17,22.0,22.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,previous,True,49,6.0,6.0,65.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,previous,False,17,22.0,22.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,target,True,49,6.0,5.0,48.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,target,False,17,22.0,22.0,54.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,weekly guard,True,49,6.0,5.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,weekly guard,False,17,22.0,22.0,71.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,simple,True,49,37.0,22.0,47.0,7
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,simple,False,17,65.0,50.0,26.0,6
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,previous,True,49,37.0,22.0,47.0,7
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,previous,False,17,65.0,50.0,26.0,6
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,target,True,49,37.0,19.0,26.0,9
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,target,False,17,65.0,52.0,21.0,5
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,weekly guard,True,49,37.0,20.0,29.0,9
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,weekly guard,False,17,65.0,52.0,29.0,5
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,simple,True,49,13.0,12.0,58.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,simple,False,17,30.0,28.0,50.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,previous,True,49,13.0,12.0,58.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,previous,False,17,30.0,28.0,50.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,target,True,49,13.0,11.0,40.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,target,False,17,30.0,28.0,50.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,weekly guard,True,49,13.0,11.0,43.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,weekly guard,False,17,30.0,29.0,53.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,simple,True,49,12.0,11.0,58.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,simple,False,17,28.0,26.0,52.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,previous,True,49,12.0,11.0,58.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,previous,False,17,28.0,26.0,52.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,target,True,49,12.0,11.0,31.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,target,False,17,28.0,24.0,46.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,weekly guard,True,49,12.0,11.0,36.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,weekly guard,False,17,28.0,25.0,53.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,simple,True,49,27.0,23.0,47.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,simple,False,17,36.0,35.0,43.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,previous,True,49,27.0,23.0,47.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,previous,False,17,36.0,35.0,43.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,target,True,49,27.0,21.0,20.0,6
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,target,False,17,36.0,34.0,37.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,weekly guard,True,49,27.0,22.0,22.0,5
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,weekly guard,False,17,36.0,34.0,39.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,simple,True,49,26.0,23.0,49.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,simple,False,17,51.0,46.0,32.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,previous,True,49,26.0,23.0,49.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,previous,False,17,51.0,46.0,32.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,target,True,49,26.0,18.0,26.0,7
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,target,False,17,51.0,46.0,28.0,5
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,weekly guard,True,49,26.0,20.0,28.0,5
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,weekly guard,False,17,51.0,48.0,29.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,simple,True,49,27.0,21.0,51.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,simple,False,17,32.0,30.0,48.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,previous,True,49,27.0,21.0,51.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,previous,False,17,32.0,30.0,48.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,target,True,49,27.0,19.0,25.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,target,False,17,32.0,28.0,38.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,weekly guard,True,49,27.0,19.0,27.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,weekly guard,False,17,32.0,29.0,41.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,simple,True,49,6.0,6.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,simple,False,18,18.0,18.0,63.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,previous,True,49,6.0,6.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,previous,False,18,18.0,18.0,63.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,target,True,49,6.0,6.0,39.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,target,False,18,18.0,17.0,50.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,weekly guard,True,49,6.0,6.0,42.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,weekly guard,False,18,18.0,17.0,53.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,simple,True,49,19.0,17.0,52.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,simple,False,18,28.0,25.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,previous,True,49,19.0,17.0,52.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,previous,False,18,28.0,25.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,target,True,49,19.0,15.0,31.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,target,False,18,28.0,24.0,50.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,weekly guard,True,49,19.0,15.0,33.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,weekly guard,False,18,28.0,25.0,53.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,simple,True,49,20.0,18.0,50.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,simple,False,18,38.0,38.0,41.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,previous,True,49,20.0,18.0,50.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,previous,False,18,38.0,38.0,41.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,target,True,49,20.0,15.0,27.0,4
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,target,False,18,38.0,37.0,34.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,weekly guard,True,49,20.0,16.0,29.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,weekly guard,False,18,38.0,37.0,34.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,simple,True,49,14.0,13.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,simple,False,19,27.0,27.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,previous,True,49,14.0,13.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,previous,False,19,27.0,27.0,56.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,target,True,49,14.0,11.0,25.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,target,False,19,27.0,27.0,43.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,weekly guard,True,49,14.0,11.0,28.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,weekly guard,False,19,27.0,27.0,47.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,simple,True,50,15.0,14.0,57.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,simple,False,18,37.0,37.0,42.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,previous,True,50,15.0,14.0,57.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,previous,False,18,37.0,37.0,42.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,target,True,50,15.0,11.0,29.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,target,False,18,37.0,36.0,32.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,weekly guard,True,50,15.0,11.0,30.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,weekly guard,False,18,37.0,36.0,36.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,simple,True,49,67.0,35.0,32.0,11
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,simple,False,19,128.0,69.0,14.0,12
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,previous,True,49,67.0,35.0,32.0,11
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,previous,False,19,128.0,69.0,14.0,12
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,target,True,49,67.0,25.0,11.0,18
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,target,False,19,128.0,60.0,11.0,14
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,weekly guard,True,49,67.0,26.0,12.0,18
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,weekly guard,False,19,128.0,63.0,11.0,14
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,simple,True,49,17.0,15.0,66.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,simple,False,19,42.0,41.0,48.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,previous,True,49,17.0,15.0,66.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,previous,False,19,42.0,41.0,48.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,target,True,49,17.0,13.0,37.0,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,target,False,19,42.0,42.0,39.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,weekly guard,True,49,17.0,14.0,39.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,weekly guard,False,19,42.0,42.0,47.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,simple,True,49,8.0,7.0,69.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,simple,False,19,22.0,22.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,previous,True,49,8.0,7.0,69.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,previous,False,19,22.0,22.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,target,True,49,8.0,6.0,43.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,target,False,19,22.0,22.0,58.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,weekly guard,True,49,8.0,6.0,49.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,weekly guard,False,19,22.0,22.0,66.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,simple,True,49,15.0,15.0,61.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,simple,False,19,28.0,25.0,64.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,previous,True,49,15.0,15.0,61.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,previous,False,19,28.0,25.0,64.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,target,True,49,15.0,13.0,35.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,target,False,19,28.0,25.0,62.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,weekly guard,True,49,15.0,13.0,44.0,2
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,weekly guard,False,19,28.0,26.0,67.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,simple,True,49,7.0,7.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,simple,False,19,28.0,28.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,previous,True,49,7.0,7.0,67.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,previous,False,19,28.0,28.0,60.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,target,True,49,7.0,7.0,42.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,target,False,19,28.0,27.0,55.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,weekly guard,True,49,7.0,7.0,47.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,weekly guard,False,19,28.0,27.0,63.0,1
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,simple,True,49,8.0,8.0,64.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,simple,False,19,21.0,21.0,65.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,previous,True,49,8.0,8.0,64.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,previous,False,19,21.0,21.0,65.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,target,True,49,8.0,8.0,33.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,target,False,19,21.0,21.0,55.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,weekly guard,True,49,8.0,8.0,41.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,weekly guard,False,19,21.0,21.0,65.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-03,simple,True,55,10.0,7.0,22.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-03,simple,False,9,7.0,7.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-03,previous,True,55,10.0,7.0,22.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-03,previous,False,9,7.0,7.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-03,target,True,55,10.0,8.0,34.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-03,target,False,9,7.0,7.0,32.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-03,weekly guard,True,55,10.0,9.0,37.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-03,weekly guard,False,9,7.0,7.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,simple,True,55,4.0,3.0,25.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-04,simple,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,previous,True,55,4.0,3.0,25.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-04,previous,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,target,True,55,4.0,4.0,41.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,target,False,10,4.0,4.0,39.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,weekly guard,True,55,4.0,4.0,41.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-04,weekly guard,False,10,4.0,4.0,40.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-05,simple,True,56,11.0,8.0,22.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-05,simple,False,9,13.0,11.0,17.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-05,previous,True,56,11.0,8.0,22.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-05,previous,False,9,13.0,11.0,17.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-05,target,True,56,11.0,9.0,30.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-05,target,False,9,13.0,13.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-05,weekly guard,True,56,11.0,9.0,33.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-05,weekly guard,False,9,13.0,13.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-06,simple,True,55,8.0,5.0,24.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-06,simple,False,10,13.0,12.0,18.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-06,previous,True,55,8.0,5.0,24.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-06,previous,False,10,13.0,12.0,18.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-06,target,True,55,8.0,5.0,34.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-06,target,False,10,13.0,12.0,23.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-06,weekly guard,True,55,8.0,5.0,36.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-06,weekly guard,False,10,13.0,12.0,28.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-07,simple,True,55,8.0,7.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-07,simple,False,10,2.0,2.0,28.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-07,previous,True,55,8.0,7.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-07,previous,False,10,2.0,2.0,28.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-07,target,True,55,8.0,7.0,32.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-07,target,False,10,2.0,2.0,39.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-07,weekly guard,True,55,8.0,7.0,36.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-07,weekly guard,False,10,2.0,2.0,40.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-08,simple,True,55,6.0,5.0,26.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,simple,False,10,6.0,5.0,25.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,previous,True,55,6.0,5.0,26.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,previous,False,10,6.0,5.0,25.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,target,True,55,6.0,5.0,36.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,target,False,10,6.0,6.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-08,weekly guard,True,55,6.0,5.0,37.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-08,weekly guard,False,10,6.0,6.0,36.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-09,simple,True,56,7.0,3.0,22.0,4
+delhi,Aura Pizzas - Sector 135,2025-01-09,simple,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-09,previous,True,56,7.0,3.0,22.0,4
+delhi,Aura Pizzas - Sector 135,2025-01-09,previous,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-09,target,True,56,7.0,4.0,31.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-09,target,False,10,6.0,6.0,34.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-09,weekly guard,True,56,7.0,4.0,34.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-09,weekly guard,False,10,6.0,6.0,36.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,simple,True,56,1.0,0.0,27.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-10,simple,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,previous,True,56,1.0,0.0,27.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-10,previous,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,target,True,56,1.0,1.0,38.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,target,False,10,6.0,6.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,weekly guard,True,56,1.0,1.0,40.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-10,weekly guard,False,10,6.0,6.0,35.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-11,simple,True,56,6.0,5.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-11,simple,False,10,12.0,10.0,20.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-11,previous,True,56,6.0,5.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-11,previous,False,10,12.0,10.0,20.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-11,target,True,56,6.0,6.0,30.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-11,target,False,10,12.0,11.0,30.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-11,weekly guard,True,56,6.0,6.0,36.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-11,weekly guard,False,10,12.0,12.0,30.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-12,simple,True,56,10.0,5.0,19.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-12,simple,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-12,previous,True,56,10.0,5.0,19.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-12,previous,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-12,target,True,56,10.0,6.0,28.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-12,target,False,10,6.0,6.0,31.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-12,weekly guard,True,56,10.0,6.0,29.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-12,weekly guard,False,10,6.0,6.0,31.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-13,simple,True,56,6.0,4.0,18.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-13,simple,False,10,16.0,14.0,16.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-13,previous,True,56,6.0,4.0,18.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-13,previous,False,10,16.0,14.0,16.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-13,target,True,56,6.0,5.0,29.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-13,target,False,10,16.0,14.0,21.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-13,weekly guard,True,56,6.0,5.0,31.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-13,weekly guard,False,10,16.0,14.0,24.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-14,simple,True,56,31.0,9.0,13.0,14
+delhi,Aura Pizzas - Sector 135,2025-01-14,simple,False,10,33.0,22.0,8.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-14,previous,True,56,31.0,9.0,13.0,14
+delhi,Aura Pizzas - Sector 135,2025-01-14,previous,False,10,33.0,22.0,8.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-14,target,True,56,31.0,15.0,20.0,10
+delhi,Aura Pizzas - Sector 135,2025-01-14,target,False,10,33.0,25.0,12.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-14,weekly guard,True,56,31.0,16.0,23.0,9
+delhi,Aura Pizzas - Sector 135,2025-01-14,weekly guard,False,10,33.0,26.0,15.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-15,simple,True,56,0.0,0.0,27.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,simple,False,10,10.0,10.0,20.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,previous,True,56,0.0,0.0,27.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,previous,False,10,10.0,10.0,20.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,target,True,56,0.0,0.0,43.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,target,False,10,10.0,10.0,31.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,weekly guard,True,56,0.0,0.0,48.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-15,weekly guard,False,10,10.0,10.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,simple,True,56,4.0,3.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-16,simple,False,10,8.0,8.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,previous,True,56,4.0,3.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-16,previous,False,10,8.0,8.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,target,True,56,4.0,4.0,35.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,target,False,10,8.0,8.0,31.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,weekly guard,True,56,4.0,4.0,40.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-16,weekly guard,False,10,8.0,8.0,35.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,simple,True,56,3.0,2.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-17,simple,False,10,9.0,9.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,previous,True,56,3.0,2.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-17,previous,False,10,9.0,9.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,target,True,56,3.0,3.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,target,False,10,9.0,9.0,29.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,weekly guard,True,56,3.0,3.0,39.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-17,weekly guard,False,10,9.0,9.0,32.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-18,simple,True,56,13.0,7.0,19.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-18,simple,False,10,18.0,17.0,13.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-18,previous,True,56,13.0,7.0,19.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-18,previous,False,10,18.0,17.0,13.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-18,target,True,56,13.0,10.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-18,target,False,10,18.0,18.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-18,weekly guard,True,56,13.0,10.0,28.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-18,weekly guard,False,10,18.0,18.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-19,simple,True,56,5.0,4.0,20.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-19,simple,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-19,previous,True,56,5.0,4.0,20.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-19,previous,False,10,6.0,6.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-19,target,True,56,5.0,4.0,30.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-19,target,False,10,6.0,6.0,30.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-19,weekly guard,True,56,5.0,4.0,30.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-19,weekly guard,False,10,6.0,6.0,32.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-20,simple,True,56,2.0,1.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-20,simple,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-20,previous,True,56,2.0,1.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-20,previous,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-20,target,True,56,2.0,1.0,32.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-20,target,False,10,4.0,4.0,32.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-20,weekly guard,True,56,2.0,1.0,35.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-20,weekly guard,False,10,4.0,4.0,34.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-21,simple,True,56,19.0,8.0,15.0,11
+delhi,Aura Pizzas - Sector 135,2025-01-21,simple,False,10,10.0,9.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-21,previous,True,56,19.0,8.0,15.0,11
+delhi,Aura Pizzas - Sector 135,2025-01-21,previous,False,10,10.0,9.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-21,target,True,56,19.0,13.0,24.0,6
+delhi,Aura Pizzas - Sector 135,2025-01-21,target,False,10,10.0,8.0,30.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-21,weekly guard,True,56,19.0,13.0,26.0,6
+delhi,Aura Pizzas - Sector 135,2025-01-21,weekly guard,False,10,10.0,9.0,31.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-22,simple,True,56,6.0,4.0,23.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-22,simple,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-22,previous,True,56,6.0,4.0,23.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-22,previous,False,10,4.0,4.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-22,target,True,56,6.0,6.0,31.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-22,target,False,10,4.0,4.0,36.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-22,weekly guard,True,56,6.0,6.0,36.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-22,weekly guard,False,10,4.0,4.0,41.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,simple,True,56,4.0,4.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,simple,False,10,11.0,11.0,19.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,previous,True,56,4.0,4.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,previous,False,10,11.0,11.0,19.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,target,True,56,4.0,4.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,target,False,10,11.0,11.0,23.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,weekly guard,True,56,4.0,4.0,37.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-23,weekly guard,False,10,11.0,11.0,27.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-24,simple,True,56,11.0,6.0,22.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-24,simple,False,10,14.0,14.0,16.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-24,previous,True,56,11.0,6.0,22.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-24,previous,False,10,14.0,14.0,16.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-24,target,True,56,11.0,7.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-24,target,False,10,14.0,14.0,21.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-24,weekly guard,True,56,11.0,7.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-24,weekly guard,False,10,14.0,14.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-25,simple,True,56,23.0,13.0,15.0,9
+delhi,Aura Pizzas - Sector 135,2025-01-25,simple,False,10,24.0,20.0,10.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-25,previous,True,56,23.0,13.0,15.0,9
+delhi,Aura Pizzas - Sector 135,2025-01-25,previous,False,10,24.0,20.0,10.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-25,target,True,56,23.0,16.0,21.0,6
+delhi,Aura Pizzas - Sector 135,2025-01-25,target,False,10,24.0,21.0,17.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-25,weekly guard,True,56,23.0,17.0,21.0,5
+delhi,Aura Pizzas - Sector 135,2025-01-25,weekly guard,False,10,24.0,21.0,17.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-26,simple,True,56,5.0,3.0,28.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-26,simple,False,10,11.0,11.0,19.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-26,previous,True,56,5.0,3.0,28.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-26,previous,False,10,11.0,11.0,19.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-26,target,True,56,5.0,4.0,35.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-26,target,False,10,11.0,11.0,24.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-26,weekly guard,True,56,5.0,4.0,37.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-26,weekly guard,False,10,11.0,11.0,29.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-27,simple,True,56,6.0,2.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-27,simple,False,10,5.0,5.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-27,previous,True,56,6.0,2.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-27,previous,False,10,5.0,5.0,25.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-27,target,True,56,6.0,5.0,33.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-27,target,False,10,5.0,5.0,28.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-27,weekly guard,True,56,6.0,5.0,35.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-27,weekly guard,False,10,5.0,5.0,34.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-28,simple,True,56,7.0,6.0,28.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-28,simple,False,10,17.0,14.0,16.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-28,previous,True,56,7.0,6.0,28.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-28,previous,False,10,17.0,14.0,16.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-28,target,True,56,7.0,7.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-28,target,False,10,17.0,15.0,21.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-28,weekly guard,True,56,7.0,7.0,37.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-28,weekly guard,False,10,17.0,16.0,25.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-29,simple,True,57,7.0,5.0,28.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-29,simple,False,10,8.0,8.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-29,previous,True,57,7.0,5.0,28.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-29,previous,False,10,8.0,8.0,22.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-29,target,True,57,7.0,6.0,33.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-29,target,False,10,8.0,8.0,30.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-29,weekly guard,True,57,7.0,6.0,37.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-29,weekly guard,False,10,8.0,8.0,33.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-30,simple,True,58,5.0,2.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-30,simple,False,9,5.0,4.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-30,previous,True,58,5.0,2.0,30.0,3
+delhi,Aura Pizzas - Sector 135,2025-01-30,previous,False,9,5.0,4.0,24.0,1
+delhi,Aura Pizzas - Sector 135,2025-01-30,target,True,58,5.0,3.0,35.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-30,target,False,9,5.0,5.0,26.0,0
+delhi,Aura Pizzas - Sector 135,2025-01-30,weekly guard,True,58,5.0,3.0,38.0,2
+delhi,Aura Pizzas - Sector 135,2025-01-30,weekly guard,False,9,5.0,5.0,27.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-03,simple,True,45,9.0,8.0,54.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-03,simple,False,19,20.0,20.0,69.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-03,previous,True,45,9.0,8.0,41.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-03,previous,False,19,20.0,20.0,77.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-03,target,True,45,9.0,8.0,40.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-03,target,False,19,20.0,20.0,83.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-03,weekly guard,True,45,9.0,8.0,52.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-03,weekly guard,False,19,20.0,20.0,113.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-04,simple,True,44,11.0,11.0,52.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-04,simple,False,20,37.0,34.0,58.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-04,previous,True,44,11.0,10.0,37.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-04,previous,False,20,37.0,36.0,69.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-04,target,True,44,11.0,10.0,38.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-04,target,False,20,37.0,37.0,81.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-04,weekly guard,True,44,11.0,10.0,45.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-04,weekly guard,False,20,37.0,37.0,101.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-05,simple,True,47,25.0,21.0,45.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-05,simple,False,19,41.0,41.0,48.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-05,previous,True,47,25.0,19.0,32.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-05,previous,False,19,41.0,41.0,53.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-05,target,True,47,25.0,18.0,31.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-05,target,False,19,41.0,41.0,57.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-05,weekly guard,True,47,25.0,20.0,39.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-05,weekly guard,False,19,41.0,41.0,79.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-06,simple,True,47,19.0,18.0,50.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-06,simple,False,19,28.0,25.0,64.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-06,previous,True,47,19.0,18.0,31.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-06,previous,False,19,28.0,24.0,67.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-06,target,True,47,19.0,18.0,34.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-06,target,False,19,28.0,24.0,71.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-06,weekly guard,True,47,19.0,18.0,40.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-06,weekly guard,False,19,28.0,25.0,90.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-07,simple,True,47,5.0,5.0,63.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-07,simple,False,19,20.0,20.0,69.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-07,previous,True,47,5.0,4.0,49.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-07,previous,False,19,20.0,20.0,77.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-07,target,True,47,5.0,4.0,47.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-07,target,False,19,20.0,20.0,91.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-07,weekly guard,True,47,5.0,4.0,55.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-07,weekly guard,False,19,20.0,20.0,119.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-08,simple,True,47,17.0,15.0,50.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-08,simple,False,19,30.0,30.0,59.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-08,previous,True,47,17.0,15.0,42.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-08,previous,False,19,30.0,30.0,68.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-08,target,True,47,17.0,15.0,36.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-08,target,False,19,30.0,30.0,79.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-08,weekly guard,True,47,17.0,15.0,48.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-08,weekly guard,False,19,30.0,30.0,94.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-09,simple,True,47,14.0,13.0,43.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-09,simple,False,19,26.0,26.0,63.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-09,previous,True,47,14.0,13.0,37.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-09,previous,False,19,26.0,26.0,69.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-09,target,True,47,14.0,13.0,36.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-09,target,False,19,26.0,25.0,78.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-09,weekly guard,True,47,14.0,13.0,41.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-09,weekly guard,False,19,26.0,26.0,94.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-10,simple,True,46,20.0,18.0,38.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-10,simple,False,20,46.0,44.0,48.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-10,previous,True,46,20.0,17.0,31.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-10,previous,False,20,46.0,44.0,52.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-10,target,True,46,20.0,19.0,30.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-10,target,False,20,46.0,44.0,58.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-10,weekly guard,True,46,20.0,19.0,32.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-10,weekly guard,False,20,46.0,44.0,77.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-11,simple,True,46,14.0,12.0,47.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-11,simple,False,20,33.0,29.0,63.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-11,previous,True,46,14.0,11.0,38.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-11,previous,False,20,33.0,29.0,70.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-11,target,True,46,14.0,10.0,36.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-11,target,False,20,33.0,29.0,73.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-11,weekly guard,True,46,14.0,11.0,45.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-11,weekly guard,False,20,33.0,30.0,99.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-12,simple,True,47,21.0,18.0,43.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-12,simple,False,20,39.0,39.0,53.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-12,previous,True,47,21.0,16.0,35.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-12,previous,False,20,39.0,39.0,55.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-12,target,True,47,21.0,16.0,27.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-12,target,False,20,39.0,39.0,46.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-12,weekly guard,True,47,21.0,16.0,32.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-12,weekly guard,False,20,39.0,39.0,55.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-13,simple,True,47,11.0,8.0,52.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-13,simple,False,20,25.0,25.0,67.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-13,previous,True,47,11.0,8.0,42.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-13,previous,False,20,25.0,25.0,70.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-13,target,True,47,11.0,8.0,35.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-13,target,False,20,25.0,25.0,59.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-13,weekly guard,True,47,11.0,8.0,43.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-13,weekly guard,False,20,25.0,25.0,71.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-14,simple,True,48,36.0,23.0,39.0,7
+delhi,Aura Pizzas - Sector 4,2025-01-14,simple,False,19,72.0,66.0,23.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-14,previous,True,48,36.0,20.0,35.0,9
+delhi,Aura Pizzas - Sector 4,2025-01-14,previous,False,19,72.0,69.0,27.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-14,target,True,48,36.0,18.0,28.0,11
+delhi,Aura Pizzas - Sector 4,2025-01-14,target,False,19,72.0,65.0,20.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-14,weekly guard,True,48,36.0,21.0,33.0,9
+delhi,Aura Pizzas - Sector 4,2025-01-14,weekly guard,False,19,72.0,68.0,35.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-15,simple,True,47,11.0,10.0,53.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-15,simple,False,20,22.0,22.0,70.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-15,previous,True,47,11.0,11.0,47.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-15,previous,False,20,22.0,22.0,76.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-15,target,True,47,11.0,10.0,38.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-15,target,False,20,22.0,22.0,70.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-15,weekly guard,True,47,11.0,10.0,45.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-15,weekly guard,False,20,22.0,22.0,79.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-16,simple,True,48,28.0,10.0,54.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-16,simple,False,19,32.0,31.0,58.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-16,previous,True,48,28.0,12.0,41.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-16,previous,False,19,32.0,30.0,63.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-16,target,True,48,28.0,10.0,36.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-16,target,False,19,32.0,29.0,55.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-16,weekly guard,True,48,28.0,13.0,46.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-16,weekly guard,False,19,32.0,30.0,67.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-17,simple,True,48,11.0,11.0,58.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-17,simple,False,19,61.0,45.0,44.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-17,previous,True,48,11.0,10.0,47.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-17,previous,False,19,61.0,44.0,48.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-17,target,True,48,11.0,10.0,40.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-17,target,False,19,61.0,43.0,45.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-17,weekly guard,True,48,11.0,11.0,48.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-17,weekly guard,False,19,61.0,46.0,53.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-18,simple,True,48,19.0,15.0,49.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-18,simple,False,19,58.0,53.0,36.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-18,previous,True,48,19.0,16.0,42.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-18,previous,False,19,58.0,55.0,42.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-18,target,True,48,19.0,14.0,39.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-18,target,False,19,58.0,53.0,43.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-18,weekly guard,True,48,19.0,15.0,44.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-18,weekly guard,False,19,58.0,55.0,59.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-19,simple,True,47,20.0,17.0,45.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-19,simple,False,20,38.0,37.0,55.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-19,previous,True,47,20.0,19.0,37.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-19,previous,False,20,38.0,37.0,58.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-19,target,True,47,20.0,19.0,30.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-19,target,False,20,38.0,36.0,52.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-19,weekly guard,True,47,20.0,19.0,39.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-19,weekly guard,False,20,38.0,37.0,64.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-20,simple,True,48,6.0,5.0,60.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-20,simple,False,19,11.0,11.0,78.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,previous,True,48,6.0,6.0,52.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,previous,False,19,11.0,11.0,83.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,target,True,48,6.0,6.0,45.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,target,False,19,11.0,11.0,77.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,weekly guard,True,48,6.0,6.0,54.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-20,weekly guard,False,19,11.0,11.0,91.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,simple,True,48,9.0,9.0,57.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,simple,False,19,17.0,17.0,72.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,previous,True,48,9.0,9.0,49.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,previous,False,19,17.0,17.0,80.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,target,True,48,9.0,9.0,41.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,target,False,19,17.0,17.0,79.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,weekly guard,True,48,9.0,9.0,51.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-21,weekly guard,False,19,17.0,17.0,100.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,simple,True,48,20.0,18.0,42.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-22,simple,False,19,28.0,28.0,61.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,previous,True,48,20.0,20.0,36.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,previous,False,19,28.0,28.0,68.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,target,True,48,20.0,20.0,28.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,target,False,19,28.0,28.0,69.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,weekly guard,True,48,20.0,20.0,32.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-22,weekly guard,False,19,28.0,28.0,72.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-23,simple,True,48,15.0,11.0,49.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-23,simple,False,20,24.0,24.0,68.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-23,previous,True,48,15.0,11.0,42.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-23,previous,False,20,24.0,24.0,71.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-23,target,True,48,15.0,11.0,35.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-23,target,False,20,24.0,24.0,64.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-23,weekly guard,True,48,15.0,12.0,43.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-23,weekly guard,False,20,24.0,24.0,77.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-24,simple,True,47,32.0,16.0,41.0,5
+delhi,Aura Pizzas - Sector 4,2025-01-24,simple,False,21,39.0,39.0,56.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-24,previous,True,47,32.0,17.0,34.0,6
+delhi,Aura Pizzas - Sector 4,2025-01-24,previous,False,21,39.0,39.0,56.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-24,target,True,47,32.0,14.0,27.0,6
+delhi,Aura Pizzas - Sector 4,2025-01-24,target,False,21,39.0,38.0,55.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-24,weekly guard,True,47,32.0,18.0,33.0,6
+delhi,Aura Pizzas - Sector 4,2025-01-24,weekly guard,False,21,39.0,39.0,67.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-25,simple,True,47,46.0,26.0,34.0,9
+delhi,Aura Pizzas - Sector 4,2025-01-25,simple,False,21,113.0,80.0,15.0,10
+delhi,Aura Pizzas - Sector 4,2025-01-25,previous,True,47,46.0,26.0,26.0,9
+delhi,Aura Pizzas - Sector 4,2025-01-25,previous,False,21,113.0,81.0,16.0,13
+delhi,Aura Pizzas - Sector 4,2025-01-25,target,True,47,46.0,25.0,23.0,10
+delhi,Aura Pizzas - Sector 4,2025-01-25,target,False,21,113.0,79.0,13.0,14
+delhi,Aura Pizzas - Sector 4,2025-01-25,weekly guard,True,47,46.0,26.0,27.0,9
+delhi,Aura Pizzas - Sector 4,2025-01-25,weekly guard,False,21,113.0,86.0,22.0,11
+delhi,Aura Pizzas - Sector 4,2025-01-26,simple,True,47,16.0,12.0,49.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-26,simple,False,21,50.0,47.0,48.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-26,previous,True,47,16.0,13.0,41.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-26,previous,False,21,50.0,47.0,53.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-26,target,True,47,16.0,12.0,39.0,4
+delhi,Aura Pizzas - Sector 4,2025-01-26,target,False,21,50.0,47.0,52.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-26,weekly guard,True,47,16.0,14.0,44.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-26,weekly guard,False,21,50.0,47.0,65.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-27,simple,True,47,10.0,8.0,56.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-27,simple,False,21,26.0,26.0,69.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-27,previous,True,47,10.0,8.0,46.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-27,previous,False,21,26.0,25.0,75.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-27,target,True,47,10.0,8.0,45.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-27,target,False,21,26.0,24.0,72.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-27,weekly guard,True,47,10.0,9.0,48.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-27,weekly guard,False,21,26.0,26.0,81.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-28,simple,True,47,6.0,6.0,58.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-28,simple,False,21,34.0,31.0,64.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-28,previous,True,47,6.0,6.0,50.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-28,previous,False,21,34.0,32.0,70.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-28,target,True,47,6.0,6.0,49.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-28,target,False,21,34.0,32.0,78.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-28,weekly guard,True,47,6.0,6.0,53.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-28,weekly guard,False,21,34.0,32.0,85.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-29,simple,True,47,4.0,4.0,59.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,simple,False,21,36.0,36.0,59.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,previous,True,47,4.0,4.0,52.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,previous,False,21,36.0,36.0,66.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,target,True,47,4.0,4.0,43.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,target,False,21,36.0,36.0,61.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,weekly guard,True,47,4.0,4.0,48.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-29,weekly guard,False,21,36.0,36.0,72.0,0
+delhi,Aura Pizzas - Sector 4,2025-01-30,simple,True,47,12.0,11.0,49.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-30,simple,False,21,38.0,35.0,60.0,2
+delhi,Aura Pizzas - Sector 4,2025-01-30,previous,True,47,12.0,11.0,41.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-30,previous,False,21,38.0,37.0,63.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-30,target,True,47,12.0,11.0,29.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-30,target,False,21,38.0,34.0,47.0,3
+delhi,Aura Pizzas - Sector 4,2025-01-30,weekly guard,True,47,12.0,11.0,32.0,1
+delhi,Aura Pizzas - Sector 4,2025-01-30,weekly guard,False,21,38.0,34.0,56.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,simple,True,51,3.0,2.0,51.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,simple,False,2,1.0,1.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,previous,True,51,3.0,3.0,40.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,previous,False,2,1.0,1.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,target,True,51,3.0,3.0,54.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,target,False,2,1.0,1.0,11.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,weekly guard,True,51,3.0,3.0,55.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-09,weekly guard,False,2,1.0,1.0,11.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,simple,True,51,9.0,8.0,44.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,simple,False,2,9.0,5.0,0.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,previous,True,51,9.0,9.0,38.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,previous,False,2,9.0,6.0,1.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,target,True,51,9.0,9.0,52.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,target,False,2,9.0,9.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,weekly guard,True,51,9.0,9.0,54.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-10,weekly guard,False,2,9.0,9.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,simple,True,51,3.0,3.0,48.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,simple,False,2,1.0,1.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,previous,True,51,3.0,3.0,40.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,previous,False,2,1.0,1.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,target,True,51,3.0,3.0,51.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,target,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,weekly guard,True,51,3.0,3.0,55.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-11,weekly guard,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,simple,True,52,17.0,14.0,38.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,simple,False,2,3.0,3.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,previous,True,52,17.0,12.0,31.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,previous,False,2,3.0,3.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,target,True,52,17.0,13.0,40.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,target,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,weekly guard,True,52,17.0,13.0,41.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-12,weekly guard,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,simple,True,52,8.0,7.0,45.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,simple,False,2,3.0,3.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,previous,True,52,8.0,6.0,37.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,previous,False,2,3.0,3.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,target,True,52,8.0,6.0,55.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,target,False,2,3.0,3.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,weekly guard,True,52,8.0,6.0,56.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-13,weekly guard,False,2,3.0,3.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,simple,True,52,21.0,14.0,38.0,5
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,simple,False,2,3.0,3.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,previous,True,52,21.0,17.0,31.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,previous,False,2,3.0,3.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,target,True,52,21.0,18.0,38.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,target,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,weekly guard,True,52,21.0,18.0,45.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-14,weekly guard,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,simple,True,52,12.0,9.0,45.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,simple,False,2,3.0,3.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,previous,True,52,12.0,10.0,34.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,previous,False,2,3.0,3.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,target,True,52,12.0,10.0,40.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,target,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,weekly guard,True,52,12.0,10.0,42.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-15,weekly guard,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,simple,True,53,7.0,6.0,50.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,simple,False,2,5.0,5.0,0.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,previous,True,53,7.0,4.0,41.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,previous,False,2,5.0,5.0,1.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,target,True,53,7.0,5.0,46.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,target,False,2,5.0,5.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,weekly guard,True,53,7.0,5.0,46.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-16,weekly guard,False,2,5.0,5.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,simple,True,53,14.0,12.0,43.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,simple,False,2,5.0,3.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,previous,True,53,14.0,12.0,34.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,previous,False,2,5.0,4.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,target,True,53,14.0,13.0,42.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,target,False,2,5.0,5.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,weekly guard,True,53,14.0,13.0,43.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-17,weekly guard,False,2,5.0,5.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,simple,True,53,12.0,9.0,45.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,simple,False,2,2.0,2.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,previous,True,53,12.0,7.0,39.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,previous,False,2,2.0,2.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,target,True,53,12.0,8.0,43.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,target,False,2,2.0,2.0,8.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,weekly guard,True,53,12.0,9.0,48.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-18,weekly guard,False,2,2.0,2.0,8.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,simple,True,53,3.0,3.0,52.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,simple,False,2,0.0,0.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,previous,True,53,3.0,3.0,46.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,previous,False,2,0.0,0.0,6.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,target,True,53,3.0,3.0,52.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,target,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,weekly guard,True,53,3.0,3.0,55.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-19,weekly guard,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,simple,True,53,9.0,6.0,47.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,simple,False,2,2.0,2.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,previous,True,53,9.0,6.0,41.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,previous,False,2,2.0,2.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,target,True,53,9.0,6.0,48.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,target,False,2,2.0,2.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,weekly guard,True,53,9.0,7.0,51.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-20,weekly guard,False,2,2.0,2.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,simple,True,55,11.0,11.0,46.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,simple,False,2,3.0,3.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,previous,True,55,11.0,11.0,40.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,previous,False,2,3.0,3.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,target,True,55,11.0,11.0,50.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,target,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,weekly guard,True,55,11.0,11.0,51.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-21,weekly guard,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,simple,True,55,29.0,19.0,37.0,7
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,simple,False,2,7.0,4.0,1.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,previous,True,55,29.0,23.0,21.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,previous,False,2,7.0,5.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,target,True,55,29.0,23.0,30.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,target,False,2,7.0,7.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,weekly guard,True,55,29.0,23.0,31.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-22,weekly guard,False,2,7.0,7.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,simple,True,55,13.0,13.0,45.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,simple,False,2,6.0,5.0,0.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,previous,True,55,13.0,12.0,33.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,previous,False,2,6.0,6.0,0.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,target,True,55,13.0,13.0,38.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,target,False,2,6.0,6.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,weekly guard,True,55,13.0,13.0,42.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-23,weekly guard,False,2,6.0,6.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,simple,True,55,12.0,8.0,50.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,simple,False,2,5.0,4.0,1.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,previous,True,55,12.0,8.0,40.0,3
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,previous,False,2,5.0,5.0,1.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,target,True,55,12.0,9.0,43.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,target,False,2,5.0,5.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,weekly guard,True,55,12.0,9.0,45.0,2
+delhi,Aura Pizzas - Vasant Kunj,2024-12-24,weekly guard,False,2,5.0,5.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,simple,True,55,13.0,12.0,46.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,simple,False,2,6.0,3.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,previous,True,55,13.0,13.0,37.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,previous,False,2,6.0,3.0,3.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,target,True,55,13.0,13.0,39.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,target,False,2,6.0,3.0,6.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,weekly guard,True,55,13.0,13.0,42.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-25,weekly guard,False,2,6.0,3.0,6.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,simple,True,56,35.0,20.0,39.0,6
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,simple,False,2,5.0,3.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,previous,True,56,35.0,20.0,27.0,8
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,previous,False,2,5.0,4.0,3.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,target,True,56,35.0,21.0,29.0,8
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,target,False,2,5.0,4.0,5.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,weekly guard,True,56,35.0,22.0,33.0,8
+delhi,Aura Pizzas - Vasant Kunj,2024-12-26,weekly guard,False,2,5.0,4.0,6.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,simple,True,56,3.0,3.0,57.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,simple,False,2,0.0,0.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,previous,True,56,3.0,3.0,48.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,previous,False,2,0.0,0.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,target,True,56,3.0,3.0,55.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,target,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,weekly guard,True,56,3.0,3.0,61.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-27,weekly guard,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,simple,True,56,11.0,10.0,49.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,simple,False,2,0.0,0.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,previous,True,56,11.0,11.0,38.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,previous,False,2,0.0,0.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,target,True,56,11.0,11.0,46.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,target,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,weekly guard,True,56,11.0,11.0,49.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-28,weekly guard,False,2,0.0,0.0,10.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,simple,True,56,3.0,3.0,56.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,simple,False,2,6.0,4.0,1.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,previous,True,56,3.0,3.0,47.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,previous,False,2,6.0,5.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,target,True,56,3.0,3.0,52.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,target,False,2,6.0,6.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,weekly guard,True,56,3.0,3.0,57.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-29,weekly guard,False,2,6.0,6.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,simple,True,56,6.0,3.0,55.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,simple,False,2,2.0,2.0,3.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,previous,True,56,6.0,3.0,43.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,previous,False,2,2.0,2.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,target,True,56,6.0,3.0,49.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,target,False,2,2.0,2.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,weekly guard,True,56,6.0,3.0,51.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-30,weekly guard,False,2,2.0,2.0,8.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,simple,True,56,27.0,18.0,40.0,6
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,simple,False,2,6.0,4.0,1.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,previous,True,56,27.0,22.0,28.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,previous,False,2,6.0,5.0,2.0,1
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,target,True,56,27.0,22.0,33.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,target,False,2,6.0,6.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,weekly guard,True,56,27.0,22.0,38.0,4
+delhi,Aura Pizzas - Vasant Kunj,2024-12-31,weekly guard,False,2,6.0,6.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,simple,True,56,32.0,23.0,36.0,6
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,simple,False,2,3.0,3.0,4.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,previous,True,56,32.0,19.0,30.0,9
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,previous,False,2,3.0,3.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,target,True,56,32.0,19.0,30.0,9
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,target,False,2,3.0,3.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,weekly guard,True,56,32.0,21.0,33.0,8
+delhi,Aura Pizzas - Vasant Kunj,2025-01-01,weekly guard,False,2,3.0,3.0,8.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,simple,True,56,3.0,3.0,57.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,simple,False,2,6.0,6.0,1.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,previous,True,56,3.0,3.0,49.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,previous,False,2,6.0,6.0,2.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,target,True,56,3.0,3.0,60.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,target,False,2,6.0,6.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,weekly guard,True,56,3.0,3.0,66.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-02,weekly guard,False,2,6.0,6.0,5.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,simple,True,56,16.0,12.0,46.0,4
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,simple,False,2,1.0,1.0,6.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,previous,True,56,16.0,12.0,36.0,3
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,previous,False,2,1.0,1.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,target,True,56,16.0,14.0,43.0,1
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,target,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,weekly guard,True,56,16.0,14.0,48.0,1
+delhi,Aura Pizzas - Vasant Kunj,2025-01-03,weekly guard,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,simple,True,56,10.0,9.0,51.0,1
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,simple,False,2,1.0,1.0,6.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,previous,True,56,10.0,10.0,41.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,previous,False,2,1.0,1.0,6.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,target,True,56,10.0,10.0,47.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,target,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,weekly guard,True,56,10.0,10.0,52.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-04,weekly guard,False,2,1.0,1.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,simple,True,56,5.0,5.0,53.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,simple,False,2,0.0,0.0,7.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,previous,True,56,5.0,5.0,43.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,previous,False,2,0.0,0.0,8.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,target,True,56,5.0,5.0,49.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,target,False,2,0.0,0.0,9.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,weekly guard,True,56,5.0,5.0,50.0,0
+delhi,Aura Pizzas - Vasant Kunj,2025-01-05,weekly guard,False,2,0.0,0.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-02,simple,True,77,9.0,1.0,8.0,6
+delhi,Swaad - DLF Phase 1,2025-01-02,simple,False,1,1.0,1.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-02,previous,True,77,9.0,8.0,70.0,1
+delhi,Swaad - DLF Phase 1,2025-01-02,previous,False,1,1.0,1.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-02,target,True,77,9.0,3.0,24.0,5
+delhi,Swaad - DLF Phase 1,2025-01-02,target,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-02,weekly guard,True,77,9.0,3.0,30.0,5
+delhi,Swaad - DLF Phase 1,2025-01-02,weekly guard,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-03,simple,True,77,5.0,0.0,9.0,4
+delhi,Swaad - DLF Phase 1,2025-01-03,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-03,previous,True,77,5.0,4.0,71.0,1
+delhi,Swaad - DLF Phase 1,2025-01-03,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-03,target,True,77,5.0,3.0,32.0,2
+delhi,Swaad - DLF Phase 1,2025-01-03,target,False,1,1.0,1.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-03,weekly guard,True,77,5.0,3.0,35.0,2
+delhi,Swaad - DLF Phase 1,2025-01-03,weekly guard,False,1,1.0,1.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-04,simple,True,78,5.0,0.0,6.0,5
+delhi,Swaad - DLF Phase 1,2025-01-04,simple,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-04,previous,True,78,5.0,5.0,67.0,0
+delhi,Swaad - DLF Phase 1,2025-01-04,previous,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-04,target,True,78,5.0,4.0,32.0,1
+delhi,Swaad - DLF Phase 1,2025-01-04,target,False,1,0.0,0.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-04,weekly guard,True,78,5.0,4.0,38.0,1
+delhi,Swaad - DLF Phase 1,2025-01-04,weekly guard,False,1,0.0,0.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-05,simple,True,78,7.0,0.0,5.0,6
+delhi,Swaad - DLF Phase 1,2025-01-05,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-05,previous,True,78,7.0,7.0,64.0,0
+delhi,Swaad - DLF Phase 1,2025-01-05,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-05,target,True,78,7.0,6.0,28.0,1
+delhi,Swaad - DLF Phase 1,2025-01-05,target,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-05,weekly guard,True,78,7.0,6.0,29.0,1
+delhi,Swaad - DLF Phase 1,2025-01-05,weekly guard,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-06,simple,True,79,6.0,2.0,5.0,4
+delhi,Swaad - DLF Phase 1,2025-01-06,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-06,previous,True,79,6.0,6.0,66.0,0
+delhi,Swaad - DLF Phase 1,2025-01-06,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-06,target,True,79,6.0,2.0,34.0,4
+delhi,Swaad - DLF Phase 1,2025-01-06,target,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-06,weekly guard,True,79,6.0,2.0,36.0,4
+delhi,Swaad - DLF Phase 1,2025-01-06,weekly guard,False,1,1.0,1.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,simple,True,79,3.0,1.0,5.0,2
+delhi,Swaad - DLF Phase 1,2025-01-07,simple,False,1,3.0,3.0,0.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,previous,True,79,3.0,3.0,70.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,previous,False,1,3.0,3.0,0.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,target,True,79,3.0,3.0,33.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,target,False,1,3.0,3.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,weekly guard,True,79,3.0,3.0,40.0,0
+delhi,Swaad - DLF Phase 1,2025-01-07,weekly guard,False,1,3.0,3.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-08,simple,True,79,6.0,0.0,3.0,5
+delhi,Swaad - DLF Phase 1,2025-01-08,simple,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-08,previous,True,79,6.0,6.0,66.0,0
+delhi,Swaad - DLF Phase 1,2025-01-08,previous,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-08,target,True,79,6.0,5.0,32.0,1
+delhi,Swaad - DLF Phase 1,2025-01-08,target,False,1,0.0,0.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-08,weekly guard,True,79,6.0,5.0,37.0,1
+delhi,Swaad - DLF Phase 1,2025-01-08,weekly guard,False,1,0.0,0.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-09,simple,True,80,8.0,1.0,5.0,5
+delhi,Swaad - DLF Phase 1,2025-01-09,simple,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-09,previous,True,80,8.0,6.0,64.0,2
+delhi,Swaad - DLF Phase 1,2025-01-09,previous,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-09,target,True,80,8.0,5.0,30.0,2
+delhi,Swaad - DLF Phase 1,2025-01-09,target,False,1,0.0,0.0,7.0,0
+delhi,Swaad - DLF Phase 1,2025-01-09,weekly guard,True,80,8.0,6.0,36.0,1
+delhi,Swaad - DLF Phase 1,2025-01-09,weekly guard,False,1,0.0,0.0,7.0,0
+delhi,Swaad - DLF Phase 1,2025-01-10,simple,True,80,6.0,2.0,6.0,4
+delhi,Swaad - DLF Phase 1,2025-01-10,simple,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-10,previous,True,80,6.0,6.0,65.0,0
+delhi,Swaad - DLF Phase 1,2025-01-10,previous,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-10,target,True,80,6.0,5.0,33.0,1
+delhi,Swaad - DLF Phase 1,2025-01-10,target,False,1,2.0,2.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-10,weekly guard,True,80,6.0,5.0,37.0,1
+delhi,Swaad - DLF Phase 1,2025-01-10,weekly guard,False,1,2.0,2.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-12,simple,True,80,8.0,1.0,5.0,5
+delhi,Swaad - DLF Phase 1,2025-01-12,simple,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-12,previous,True,80,8.0,8.0,77.0,0
+delhi,Swaad - DLF Phase 1,2025-01-12,previous,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-12,target,True,80,8.0,7.0,27.0,1
+delhi,Swaad - DLF Phase 1,2025-01-12,target,False,1,2.0,2.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-12,weekly guard,True,80,8.0,7.0,29.0,1
+delhi,Swaad - DLF Phase 1,2025-01-12,weekly guard,False,1,2.0,2.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-13,simple,True,80,6.0,3.0,5.0,3
+delhi,Swaad - DLF Phase 1,2025-01-13,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-13,previous,True,80,6.0,5.0,68.0,1
+delhi,Swaad - DLF Phase 1,2025-01-13,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-13,target,True,80,6.0,4.0,30.0,2
+delhi,Swaad - DLF Phase 1,2025-01-13,target,False,1,1.0,1.0,6.0,0
+delhi,Swaad - DLF Phase 1,2025-01-13,weekly guard,True,80,6.0,4.0,30.0,2
+delhi,Swaad - DLF Phase 1,2025-01-13,weekly guard,False,1,1.0,1.0,6.0,0
+delhi,Swaad - DLF Phase 1,2025-01-14,simple,True,80,8.0,2.0,4.0,4
+delhi,Swaad - DLF Phase 1,2025-01-14,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-14,previous,True,80,8.0,6.0,68.0,2
+delhi,Swaad - DLF Phase 1,2025-01-14,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-14,target,True,80,8.0,6.0,28.0,2
+delhi,Swaad - DLF Phase 1,2025-01-14,target,False,1,1.0,1.0,6.0,0
+delhi,Swaad - DLF Phase 1,2025-01-14,weekly guard,True,80,8.0,6.0,29.0,2
+delhi,Swaad - DLF Phase 1,2025-01-14,weekly guard,False,1,1.0,1.0,6.0,0
+delhi,Swaad - DLF Phase 1,2025-01-15,simple,True,80,6.0,0.0,8.0,5
+delhi,Swaad - DLF Phase 1,2025-01-15,simple,False,1,3.0,3.0,0.0,0
+delhi,Swaad - DLF Phase 1,2025-01-15,previous,True,80,6.0,6.0,66.0,0
+delhi,Swaad - DLF Phase 1,2025-01-15,previous,False,1,3.0,3.0,0.0,0
+delhi,Swaad - DLF Phase 1,2025-01-15,target,True,80,6.0,4.0,30.0,2
+delhi,Swaad - DLF Phase 1,2025-01-15,target,False,1,3.0,3.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-15,weekly guard,True,80,6.0,4.0,37.0,2
+delhi,Swaad - DLF Phase 1,2025-01-15,weekly guard,False,1,3.0,3.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-16,simple,True,80,5.0,0.0,6.0,5
+delhi,Swaad - DLF Phase 1,2025-01-16,simple,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-16,previous,True,80,5.0,5.0,59.0,0
+delhi,Swaad - DLF Phase 1,2025-01-16,previous,False,1,1.0,1.0,2.0,0
+delhi,Swaad - DLF Phase 1,2025-01-16,target,True,80,5.0,4.0,31.0,1
+delhi,Swaad - DLF Phase 1,2025-01-16,target,False,1,1.0,1.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-16,weekly guard,True,80,5.0,4.0,35.0,1
+delhi,Swaad - DLF Phase 1,2025-01-16,weekly guard,False,1,1.0,1.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,simple,True,80,1.0,0.0,5.0,1
+delhi,Swaad - DLF Phase 1,2025-01-17,simple,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,previous,True,80,1.0,1.0,63.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,previous,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,target,True,80,1.0,1.0,38.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,target,False,1,2.0,2.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,weekly guard,True,80,1.0,1.0,44.0,0
+delhi,Swaad - DLF Phase 1,2025-01-17,weekly guard,False,1,2.0,2.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-18,simple,True,81,9.0,0.0,1.0,8
+delhi,Swaad - DLF Phase 1,2025-01-18,simple,False,1,0.0,0.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-18,previous,True,81,9.0,7.0,66.0,2
+delhi,Swaad - DLF Phase 1,2025-01-18,previous,False,1,0.0,0.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-18,target,True,81,9.0,6.0,30.0,3
+delhi,Swaad - DLF Phase 1,2025-01-18,target,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-18,weekly guard,True,81,9.0,6.0,32.0,3
+delhi,Swaad - DLF Phase 1,2025-01-18,weekly guard,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,simple,True,81,2.0,0.0,9.0,2
+delhi,Swaad - DLF Phase 1,2025-01-19,simple,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,previous,True,81,2.0,2.0,67.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,previous,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,target,True,81,2.0,2.0,35.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,target,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,weekly guard,True,81,2.0,2.0,35.0,0
+delhi,Swaad - DLF Phase 1,2025-01-19,weekly guard,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-20,simple,True,81,43.0,2.0,0.0,20
+delhi,Swaad - DLF Phase 1,2025-01-20,simple,False,1,12.0,3.0,0.0,1
+delhi,Swaad - DLF Phase 1,2025-01-20,previous,True,81,43.0,25.0,41.0,9
+delhi,Swaad - DLF Phase 1,2025-01-20,previous,False,1,12.0,3.0,0.0,1
+delhi,Swaad - DLF Phase 1,2025-01-20,target,True,81,43.0,25.0,11.0,10
+delhi,Swaad - DLF Phase 1,2025-01-20,target,False,1,12.0,5.0,0.0,1
+delhi,Swaad - DLF Phase 1,2025-01-20,weekly guard,True,81,43.0,25.0,13.0,10
+delhi,Swaad - DLF Phase 1,2025-01-20,weekly guard,False,1,12.0,5.0,0.0,1
+delhi,Swaad - DLF Phase 1,2025-01-21,simple,True,81,10.0,6.0,37.0,4
+delhi,Swaad - DLF Phase 1,2025-01-21,simple,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-21,previous,True,81,10.0,10.0,65.0,0
+delhi,Swaad - DLF Phase 1,2025-01-21,previous,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-21,target,True,81,10.0,9.0,42.0,1
+delhi,Swaad - DLF Phase 1,2025-01-21,target,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-21,weekly guard,True,81,10.0,10.0,45.0,0
+delhi,Swaad - DLF Phase 1,2025-01-21,weekly guard,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,simple,True,81,8.0,3.0,7.0,5
+delhi,Swaad - DLF Phase 1,2025-01-22,simple,False,1,4.0,4.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,previous,True,81,8.0,8.0,71.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,previous,False,1,4.0,4.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,target,True,81,8.0,8.0,40.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,target,False,1,4.0,4.0,11.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,weekly guard,True,81,8.0,8.0,42.0,0
+delhi,Swaad - DLF Phase 1,2025-01-22,weekly guard,False,1,4.0,4.0,11.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,simple,True,81,9.0,2.0,6.0,6
+delhi,Swaad - DLF Phase 1,2025-01-23,simple,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,previous,True,81,9.0,9.0,69.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,previous,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,target,True,81,9.0,9.0,39.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,target,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,weekly guard,True,81,9.0,9.0,39.0,0
+delhi,Swaad - DLF Phase 1,2025-01-23,weekly guard,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-24,simple,True,81,8.0,3.0,6.0,5
+delhi,Swaad - DLF Phase 1,2025-01-24,simple,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-24,previous,True,81,8.0,8.0,63.0,0
+delhi,Swaad - DLF Phase 1,2025-01-24,previous,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-24,target,True,81,8.0,6.0,40.0,2
+delhi,Swaad - DLF Phase 1,2025-01-24,target,False,1,2.0,2.0,8.0,0
+delhi,Swaad - DLF Phase 1,2025-01-24,weekly guard,True,81,8.0,6.0,43.0,2
+delhi,Swaad - DLF Phase 1,2025-01-24,weekly guard,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,simple,True,81,8.0,1.0,7.0,6
+delhi,Swaad - DLF Phase 1,2025-01-25,simple,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,previous,True,81,8.0,8.0,67.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,previous,False,1,2.0,2.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,target,True,81,8.0,8.0,40.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,target,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,weekly guard,True,81,8.0,8.0,44.0,0
+delhi,Swaad - DLF Phase 1,2025-01-25,weekly guard,False,1,2.0,2.0,13.0,0
+delhi,Swaad - DLF Phase 1,2025-01-26,simple,True,84,8.0,1.0,7.0,5
+delhi,Swaad - DLF Phase 1,2025-01-26,simple,False,1,1.0,1.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-26,previous,True,84,8.0,7.0,68.0,1
+delhi,Swaad - DLF Phase 1,2025-01-26,previous,False,1,1.0,1.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-26,target,True,84,8.0,7.0,42.0,1
+delhi,Swaad - DLF Phase 1,2025-01-26,target,False,1,1.0,1.0,9.0,0
+delhi,Swaad - DLF Phase 1,2025-01-26,weekly guard,True,84,8.0,7.0,42.0,1
+delhi,Swaad - DLF Phase 1,2025-01-26,weekly guard,False,1,1.0,1.0,14.0,0
+delhi,Swaad - DLF Phase 1,2025-01-27,simple,True,85,7.0,0.0,8.0,6
+delhi,Swaad - DLF Phase 1,2025-01-27,simple,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-27,previous,True,85,7.0,6.0,69.0,1
+delhi,Swaad - DLF Phase 1,2025-01-27,previous,False,1,0.0,0.0,5.0,0
+delhi,Swaad - DLF Phase 1,2025-01-27,target,True,85,7.0,6.0,53.0,1
+delhi,Swaad - DLF Phase 1,2025-01-27,target,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-27,weekly guard,True,85,7.0,6.0,53.0,1
+delhi,Swaad - DLF Phase 1,2025-01-27,weekly guard,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-28,simple,True,85,6.0,2.0,5.0,4
+delhi,Swaad - DLF Phase 1,2025-01-28,simple,False,1,0.0,0.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-28,previous,True,85,6.0,5.0,68.0,1
+delhi,Swaad - DLF Phase 1,2025-01-28,previous,False,1,0.0,0.0,4.0,0
+delhi,Swaad - DLF Phase 1,2025-01-28,target,True,85,6.0,5.0,48.0,1
+delhi,Swaad - DLF Phase 1,2025-01-28,target,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-28,weekly guard,True,85,6.0,5.0,48.0,1
+delhi,Swaad - DLF Phase 1,2025-01-28,weekly guard,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-29,simple,True,85,7.0,0.0,6.0,7
+delhi,Swaad - DLF Phase 1,2025-01-29,simple,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-29,previous,True,85,7.0,7.0,64.0,0
+delhi,Swaad - DLF Phase 1,2025-01-29,previous,False,1,0.0,0.0,3.0,0
+delhi,Swaad - DLF Phase 1,2025-01-29,target,True,85,7.0,5.0,47.0,2
+delhi,Swaad - DLF Phase 1,2025-01-29,target,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-29,weekly guard,True,85,7.0,5.0,48.0,2
+delhi,Swaad - DLF Phase 1,2025-01-29,weekly guard,False,1,0.0,0.0,15.0,0
+delhi,Swaad - DLF Phase 1,2025-01-30,simple,True,85,6.0,0.0,7.0,3
+delhi,Swaad - DLF Phase 1,2025-01-30,simple,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-30,previous,True,85,6.0,4.0,64.0,2
+delhi,Swaad - DLF Phase 1,2025-01-30,previous,False,1,2.0,2.0,1.0,0
+delhi,Swaad - DLF Phase 1,2025-01-30,target,True,85,6.0,5.0,47.0,1
+delhi,Swaad - DLF Phase 1,2025-01-30,target,False,1,2.0,2.0,7.0,0
+delhi,Swaad - DLF Phase 1,2025-01-30,weekly guard,True,85,6.0,5.0,49.0,1
+delhi,Swaad - DLF Phase 1,2025-01-30,weekly guard,False,1,2.0,2.0,13.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,simple,True,73,10.0,7.0,25.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,simple,False,12,16.0,15.0,19.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,previous,True,73,10.0,7.0,25.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,previous,False,12,16.0,15.0,19.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,target,True,73,10.0,9.0,16.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,target,False,12,16.0,16.0,31.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,weekly guard,True,73,10.0,9.0,22.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,weekly guard,False,12,16.0,16.0,33.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,simple,True,71,11.0,7.0,22.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,simple,False,14,25.0,24.0,16.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,previous,True,71,11.0,7.0,22.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,previous,False,14,25.0,24.0,16.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,target,True,71,11.0,7.0,14.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,target,False,14,25.0,25.0,26.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,weekly guard,True,71,11.0,7.0,20.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,weekly guard,False,14,25.0,25.0,32.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,simple,True,71,8.0,3.0,26.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,simple,False,14,22.0,19.0,22.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,previous,True,71,8.0,3.0,26.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,previous,False,14,22.0,19.0,22.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,target,True,71,8.0,2.0,16.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,target,False,14,22.0,21.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,weekly guard,True,71,8.0,3.0,18.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,weekly guard,False,14,22.0,21.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,simple,True,72,3.0,2.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,simple,False,13,11.0,11.0,27.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,previous,True,72,3.0,2.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,previous,False,13,11.0,11.0,27.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,target,True,72,3.0,2.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,target,False,13,11.0,11.0,39.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,weekly guard,True,72,3.0,2.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,weekly guard,False,13,11.0,11.0,39.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,simple,True,72,7.0,5.0,28.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,simple,False,13,20.0,19.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,previous,True,72,7.0,5.0,28.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,previous,False,13,20.0,19.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,target,True,72,7.0,3.0,18.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,target,False,13,20.0,20.0,28.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,weekly guard,True,72,7.0,3.0,20.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,weekly guard,False,13,20.0,20.0,29.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,simple,True,72,8.0,5.0,28.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,simple,False,13,12.0,11.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,previous,True,72,8.0,5.0,28.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,previous,False,13,12.0,11.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,target,True,72,8.0,4.0,19.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,target,False,13,12.0,11.0,36.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,weekly guard,True,72,8.0,4.0,21.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,weekly guard,False,13,12.0,11.0,42.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,simple,True,73,18.0,10.0,20.0,6
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,simple,False,12,17.0,16.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,previous,True,73,18.0,10.0,20.0,6
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,previous,False,12,17.0,16.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,target,True,73,18.0,9.0,18.0,7
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,target,False,12,17.0,16.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,weekly guard,True,73,18.0,10.0,19.0,6
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,weekly guard,False,12,17.0,17.0,32.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,simple,True,73,10.0,9.0,21.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,simple,False,12,17.0,17.0,20.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,previous,True,73,10.0,9.0,21.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,previous,False,12,17.0,17.0,20.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,target,True,73,10.0,7.0,20.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,target,False,12,17.0,17.0,31.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,weekly guard,True,73,10.0,8.0,21.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,weekly guard,False,12,17.0,17.0,31.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,simple,True,75,8.0,6.0,26.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,simple,False,12,18.0,18.0,17.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,previous,True,75,8.0,6.0,26.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,previous,False,12,18.0,18.0,17.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,target,True,75,8.0,7.0,19.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,target,False,12,18.0,18.0,26.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,weekly guard,True,75,8.0,7.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,weekly guard,False,12,18.0,18.0,28.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,simple,True,75,11.0,8.0,21.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,simple,False,12,10.0,10.0,23.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,previous,True,75,11.0,8.0,21.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,previous,False,12,10.0,10.0,23.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,target,True,75,11.0,8.0,17.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,target,False,12,10.0,10.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,weekly guard,True,75,11.0,8.0,17.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,weekly guard,False,12,10.0,10.0,33.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,simple,True,75,9.0,7.0,23.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,simple,False,12,12.0,12.0,20.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,previous,True,75,9.0,7.0,23.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,previous,False,12,12.0,12.0,20.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,target,True,75,9.0,6.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,target,False,12,12.0,12.0,29.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,weekly guard,True,75,9.0,6.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,weekly guard,False,12,12.0,12.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,simple,True,75,9.0,6.0,23.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,simple,False,12,12.0,12.0,22.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,previous,True,75,9.0,6.0,23.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,previous,False,12,12.0,12.0,22.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,target,True,75,9.0,7.0,18.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,target,False,12,12.0,12.0,28.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,weekly guard,True,75,9.0,7.0,19.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,weekly guard,False,12,12.0,12.0,29.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,simple,True,75,3.0,2.0,27.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,simple,False,12,19.0,15.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,previous,True,75,3.0,2.0,27.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,previous,False,12,19.0,15.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,target,True,75,3.0,2.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,target,False,12,19.0,17.0,23.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,weekly guard,True,75,3.0,2.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,weekly guard,False,12,19.0,18.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,simple,True,77,14.0,11.0,20.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,simple,False,12,15.0,13.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,previous,True,77,14.0,11.0,20.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,previous,False,12,15.0,13.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,target,True,77,14.0,9.0,15.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,target,False,12,15.0,14.0,24.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,weekly guard,True,77,14.0,9.0,16.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,weekly guard,False,12,15.0,14.0,25.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,simple,True,78,12.0,10.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,simple,False,12,21.0,20.0,14.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,previous,True,78,12.0,10.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,previous,False,12,21.0,20.0,14.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,target,True,78,12.0,10.0,14.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,target,False,12,21.0,21.0,19.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,weekly guard,True,78,12.0,10.0,19.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,weekly guard,False,12,21.0,21.0,22.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,simple,True,77,17.0,7.0,21.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,simple,False,13,21.0,18.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,previous,True,77,17.0,7.0,21.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,previous,False,13,21.0,18.0,20.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,target,True,77,17.0,7.0,14.0,6
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,target,False,13,21.0,19.0,22.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,weekly guard,True,77,17.0,7.0,19.0,6
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,weekly guard,False,13,21.0,20.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,simple,True,78,13.0,4.0,29.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,simple,False,12,19.0,17.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,previous,True,78,13.0,4.0,29.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,previous,False,12,19.0,17.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,target,True,78,13.0,4.0,20.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,target,False,12,19.0,18.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,weekly guard,True,78,13.0,5.0,22.0,7
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,weekly guard,False,12,19.0,18.0,24.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,simple,True,77,18.0,10.0,24.0,7
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,simple,False,13,69.0,29.0,8.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,previous,True,77,18.0,10.0,24.0,7
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,previous,False,13,69.0,29.0,8.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,target,True,77,18.0,9.0,16.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,target,False,13,69.0,34.0,9.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,weekly guard,True,77,18.0,9.0,16.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,weekly guard,False,13,69.0,35.0,9.0,8
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,simple,True,77,10.0,7.0,31.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,simple,False,13,14.0,14.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,previous,True,77,10.0,7.0,31.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,previous,False,13,14.0,14.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,target,True,77,10.0,8.0,24.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,target,False,13,14.0,14.0,43.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,weekly guard,True,77,10.0,8.0,32.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,weekly guard,False,13,14.0,14.0,48.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,simple,True,77,4.0,3.0,34.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,simple,False,13,10.0,10.0,36.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,previous,True,77,4.0,3.0,34.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,previous,False,13,10.0,10.0,36.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,target,True,77,4.0,1.0,28.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,target,False,13,10.0,10.0,44.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,weekly guard,True,77,4.0,3.0,38.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,weekly guard,False,13,10.0,10.0,51.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,simple,True,78,9.0,7.0,33.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,simple,False,12,15.0,15.0,27.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,previous,True,78,9.0,7.0,33.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,previous,False,12,15.0,15.0,27.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,target,True,78,9.0,6.0,26.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,target,False,12,15.0,15.0,36.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,weekly guard,True,78,9.0,6.0,36.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,weekly guard,False,12,15.0,15.0,43.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,simple,True,78,13.0,9.0,30.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,simple,False,12,15.0,15.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,previous,True,78,13.0,9.0,30.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,previous,False,12,15.0,15.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,target,True,78,13.0,8.0,25.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,target,False,12,15.0,15.0,36.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,weekly guard,True,78,13.0,9.0,36.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,weekly guard,False,12,15.0,15.0,48.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,simple,True,78,6.0,5.0,35.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,simple,False,12,21.0,21.0,21.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,previous,True,78,6.0,5.0,35.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,previous,False,12,21.0,21.0,21.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,target,True,78,6.0,5.0,30.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,target,False,12,21.0,21.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,weekly guard,True,78,6.0,5.0,41.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,weekly guard,False,12,21.0,21.0,41.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,simple,True,78,13.0,7.0,30.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,simple,False,12,16.0,16.0,26.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,previous,True,78,13.0,7.0,30.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,previous,False,12,16.0,16.0,26.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,target,True,78,13.0,9.0,25.0,3
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,target,False,12,16.0,16.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,weekly guard,True,78,13.0,10.0,32.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,weekly guard,False,12,16.0,16.0,42.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,simple,True,78,2.0,2.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,simple,False,12,8.0,8.0,33.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,previous,True,78,2.0,2.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,previous,False,12,8.0,8.0,33.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,target,True,78,2.0,2.0,33.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,target,False,12,8.0,8.0,47.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,weekly guard,True,78,2.0,2.0,38.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,weekly guard,False,12,8.0,8.0,50.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,simple,True,78,17.0,11.0,19.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,simple,False,12,14.0,14.0,18.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,previous,True,78,17.0,11.0,19.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,previous,False,12,14.0,14.0,18.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,target,True,78,17.0,12.0,17.0,5
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,target,False,12,14.0,14.0,34.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,weekly guard,True,78,17.0,13.0,25.0,4
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,weekly guard,False,12,14.0,14.0,39.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,simple,True,78,7.0,6.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,simple,False,12,19.0,16.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,previous,True,78,7.0,6.0,23.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,previous,False,12,19.0,16.0,17.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,target,True,78,7.0,5.0,27.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,target,False,12,19.0,19.0,30.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,weekly guard,True,78,7.0,6.0,35.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,weekly guard,False,12,19.0,19.0,38.0,0
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,simple,True,78,6.0,4.0,25.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,simple,False,12,16.0,14.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,previous,True,78,6.0,4.0,25.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,previous,False,12,16.0,14.0,20.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,target,True,78,6.0,4.0,26.0,2
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,target,False,12,16.0,14.0,32.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,weekly guard,True,78,6.0,5.0,38.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,weekly guard,False,12,16.0,15.0,36.0,1
+delhi,Swaad - Sector 135,2024-10-20,simple,True,38,3.0,1.0,28.0,2
+delhi,Swaad - Sector 135,2024-10-20,simple,False,1,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2024-10-20,previous,True,38,3.0,1.0,28.0,2
+delhi,Swaad - Sector 135,2024-10-20,previous,False,1,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2024-10-20,target,True,38,3.0,2.0,43.0,1
+delhi,Swaad - Sector 135,2024-10-20,target,False,1,1.0,1.0,8.0,0
+delhi,Swaad - Sector 135,2024-10-20,weekly guard,True,38,3.0,3.0,47.0,0
+delhi,Swaad - Sector 135,2024-10-20,weekly guard,False,1,1.0,1.0,8.0,0
+delhi,Swaad - Sector 135,2024-10-21,simple,True,38,3.0,3.0,28.0,0
+delhi,Swaad - Sector 135,2024-10-21,simple,False,1,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2024-10-21,previous,True,38,3.0,3.0,28.0,0
+delhi,Swaad - Sector 135,2024-10-21,previous,False,1,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2024-10-21,target,True,38,3.0,3.0,36.0,0
+delhi,Swaad - Sector 135,2024-10-21,target,False,1,1.0,1.0,8.0,0
+delhi,Swaad - Sector 135,2024-10-21,weekly guard,True,38,3.0,3.0,43.0,0
+delhi,Swaad - Sector 135,2024-10-21,weekly guard,False,1,1.0,1.0,8.0,0
+delhi,Swaad - Sector 135,2024-10-22,simple,True,38,7.0,6.0,24.0,1
+delhi,Swaad - Sector 135,2024-10-22,simple,False,1,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2024-10-22,previous,True,38,7.0,6.0,24.0,1
+delhi,Swaad - Sector 135,2024-10-22,previous,False,1,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2024-10-22,target,True,38,7.0,7.0,33.0,0
+delhi,Swaad - Sector 135,2024-10-22,target,False,1,0.0,0.0,9.0,0
+delhi,Swaad - Sector 135,2024-10-22,weekly guard,True,38,7.0,7.0,39.0,0
+delhi,Swaad - Sector 135,2024-10-22,weekly guard,False,1,0.0,0.0,9.0,0
+delhi,Swaad - Sector 135,2024-10-23,simple,True,37,36.0,13.0,13.0,13
+delhi,Swaad - Sector 135,2024-10-23,simple,False,2,12.0,6.0,0.0,1
+delhi,Swaad - Sector 135,2024-10-23,previous,True,37,36.0,13.0,13.0,13
+delhi,Swaad - Sector 135,2024-10-23,previous,False,2,12.0,6.0,0.0,1
+delhi,Swaad - Sector 135,2024-10-23,target,True,37,36.0,19.0,19.0,11
+delhi,Swaad - Sector 135,2024-10-23,target,False,2,12.0,11.0,0.0,1
+delhi,Swaad - Sector 135,2024-10-23,weekly guard,True,37,36.0,22.0,23.0,9
+delhi,Swaad - Sector 135,2024-10-23,weekly guard,False,2,12.0,12.0,1.0,0
+delhi,Swaad - Sector 135,2024-10-24,simple,True,37,6.0,6.0,25.0,0
+delhi,Swaad - Sector 135,2024-10-24,simple,False,2,2.0,2.0,7.0,0
+delhi,Swaad - Sector 135,2024-10-24,previous,True,37,6.0,6.0,25.0,0
+delhi,Swaad - Sector 135,2024-10-24,previous,False,2,2.0,2.0,7.0,0
+delhi,Swaad - Sector 135,2024-10-24,target,True,37,6.0,6.0,48.0,0
+delhi,Swaad - Sector 135,2024-10-24,target,False,2,2.0,2.0,10.0,0
+delhi,Swaad - Sector 135,2024-10-24,weekly guard,True,37,6.0,6.0,60.0,0
+delhi,Swaad - Sector 135,2024-10-24,weekly guard,False,2,2.0,2.0,13.0,0
+delhi,Swaad - Sector 135,2024-10-25,simple,True,37,31.0,15.0,15.0,9
+delhi,Swaad - Sector 135,2024-10-25,simple,False,2,17.0,9.0,0.0,2
+delhi,Swaad - Sector 135,2024-10-25,previous,True,37,31.0,15.0,15.0,9
+delhi,Swaad - Sector 135,2024-10-25,previous,False,2,17.0,9.0,0.0,2
+delhi,Swaad - Sector 135,2024-10-25,target,True,37,31.0,23.0,25.0,3
+delhi,Swaad - Sector 135,2024-10-25,target,False,2,17.0,11.0,1.0,1
+delhi,Swaad - Sector 135,2024-10-25,weekly guard,True,37,31.0,23.0,37.0,3
+delhi,Swaad - Sector 135,2024-10-25,weekly guard,False,2,17.0,12.0,3.0,1
+delhi,Swaad - Sector 135,2024-10-26,simple,True,38,9.0,5.0,28.0,2
+delhi,Swaad - Sector 135,2024-10-26,simple,False,2,3.0,3.0,11.0,0
+delhi,Swaad - Sector 135,2024-10-26,previous,True,38,9.0,5.0,28.0,2
+delhi,Swaad - Sector 135,2024-10-26,previous,False,2,3.0,3.0,11.0,0
+delhi,Swaad - Sector 135,2024-10-26,target,True,38,9.0,6.0,59.0,1
+delhi,Swaad - Sector 135,2024-10-26,target,False,2,3.0,3.0,15.0,0
+delhi,Swaad - Sector 135,2024-10-26,weekly guard,True,38,9.0,7.0,75.0,1
+delhi,Swaad - Sector 135,2024-10-26,weekly guard,False,2,3.0,3.0,17.0,0
+delhi,Swaad - Sector 135,2025-01-09,simple,True,38,7.0,4.0,26.0,1
+delhi,Swaad - Sector 135,2025-01-09,simple,False,2,4.0,4.0,8.0,0
+delhi,Swaad - Sector 135,2025-01-09,previous,True,38,7.0,4.0,26.0,1
+delhi,Swaad - Sector 135,2025-01-09,previous,False,2,4.0,4.0,8.0,0
+delhi,Swaad - Sector 135,2025-01-09,target,True,38,7.0,5.0,60.0,1
+delhi,Swaad - Sector 135,2025-01-09,target,False,2,4.0,4.0,9.0,0
+delhi,Swaad - Sector 135,2025-01-09,weekly guard,True,38,7.0,6.0,72.0,1
+delhi,Swaad - Sector 135,2025-01-09,weekly guard,False,2,4.0,4.0,11.0,0
+delhi,Swaad - Sector 135,2025-01-10,simple,True,38,4.0,4.0,27.0,0
+delhi,Swaad - Sector 135,2025-01-10,simple,False,2,3.0,3.0,9.0,0
+delhi,Swaad - Sector 135,2025-01-10,previous,True,38,4.0,4.0,27.0,0
+delhi,Swaad - Sector 135,2025-01-10,previous,False,2,3.0,3.0,9.0,0
+delhi,Swaad - Sector 135,2025-01-10,target,True,38,4.0,4.0,68.0,0
+delhi,Swaad - Sector 135,2025-01-10,target,False,2,3.0,3.0,15.0,0
+delhi,Swaad - Sector 135,2025-01-10,weekly guard,True,38,4.0,4.0,77.0,0
+delhi,Swaad - Sector 135,2025-01-10,weekly guard,False,2,3.0,3.0,17.0,0
+delhi,Swaad - Sector 135,2025-01-11,simple,True,41,6.0,4.0,30.0,1
+delhi,Swaad - Sector 135,2025-01-11,simple,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-11,previous,True,41,6.0,4.0,30.0,1
+delhi,Swaad - Sector 135,2025-01-11,previous,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-11,target,True,41,6.0,5.0,66.0,1
+delhi,Swaad - Sector 135,2025-01-11,target,False,2,1.0,1.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-11,weekly guard,True,41,6.0,5.0,74.0,1
+delhi,Swaad - Sector 135,2025-01-11,weekly guard,False,2,1.0,1.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-12,simple,True,41,3.0,2.0,31.0,1
+delhi,Swaad - Sector 135,2025-01-12,simple,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-12,previous,True,41,3.0,2.0,31.0,1
+delhi,Swaad - Sector 135,2025-01-12,previous,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-12,target,True,41,3.0,3.0,62.0,0
+delhi,Swaad - Sector 135,2025-01-12,target,False,2,0.0,0.0,15.0,0
+delhi,Swaad - Sector 135,2025-01-12,weekly guard,True,41,3.0,3.0,85.0,0
+delhi,Swaad - Sector 135,2025-01-12,weekly guard,False,2,0.0,0.0,20.0,0
+delhi,Swaad - Sector 135,2025-01-13,simple,True,43,5.0,4.0,20.0,1
+delhi,Swaad - Sector 135,2025-01-13,simple,False,2,5.0,4.0,2.0,1
+delhi,Swaad - Sector 135,2025-01-13,previous,True,43,5.0,4.0,20.0,1
+delhi,Swaad - Sector 135,2025-01-13,previous,False,2,5.0,4.0,2.0,1
+delhi,Swaad - Sector 135,2025-01-13,target,True,43,5.0,5.0,59.0,0
+delhi,Swaad - Sector 135,2025-01-13,target,False,2,5.0,5.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-13,weekly guard,True,43,5.0,5.0,78.0,0
+delhi,Swaad - Sector 135,2025-01-13,weekly guard,False,2,5.0,5.0,15.0,0
+delhi,Swaad - Sector 135,2025-01-14,simple,True,45,1.0,1.0,23.0,0
+delhi,Swaad - Sector 135,2025-01-14,simple,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-14,previous,True,45,1.0,1.0,23.0,0
+delhi,Swaad - Sector 135,2025-01-14,previous,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-14,target,True,45,1.0,1.0,62.0,0
+delhi,Swaad - Sector 135,2025-01-14,target,False,2,0.0,0.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-14,weekly guard,True,45,1.0,1.0,65.0,0
+delhi,Swaad - Sector 135,2025-01-14,weekly guard,False,2,0.0,0.0,15.0,0
+delhi,Swaad - Sector 135,2025-01-15,simple,True,46,5.0,3.0,13.0,2
+delhi,Swaad - Sector 135,2025-01-15,simple,False,2,0.0,0.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-15,previous,True,46,5.0,3.0,13.0,2
+delhi,Swaad - Sector 135,2025-01-15,previous,False,2,0.0,0.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-15,target,True,46,5.0,5.0,66.0,0
+delhi,Swaad - Sector 135,2025-01-15,target,False,2,0.0,0.0,13.0,0
+delhi,Swaad - Sector 135,2025-01-15,weekly guard,True,46,5.0,5.0,76.0,0
+delhi,Swaad - Sector 135,2025-01-15,weekly guard,False,2,0.0,0.0,20.0,0
+delhi,Swaad - Sector 135,2025-01-16,simple,True,46,1.0,1.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-16,simple,False,2,1.0,1.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-16,previous,True,46,1.0,1.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-16,previous,False,2,1.0,1.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-16,target,True,46,1.0,1.0,55.0,0
+delhi,Swaad - Sector 135,2025-01-16,target,False,2,1.0,1.0,10.0,0
+delhi,Swaad - Sector 135,2025-01-16,weekly guard,True,46,1.0,1.0,64.0,0
+delhi,Swaad - Sector 135,2025-01-16,weekly guard,False,2,1.0,1.0,13.0,0
+delhi,Swaad - Sector 135,2025-01-17,simple,True,46,3.0,1.0,10.0,2
+delhi,Swaad - Sector 135,2025-01-17,simple,False,2,2.0,2.0,2.0,0
+delhi,Swaad - Sector 135,2025-01-17,previous,True,46,3.0,1.0,10.0,2
+delhi,Swaad - Sector 135,2025-01-17,previous,False,2,2.0,2.0,2.0,0
+delhi,Swaad - Sector 135,2025-01-17,target,True,46,3.0,3.0,56.0,0
+delhi,Swaad - Sector 135,2025-01-17,target,False,2,2.0,2.0,10.0,0
+delhi,Swaad - Sector 135,2025-01-17,weekly guard,True,46,3.0,3.0,64.0,0
+delhi,Swaad - Sector 135,2025-01-17,weekly guard,False,2,2.0,2.0,13.0,0
+delhi,Swaad - Sector 135,2025-01-18,simple,True,46,2.0,1.0,11.0,1
+delhi,Swaad - Sector 135,2025-01-18,simple,False,2,3.0,3.0,2.0,0
+delhi,Swaad - Sector 135,2025-01-18,previous,True,46,2.0,1.0,11.0,1
+delhi,Swaad - Sector 135,2025-01-18,previous,False,2,3.0,3.0,2.0,0
+delhi,Swaad - Sector 135,2025-01-18,target,True,46,2.0,2.0,55.0,0
+delhi,Swaad - Sector 135,2025-01-18,target,False,2,3.0,3.0,9.0,0
+delhi,Swaad - Sector 135,2025-01-18,weekly guard,True,46,2.0,2.0,65.0,0
+delhi,Swaad - Sector 135,2025-01-18,weekly guard,False,2,3.0,3.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-19,simple,True,48,3.0,1.0,11.0,2
+delhi,Swaad - Sector 135,2025-01-19,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-19,previous,True,48,3.0,1.0,11.0,2
+delhi,Swaad - Sector 135,2025-01-19,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-19,target,True,48,3.0,2.0,48.0,1
+delhi,Swaad - Sector 135,2025-01-19,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-19,weekly guard,True,48,3.0,3.0,61.0,0
+delhi,Swaad - Sector 135,2025-01-19,weekly guard,False,2,1.0,1.0,13.0,0
+delhi,Swaad - Sector 135,2025-01-20,simple,True,48,6.0,3.0,10.0,3
+delhi,Swaad - Sector 135,2025-01-20,simple,False,2,6.0,4.0,2.0,1
+delhi,Swaad - Sector 135,2025-01-20,previous,True,48,6.0,3.0,10.0,3
+delhi,Swaad - Sector 135,2025-01-20,previous,False,2,6.0,4.0,2.0,1
+delhi,Swaad - Sector 135,2025-01-20,target,True,48,6.0,6.0,45.0,0
+delhi,Swaad - Sector 135,2025-01-20,target,False,2,6.0,5.0,2.0,1
+delhi,Swaad - Sector 135,2025-01-20,weekly guard,True,48,6.0,6.0,56.0,0
+delhi,Swaad - Sector 135,2025-01-20,weekly guard,False,2,6.0,6.0,8.0,0
+delhi,Swaad - Sector 135,2025-01-21,simple,True,49,3.0,1.0,14.0,1
+delhi,Swaad - Sector 135,2025-01-21,simple,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-21,previous,True,49,3.0,1.0,14.0,1
+delhi,Swaad - Sector 135,2025-01-21,previous,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-21,target,True,49,3.0,3.0,48.0,0
+delhi,Swaad - Sector 135,2025-01-21,target,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-21,weekly guard,True,49,3.0,3.0,52.0,0
+delhi,Swaad - Sector 135,2025-01-21,weekly guard,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-22,simple,True,56,4.0,1.0,14.0,3
+delhi,Swaad - Sector 135,2025-01-22,simple,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-22,previous,True,56,4.0,1.0,14.0,3
+delhi,Swaad - Sector 135,2025-01-22,previous,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-22,target,True,56,4.0,4.0,51.0,0
+delhi,Swaad - Sector 135,2025-01-22,target,False,2,1.0,1.0,10.0,0
+delhi,Swaad - Sector 135,2025-01-22,weekly guard,True,56,4.0,4.0,77.0,0
+delhi,Swaad - Sector 135,2025-01-22,weekly guard,False,2,1.0,1.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-23,simple,True,58,4.0,2.0,16.0,2
+delhi,Swaad - Sector 135,2025-01-23,simple,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-23,previous,True,58,4.0,2.0,16.0,2
+delhi,Swaad - Sector 135,2025-01-23,previous,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-23,target,True,58,4.0,4.0,42.0,0
+delhi,Swaad - Sector 135,2025-01-23,target,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-23,weekly guard,True,58,4.0,4.0,62.0,0
+delhi,Swaad - Sector 135,2025-01-23,weekly guard,False,2,2.0,2.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-24,simple,True,61,3.0,2.0,18.0,1
+delhi,Swaad - Sector 135,2025-01-24,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Sector 135,2025-01-24,previous,True,61,3.0,2.0,18.0,1
+delhi,Swaad - Sector 135,2025-01-24,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Sector 135,2025-01-24,target,True,61,3.0,3.0,42.0,0
+delhi,Swaad - Sector 135,2025-01-24,target,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-24,weekly guard,True,61,3.0,3.0,67.0,0
+delhi,Swaad - Sector 135,2025-01-24,weekly guard,False,2,3.0,3.0,17.0,0
+delhi,Swaad - Sector 135,2025-01-25,simple,True,62,5.0,2.0,17.0,3
+delhi,Swaad - Sector 135,2025-01-25,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-25,previous,True,62,5.0,2.0,17.0,3
+delhi,Swaad - Sector 135,2025-01-25,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-25,target,True,62,5.0,5.0,38.0,0
+delhi,Swaad - Sector 135,2025-01-25,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-25,weekly guard,True,62,5.0,5.0,65.0,0
+delhi,Swaad - Sector 135,2025-01-25,weekly guard,False,2,1.0,1.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-26,simple,True,62,9.0,5.0,17.0,4
+delhi,Swaad - Sector 135,2025-01-26,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Sector 135,2025-01-26,previous,True,62,9.0,5.0,17.0,4
+delhi,Swaad - Sector 135,2025-01-26,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Sector 135,2025-01-26,target,True,62,9.0,7.0,34.0,2
+delhi,Swaad - Sector 135,2025-01-26,target,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-26,weekly guard,True,62,9.0,9.0,59.0,0
+delhi,Swaad - Sector 135,2025-01-26,weekly guard,False,2,3.0,3.0,17.0,0
+delhi,Swaad - Sector 135,2025-01-28,simple,True,62,1.0,1.0,24.0,0
+delhi,Swaad - Sector 135,2025-01-28,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-28,previous,True,62,1.0,1.0,24.0,0
+delhi,Swaad - Sector 135,2025-01-28,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Sector 135,2025-01-28,target,True,62,1.0,1.0,42.0,0
+delhi,Swaad - Sector 135,2025-01-28,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Sector 135,2025-01-28,weekly guard,True,62,1.0,1.0,68.0,0
+delhi,Swaad - Sector 135,2025-01-28,weekly guard,False,2,1.0,1.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-29,simple,True,62,9.0,6.0,13.0,3
+delhi,Swaad - Sector 135,2025-01-29,simple,False,2,2.0,2.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-29,previous,True,62,9.0,6.0,13.0,3
+delhi,Swaad - Sector 135,2025-01-29,previous,False,2,2.0,2.0,4.0,0
+delhi,Swaad - Sector 135,2025-01-29,target,True,62,9.0,8.0,35.0,1
+delhi,Swaad - Sector 135,2025-01-29,target,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-29,weekly guard,True,62,9.0,8.0,48.0,1
+delhi,Swaad - Sector 135,2025-01-29,weekly guard,False,2,2.0,2.0,12.0,0
+delhi,Swaad - Sector 135,2025-01-30,simple,True,62,2.0,2.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-30,simple,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-30,previous,True,62,2.0,2.0,19.0,0
+delhi,Swaad - Sector 135,2025-01-30,previous,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Sector 135,2025-01-30,target,True,62,2.0,2.0,38.0,0
+delhi,Swaad - Sector 135,2025-01-30,target,False,2,0.0,0.0,8.0,0
+delhi,Swaad - Sector 135,2025-01-30,weekly guard,True,62,2.0,2.0,72.0,0
+delhi,Swaad - Sector 135,2025-01-30,weekly guard,False,2,0.0,0.0,20.0,0
+delhi,Swaad - Sector 4,2025-01-03,simple,True,70,1.0,1.0,28.0,0
+delhi,Swaad - Sector 4,2025-01-03,simple,False,9,6.0,6.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-03,previous,True,70,1.0,1.0,28.0,0
+delhi,Swaad - Sector 4,2025-01-03,previous,False,9,6.0,6.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-03,target,True,70,1.0,1.0,31.0,0
+delhi,Swaad - Sector 4,2025-01-03,target,False,9,6.0,6.0,20.0,0
+delhi,Swaad - Sector 4,2025-01-03,weekly guard,True,70,1.0,1.0,33.0,0
+delhi,Swaad - Sector 4,2025-01-03,weekly guard,False,9,6.0,6.0,21.0,0
+delhi,Swaad - Sector 4,2025-01-04,simple,True,70,15.0,9.0,13.0,5
+delhi,Swaad - Sector 4,2025-01-04,simple,False,10,17.0,15.0,10.0,1
+delhi,Swaad - Sector 4,2025-01-04,previous,True,70,15.0,9.0,13.0,5
+delhi,Swaad - Sector 4,2025-01-04,previous,False,10,17.0,15.0,10.0,1
+delhi,Swaad - Sector 4,2025-01-04,target,True,70,15.0,11.0,21.0,4
+delhi,Swaad - Sector 4,2025-01-04,target,False,10,17.0,16.0,13.0,1
+delhi,Swaad - Sector 4,2025-01-04,weekly guard,True,70,15.0,11.0,23.0,4
+delhi,Swaad - Sector 4,2025-01-04,weekly guard,False,10,17.0,16.0,13.0,1
+delhi,Swaad - Sector 4,2025-01-05,simple,True,72,3.0,2.0,25.0,1
+delhi,Swaad - Sector 4,2025-01-05,simple,False,8,4.0,4.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-05,previous,True,72,3.0,2.0,25.0,1
+delhi,Swaad - Sector 4,2025-01-05,previous,False,8,4.0,4.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-05,target,True,72,3.0,2.0,33.0,1
+delhi,Swaad - Sector 4,2025-01-05,target,False,8,4.0,4.0,20.0,0
+delhi,Swaad - Sector 4,2025-01-05,weekly guard,True,72,3.0,2.0,33.0,1
+delhi,Swaad - Sector 4,2025-01-05,weekly guard,False,8,4.0,4.0,20.0,0
+delhi,Swaad - Sector 4,2025-01-06,simple,True,72,6.0,3.0,25.0,3
+delhi,Swaad - Sector 4,2025-01-06,simple,False,8,6.0,6.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-06,previous,True,72,6.0,3.0,25.0,3
+delhi,Swaad - Sector 4,2025-01-06,previous,False,8,6.0,6.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-06,target,True,72,6.0,6.0,29.0,0
+delhi,Swaad - Sector 4,2025-01-06,target,False,8,6.0,6.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-06,weekly guard,True,72,6.0,6.0,31.0,0
+delhi,Swaad - Sector 4,2025-01-06,weekly guard,False,8,6.0,6.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-07,simple,True,72,0.0,0.0,28.0,0
+delhi,Swaad - Sector 4,2025-01-07,simple,False,8,3.0,3.0,17.0,0
+delhi,Swaad - Sector 4,2025-01-07,previous,True,72,0.0,0.0,28.0,0
+delhi,Swaad - Sector 4,2025-01-07,previous,False,8,3.0,3.0,17.0,0
+delhi,Swaad - Sector 4,2025-01-07,target,True,72,0.0,0.0,34.0,0
+delhi,Swaad - Sector 4,2025-01-07,target,False,8,3.0,3.0,21.0,0
+delhi,Swaad - Sector 4,2025-01-07,weekly guard,True,72,0.0,0.0,38.0,0
+delhi,Swaad - Sector 4,2025-01-07,weekly guard,False,8,3.0,3.0,21.0,0
+delhi,Swaad - Sector 4,2025-01-08,simple,True,73,12.0,5.0,20.0,7
+delhi,Swaad - Sector 4,2025-01-08,simple,False,8,11.0,11.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-08,previous,True,73,12.0,5.0,20.0,7
+delhi,Swaad - Sector 4,2025-01-08,previous,False,8,11.0,11.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-08,target,True,73,12.0,8.0,29.0,4
+delhi,Swaad - Sector 4,2025-01-08,target,False,8,11.0,11.0,12.0,0
+delhi,Swaad - Sector 4,2025-01-08,weekly guard,True,73,12.0,8.0,31.0,4
+delhi,Swaad - Sector 4,2025-01-08,weekly guard,False,8,11.0,11.0,12.0,0
+delhi,Swaad - Sector 4,2025-01-09,simple,True,74,6.0,3.0,24.0,3
+delhi,Swaad - Sector 4,2025-01-09,simple,False,8,7.0,7.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-09,previous,True,74,6.0,3.0,24.0,3
+delhi,Swaad - Sector 4,2025-01-09,previous,False,8,7.0,7.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-09,target,True,74,6.0,4.0,33.0,2
+delhi,Swaad - Sector 4,2025-01-09,target,False,8,7.0,7.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-09,weekly guard,True,74,6.0,4.0,34.0,2
+delhi,Swaad - Sector 4,2025-01-09,weekly guard,False,8,7.0,7.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-10,simple,True,74,2.0,2.0,24.0,0
+delhi,Swaad - Sector 4,2025-01-10,simple,False,8,2.0,2.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-10,previous,True,74,2.0,2.0,24.0,0
+delhi,Swaad - Sector 4,2025-01-10,previous,False,8,2.0,2.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-10,target,True,74,2.0,2.0,36.0,0
+delhi,Swaad - Sector 4,2025-01-10,target,False,8,2.0,2.0,22.0,0
+delhi,Swaad - Sector 4,2025-01-10,weekly guard,True,74,2.0,2.0,38.0,0
+delhi,Swaad - Sector 4,2025-01-10,weekly guard,False,8,2.0,2.0,22.0,0
+delhi,Swaad - Sector 4,2025-01-11,simple,True,74,15.0,4.0,22.0,8
+delhi,Swaad - Sector 4,2025-01-11,simple,False,8,10.0,10.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-11,previous,True,74,15.0,4.0,22.0,8
+delhi,Swaad - Sector 4,2025-01-11,previous,False,8,10.0,10.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-11,target,True,74,15.0,8.0,27.0,6
+delhi,Swaad - Sector 4,2025-01-11,target,False,8,10.0,10.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-11,weekly guard,True,74,15.0,8.0,27.0,6
+delhi,Swaad - Sector 4,2025-01-11,weekly guard,False,8,10.0,10.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-12,simple,True,75,6.0,4.0,25.0,2
+delhi,Swaad - Sector 4,2025-01-12,simple,False,8,9.0,9.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-12,previous,True,75,6.0,4.0,25.0,2
+delhi,Swaad - Sector 4,2025-01-12,previous,False,8,9.0,9.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-12,target,True,75,6.0,5.0,30.0,1
+delhi,Swaad - Sector 4,2025-01-12,target,False,8,9.0,9.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-12,weekly guard,True,75,6.0,5.0,30.0,1
+delhi,Swaad - Sector 4,2025-01-12,weekly guard,False,8,9.0,9.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-13,simple,True,75,6.0,5.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-13,simple,False,8,2.0,2.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-13,previous,True,75,6.0,5.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-13,previous,False,8,2.0,2.0,18.0,0
+delhi,Swaad - Sector 4,2025-01-13,target,True,75,6.0,6.0,26.0,0
+delhi,Swaad - Sector 4,2025-01-13,target,False,8,2.0,2.0,19.0,0
+delhi,Swaad - Sector 4,2025-01-13,weekly guard,True,75,6.0,6.0,27.0,0
+delhi,Swaad - Sector 4,2025-01-13,weekly guard,False,8,2.0,2.0,19.0,0
+delhi,Swaad - Sector 4,2025-01-14,simple,True,76,6.0,5.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-14,simple,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-14,previous,True,76,6.0,5.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-14,previous,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-14,target,True,76,6.0,6.0,30.0,0
+delhi,Swaad - Sector 4,2025-01-14,target,False,7,7.0,7.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-14,weekly guard,True,76,6.0,6.0,30.0,0
+delhi,Swaad - Sector 4,2025-01-14,weekly guard,False,7,7.0,7.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-15,simple,True,76,12.0,5.0,23.0,5
+delhi,Swaad - Sector 4,2025-01-15,simple,False,7,12.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-15,previous,True,76,12.0,5.0,23.0,5
+delhi,Swaad - Sector 4,2025-01-15,previous,False,7,12.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-15,target,True,76,12.0,7.0,31.0,3
+delhi,Swaad - Sector 4,2025-01-15,target,False,7,12.0,9.0,11.0,1
+delhi,Swaad - Sector 4,2025-01-15,weekly guard,True,76,12.0,7.0,31.0,3
+delhi,Swaad - Sector 4,2025-01-15,weekly guard,False,7,12.0,9.0,11.0,1
+delhi,Swaad - Sector 4,2025-01-16,simple,True,76,11.0,6.0,23.0,2
+delhi,Swaad - Sector 4,2025-01-16,simple,False,7,10.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-16,previous,True,76,11.0,6.0,23.0,2
+delhi,Swaad - Sector 4,2025-01-16,previous,False,7,10.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-16,target,True,76,11.0,6.0,28.0,2
+delhi,Swaad - Sector 4,2025-01-16,target,False,7,10.0,9.0,10.0,1
+delhi,Swaad - Sector 4,2025-01-16,weekly guard,True,76,11.0,6.0,35.0,2
+delhi,Swaad - Sector 4,2025-01-16,weekly guard,False,7,10.0,9.0,10.0,1
+delhi,Swaad - Sector 4,2025-01-17,simple,True,76,16.0,10.0,18.0,5
+delhi,Swaad - Sector 4,2025-01-17,simple,False,7,9.0,9.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-17,previous,True,76,16.0,10.0,18.0,5
+delhi,Swaad - Sector 4,2025-01-17,previous,False,7,9.0,9.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-17,target,True,76,16.0,14.0,26.0,2
+delhi,Swaad - Sector 4,2025-01-17,target,False,7,9.0,9.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-17,weekly guard,True,76,16.0,14.0,28.0,2
+delhi,Swaad - Sector 4,2025-01-17,weekly guard,False,7,9.0,9.0,17.0,0
+delhi,Swaad - Sector 4,2025-01-18,simple,True,76,5.0,4.0,27.0,1
+delhi,Swaad - Sector 4,2025-01-18,simple,False,7,6.0,6.0,12.0,0
+delhi,Swaad - Sector 4,2025-01-18,previous,True,76,5.0,4.0,27.0,1
+delhi,Swaad - Sector 4,2025-01-18,previous,False,7,6.0,6.0,12.0,0
+delhi,Swaad - Sector 4,2025-01-18,target,True,76,5.0,4.0,34.0,1
+delhi,Swaad - Sector 4,2025-01-18,target,False,7,6.0,6.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-18,weekly guard,True,76,5.0,4.0,39.0,1
+delhi,Swaad - Sector 4,2025-01-18,weekly guard,False,7,6.0,6.0,13.0,0
+delhi,Swaad - Sector 4,2025-01-19,simple,True,76,15.0,7.0,20.0,4
+delhi,Swaad - Sector 4,2025-01-19,simple,False,7,11.0,11.0,7.0,0
+delhi,Swaad - Sector 4,2025-01-19,previous,True,76,15.0,7.0,20.0,4
+delhi,Swaad - Sector 4,2025-01-19,previous,False,7,11.0,11.0,7.0,0
+delhi,Swaad - Sector 4,2025-01-19,target,True,76,15.0,8.0,29.0,3
+delhi,Swaad - Sector 4,2025-01-19,target,False,7,11.0,11.0,8.0,0
+delhi,Swaad - Sector 4,2025-01-19,weekly guard,True,76,15.0,8.0,29.0,3
+delhi,Swaad - Sector 4,2025-01-19,weekly guard,False,7,11.0,11.0,8.0,0
+delhi,Swaad - Sector 4,2025-01-20,simple,True,76,29.0,11.0,18.0,9
+delhi,Swaad - Sector 4,2025-01-20,simple,False,7,42.0,17.0,1.0,6
+delhi,Swaad - Sector 4,2025-01-20,previous,True,76,29.0,11.0,18.0,9
+delhi,Swaad - Sector 4,2025-01-20,previous,False,7,42.0,17.0,1.0,6
+delhi,Swaad - Sector 4,2025-01-20,target,True,76,29.0,14.0,21.0,8
+delhi,Swaad - Sector 4,2025-01-20,target,False,7,42.0,18.0,1.0,6
+delhi,Swaad - Sector 4,2025-01-20,weekly guard,True,76,29.0,16.0,27.0,7
+delhi,Swaad - Sector 4,2025-01-20,weekly guard,False,7,42.0,18.0,1.0,6
+delhi,Swaad - Sector 4,2025-01-21,simple,True,76,6.0,5.0,26.0,1
+delhi,Swaad - Sector 4,2025-01-21,simple,False,7,10.0,10.0,8.0,0
+delhi,Swaad - Sector 4,2025-01-21,previous,True,76,6.0,5.0,26.0,1
+delhi,Swaad - Sector 4,2025-01-21,previous,False,7,10.0,10.0,8.0,0
+delhi,Swaad - Sector 4,2025-01-21,target,True,76,6.0,6.0,50.0,0
+delhi,Swaad - Sector 4,2025-01-21,target,False,7,10.0,10.0,24.0,0
+delhi,Swaad - Sector 4,2025-01-21,weekly guard,True,76,6.0,6.0,58.0,0
+delhi,Swaad - Sector 4,2025-01-21,weekly guard,False,7,10.0,10.0,30.0,0
+delhi,Swaad - Sector 4,2025-01-22,simple,True,77,3.0,2.0,29.0,1
+delhi,Swaad - Sector 4,2025-01-22,simple,False,7,4.0,4.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-22,previous,True,77,3.0,2.0,29.0,1
+delhi,Swaad - Sector 4,2025-01-22,previous,False,7,4.0,4.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-22,target,True,77,3.0,2.0,54.0,1
+delhi,Swaad - Sector 4,2025-01-22,target,False,7,4.0,4.0,32.0,0
+delhi,Swaad - Sector 4,2025-01-22,weekly guard,True,77,3.0,2.0,68.0,1
+delhi,Swaad - Sector 4,2025-01-22,weekly guard,False,7,4.0,4.0,37.0,0
+delhi,Swaad - Sector 4,2025-01-23,simple,True,78,7.0,6.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-23,simple,False,7,10.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-23,previous,True,78,7.0,6.0,23.0,1
+delhi,Swaad - Sector 4,2025-01-23,previous,False,7,10.0,9.0,9.0,1
+delhi,Swaad - Sector 4,2025-01-23,target,True,78,7.0,7.0,50.0,0
+delhi,Swaad - Sector 4,2025-01-23,target,False,7,10.0,10.0,26.0,0
+delhi,Swaad - Sector 4,2025-01-23,weekly guard,True,78,7.0,7.0,60.0,0
+delhi,Swaad - Sector 4,2025-01-23,weekly guard,False,7,10.0,10.0,30.0,0
+delhi,Swaad - Sector 4,2025-01-24,simple,True,78,8.0,6.0,23.0,2
+delhi,Swaad - Sector 4,2025-01-24,simple,False,7,8.0,8.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-24,previous,True,78,8.0,6.0,23.0,2
+delhi,Swaad - Sector 4,2025-01-24,previous,False,7,8.0,8.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-24,target,True,78,8.0,7.0,51.0,1
+delhi,Swaad - Sector 4,2025-01-24,target,False,7,8.0,8.0,22.0,0
+delhi,Swaad - Sector 4,2025-01-24,weekly guard,True,78,8.0,7.0,57.0,1
+delhi,Swaad - Sector 4,2025-01-24,weekly guard,False,7,8.0,8.0,32.0,0
+delhi,Swaad - Sector 4,2025-01-25,simple,True,78,10.0,6.0,24.0,3
+delhi,Swaad - Sector 4,2025-01-25,simple,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-25,previous,True,78,10.0,6.0,24.0,3
+delhi,Swaad - Sector 4,2025-01-25,previous,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-25,target,True,78,10.0,7.0,47.0,2
+delhi,Swaad - Sector 4,2025-01-25,target,False,7,7.0,7.0,22.0,0
+delhi,Swaad - Sector 4,2025-01-25,weekly guard,True,78,10.0,7.0,55.0,2
+delhi,Swaad - Sector 4,2025-01-25,weekly guard,False,7,7.0,7.0,33.0,0
+delhi,Swaad - Sector 4,2025-01-26,simple,True,78,17.0,10.0,20.0,6
+delhi,Swaad - Sector 4,2025-01-26,simple,False,7,13.0,12.0,6.0,1
+delhi,Swaad - Sector 4,2025-01-26,previous,True,78,17.0,10.0,20.0,6
+delhi,Swaad - Sector 4,2025-01-26,previous,False,7,13.0,12.0,6.0,1
+delhi,Swaad - Sector 4,2025-01-26,target,True,78,17.0,12.0,44.0,4
+delhi,Swaad - Sector 4,2025-01-26,target,False,7,13.0,13.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-26,weekly guard,True,78,17.0,14.0,50.0,3
+delhi,Swaad - Sector 4,2025-01-26,weekly guard,False,7,13.0,13.0,27.0,0
+delhi,Swaad - Sector 4,2025-01-27,simple,True,78,4.0,3.0,32.0,1
+delhi,Swaad - Sector 4,2025-01-27,simple,False,7,9.0,9.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-27,previous,True,78,4.0,3.0,32.0,1
+delhi,Swaad - Sector 4,2025-01-27,previous,False,7,9.0,9.0,9.0,0
+delhi,Swaad - Sector 4,2025-01-27,target,True,78,4.0,4.0,51.0,0
+delhi,Swaad - Sector 4,2025-01-27,target,False,7,9.0,9.0,26.0,0
+delhi,Swaad - Sector 4,2025-01-27,weekly guard,True,78,4.0,4.0,63.0,0
+delhi,Swaad - Sector 4,2025-01-27,weekly guard,False,7,9.0,9.0,35.0,0
+delhi,Swaad - Sector 4,2025-01-28,simple,True,78,9.0,5.0,25.0,4
+delhi,Swaad - Sector 4,2025-01-28,simple,False,7,8.0,8.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-28,previous,True,78,9.0,5.0,25.0,4
+delhi,Swaad - Sector 4,2025-01-28,previous,False,7,8.0,8.0,10.0,0
+delhi,Swaad - Sector 4,2025-01-28,target,True,78,9.0,7.0,41.0,2
+delhi,Swaad - Sector 4,2025-01-28,target,False,7,8.0,8.0,22.0,0
+delhi,Swaad - Sector 4,2025-01-28,weekly guard,True,78,9.0,8.0,58.0,1
+delhi,Swaad - Sector 4,2025-01-28,weekly guard,False,7,8.0,8.0,28.0,0
+delhi,Swaad - Sector 4,2025-01-29,simple,True,78,8.0,7.0,26.0,1
+delhi,Swaad - Sector 4,2025-01-29,simple,False,7,4.0,4.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-29,previous,True,78,8.0,7.0,26.0,1
+delhi,Swaad - Sector 4,2025-01-29,previous,False,7,4.0,4.0,14.0,0
+delhi,Swaad - Sector 4,2025-01-29,target,True,78,8.0,7.0,42.0,1
+delhi,Swaad - Sector 4,2025-01-29,target,False,7,4.0,4.0,21.0,0
+delhi,Swaad - Sector 4,2025-01-29,weekly guard,True,78,8.0,8.0,56.0,0
+delhi,Swaad - Sector 4,2025-01-29,weekly guard,False,7,4.0,4.0,30.0,0
+delhi,Swaad - Sector 4,2025-01-30,simple,True,78,8.0,6.0,27.0,2
+delhi,Swaad - Sector 4,2025-01-30,simple,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-30,previous,True,78,8.0,6.0,27.0,2
+delhi,Swaad - Sector 4,2025-01-30,previous,False,7,7.0,7.0,11.0,0
+delhi,Swaad - Sector 4,2025-01-30,target,True,78,8.0,8.0,43.0,0
+delhi,Swaad - Sector 4,2025-01-30,target,False,7,7.0,7.0,16.0,0
+delhi,Swaad - Sector 4,2025-01-30,weekly guard,True,78,8.0,8.0,51.0,0
+delhi,Swaad - Sector 4,2025-01-30,weekly guard,False,7,7.0,7.0,25.0,0
+delhi,Swaad - Shahdara,2024-12-12,simple,True,53,12.0,2.0,5.0,8
+delhi,Swaad - Shahdara,2024-12-12,simple,False,2,4.0,3.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-12,previous,True,53,12.0,10.0,39.0,1
+delhi,Swaad - Shahdara,2024-12-12,previous,False,2,4.0,3.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-12,target,True,53,12.0,10.0,12.0,1
+delhi,Swaad - Shahdara,2024-12-12,target,False,2,4.0,4.0,2.0,0
+delhi,Swaad - Shahdara,2024-12-12,weekly guard,True,53,12.0,10.0,16.0,1
+delhi,Swaad - Shahdara,2024-12-12,weekly guard,False,2,4.0,4.0,2.0,0
+delhi,Swaad - Shahdara,2024-12-13,simple,True,56,22.0,1.0,4.0,14
+delhi,Swaad - Shahdara,2024-12-13,simple,False,2,6.0,3.0,3.0,1
+delhi,Swaad - Shahdara,2024-12-13,previous,True,56,22.0,18.0,38.0,4
+delhi,Swaad - Shahdara,2024-12-13,previous,False,2,6.0,3.0,3.0,1
+delhi,Swaad - Shahdara,2024-12-13,target,True,56,22.0,15.0,15.0,6
+delhi,Swaad - Shahdara,2024-12-13,target,False,2,6.0,4.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-13,weekly guard,True,56,22.0,15.0,15.0,6
+delhi,Swaad - Shahdara,2024-12-13,weekly guard,False,2,6.0,4.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-14,simple,True,58,13.0,1.0,1.0,8
+delhi,Swaad - Shahdara,2024-12-14,simple,False,3,4.0,4.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-14,previous,True,58,13.0,11.0,52.0,1
+delhi,Swaad - Shahdara,2024-12-14,previous,False,3,4.0,4.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-14,target,True,58,13.0,10.0,24.0,2
+delhi,Swaad - Shahdara,2024-12-14,target,False,3,4.0,4.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-14,weekly guard,True,58,13.0,11.0,29.0,1
+delhi,Swaad - Shahdara,2024-12-14,weekly guard,False,3,4.0,4.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-15,simple,True,59,6.0,3.0,7.0,3
+delhi,Swaad - Shahdara,2024-12-15,simple,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-15,previous,True,59,6.0,6.0,60.0,0
+delhi,Swaad - Shahdara,2024-12-15,previous,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-15,target,True,59,6.0,6.0,31.0,0
+delhi,Swaad - Shahdara,2024-12-15,target,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-15,weekly guard,True,59,6.0,6.0,39.0,0
+delhi,Swaad - Shahdara,2024-12-15,weekly guard,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-16,simple,True,60,7.0,1.0,1.0,5
+delhi,Swaad - Shahdara,2024-12-16,simple,False,3,0.0,0.0,10.0,0
+delhi,Swaad - Shahdara,2024-12-16,previous,True,60,7.0,7.0,53.0,0
+delhi,Swaad - Shahdara,2024-12-16,previous,False,3,0.0,0.0,10.0,0
+delhi,Swaad - Shahdara,2024-12-16,target,True,60,7.0,6.0,29.0,1
+delhi,Swaad - Shahdara,2024-12-16,target,False,3,0.0,0.0,11.0,0
+delhi,Swaad - Shahdara,2024-12-16,weekly guard,True,60,7.0,6.0,34.0,1
+delhi,Swaad - Shahdara,2024-12-16,weekly guard,False,3,0.0,0.0,11.0,0
+delhi,Swaad - Shahdara,2024-12-17,simple,True,61,7.0,0.0,4.0,7
+delhi,Swaad - Shahdara,2024-12-17,simple,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-17,previous,True,61,7.0,7.0,59.0,0
+delhi,Swaad - Shahdara,2024-12-17,previous,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-17,target,True,61,7.0,7.0,29.0,0
+delhi,Swaad - Shahdara,2024-12-17,target,False,2,0.0,0.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-17,weekly guard,True,61,7.0,7.0,33.0,0
+delhi,Swaad - Shahdara,2024-12-17,weekly guard,False,2,0.0,0.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-18,simple,True,61,9.0,1.0,4.0,4
+delhi,Swaad - Shahdara,2024-12-18,simple,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-18,previous,True,61,9.0,7.0,54.0,2
+delhi,Swaad - Shahdara,2024-12-18,previous,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-18,target,True,61,9.0,4.0,28.0,3
+delhi,Swaad - Shahdara,2024-12-18,target,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-18,weekly guard,True,61,9.0,4.0,34.0,3
+delhi,Swaad - Shahdara,2024-12-18,weekly guard,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-19,simple,True,62,4.0,2.0,10.0,1
+delhi,Swaad - Shahdara,2024-12-19,simple,False,3,1.0,1.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-19,previous,True,62,4.0,4.0,59.0,0
+delhi,Swaad - Shahdara,2024-12-19,previous,False,3,1.0,1.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-19,target,True,62,4.0,4.0,33.0,0
+delhi,Swaad - Shahdara,2024-12-19,target,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-19,weekly guard,True,62,4.0,4.0,41.0,0
+delhi,Swaad - Shahdara,2024-12-19,weekly guard,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-20,simple,True,63,9.0,3.0,18.0,5
+delhi,Swaad - Shahdara,2024-12-20,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2024-12-20,previous,True,63,9.0,8.0,51.0,1
+delhi,Swaad - Shahdara,2024-12-20,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2024-12-20,target,True,63,9.0,7.0,34.0,1
+delhi,Swaad - Shahdara,2024-12-20,target,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-20,weekly guard,True,63,9.0,7.0,42.0,1
+delhi,Swaad - Shahdara,2024-12-20,weekly guard,False,2,3.0,3.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-21,simple,True,62,11.0,4.0,9.0,7
+delhi,Swaad - Shahdara,2024-12-21,simple,False,3,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-21,previous,True,62,11.0,11.0,46.0,0
+delhi,Swaad - Shahdara,2024-12-21,previous,False,3,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-21,target,True,62,11.0,11.0,26.0,0
+delhi,Swaad - Shahdara,2024-12-21,target,False,3,2.0,2.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-21,weekly guard,True,62,11.0,11.0,38.0,0
+delhi,Swaad - Shahdara,2024-12-21,weekly guard,False,3,2.0,2.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-22,simple,True,62,9.0,3.0,3.0,4
+delhi,Swaad - Shahdara,2024-12-22,simple,False,3,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-22,previous,True,62,9.0,7.0,49.0,1
+delhi,Swaad - Shahdara,2024-12-22,previous,False,3,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-22,target,True,62,9.0,7.0,31.0,1
+delhi,Swaad - Shahdara,2024-12-22,target,False,3,2.0,2.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-22,weekly guard,True,62,9.0,7.0,40.0,1
+delhi,Swaad - Shahdara,2024-12-22,weekly guard,False,3,2.0,2.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-23,simple,True,62,1.0,0.0,7.0,1
+delhi,Swaad - Shahdara,2024-12-23,simple,False,3,1.0,1.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-23,previous,True,62,1.0,1.0,51.0,0
+delhi,Swaad - Shahdara,2024-12-23,previous,False,3,1.0,1.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-23,target,True,62,1.0,1.0,33.0,0
+delhi,Swaad - Shahdara,2024-12-23,target,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-23,weekly guard,True,62,1.0,1.0,39.0,0
+delhi,Swaad - Shahdara,2024-12-23,weekly guard,False,3,1.0,1.0,9.0,0
+delhi,Swaad - Shahdara,2024-12-24,simple,True,63,4.0,2.0,4.0,2
+delhi,Swaad - Shahdara,2024-12-24,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-24,previous,True,63,4.0,4.0,48.0,0
+delhi,Swaad - Shahdara,2024-12-24,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-24,target,True,63,4.0,4.0,26.0,0
+delhi,Swaad - Shahdara,2024-12-24,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-24,weekly guard,True,63,4.0,4.0,31.0,0
+delhi,Swaad - Shahdara,2024-12-24,weekly guard,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-25,simple,True,63,3.0,0.0,9.0,3
+delhi,Swaad - Shahdara,2024-12-25,simple,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-25,previous,True,63,3.0,2.0,46.0,1
+delhi,Swaad - Shahdara,2024-12-25,previous,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-25,target,True,63,3.0,2.0,29.0,1
+delhi,Swaad - Shahdara,2024-12-25,target,False,2,0.0,0.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-25,weekly guard,True,63,3.0,2.0,30.0,1
+delhi,Swaad - Shahdara,2024-12-25,weekly guard,False,2,0.0,0.0,8.0,0
+delhi,Swaad - Shahdara,2024-12-26,simple,True,63,9.0,3.0,1.0,4
+delhi,Swaad - Shahdara,2024-12-26,simple,False,2,1.0,1.0,4.0,0
+delhi,Swaad - Shahdara,2024-12-26,previous,True,63,9.0,7.0,49.0,1
+delhi,Swaad - Shahdara,2024-12-26,previous,False,2,1.0,1.0,4.0,0
+delhi,Swaad - Shahdara,2024-12-26,target,True,63,9.0,7.0,24.0,1
+delhi,Swaad - Shahdara,2024-12-26,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-26,weekly guard,True,63,9.0,8.0,26.0,1
+delhi,Swaad - Shahdara,2024-12-26,weekly guard,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-27,simple,True,63,9.0,2.0,7.0,7
+delhi,Swaad - Shahdara,2024-12-27,simple,False,2,2.0,2.0,3.0,0
+delhi,Swaad - Shahdara,2024-12-27,previous,True,63,9.0,9.0,45.0,0
+delhi,Swaad - Shahdara,2024-12-27,previous,False,2,2.0,2.0,3.0,0
+delhi,Swaad - Shahdara,2024-12-27,target,True,63,9.0,8.0,24.0,1
+delhi,Swaad - Shahdara,2024-12-27,target,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-27,weekly guard,True,63,9.0,8.0,32.0,1
+delhi,Swaad - Shahdara,2024-12-27,weekly guard,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-28,simple,True,63,3.0,1.0,11.0,2
+delhi,Swaad - Shahdara,2024-12-28,simple,False,2,2.0,2.0,4.0,0
+delhi,Swaad - Shahdara,2024-12-28,previous,True,63,3.0,3.0,53.0,0
+delhi,Swaad - Shahdara,2024-12-28,previous,False,2,2.0,2.0,4.0,0
+delhi,Swaad - Shahdara,2024-12-28,target,True,63,3.0,3.0,27.0,0
+delhi,Swaad - Shahdara,2024-12-28,target,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-28,weekly guard,True,63,3.0,3.0,33.0,0
+delhi,Swaad - Shahdara,2024-12-28,weekly guard,False,2,2.0,2.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-29,simple,True,64,2.0,1.0,8.0,1
+delhi,Swaad - Shahdara,2024-12-29,simple,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-29,previous,True,64,2.0,2.0,48.0,0
+delhi,Swaad - Shahdara,2024-12-29,previous,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-29,target,True,64,2.0,1.0,29.0,1
+delhi,Swaad - Shahdara,2024-12-29,target,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-29,weekly guard,True,64,2.0,1.0,32.0,1
+delhi,Swaad - Shahdara,2024-12-29,weekly guard,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2024-12-30,simple,True,64,1.0,0.0,1.0,1
+delhi,Swaad - Shahdara,2024-12-30,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-30,previous,True,64,1.0,1.0,48.0,0
+delhi,Swaad - Shahdara,2024-12-30,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2024-12-30,target,True,64,1.0,1.0,27.0,0
+delhi,Swaad - Shahdara,2024-12-30,target,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-30,weekly guard,True,64,1.0,1.0,33.0,0
+delhi,Swaad - Shahdara,2024-12-30,weekly guard,False,2,1.0,1.0,7.0,0
+delhi,Swaad - Shahdara,2024-12-31,simple,True,64,13.0,2.0,2.0,11
+delhi,Swaad - Shahdara,2024-12-31,simple,False,2,4.0,3.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-31,previous,True,64,13.0,10.0,39.0,3
+delhi,Swaad - Shahdara,2024-12-31,previous,False,2,4.0,3.0,2.0,1
+delhi,Swaad - Shahdara,2024-12-31,target,True,64,13.0,6.0,18.0,7
+delhi,Swaad - Shahdara,2024-12-31,target,False,2,4.0,3.0,3.0,1
+delhi,Swaad - Shahdara,2024-12-31,weekly guard,True,64,13.0,7.0,23.0,6
+delhi,Swaad - Shahdara,2024-12-31,weekly guard,False,2,4.0,3.0,3.0,1
+delhi,Swaad - Shahdara,2025-01-01,simple,True,65,2.0,0.0,3.0,2
+delhi,Swaad - Shahdara,2025-01-01,simple,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-01,previous,True,65,2.0,2.0,56.0,0
+delhi,Swaad - Shahdara,2025-01-01,previous,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-01,target,True,65,2.0,2.0,32.0,0
+delhi,Swaad - Shahdara,2025-01-01,target,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-01,weekly guard,True,65,2.0,2.0,45.0,0
+delhi,Swaad - Shahdara,2025-01-01,weekly guard,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-02,simple,True,65,8.0,0.0,9.0,6
+delhi,Swaad - Shahdara,2025-01-02,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-02,previous,True,65,8.0,6.0,42.0,1
+delhi,Swaad - Shahdara,2025-01-02,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-02,target,True,65,8.0,5.0,30.0,2
+delhi,Swaad - Shahdara,2025-01-02,target,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-02,weekly guard,True,65,8.0,6.0,40.0,1
+delhi,Swaad - Shahdara,2025-01-02,weekly guard,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-03,simple,True,65,2.0,0.0,9.0,2
+delhi,Swaad - Shahdara,2025-01-03,simple,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Shahdara,2025-01-03,previous,True,65,2.0,1.0,50.0,1
+delhi,Swaad - Shahdara,2025-01-03,previous,False,2,2.0,2.0,5.0,0
+delhi,Swaad - Shahdara,2025-01-03,target,True,65,2.0,1.0,37.0,1
+delhi,Swaad - Shahdara,2025-01-03,target,False,2,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2025-01-03,weekly guard,True,65,2.0,1.0,51.0,1
+delhi,Swaad - Shahdara,2025-01-03,weekly guard,False,2,2.0,2.0,7.0,0
+delhi,Swaad - Shahdara,2025-01-04,simple,True,65,14.0,3.0,0.0,9
+delhi,Swaad - Shahdara,2025-01-04,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-04,previous,True,65,14.0,12.0,40.0,2
+delhi,Swaad - Shahdara,2025-01-04,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-04,target,True,65,14.0,13.0,24.0,1
+delhi,Swaad - Shahdara,2025-01-04,target,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-04,weekly guard,True,65,14.0,13.0,33.0,1
+delhi,Swaad - Shahdara,2025-01-04,weekly guard,False,2,3.0,3.0,7.0,0
+delhi,Swaad - Shahdara,2025-01-05,simple,True,65,2.0,0.0,2.0,2
+delhi,Swaad - Shahdara,2025-01-05,simple,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-05,previous,True,65,2.0,1.0,55.0,1
+delhi,Swaad - Shahdara,2025-01-05,previous,False,2,3.0,3.0,3.0,0
+delhi,Swaad - Shahdara,2025-01-05,target,True,65,2.0,1.0,37.0,1
+delhi,Swaad - Shahdara,2025-01-05,target,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-05,weekly guard,True,65,2.0,1.0,46.0,1
+delhi,Swaad - Shahdara,2025-01-05,weekly guard,False,2,3.0,3.0,4.0,0
+delhi,Swaad - Shahdara,2025-01-06,simple,True,65,3.0,1.0,0.0,2
+delhi,Swaad - Shahdara,2025-01-06,simple,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Shahdara,2025-01-06,previous,True,65,3.0,3.0,45.0,0
+delhi,Swaad - Shahdara,2025-01-06,previous,False,2,0.0,0.0,7.0,0
+delhi,Swaad - Shahdara,2025-01-06,target,True,65,3.0,3.0,32.0,0
+delhi,Swaad - Shahdara,2025-01-06,target,False,2,0.0,0.0,9.0,0
+delhi,Swaad - Shahdara,2025-01-06,weekly guard,True,65,3.0,3.0,40.0,0
+delhi,Swaad - Shahdara,2025-01-06,weekly guard,False,2,0.0,0.0,9.0,0
+delhi,Swaad - Shahdara,2025-01-07,simple,True,65,5.0,2.0,11.0,3
+delhi,Swaad - Shahdara,2025-01-07,simple,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2025-01-07,previous,True,65,5.0,5.0,45.0,0
+delhi,Swaad - Shahdara,2025-01-07,previous,False,2,1.0,1.0,5.0,0
+delhi,Swaad - Shahdara,2025-01-07,target,True,65,5.0,5.0,27.0,0
+delhi,Swaad - Shahdara,2025-01-07,target,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Shahdara,2025-01-07,weekly guard,True,65,5.0,5.0,39.0,0
+delhi,Swaad - Shahdara,2025-01-07,weekly guard,False,2,1.0,1.0,6.0,0
+delhi,Swaad - Shahdara,2025-01-08,simple,True,65,3.0,0.0,2.0,3
+delhi,Swaad - Shahdara,2025-01-08,simple,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2025-01-08,previous,True,65,3.0,3.0,45.0,0
+delhi,Swaad - Shahdara,2025-01-08,previous,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2025-01-08,target,True,65,3.0,2.0,34.0,1
+delhi,Swaad - Shahdara,2025-01-08,target,False,2,0.0,0.0,6.0,0
+delhi,Swaad - Shahdara,2025-01-08,weekly guard,True,65,3.0,2.0,40.0,1
+delhi,Swaad - Shahdara,2025-01-08,weekly guard,False,2,0.0,0.0,6.0,0
