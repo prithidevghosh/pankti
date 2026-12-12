@@ -1,6 +1,6 @@
 # Overview voice turn evaluation
 
-Tested on 12 December 2026 using recorded QA audio and disposable shops. The Overview microphone on the website loads WebRTC VAD (libfvad WASM) and requests browser echo cancellation and noise suppression. It falls back to audio-level checks when the WASM module cannot load. Speech detection alone cannot establish who a remark is for.
+Tested on 12 December 2026 using recorded QA audio and disposable shops. Overview now runs Silero VAD locally in a browser worker with WebRTC VAD as its fallback. The browser requests device echo cancellation and noise suppression. Recognition can start after 200 ms of quiet while Overview holds the result for a 450 ms pause. Resumed speech invalidates the provisional result. Sarvam transcribes the captured turn and Pankti checks whether it is complete and addressed to the assistant before submitting it. The Pipecat and hosted automatic endpoint comparisons below are experimental. Speech detection alone cannot establish who a remark is for.
 
 ## What the restaurant test measures
 

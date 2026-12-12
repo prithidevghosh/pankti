@@ -8,7 +8,8 @@ import {testDatabase} from '../server/test-database.mjs';
 import {randomUUID} from 'node:crypto';
 
 const shared=process.argv[2]==='--shared';
-const noisy=shared || process.argv[2]==='--room';
+const stockUpdate=process.argv[2]==='--stock-update';
+const noisy=stockUpdate || shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -24,6 +25,18 @@ const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
 try{
   const page=await browser.newPage({locale:'en-IN',viewport:{width:390,height:844}});
+  // Verify the exact frontend served by a running local Pankti instance.
+  // API calls still use the isolated shop, including real speech providers.
+  if (process.env.PANKTI_QA_WEB_ORIGIN) {
+    const web = new URL(process.env.PANKTI_QA_WEB_ORIGIN);
+    assert.ok(['localhost','127.0.0.1'].includes(web.hostname));
+    await page.route(origin + '/**', async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.startsWith('/api/')) return route.fallback();
+      const asset = await route.fetch({url:new URL(url.pathname + url.search, web).href});
+      await route.fulfill({response:asset});
+    });
+  }
   await page.addInitScript(noisyRoom=>{
     const startSource=AudioBufferSourceNode.prototype.start;
     let micContext;
@@ -72,7 +85,7 @@ try{
     await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
   }
   if(panel){
-    const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}]});
+    const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}, ...(stockUpdate?[{name:'Cauliflower',quantity:2,unit:'kg'}]:[])]});
     assert.ok(!seeded.error,JSON.stringify(seeded));
     assert.ok((await (await page.request.get(origin+'/api/inventory')).json()).items.some(i=>i.name==='Rice' && i.quantity===12.5));
     // Keep startup pending long enough to assert the mic becomes ready before the greeting.
@@ -139,7 +152,16 @@ try{
     if(sent)await sent;
     const response=await reported;const report=await response.json();
     if(panel){
-      assert.match(report.text,/12[.]5|१२[.]५|twelve and a half|साढ़े बारह/i);
+      if (stockUpdate) {
+        assert.ok(report.changed, JSON.stringify(report));
+        const inventory = async () => (await page.request.get(origin + '/api/inventory')).json();
+        const before = await inventory();
+        assert.equal(before.items.find(item => item.name === 'Cauliflower')?.quantity, 0);
+        const replay = await post('/overview/live/report', response.request().postDataJSON());
+        assert.equal(replay.id, report.id);
+        assert.equal((await inventory()).version, before.version);
+        console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
+      } else assert.match(report.text,/12[.]5|१२[.]५|twelve and a half|साढ़े बारह/i);
       const finished=page.waitForResponse(r=>r.url().endsWith('/'+report.id+'/playback') && r.request().postDataJSON()?.stage==='finished' && r.ok());
       await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
       await ringReacts([181,121,50],68);

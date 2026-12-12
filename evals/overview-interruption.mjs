@@ -53,15 +53,17 @@ try {
       }
       return start.apply(this, args);
     };
-    window.sayQuestion = async bytes => {
+    window.sayQuestion = async (bytes, duration) => {
       const samples=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0));
       const source=mic.createBufferSource();
       source.buffer=await mic.decodeAudioData(samples.buffer);
       const pcm=source.buffer.getChannelData(0);
       const first=pcm.findIndex(v=>Math.abs(v)>.012);
-      window.questionOnset=performance.now()+1000*Math.max(0,first)/source.buffer.sampleRate;
-      window.questionEnd=performance.now()+source.buffer.duration*1000;
-      source.connect(sink);source.start();
+      const offset=Math.max(0, first / source.buffer.sampleRate - .03);
+      const now=performance.now();
+      window.questionOnset=now+1000*(Math.max(0,first)/source.buffer.sampleRate-offset);
+      window.questionEnd=now+1000*Math.min(duration ?? Infinity, source.buffer.duration-offset);
+      source.connect(sink);source.start(0, offset, duration);
     };
     window.roomSound = (duration) => {
       const osc = mic.createOscillator(),
@@ -72,6 +74,10 @@ try {
       osc.start();
       osc.stop(mic.currentTime + duration);
     };
+  });
+  if (process.env.PANKTI_QA_TRACE) page.on('request', r => {
+    if (r.url().includes('/overview/live/') || r.url().endsWith('/playback'))
+      console.log(new URL(r.url()).pathname, r.url().endsWith('/playback') ? r.postDataJSON().stage : '');
   });
   const state = (phase) => page.locator('.conversation-panel[data-phase="' + phase + '"]');
   const start = () => page.getByRole('button', { name: 'Start conversation' }).click();
@@ -135,11 +141,14 @@ try {
     if(streamSpeech)return route.fulfill({contentType:'audio/pcm',body:Buffer.from(pcmFixture,'base64')});
     await route.fulfill({json:{audio:fixture.toString('base64')}});
   });
+  const voice = seconds => page.evaluate(([bytes, duration]) => window.sayQuestion(bytes, duration),
+    [spokenQuestion.toString('base64'), seconds]);
   await page.goto(origin);
   for (const room of ['quiet', 'knock', 'echo', 'filler']) {
     await page.evaluate((room) => {
       window.room = room;
     }, room);
+    const priorChecks = checks;
     const stopped = await page.evaluate(() => window.stoppedPlayback);
     await start();
     await state('Speaking').waitFor();
@@ -156,20 +165,21 @@ try {
       stopped,
       room + ' stopped playback before its natural end',
     );
+    console.log(room, 'recognition checks:', checks - priorChecks);
     assert.equal(await page.evaluate(() => window.testTrack.readyState), 'live');
     await end();
   }
-  assert.ok(checks > 0, 'The sustained filler reached the first-turn check');
+  assert.equal(checks, 0, 'Noise or speaker echo opened a recognition request');
   intentional = true;
   await start();
   await state('Speaking').waitFor();
-  await page.evaluate(() => window.roomSound(0.55));
+  await voice(.75);
   await page.getByText('Heard 1', { exact: true }).waitFor();
   await state('Speaking').waitFor();
   await state('Listening').waitFor();
   await page.waitForTimeout(950);
   assert.equal(reports, 1, 'The reply echo must not submit a turn');
-  await page.evaluate(() => window.roomSound(0.35));
+  await voice(.75);
   await page.getByText('Heard 2', { exact: true }).waitFor();
   assert.equal(reports, 2);
   await state('Speaking').waitFor();
@@ -179,10 +189,12 @@ try {
   holdReport=new Promise(resolve=>{releaseReport=resolve;});
   holdSpeech=new Promise(resolve=>{release=resolve;});
   // Send the question manually, then make independent noise between the caption and the audio.
-  await page.evaluate(() => window.roomSound(2));
+  await voice(2);
+  await state('Listening to you').waitFor();
   await page.getByRole('button',{name:'Send question',exact:true}).click();
   await state('Checking your shop').waitFor();
   await page.waitForTimeout(2250); // let the manually submitted sound die away
+  const priorReplyChecks=replyChecks;
   await page.evaluate(()=>window.roomSound(.45));
   await page.waitForTimeout(1500);
   assert.ok(await state('Checking your shop').isVisible(),'Noise cancelled the pending shop lookup');
@@ -191,10 +203,10 @@ try {
   await state('Preparing voice').waitFor();
   await page.waitForTimeout(150);
   const checkedDuringReport=replyChecks;
-  assert.ok(checkedDuringReport>0,'Buffered sound should be checked against the newly saved answer');
+  assert.equal(checkedDuringReport,priorReplyChecks,'Noise should not open a recognition request');
   await page.evaluate(()=>window.roomSound(.45));
   await page.waitForTimeout(1500);
-  assert.ok(replyChecks>checkedDuringReport,'Noise must reach the interruption check while speech is pending');
+  assert.equal(replyChecks,checkedDuringReport,'Noise opened a check while speech was pending');
   assert.equal(reports,3);
   assert.ok(await state('Preparing voice').isVisible(),'Noise cancelled the pending answer');
   release();holdSpeech=null;
@@ -204,7 +216,7 @@ try {
   await page.evaluate(()=>window.roomSound(.45));
   await state('Listening').waitFor();
   await page.waitForTimeout(600);
-  assert.ok(replyChecks>before,'Noise during playback was checked');
+  assert.equal(replyChecks,before,'Noise during playback reached recognition');
   assert.equal(await page.evaluate(()=>window.stoppedPlayback),stopped);
   assert.equal(reports,3);
   // Replay a saved answer and allow an intentional follow-up to interrupt it.
@@ -213,7 +225,7 @@ try {
   await state('Speaking').waitFor();
   assert.equal(syntheses,generated,'Replay should use the downloaded audio');
   directed=true;failSpeech=true;
-  await page.evaluate(()=>window.roomSound(.45));
+  await voice(.75);
   await page.getByText('Heard 4',{exact:true}).waitFor();
   await page.getByRole('alert').filter({hasText:'Tap Play reply'}).waitFor();
   assert.equal(reports,4);
@@ -226,7 +238,7 @@ try {
   // while the microphone is still receiving words, before any server verdict.
   streamSpeech=true;directed=false;
   await page.waitForTimeout(400);
-  await page.evaluate(()=>window.roomSound(.45));
+  await voice(.75);
   await page.getByText('Heard 5',{exact:true}).waitFor();
   await state('Speaking').waitFor();
   const say=()=>page.evaluate(bytes=>window.sayQuestion(bytes),spokenQuestion.toString('base64'));
