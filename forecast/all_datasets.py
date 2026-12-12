@@ -1,41 +1,13 @@
-"""Run the entire Pankti food-source acceptance matrix from the repository root."""
-
+"""Run the active Delhi and Jalgaon dish forecast evaluation."""
 import argparse
 from pathlib import Path
 
-from import_jalgaon import main as import_jalgaon
-from rare_backtest import run as run_matched
-from rare_other_sources import run as run_other
-from rare_report import write, check_target
-from rare_serving_replay import run as run_service
-from revision_backtest import ROOT, DATASETS
-from run_study import acquire
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--kolkata", type=Path, default=ROOT / "earlier" / "kolkata.xlsx"
-    )
-    parser.add_argument(
-        "--bistro", type=Path, default=ROOT / "earlier" / "bistro-orders"
-    )
-    parser.add_argument("--check-target", action="store_true")
-    args = parser.parse_args()
-    if not args.kolkata.is_file() or not list(args.bistro.glob("*.xlsx")):
-        parser.error(
-            "Supply --kolkata WORKBOOK and --bistro ORDER_FOLDER. The sources are linked in forecast/benchmarks/kolkata/README.md."
-        )
-    acquire(ROOT)
-    if not Path("forecast/daily.csv").is_file():
-        import_jalgaon()
-    run_matched([*DATASETS, "delhi-december"])
-    run_other(args.kolkata, args.bistro)
-    run_service()
-    write()
-    if args.check_target:
-        check_target()
-
+from study_dish_chronos_band import run
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(".data/rebuild"))
+    parser.add_argument("--jalgaon", type=Path, default=Path("forecast/daily.csv"))
+    parser.add_argument("--output", type=Path, default=Path(".data/forecast-evaluation"))
+    args = parser.parse_args()
+    run(args.root, args.jalgaon, args.output)

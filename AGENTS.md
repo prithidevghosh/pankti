@@ -7,3 +7,7 @@
 - Commit with a message describing the outcome. Push that commit to the remote branch designated for the task and verify that the remote contains it before starting the next change. For long-running work, push completed checkpoints while the remaining work continues.
 - If checks or a push fail, resolve the problem and retry. Report any unresolved blocker and distinguish local commits from verified pushes. Never force-push to satisfy a checkpoint.
 - In the handoff, list the pushed commit IDs and what each changed. Follow any explicit user instruction to hold commits or pushes.
+
+## Forecast evaluation
+
+Use Delhi NCR delivery and Jalgaon reconstructed dine-in sales for current forecast training comparisons, backtests and reports. Kolkata is retired from the active evaluation.

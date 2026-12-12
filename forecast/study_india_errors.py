@@ -5,12 +5,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from benchmarks.kolkata.evaluate import load_sales
-from datasets import load
-from engine import chronos, data_panel
+from engine import chronos
 from menu_demand import distribution, kitchen_forecast
-from release_backtest import configuration
-from replay import read_sales
+from release_backtest import configuration, panels
 from service import forecast, recommend_portions
 
 HERE = Path(__file__).resolve().parent
@@ -18,22 +15,8 @@ REFERENCE = HERE / "reports" / "2026-12-12-menu-demand"
 
 
 def sources(root, jalgaon):
-    for outlet, panel, bills in load(root, "delhi"):
-        yield "Delhi", outlet, panel, bills
-    book = root / "earlier/kolkata.xlsx"
-    panel, _ = load_sales(book)
-    invoices = pd.read_excel(
-        book,
-        sheet_name="COMBINED_MASTER",
-        usecols=["Date", "Invoice No.", "Order Type", "Status"],
-    )
-    dine_in = invoices.loc[
-        invoices["Order Type"].eq("Dine In") & invoices.Status.eq("Success")
-    ]
-    dates = pd.to_datetime(dine_in.Date, format="mixed").dt.normalize()
-    bills = dine_in.groupby(dates)["Invoice No."].nunique()
-    yield "Kolkata", "Royale Place", panel, bills
-    yield "Jalgaon", "Jalgaon", data_panel(read_sales(jalgaon)), None
+    for dataset, outlet, panel, bills, _, _ in panels(root, jalgaon):
+        yield dataset, outlet, panel, bills
 
 
 def score(summary, method, predicted_total, dish_absolute):

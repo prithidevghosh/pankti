@@ -36,7 +36,7 @@ def run(root, jalgaon, output):
     for dataset, outlet, panel, bills in sources(root, jalgaon):
         dates = panel.dropna(how="all").index[-7:]
         start = max(panel.index.min(), dates[0] - 56 * DAY)
-        state = {"Jalgaon": "MH", "Kolkata": "WB"}.get(dataset)
+        state = {"Jalgaon": "MH"}.get(dataset)
         if dataset == "Delhi":
             state = {
                 "DLF Phase 1": "HR",

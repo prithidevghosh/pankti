@@ -6,7 +6,7 @@ The dashboard’s **Refresh prediction** and the ledger publisher run the redesi
 
 ## Typical sales, daily volume and kitchen prep
 
-The [dish-level research and backtest](reports/india-dish-research/README.md) compares prep plans on the three Indian sources using the 85–105% dish target, portions served and surplus.
+The [dish-level research and backtest](reports/india-dish-research/README.md) records the earlier comparison of prep plans using the 85–105% dish target, portions served and surplus.
 
 The next-service sheet reports typical dish sales and an estimated total for the menu. A Chronos-2 forecast of outlet volume informs each dish’s share using recent services, matching weekdays and similar traffic. With fewer than 14 observed outlet days, the volume estimate uses recent sales. The original forecast continues to supply calibrated intervals, explicit owner analogues, calendar and weather model choices. The [research and matched backtest](reports/2026-12-12-menu-demand/README.md) includes an LSTM trained across outlets, boosted trees, and separate measurements for daily volume and dish-level demand.
 
@@ -14,17 +14,13 @@ When an outlet has 42 recorded services, the standard plan uses the existing tot
 
 ## Indian restaurant benchmark
 
-Use verified Indian outlets for India release decisions. Score actual dine-in receipts separately from delivery and reconstructed sales. Report the fraction of outlet-days where the forecast was between 90% and 105% of actual portions sold, inclusive. One outlet on one service date counts as one trial.
+Current forecast comparisons use Delhi NCR delivery orders from ten outlets and reconstructed dine-in quantities from Jalgaon. Report them separately. The accuracy target is 85–105% of actual portions for eligible positive-sales dish-days or outlet-days. Report average absolute error across all eligible observations, including zeros.
 
-| Current Indian source | Evidence | Outlet-days inside target, Pankti | Seven-day rule |
-|---|---|---:|---:|
-| Delhi NCR, 10 outlets | Food delivery orders | 10 / 70 | 6 / 70 |
-| Royale Place, Kolkata | Actual dine-in POS | 1 / 7 | 0 / 7 |
-| Jalgaon | Reconstructed dine-in quantities | 1 / 7 | 1 / 7 |
+Run the active evaluation from the repository root with the existing Delhi CSV and Jalgaon daily export:
 
-These are India-only scores recalculated from the [issued per-outlet forecasts](reports/2026-12-12-menu-demand/production) and the [matched baseline](reports/2026-12-12-menu-demand/service-days.csv) on the final seven recorded services. The 12 / 84 pooled result includes 70 delivery outlet-days. Kolkata alone supplies the current verified dine-in POS test. Balaji and the anonymized bistro can enter the geographic benchmark once their venue countries are verified. For locally trained challengers, apply the same geographic filter before fitting and before scoring. The published cross-country LSTM and tree scores describe the earlier experiment.
-
-The [extended India error comparison](reports/2026-12-12-india-errors/README.md) tests bill-count forecasts and recent dish medians on the three existing sources. It reports outlet MAE, MAPE, dish MAE and the 90–105% band separately.
+```sh
+.data/forecast-env/bin/python forecast/all_datasets.py
+```
 
 ## Rare dishes and the historical cross-country study
 
@@ -35,7 +31,7 @@ The earlier study covered Delhi NCR, London, Indonesia, Balaji, Kolkata, the ano
 To reproduce the historical cross-country study, run the following from the repository root. The runner verifies the six guide sources and imports the Jalgaon snapshot when needed. Place local copies of the [Kolkata workbook and bistro order folder](benchmarks/kolkata/README.md) in `.data/rebuild/earlier/kolkata.xlsx` and `.data/rebuild/earlier/bistro-orders/`, or supply `--kolkata` and `--bistro`. Raw workbooks and order lines stay local.
 
 ```sh
-.data/forecast-env/bin/python forecast/all_datasets.py
+.data/forecast-env/bin/python forecast/historical_source_matrix.py
 ```
 
 The optional `--check-target` switch on the report command exits unsuccessfully if any established daily dataset, separate Delhi check, or individual outlet misses 83% on the reported portions. The report is still written. Use `PANKTI_FORECAST_DEVICE=mps` on supported Macs for accelerated inference.

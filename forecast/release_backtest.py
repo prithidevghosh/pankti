@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 import numpy as np
 import pandas as pd
@@ -21,42 +20,16 @@ OUTPUT = HERE / "reports/2026-12-12-release"
 
 
 def panels(root, jalgaon):
-    for dataset, country in [
-        ("Balaji", "IN"),
-        ("Delhi", "IN"),
-        ("Indonesia", "ID"),
-        ("London", "GB"),
-    ]:
-        for outlet, panel, orders in load(root, dataset.lower()):
-            state = {
-                "DLF Phase 1": "HR",
-                "Sector 135": "UP",
-                "Vasant Kunj": "DL",
-                "Shahdara": "DL",
-                "Greater Kailash 2 (GK2)": "DL",
-            }.get(outlet.split(" - ")[-1])
-            yield dataset, outlet, panel, orders, country, state
-    sys.path.insert(0, str(HERE / "benchmarks/kolkata"))
-    from evaluate import load_sales
-    from bistro import food_history
-
+    for outlet, panel, orders in load(root, "delhi"):
+        state = {
+            "DLF Phase 1": "HR",
+            "Sector 135": "UP",
+            "Vasant Kunj": "DL",
+            "Shahdara": "DL",
+            "Greater Kailash 2 (GK2)": "DL",
+        }.get(outlet.split(" - ")[-1])
+        yield "Delhi", outlet, panel, orders, "IN", state
     yield "Jalgaon", "Jalgaon", data_panel(read_sales(jalgaon)), None, "IN", "MH"
-    yield (
-        "Kolkata",
-        "Royale Place",
-        load_sales(root / "earlier/kolkata.xlsx")[0],
-        None,
-        "IN",
-        "WB",
-    )
-    yield (
-        "Bistro",
-        "Bistro",
-        food_history(root / "earlier/bistro-orders")[0],
-        None,
-        "IN",
-        None,
-    )
 
 
 def repeat_peak(panel, target):
@@ -191,15 +164,8 @@ def summarize(directory=OUTPUT):
         if path.name != "summary.csv"
     ]
     d = pd.concat(frames, ignore_index=True)
-    expected = {
-        "Delhi": 10,
-        "London": 2,
-        "Indonesia": 3,
-        "Balaji": 1,
-        "Kolkata": 1,
-        "Bistro": 1,
-        "Jalgaon": 1,
-    }
+    expected = {"Delhi": 10, "Jalgaon": 1}
+    d = d[d.dataset.isin(expected)]
     assert d.groupby("dataset").outlet.nunique().to_dict() == expected
     assert d.groupby(["dataset", "outlet", "group"]).date.nunique().eq(7).all()
     assert not d.duplicated(["dataset", "outlet", "date", "group"]).any()

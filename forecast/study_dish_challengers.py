@@ -102,7 +102,7 @@ def run(root, jalgaon, saved_days):
             .set_index("date")
         )
         dates = panel.dropna(how="all").index
-        state = {"Jalgaon": "MH", "Kolkata": "WB"}.get(ds)
+        state = {"Jalgaon": "MH"}.get(ds)
         if ds == "Delhi":
             state = {
                 "DLF Phase 1": "HR",
