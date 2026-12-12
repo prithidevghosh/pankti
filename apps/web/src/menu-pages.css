@@ -341,7 +341,8 @@
 .book-controls button:disabled {opacity:.32;}
 .book-rail { display:flex; position:relative; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#bdaa87 transparent; }
 .book-rail[data-locked=true] {overflow-x:hidden;}
-.book-leaf { flex:0 0 100%; box-sizing:border-box; min-width:0; scroll-snap-align:start; padding:clamp(12px,2vw,26px) clamp(14px,3vw,38px) 18px; }
+/* Keep the perspective turn and its ink inside the edge of each sheet. */
+.book-leaf { overflow:clip; flex:0 0 100%; box-sizing:border-box; min-width:0; scroll-snap-align:start; padding:clamp(12px,2vw,26px) clamp(14px,3vw,38px) 18px; }
 .book-leaf .menu-chapter {transform-origin:left center;transform:perspective(1100px) rotateY(calc(var(--turn,0) * -14deg));}
 .book-leaf {background:linear-gradient(90deg,rgb(84 61 23 / calc(max(var(--turn,0),calc(0 - var(--turn,0))) * .17)),transparent 35%);}
 .book-leaf .menu-chapter h3 {font-size:clamp(1.8rem,3vw,2.65rem);border:0;padding:0 0 6px;}

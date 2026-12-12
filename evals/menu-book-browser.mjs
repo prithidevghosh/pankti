@@ -6,6 +6,19 @@ import { chromium } from 'playwright-core';
 import { createApp } from '../server/app.mjs';
 import { testDatabase } from '../server/test-database.mjs';
 
+// At a snap point, hiding the other leaves must not change a single visible pixel.
+async function checkLeafPaint(page, book, index, width) {
+  const rail = book.getByLabel('Menu leaves');
+  await page.waitForFunction(i => {
+    const node = document.querySelector('.book-rail');
+    return Math.abs(node.scrollLeft - node.children[i].offsetLeft) <= 1;
+  }, index);
+  await page.evaluate(() => document.fonts.ready);
+  const visible = await rail.screenshot();
+  const isolated = await rail.screenshot({ style: '.book-leaf[inert] { visibility: hidden !important; }' });
+  assert.ok(visible.equals(isolated), 'Another menu page paints over page ' + (index + 1) + ' at ' + width + 'px');
+}
+
 test('page through the menu, edit a recipe slip and see a replayed bill use stock once', async (t) => {
   const { name, db } = await testDatabase(t);
   const { app, close } = await createApp({
@@ -30,8 +43,8 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
   });
   t.after(() => browser.close());
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-    reducedMotion: 'reduce',
+    viewport: { width: 1600, height: 900 },
+    reducedMotion: 'no-preference',
   });
   const page = await context.newPage();
   const errors = [];
@@ -98,8 +111,10 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
     await book.screenshot({ path: process.env.PANKTI_MENU_PREVIEW + '-desktop.png' });
   await nav.getByRole('button', { name: 'Next menu page' }).click();
   await book.getByRole('button', { name: 'Edit Tamarind rice' }).waitFor();
+  await checkLeafPaint(page, book, 1, 1600);
   await book.getByLabel('Jump to menu section').selectOption('Tawa breads');
   await book.getByRole('button', { name: 'Edit Chapati' }).waitFor();
+  await checkLeafPaint(page, book, 2, 1600);
   await page.setViewportSize({ width: 390, height: 844 });
   await book.getByLabel('Menu leaves').focus();
   await page.keyboard.press('Home');
@@ -107,6 +122,8 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
   await book.getByLabel('Menu leaves').hover();
   await page.mouse.wheel(390, 0);
   await nav.getByText('2 / 3').waitFor();
+  await checkLeafPaint(page, book, 1, 390);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await nav.getByRole('button', { name: 'Previous menu page' }).click();
   await nav.getByText('1 / 3').waitFor();
   // A conventional vertical wheel also turns the next page.
