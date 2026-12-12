@@ -1,6 +1,18 @@
-import { metricRecipe, metricVersion, recipeRevision, stockBase } from './services/metric-recipe.mjs';
+import { batchDraft } from './services/house-batch.mjs';
+import {
+  metricRecipe,
+  metricVersion,
+  recipeRevision,
+  stockBase,
+} from './services/metric-recipe.mjs';
 import { httpError } from './errors.mjs';
 import { randomUUID } from 'node:crypto';
+import {
+  measureTargets,
+  measureKey,
+  researchMeasures,
+  fillRecipeMeasures,
+} from './services/measure-backfill.mjs';
 import { researchRecipe } from './services/recipe-research.mjs';
 
 export const menuDelay = 120000;
@@ -15,16 +27,62 @@ export const sameRecipe = (a, b) =>
 export function recipeJobs(db) {
   const menu = db.collection('menu');
   const leases = db.collection('menu_recipe_leases');
+  const pantryFor = (restaurant) =>
+    db
+      .collection('inventory_items')
+      .find({ restaurant }, { projection: { name: 1, unit: 1 } })
+      .toArray();
+  function measureJob(recipe, pantry, now) {
+    const targets = measureTargets(recipe, pantry);
+    if (!targets.length && !recipe.ingredients.some((i) => i.estimate)) return null;
+    const key = measureKey(recipe, targets);
+    const prior = recipe.measureReview;
+    if (prior?.key === key && (!prior.retryAt || +prior.retryAt > +now)) return null;
+    return { ...queuedRecipe(now), kind: 'measures', key };
+  }
   return {
-    async checkRecipes(restaurant, now = new Date()) {
+    async checkRecipes(restaurant, now = new Date(), dishId) {
+      const scope = dishId ? { restaurant, _id: dishId } : { restaurant };
       await menu.updateMany(
         {
-          restaurant,
+          ...scope,
           recipe: { $exists: false },
           $or: [{ recipeWork: { $exists: false } }, { 'recipeWork.status': 'ready' }],
         },
         { $set: { recipeWork: queuedRecipe(now) } },
       );
+      const ready = {
+        ...scope,
+        recipe: { $exists: true },
+        'recipe.house': { $exists: false },
+        $or: [
+          { 'recipeWork.status': 'ready' },
+          { recipeWork: { $exists: false } },
+          {
+            'recipeWork.status': 'failed',
+            'recipeWork.kind': 'measures',
+            'recipeWork.retryAt': { $lte: now },
+          },
+        ],
+      };
+      const pantry = await pantryFor(restaurant);
+      const updates = [];
+      for await (const row of menu.find(ready, { projection: { recipe: 1 } })) {
+        const work = measureJob(row.recipe, pantry, now);
+        if (work)
+          updates.push({
+            updateOne: {
+              filter: { ...ready, _id: row._id, recipe: row.recipe },
+              update: { $set: { recipeWork: work } },
+            },
+          });
+      }
+      if (updates.length) await menu.bulkWrite(updates, { ordered: false });
+      if (dishId)
+        await menu.updateOne(
+          { ...scope, 'recipeWork.kind': 'measures', 'recipeWork.status': 'queued' },
+          { $set: { 'recipeWork.focused': true } },
+        );
       // The active worker checks the durable backlog as soon as it finishes.
       if (
         await leases.findOne({ _id: restaurant, until: { $gt: now } }, { projection: { _id: 1 } })
@@ -44,6 +102,10 @@ export function recipeJobs(db) {
         dueAt: new Date(Math.max(+row.recipeWork.dueAt, +(lease?.until ?? 0))),
       };
     },
+    async draftView(restaurant, recipe) {
+      const pantry = await pantryFor(restaurant);
+      return { targets: measureTargets(recipe, pantry), draft: batchDraft(recipe, pantry) };
+    },
     async recipeFor(restaurant, id) {
       const row = await menu.findOne(
         { _id: id, restaurant },
@@ -55,6 +117,7 @@ export function recipeJobs(db) {
             category: 1,
             recipe: 1,
             'recipeWork.status': 1,
+            'recipeWork.kind': 1,
           },
         },
       );
@@ -93,17 +156,37 @@ export function recipeJobs(db) {
       };
       const changed = await menu.updateOne(
         { _id: id, restaurant, recipe },
-        { $set: { ['recipe.ingredients.' + index]: line } },
+        { $set: { ['recipe.ingredients.' + index]: line, recipeWork: { status: 'ready' } } },
       );
       if (!changed.matchedCount) throw httpError(409, 'This recipe changed. Reopen the slip.');
     },
     async retryRecipe(restaurant, id) {
-      return menu.updateOne(
-        { restaurant, _id: id, 'recipeWork.status': { $in: ['failed', 'needs-review'] } },
-        { $set: { recipeWork: queuedRecipe(new Date()) } },
-      );
+      const filter = {
+        restaurant,
+        _id: id,
+        'recipeWork.status': { $in: ['failed', 'needs-review'] },
+      };
+      const work = queuedRecipe(new Date());
+      return menu.updateOne(filter, [
+        {
+          $set: {
+            recipeWork: {
+              $cond: [
+                { $eq: ['$recipeWork.kind', 'measures'] },
+                { ...work, kind: 'measures' },
+                work,
+              ],
+            },
+          },
+        },
+      ]);
     },
-    async runRecipe({ restaurant, lookup = researchRecipe, now = () => new Date() } = {}) {
+    async runRecipe({
+      restaurant,
+      lookup = researchRecipe,
+      enrich = researchMeasures,
+      now = () => new Date(),
+    } = {}) {
       const token = randomUUID();
       if (!restaurant) {
         const candidate = await menu.findOne(
@@ -143,16 +226,52 @@ export function recipeJobs(db) {
             },
             $inc: { 'recipeWork.attempts': 1 },
           },
-          { sort: { 'recipeWork.dueAt': 1, _id: 1 }, returnDocument: 'after' },
+          {
+            sort: { 'recipeWork.focused': -1, 'recipeWork.dueAt': 1, _id: 1 },
+            returnDocument: 'after',
+          },
         );
         if (!job) return false;
         const owner = { _id: job._id, restaurant: job.restaurant, 'recipeWork.token': token };
         if (job.recipeWork.attempts > 3) {
-          await menu.updateOne(owner, { $set: { recipeWork: { status: 'failed' } } });
+          await menu.updateOne(owner, {
+            $set: {
+              recipeWork: {
+                status: 'failed',
+                ...(job.recipeWork.kind && {
+                  kind: job.recipeWork.kind,
+                  retryAt: new Date(+now() + 86400000),
+                }),
+              },
+            },
+          });
           return true;
         }
         let mapping;
         try {
+          if (job.recipeWork.kind === 'measures') {
+            const recipe = metricRecipe(job.recipe);
+            if (!recipe || recipe.house) {
+              await menu.updateOne(owner, { $set: { recipeWork: { status: 'ready' } } });
+              return true;
+            }
+            const filled = await fillRecipeMeasures(
+              recipe,
+              job.name,
+              await pantryFor(restaurant),
+              enrich,
+              now,
+            );
+            const saved = await menu.updateOne(
+              { ...owner, recipe: job.recipe },
+              { $set: { recipe: filled, recipeWork: { status: 'ready' } } },
+            );
+            if (!saved.matchedCount)
+              await menu.updateOne(owner, {
+                $set: { recipeWork: { ...queuedRecipe(now()), kind: 'measures' } },
+              });
+            return true;
+          }
           mapping = await lookup({ name: job.name, variant: job.variant, category: job.category });
         } catch (error) {
           const attempts = job.recipeWork.attempts;
@@ -160,17 +279,29 @@ export function recipeJobs(db) {
           const retry =
             attempts < 3
               ? {
+                  ...(job.recipeWork.kind && {
+                    kind: job.recipeWork.kind,
+                    key: job.recipeWork.key,
+                  }),
                   status: 'retrying',
                   attempts,
                   dueAt: new Date(+now() + 60000 * 2 ** (attempts - 1)),
                 }
-              : { status: 'failed' };
+              : {
+                  status: 'failed',
+                  ...(job.recipeWork.kind && {
+                    kind: job.recipeWork.kind,
+                    retryAt: new Date(+now() + 86400000),
+                  }),
+                };
           await menu.updateOne(owner, { $set: { recipeWork: retry } });
           return true;
         }
+        const normalized = metricRecipe(mapping);
+        const followup = normalized && measureJob(normalized, await pantryFor(restaurant), now());
         await menu.updateOne(owner, {
           $set: mapping
-            ? { recipe: metricRecipe(mapping), recipeWork: { status: 'ready' } }
+            ? { recipe: normalized, recipeWork: followup || { status: 'ready' } }
             : { recipeWork: { status: 'needs-review' } },
         });
         return true;

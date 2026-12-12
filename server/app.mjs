@@ -1,5 +1,5 @@
 import { startWeatherCapture } from '../forecast/outlet-context.mjs';
-import {batchDraft,batchSave,voiceChanges} from './services/house-batch.mjs';
+import {batchSave,voiceChanges} from './services/house-batch.mjs';
 import {metricUnits,recipeRevision} from './services/metric-recipe.mjs';
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
 import { startRecipeWorker } from './recipe-jobs.mjs';
@@ -159,10 +159,16 @@ export async function createApp({
     if (next && wakeRecipes) await wakeRecipes(shop,next);
     res.status(202).json({scheduled:Boolean(next)});
   });
+  app.post('/api/menu/:id/recipe/measures/check', async (req,res) => {
+    const shop=requireRestaurant(req).id;
+    const next=await store.checkRecipes(shop,new Date(),req.params.id);
+    if(next && wakeRecipes)await wakeRecipes(shop,next);
+    res.status(202).json({scheduled:Boolean(next)});
+  });
   app.get('/api/menu/:id/recipe', async (req,res) => {
     const row = await store.recipeFor(requireRestaurant(req).id,req.params.id);
     if (!row) throw httpError(404,'Menu item not found.');
-    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null, draft:batchDraft(row.recipe), revision:row.recipe?recipeRevision(row.recipe):null});
+    res.json({status:row.recipeWork?.status ?? 'queued',...await store.draftView(req.restaurant.id,row.recipe),workKind:row.recipeWork?.kind,recipe:row.recipe ?? null, revision:row.recipe?recipeRevision(row.recipe):null});
   });
   app.put('/api/menu/:id/recipe/batch',async(req,res)=>{
     res.json(await store.confirmBatch(requireRestaurant(req).id,req.params.id,batchSave.parse(req.body)));

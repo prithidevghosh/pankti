@@ -47,24 +47,8 @@ export async function researchRecipe(
   { name, variant, category },
   { fetcher = fetch, readCards = fetchRecipeCards } = {},
 ) {
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) throw Error('OpenAI key unavailable');
+  const response = recipeProvider(fetcher);
   const model = process.env.RECIPE_MODEL || 'gpt-4.1';
-  async function response(params) {
-    const res = await fetcher('https://api.openai.com/v1/responses', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(65000),
-      body: JSON.stringify({ model, store: false, ...params }),
-    });
-    if (!res.ok) {
-      const code = (await res.json().catch(() => ({}))).error?.code;
-      throw Error('Recipe provider returned HTTP ' + res.status + (code ? ' (' + code + ')' : ''));
-    }
-    const body = await res.json();
-    if (body.status !== 'completed') throw Error('Recipe provider did not finish');
-    return body.output;
-  }
   const dish = { name, variant, category };
   const research = await response({
     instructions,
@@ -163,5 +147,26 @@ export async function researchRecipe(
     sourceYield: card.yield,
     model,
     researchedAt: new Date().toISOString(),
+  };
+}
+
+export function recipeProvider(fetcher = fetch) {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) throw Error('OpenAI key unavailable');
+  const model = process.env.RECIPE_MODEL || 'gpt-4.1';
+  return async function response(params) {
+    const res = await fetcher('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(65000),
+      body: JSON.stringify({ model, store: false, ...params }),
+    });
+    if (!res.ok) {
+      const code = (await res.json().catch(() => ({}))).error?.code;
+      throw Error('Recipe provider returned HTTP ' + res.status + (code ? ' (' + code + ')' : ''));
+    }
+    const body = await res.json();
+    if (body.status !== 'completed') throw Error('Recipe provider did not finish');
+    return body.output;
   };
 }

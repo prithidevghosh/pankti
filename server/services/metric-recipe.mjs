@@ -24,6 +24,18 @@ const stockUnits = new Map([
 ]);
 export const stockBase = (unit) => stockUnits.get(unit);
 
+const pantryName = (name) => name.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+export function matchingPantryItem(name, pantry, unit) {
+  const label = pantryName(name);
+  const eligible = pantry.filter((i) => (unit ? i.unit === unit : ['kg', 'L'].includes(i.unit)));
+  const exact = eligible.filter((i) => pantryName(i.name) === label);
+  if (exact.length) return exact.length === 1 ? exact[0] : null;
+  const matches = eligible.filter(
+    (i) => pantryName(i.name) + 's' === label || label + 's' === pantryName(i.name),
+  );
+  return matches.length === 1 ? matches[0] : null;
+}
+
 // The publisher may already give a weight for the entire volume, e.g.
 // “2 cups (250 grams) flour”. A container's individual weight is ambiguous.
 const equivalent =

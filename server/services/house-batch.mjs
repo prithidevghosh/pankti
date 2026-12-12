@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { metricUnits, stockBase, recipeRevision, metricRecipe } from './metric-recipe.mjs';
+import {
+  metricUnits,
+  stockBase,
+  recipeRevision,
+  metricRecipe,
+  matchingPantryItem,
+} from './metric-recipe.mjs';
 import { httpError } from '../errors.mjs';
 
 const quantity = z.number().min(0.000001).max(1e8);
@@ -42,18 +48,25 @@ export const voiceChanges = z.object({
     .max(200),
 });
 
-export function batchDraft(recipe) {
+export function batchDraft(recipe, pantry = []) {
   if (recipe?.house) return recipe.house;
   return {
     portions: recipe?.portions || 1,
-    lines: (recipe?.ingredients || []).map((i) => ({
-      name: i.name,
-      mode: i.quantity == null ? 'pending' : 'track',
-      quantity:
-        i.maxQuantity > i.quantity ? (i.quantity + i.maxQuantity) / 2 : (i.quantity ?? null),
-      unit: i.unit ?? null,
-      stockItem: i.stockItem ?? null,
-    })),
+    lines: (metricRecipe(recipe)?.ingredients || []).map((i) => {
+      const estimate = i.kitchen ? null : i.estimate;
+      const quantity =
+        estimate?.quantity ??
+        (i.maxQuantity > i.quantity ? (i.quantity + i.maxQuantity) / 2 : (i.quantity ?? null));
+      const unit = estimate?.unit ?? i.unit ?? null;
+      const matched = unit && matchingPantryItem(i.name, pantry, stockBase(unit)?.[0]);
+      return {
+        name: i.name,
+        mode: quantity == null ? 'pending' : 'track',
+        quantity,
+        unit,
+        stockItem: i.stockItem ?? matched?._id ?? estimate?.stockItem ?? null,
+      };
+    }),
   };
 }
 
