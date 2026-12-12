@@ -10,7 +10,7 @@ from study_dish_production import metrics
 from study_india_errors import HERE, sources
 
 DAY = pd.Timedelta(days=1)
-LIVE = HERE / "reports/india-dish-research/production.csv"
+LIVE = HERE / "reports/delhi-jalgaon-local/days.csv"
 LEVEL_PCTS = (50, 75, 85, 90, 95)
 GATE_PCTS = (75, 85, 95)
 MEASURES = ["dish_days", "positive", "sold", "hits", "absolute", "filled", "excess", "prep_on_zero"]
@@ -60,7 +60,7 @@ def select(validation, families):
 
 
 def run(root, jalgaon, output):
-    live = pd.read_csv(LIVE, parse_dates=["date"]).query("method == 'production typical'")
+    live = pd.read_csv(LIVE, parse_dates=["date"]).query("method == 'Chronos trial'")
     records, choices = [], []
     for dataset, outlet, panel, _ in sources(root, jalgaon):
         benchmark = live[live.outlet == outlet].set_index("date").sort_index()

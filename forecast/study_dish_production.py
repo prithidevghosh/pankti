@@ -33,6 +33,9 @@ def metrics(actual, prediction):
 
 def run(root, jalgaon, output):
     rows = []
+    prior_points = pd.read_csv(
+        Path(__file__).parent / "reports/delhi-jalgaon-local/days.csv", parse_dates=["date"]
+    ).query("method == 'Chronos trial'").set_index(["outlet", "date"])
     for dataset, outlet, panel, bills in sources(root, jalgaon):
         dates = panel.dropna(how="all").index[-7:]
         start = max(panel.index.min(), dates[0] - 56 * DAY)
@@ -92,7 +95,7 @@ def run(root, jalgaon, output):
                         f"Benchmark dish population differs for {outlet} {date}"
                     )
                 if label == "production typical" and not np.isclose(
-                    result["absolute"], ref.absolute, atol=0.05
+                    result["absolute"], prior_points.loc[(outlet, date), "absolute"], atol=0.05
                 ):
                     raise ValueError(f"Point replay differs for {outlet} {date}")
                 if label == "production prep" and not np.allclose(

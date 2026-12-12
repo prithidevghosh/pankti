@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 
 from release_backtest import DAY, configuration, panels
+from menu_demand import DISH_METHOD
 from service import main as forecast_command
 from study_dish_production import metrics
 
@@ -29,26 +30,21 @@ def compare_outlet(dataset, outlet, panel, orders, country, state, work):
             orders.loc[start:origin].rename_axis("date").rename("orders").to_csv(work / "orders.csv")
             args.extend(["--orders", str(work / "orders.csv")])
         expected = panel.loc[date, history.columns[history.count() >= 7]].dropna()
-        for label, switches in [("current", []), ("Chronos trial", ["--trial-dish-forecast"])]:
-            (work / "settings.json").write_text(json.dumps(settings))
-            forecast_command(args + switches)
-            bundle = json.loads((work / "next.json").read_text())
-            sheet = bundle["nextService"]
-            if sheet["date"] != str(date.date()) or sheet["asOf"] != str(origin.date()):
-                raise ValueError(f"Forecast date mismatch for {outlet} {date}")
-            dishes = pd.DataFrame(sheet["dishes"]).set_index("itemId")
-            if not dishes.index.is_unique or set(dishes.index) != set(expected.index):
-                raise ValueError(f"Different dish populations for {outlet} {date}")
-            dishes = dishes.reindex(expected.index)
-            if not switches:
-                # The trial reuses this origin's fitted policy. No target sales enter the fit.
-                settings["frozen_policy"] = bundle["forecastPolicy"]
-                standard_prep = dishes.plans.to_dict()
-            elif (dishes.plans.to_dict() != standard_prep or
-                  not dishes.typicalMethod.eq("Chronos sale-size trial (p95 gate)").all()):
-                raise ValueError(f"Trial estimator or kitchen plan mismatch for {outlet} {date}")
-            score = metrics(expected, dishes.pointEstimate)
-            yield dict(dataset=dataset, outlet=outlet, date=date.date(), method=label, **score)
+        (work / "settings.json").write_text(json.dumps(settings))
+        forecast_command(args)
+        bundle = json.loads((work / "next.json").read_text())
+        sheet = bundle["nextService"]
+        if sheet["date"] != str(date.date()) or sheet["asOf"] != str(origin.date()):
+            raise ValueError(f"Forecast date mismatch for {outlet} {date}")
+        dishes = pd.DataFrame(sheet["dishes"]).set_index("itemId")
+        if not dishes.index.is_unique or set(dishes.index) != set(expected.index):
+            raise ValueError(f"Different dish populations for {outlet} {date}")
+        dishes = dishes.reindex(expected.index)
+        if not dishes.typicalMethod.eq(DISH_METHOD).all():
+            raise ValueError(f"Unexpected dish forecast method for {outlet} {date}")
+        settings["frozen_policy"] = bundle["forecastPolicy"]
+        score = metrics(expected, dishes.pointEstimate)
+        yield dict(dataset=dataset, outlet=outlet, date=date.date(), method="Chronos", **score)
 
 
 def run(root, jalgaon, output):

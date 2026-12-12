@@ -20,6 +20,9 @@ export async function productionCheck() {
   const output = await hostedForecast({restaurant:'public-jalgaon',asOf,source:'Reconstructed Jalgaon sales',settings,input});
   const result = JSON.parse(output);
   if (result.nextService.date !== date || !result.nextService.dishes.length) throw Error('Unexpected forecast date or empty menu');
+  const dishMethod = 'Chronos sale-size forecast (p95 gate)';
+  if (!result.nextService.dishes.every(dish => dish.typicalMethod === dishMethod))
+    throw Error('Unexpected next-day dish forecasting method');
   let absolute = 0, filled = 0, surplus = 0;
   for (const dish of result.nextService.dishes) {
     const y = actual.get(dish.itemId) ?? 0;
@@ -27,6 +30,6 @@ export async function productionCheck() {
     filled += Math.min(y, dish.plans.balanced);
     surplus += Math.max(0, dish.plans.balanced - y);
   }
-  return {model:result.model, revision:result.revision, date, dishes:result.nextService.dishes.length,
+  return {model:result.model, revision:result.revision, dishMethod, date, dishes:result.nextService.dishes.length,
     mae:absolute/result.nextService.dishes.length, demand:[...actual.values()].reduce((a,b)=>a+b,0), filled, surplus};
 }
