@@ -150,8 +150,17 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 8) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 8) return;
+  if (latest?._id > 9) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 9) return;
+  await db.collection('whatsapp_staff').createIndex({restaurant:1,name:1});
+  await db.collection('whatsapp_inbox').createIndex({availableAt:1,stage:1});
+  await db.collection('whatsapp_inbox').createIndex({restaurant:1,posted:1,completedAt:-1});
+  await db.collection('whatsapp_inbox').createIndex({expiresAt:1},{expireAfterSeconds:0});
+  if(latest?._id !== 8) await installThroughEight(db, history, latest);
+  await history.updateOne({_id:9},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+
+async function installThroughEight(db,history,latest) {
   if (latest?._id !== 7) await installThroughSeven(db, history, latest);
   await db.collection('menu').createIndex({'recipeWork.dueAt':1}, {sparse:true});
   await history.updateOne({_id:8},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});

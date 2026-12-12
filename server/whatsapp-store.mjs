@@ -1,0 +1,176 @@
+import { randomUUID } from 'node:crypto';
+import { httpError } from './errors.mjs';
+
+export function whatsappStore(db, transaction, inSession) {
+  const members = db.collection('whatsapp_staff'),
+    inbox = db.collection('whatsapp_inbox');
+  return {
+    async staffOverview(restaurant) {
+      const staff = await members
+        .find({ restaurant }, { projection: { _id: 0, phone: 1, name: 1 } })
+        .sort({ name: 1 })
+        .toArray();
+      const activity = await inbox
+        .find(
+          { restaurant, posted: true },
+          { projection: { _id: 0, name: 1, summary: 1, completedAt: 1 } },
+        )
+        .sort({ completedAt: -1 })
+        .limit(20)
+        .toArray();
+      const reviews = await inbox
+        .find(
+          { restaurant, 'review.status': 'open' },
+          { projection: { _id: 1, name: 1, summary: 1, completedAt: 1 } },
+        )
+        .sort({ completedAt: -1 })
+        .toArray();
+      return { staff, activity, reviews };
+    },
+    async addStaff(restaurant, phone, name) {
+      try {
+        await members.updateOne(
+          { _id: phone, restaurant },
+          {
+            $set: { name },
+            $setOnInsert: { restaurant, phone, memberId: randomUUID(), addedAt: new Date() },
+          },
+          { upsert: true },
+        );
+      } catch (e) {
+        if (e.code === 11000) throw httpError(409, 'This number already belongs to a staff list.');
+        throw e;
+      }
+    },
+    removeStaff: (restaurant, phone) => members.deleteOne({ _id: phone, restaurant }),
+    async enqueueWhatsApp({ id, phone, media, timestamp, ...extra }) {
+      const member = await members.findOne({ _id: phone });
+      if (!member || Math.floor(+member.addedAt / 1000) > timestamp) return null;
+      await inbox
+        .updateOne(
+          { _id: id },
+          {
+            $setOnInsert: {
+              restaurant: member.restaurant,
+              memberId: member.memberId,
+              name: member.name,
+              phone,
+              media,
+              ...extra,
+              timestamp,
+              request: randomUUID(),
+              stage: 'queued',
+              attempts: 0,
+              availableAt: new Date(),
+              expiresAt: new Date(timestamp * 1000 + 30 * 86400000),
+            },
+          },
+          { upsert: true },
+        )
+        .catch((e) => {
+          if (e.code !== 11000) throw e;
+        });
+      return id;
+    },
+    async claimWhatsApp(id) {
+      return inbox.findOneAndUpdate(
+        {
+          ...(id && { _id: id }),
+          stage: { $in: ['queued', 'reply'] },
+          availableAt: { $lte: new Date() },
+        },
+        {
+          $set: { token: randomUUID(), availableAt: new Date(Date.now() + 180000) },
+          $inc: { attempts: 1 },
+        },
+        { sort: { availableAt: 1 }, returnDocument: 'after' },
+      );
+    },
+    staffSaleReview: (row) =>
+      inbox.findOne({
+        restaurant: row.restaurant,
+        memberId: row.memberId,
+        review: { $exists: true },
+        $or: [{ _id: row.replyTo }, { replyId: row.replyTo }],
+      }),
+    dismissSaleReview: (restaurant, id) =>
+      inbox.updateOne(
+        { _id: id, restaurant, 'review.status': 'open' },
+        { $set: { 'review.status': 'dismissed', expiresAt: new Date(Date.now() + 30 * 86400000) } },
+      ),
+    whatsappMember: (row) =>
+      members.findOne({ _id: row.phone, memberId: row.memberId, restaurant: row.restaurant }),
+    whatsappPending: (id) =>
+      inbox.findOne(
+        { _id: id, stage: { $in: ['queued', 'reply'] } },
+        { projection: { availableAt: 1 } },
+      ),
+    async finishWhatsApp(row, apply) {
+      return transaction(async (session) => {
+        const guard = { _id: row._id, stage: 'queued', token: row.token };
+        if (
+          !(await inbox.updateOne(guard, { $set: { processing: true } }, { session })).matchedCount
+        )
+          return;
+        const member = await members.findOneAndUpdate(
+          { _id: row.phone, restaurant: row.restaurant, memberId: row.memberId },
+          { $set: { lastMessage: row._id } },
+          { session },
+        );
+        if (!member) {
+          await inbox.updateOne(guard, { $set: { stage: 'done' } }, { session });
+          return;
+        }
+        const { summary, posted = false, review, resolves } = await inSession(session, apply);
+        if (resolves) {
+          const updated = await inbox.updateOne(
+            {
+              _id: resolves,
+              restaurant: row.restaurant,
+              memberId: row.memberId,
+              'review.status': 'open',
+            },
+            {
+              $set: {
+                'review.status': 'resolved',
+                resolvedBy: row._id,
+                expiresAt: new Date(Date.now() + 30 * 86400000),
+              },
+            },
+            { session },
+          );
+          if (!updated.modifiedCount)
+            throw httpError(409, 'This sale review has already been closed.');
+        }
+        await inbox.updateOne(
+          guard,
+          {
+            $set: {
+              stage: 'reply',
+              summary,
+              posted,
+              ...(review && { review }),
+              attempts: 0,
+              availableAt: new Date(),
+              completedAt: new Date(),
+            },
+            ...(review && { $unset: { expiresAt: 1 } }),
+          },
+          { session },
+        );
+      });
+    },
+    async releaseWhatsApp(row, done = false, replyId) {
+      const expired = Date.now() - row.timestamp * 1000 >= 86400000;
+      const terminal = done || row.attempts >= 4 || expired;
+      await inbox.updateOne(
+        { _id: row._id, stage: row.stage, token: row.token },
+        {
+          $set: terminal
+            ? { stage: done ? 'done' : 'failed', ...(replyId && { replyId }) }
+            : { availableAt: new Date(Date.now() + 10000 * 2 ** (row.attempts - 1)) },
+        },
+      );
+    },
+  };
+}

@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { connect, increment } from './db/mongo.mjs';
 import { vendorLedger } from './vendor-edits.mjs';
 import { recipeJobs, queuedRecipe, sameRecipe } from './recipe-jobs.mjs';
+import { whatsappStore } from './whatsapp-store.mjs';
 import { inventoryStore } from './inventory-store.mjs';
 import { openPhoneStore } from './phone-store.mjs';
 import { publishLedger } from '../forecast/publish-ledger.mjs';
@@ -60,6 +61,8 @@ export async function openStore(database, { wakeRecipes } = {}) {
     );
   return {
     ...recipes,
+    ...whatsappStore(db,transaction,(session,apply)=>actionSession.run(session,apply)),
+    staffShop:restaurant=>restaurants.findOne({_id:restaurant},{projection:{gstBps:1}}),
     ...inventoryStore(db, transaction),
     ...openPhoneStore(db, transaction, options),
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),

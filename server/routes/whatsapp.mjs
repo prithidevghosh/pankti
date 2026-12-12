@@ -1,0 +1,105 @@
+import express from 'express';
+import { z } from 'zod';
+import { equalToken, genuineWebhook } from '../services/whatsapp-meta.mjs';
+import { indiaPhone } from '../phone-auth.mjs';
+import { httpError } from '../errors.mjs';
+
+const callback = '/api/whatsapp/webhook';
+export function registerMetaWebhook(app, { store, channel, dispatch }) {
+  app.get(callback, (req, res) => {
+    if (
+      !channel.ready ||
+      req.query['hub.mode'] !== 'subscribe' ||
+      !equalToken(req.query['hub.verify_token'], channel.verifyToken) ||
+      typeof req.query['hub.challenge'] !== 'string'
+    )
+      return res.sendStatus(403);
+    res.type('text/plain').send(req.query['hub.challenge']);
+  });
+  app.post(
+    callback,
+    express.raw({ type: 'application/json', limit: '2mb', inflate: false }),
+    async (req, res) => {
+      if (!channel.ready) return res.sendStatus(503);
+      if (
+        !Buffer.isBuffer(req.body) ||
+        !genuineWebhook(req.body, req.get('x-hub-signature-256'), channel.secret)
+      )
+        return res.sendStatus(403);
+      let payload;
+      try {
+        payload = JSON.parse(req.body);
+      } catch {
+        return res.sendStatus(400);
+      }
+      const ids = new Set();
+      if (payload.object === 'whatsapp_business_account')
+        for (const entry of payload.entry ?? [])
+          for (const change of entry.changes ?? []) {
+            const value = change.value;
+            if (change.field !== 'messages' || value?.metadata?.phone_number_id !== channel.phoneId)
+              continue;
+            for (const m of value.messages ?? []) {
+              const phone = '+' + m.from,
+                timestamp = Number(m.timestamp),
+                age = Date.now() / 1000 - timestamp;
+              if (
+                !indiaPhone.test(phone) ||
+                typeof m.id !== 'string' ||
+                !m.id.length ||
+                m.id.length > 512 ||
+                !Number.isSafeInteger(timestamp) ||
+                age < -120 ||
+                age >= 86400 ||
+                m.type !== 'audio' ||
+                typeof m.audio?.id !== 'string' ||
+                !/^\d{1,64}$/.test(m.audio?.id ?? '')
+              )
+                continue;
+              const id = await store.enqueueWhatsApp({
+                id: m.id,
+                phone,
+                timestamp,
+                media: m.audio.id,
+                ...(typeof m.context?.id === 'string' &&
+                  m.context.id.length <= 512 && { replyTo: m.context.id }),
+              });
+              if (id) ids.add(id);
+            }
+          }
+      for (const id of ids) await dispatch?.(id);
+      res.sendStatus(200);
+    },
+  );
+}
+export function registerStaff(app, { store, requireRestaurant, channel }) {
+  const path = '/api/staff';
+  app.get(path, async (req, res) =>
+    res.json({
+      ...(await store.staffOverview(requireRestaurant(req).id)),
+      connected: channel.ready,
+      number: channel.number,
+    }),
+  );
+  app.post(path, async (req, res) => {
+    const shop = requireRestaurant(req).id;
+    const { name, phone } = z
+      .object({ name: z.string().trim().min(1).max(96), phone: z.string().regex(indiaPhone) })
+      .parse(req.body);
+    await store.addStaff(shop, phone, name);
+    res.status(201).json({ saved: true });
+  });
+  app.post(path + '/reviews/:id/dismiss', async (req, res) => {
+    const result = await store.dismissSaleReview(requireRestaurant(req).id, req.params.id);
+    if (!result.modifiedCount) throw httpError(404, 'This review is already closed.');
+    res.json({ dismissed: true });
+  });
+  app.delete(path + '/:phone', async (req, res) => {
+    const result = await store.removeStaff(
+      requireRestaurant(req).id,
+      z.string().regex(indiaPhone).parse(req.params.phone),
+    );
+    if (!result.deletedCount) throw httpError(404, 'Staff member not found.');
+    res.json({ removed: true });
+  });
+}
