@@ -87,8 +87,7 @@ class RoomLevel {
   }
 }
 
-// Classify 20 ms of 16 kHz mic audio at a time. Keep this path independent of
-// turn endpointing so a likely speaker can take the floor before finishing a sentence.
+// Classify 20 ms of 16 kHz microphone audio at a time for barge-in and endpointing.
 class ForegroundSpeech {
   constructor(module) {
     this.vad = new WebAssembly.Instance(module).exports;
@@ -140,7 +139,13 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         this.waitForRelease = true;
       }
       if (this.probe && data.id === this.probe.id && data.decision) {
-        if(this.burst)this.probe.verdict=data;
+        if(this.probe.final){
+          if(data.decision==='ready')this.acceptVerdict(data);
+          else this.discard('Please ask again, or tap Send question when you finish.');
+        }else if(this.probe.changed){
+          // Check the complete utterance next. At most one server check is in flight.
+          this.probe=null;
+        }else if(this.burst)this.probe.verdict=data;
         else this.acceptVerdict(data);
       }
       if (typeof data.guardInterruption === 'boolean') this.guardInterruption = data.guardInterruption;
@@ -155,7 +160,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
   }
   process(inputs) {
     const samples = inputs[0]?.[0];
-    if (!samples?.length) return true;
+    if (!samples?.length || this.probe?.final) return true;
     this.playback.record(samples, inputs[1]?.[0]);
     const frame = Float32Array.from(samples);
     let sum = 0;
@@ -194,30 +199,37 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.announcedSpeech = true;
       this.port.postMessage({type:'foregroundSpeech'});
     }
-    const aboveFloor = level > threshold * .75;
-    this.burst = aboveFloor ? this.burst + frame.length : 0;
-    // A click or a plate knock must not erase a pause already heard.
+    // Loud non-speech can persist for seconds in a kitchen. Use the local speech
+    // detector on the captured turn as well as during playback. Its history
+    // bridges short gaps within a word. Energy alone is the compatibility fallback.
+    const speaking = level > threshold * .75 && (this.foreground ? voiced : true);
+    this.burst = speaking ? this.burst + frame.length : 0;
     this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
-    if (this.probe?.verdict && !aboveFloor) {
+    if (this.probe && !this.probe.changed && this.burst >= sampleRate * .12) {
+      if(this.probe.waiting || this.probe.verdict)this.probe=null;
+      else this.probe.changed=true;
+    }
+    if (this.probe?.verdict && !speaking) {
       const verdict=this.probe.verdict;
       this.probe.verdict=null;
       this.acceptVerdict(verdict);
       if (!this.frames.length) return true;
     }
-    if (this.probe && !this.quiet) {
-      // More speech invalidates any verdict about the earlier prefix.
-      this.port.postMessage({type:'resumed',id:this.probe.id});
-      this.probe=null;
-    }
-    if (!this.probe && !aboveFloor && this.quiet >= sampleRate * .30) {
-      this.probe={id:++this.sequence,waiting:false};
-      const pcm=this.samples();
-      this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
-    }
-    if ((this.probe?.waiting && this.quiet >= sampleRate * 8) || this.frames.length*frame.length>=sampleRate*42) {
+    if(this.frames.length*frame.length >= sampleRate*42){
+      // Give the whole bounded recording one final semantic decision, even when
+      // the room never settles. Never post a partial edit on a timeout.
+      this.checkTurn(true);
+    }else if (!this.probe && !speaking && this.quiet >= sampleRate * .30) {
+      this.checkTurn(false);
+    }else if(this.probe?.waiting && this.quiet >= sampleRate * 8) {
       this.discard('Please ask again, or tap Send question when you finish.');
     }
     return true;
+  }
+  checkTurn(final) {
+    this.probe={id:++this.sequence,final};
+    const pcm=this.samples();
+    this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
   }
   discard(hint) {
     this.port.postMessage({type:'discard',hint});

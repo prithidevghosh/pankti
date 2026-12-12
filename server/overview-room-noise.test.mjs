@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../apps/web/public/overview-microphone.js', import.meta.url), 'utf8');
-function microphone(rate, autoReady = true, guarded = false) {
+function microphone(rate, autoReady = true, guarded = false, useVad = guarded) {
   const events = [];
   let processor, probeId, Processor,
     clock = 0,
@@ -24,13 +24,14 @@ function microphone(rate, autoReady = true, guarded = false) {
       Processor = type;
     },
   });
-  const module = guarded && new WebAssembly.Module(readFileSync(new URL(import.meta.resolve('@ozymandiasthegreat/vad/dist/libfvad.wasm'))));
+  const module = useVad && new WebAssembly.Module(readFileSync(new URL(import.meta.resolve('@ozymandiasthegreat/vad/dist/libfvad.wasm'))));
   processor = new Processor({processorOptions:{vadModule:module}});
   processor.port.onmessage({ data: { guardInterruption: guarded } });
   return {
     events,
     id:()=>probeId,
     decide:(id,decision)=>processor.port.onmessage({data:{id,decision}}),
+    detector: (voiced)=>{processor.foreground={observe:()=>voiced};},
     send: () => processor.port.onmessage({ data: { finish: true } }),
     feed(seconds, { fan = false, speech = false } = {}) {
       const end = clock + Math.round(seconds * rate);
@@ -108,7 +109,7 @@ test('a thinking pause keeps the first phrase and rejects a stale completion aft
   mic.feed(.8);
   assert.notEqual(mic.id(),first);
   mic.decide(mic.id(),'ready');
-  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','resumed','pause','end']);
+  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','pause','end']);
 });
 
 test('background conversation produces no shop turn and a manual send supersedes a pending check',()=>{
@@ -141,4 +142,35 @@ test('the playback speech detector ignores a steady kitchen fan and brief knocks
     mic.feed(.5,{fan:true});
     assert.ok(!mic.events.some(e=>e.type==='foregroundSpeech'),JSON.stringify(mic.events));
   }
+});
+
+test('a ready sales question survives continuous non-speech and repeated room noise',()=>{
+  const mic=microphone(48000,false);
+  mic.detector(true);mic.feed(.85,{speech:true});mic.feed(.4);
+  const id=mic.id();
+  // Replay the failure boundary: the classifier is working while the mic stays loud.
+  mic.detector(false);
+  for(let i=0;i<7;i++){mic.feed(.16,{speech:true});mic.feed(.08);}
+  mic.decide(id,'ready');
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','end']);
+});
+
+test('speech continuing during a slow check gets one complete recheck before a change can post',()=>{
+  const mic=microphone(16000,false);
+  mic.feed(.6,{speech:true});mic.feed(.5);
+  const first=mic.id();
+  mic.feed(.6,{speech:true});mic.feed(.6);mic.feed(.4,{speech:true});mic.feed(.6);
+  assert.equal(mic.id(),first);
+  mic.decide(first,'ready');mic.feed(.03);
+  const second=mic.id();
+  assert.notEqual(first,second);
+  mic.decide(first,'ready');mic.decide(second,'ready');
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','pause','end']);
+});
+
+test('an uninterrupted long recording gets a final decision instead of silently expiring',()=>{
+  const mic=microphone(16000,false);
+  mic.feed(43,{speech:true});
+  mic.decide(mic.id(),'ready');
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause','end']);
 });
