@@ -26,12 +26,22 @@ const planSchema = z.object({
 export const speechLanguages = new Set(Object.keys(voiceLanguages));
 const money = new Set(['billedSales','collections','paidValue','outstanding','vendorPurchases','vendorPaid','vendorDue']);
 
+export function overviewPlanInput(today,context){
+  return {
+    today, previousQuestion:context.previousQuestion, previousAnswer:context.previousAnswer?.text,
+    previousBillRefs:context.previousBillRefs, previousVendorRefs:context.previousVendorRefs,
+    inputLanguage:context.detectedLanguage, previousLanguage:context.previousLanguage,
+    referencedMenuItems:context.previousMenuRefs?.length || 0, pendingAvailability:context.pendingAvailability,
+    pendingTool:context.priorWork?.kind, priorQuestion:context.priorWork?.question, previousFacts:context.previousFacts || [],
+  };
+}
+
 export async function overviewAnswer(store, understand, restaurant, transcript, selected, today=indiaDay(), context={}) {
   if(context.previousAnswer?.proposal) {
     const confirmed=await confirmWorkspace(store,understand,transcript,context);
     if(confirmed) return confirmed;
   }
-  const plan = planSchema.parse(await understand('overview',transcript,{today,previousQuestion:context.previousQuestion,previousAnswer:context.previousAnswer?.text,previousBillRefs:context.previousBillRefs,previousVendorRefs:context.previousVendorRefs,inputLanguage:context.detectedLanguage,previousLanguage:context.previousLanguage,referencedMenuItems:context.previousMenuRefs?.length || 0,pendingAvailability:context.pendingAvailability,pendingTool:context.priorWork?.kind,priorQuestion:context.priorWork?.question,previousFacts:context.previousFacts || []}));
+  const plan = planSchema.parse(await understand('overview',transcript,overviewPlanInput(today,context)));
   const detected=locale(context.detectedLanguage);
   const previous=locale(context.previousLanguage);
   const planned=locale(plan.language);

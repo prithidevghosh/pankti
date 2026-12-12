@@ -5,10 +5,21 @@ import {voiceInput} from '../services/voice-input.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {greetingFor,openingWords,repeatsOpening} from '../services/overview-greeting.mjs';
 import { z } from 'zod';
-import { overviewAnswer,speechLanguages } from '../services/overview-question.mjs';
+import {indiaDay} from '../../shared/menu-availability.mjs';
+import { overviewAnswer,overviewPlanInput,speechLanguages } from '../services/overview-question.mjs';
 import { httpError } from '../errors.mjs';
 
-export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,streamAloud,invoke,staffBlocked}) {
+function priorTurn(previous){
+  const answer=previous?.answer;
+  return {
+    previousAnswer:answer, previousQuestion:previous?.transcript, previousLanguage:answer?.language,
+    previousBillRefs:answer?.billRefs, previousVendorRefs:answer?.vendorRefs, previousMenuRefs:answer?.menuRefs,
+    priorWork:answer?.work, pendingAvailability:answer?.pendingAvailability,
+    previousFacts:(answer?.facts || []).map(({key,start,end})=>({key,start,end})),
+  };
+}
+
+export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,planOverviewEarly,readAloud,streamAloud,invoke,staffBlocked}) {
   app.post('/api/overview/live/activity',async(req,res)=>{
     const shop=requireRestaurant(req);
     const {attempt,stage}=z.object({attempt:z.uuid(),stage:z.enum(['micReady','speechDetected','captureExpired','micUnavailable'])}).parse(req.body);
@@ -17,6 +28,17 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
   });
   const greet=greetingFor(readAloud);
   const stockHints=stockReadHints();
+  // Only prepare the model's interpretation. The report route remains the sole
+  // place that can run tools or commit a change after turn acceptance.
+  const plans=new Map();
+  function rememberPlan(key,value,ttl){
+    if(plans.size>=128)plans.delete(plans.keys().next().value);
+    const entry={...value,expires:Date.now()+ttl};
+    plans.set(key,entry);
+    setTimeout(()=>{if(plans.get(key)===entry)plans.delete(key);},ttl).unref();
+  }
+  let planning=0;
+  const planKey=(shop,turn,previous,question,context)=>createHash('sha256').update(JSON.stringify([shop,turn,previous || null,question,context])).digest('hex');
   app.post('/api/overview/live/greeting',async(req,res)=>{
     const shop=requireRestaurant(req);
     const preferred=z.string().max(40).optional().parse(req.body.language);
@@ -36,12 +58,12 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     if(!req.file?.size || !req.file.mimetype.startsWith('audio/'))throw httpError(422,'Record your question first.');
     const opening=req.path.endsWith('/opening-input');
     let spokenText='';
-    let previousText='';
+    let previousText='',previous;
     if(opening) spokenText=openingWords(z.string().max(40).optional().parse(req.body.language)).text;
     if(req.body.replyId){
       const reply=await store.overviewReply(shop.id,z.uuid().parse(req.body.replyId));
       if(!reply)throw httpError(404,'Answer not found.');
-      previousText=reply.answer.text;
+      previous=reply;previousText=reply.answer.text;
       if(req.path.endsWith('/reply-input'))spokenText=previousText;
     }
     const semantic=req.path.endsWith('/turn-input') || req.body.checkTurn==='true';
@@ -55,6 +77,24 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     catch(error){trace(error.status===422?'noSpeech':'transcriptionFailed');if(error.status===422)return res.json(background);throw error;}
     if(spokenText && repeatsOpening(heard.transcript,spokenText)){trace('echo');await log.write('echo');return res.json(background);}
     if(semantic){
+      let prepared,key;
+      if(planOverviewEarly && attempt && !spokenText && !previous?.answer?.proposal && !previous?.answer?.work && !previous?.answer?.pendingAvailability){
+        const input={...overviewPlanInput(indiaDay(),{...priorTurn(previous),detectedLanguage:heard.inputLanguage}),
+          inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
+        key=planKey(shop.id,attempt,req.body.replyId,heard.transcript,input);
+        const known=plans.get(planKey(shop.id,'completedRead',null,heard.transcript,input));
+        if(known && known.expires>Date.now()){
+          rememberPlan(key,{prepared:known.prepared},30000);
+          await log.write('ready',{reusedRead:true});
+          trace('ready',heard.transcript);
+          return res.json({decision:'ready',...heard});
+        }
+        if(planning<8){
+          planning++;
+          prepared=Promise.resolve().then(()=>planOverviewEarly('overview',heard.transcript,input))
+            .catch(()=>null).finally(()=>{planning--;});
+        }
+      }
       let result,decision;
       try{
         result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
@@ -63,6 +103,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       }catch(error){trace('decisionFailed');await log.write('decisionFailed');throw error;}
       await log.write(decision);
       trace(decision,decision==='ready'?heard.transcript:undefined);
+      if(prepared && decision==='ready' && !result.stockRead)rememberPlan(key,{prepared},30000);
       if(decision==='ready')stockHints.remember(shop.id,req.body.replyId,heard,result.stockRead);
       return res.json(decision==='ready'?{decision,...heard}:{decision});
     }
@@ -105,19 +146,36 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       committed=true;
       return result;
     };
-    const interpretTurn = (task, text, context) => understand(task, text, {
-      ...context, inputLanguage: heard?.inputLanguage,
-      ...(text === question && { englishGloss: heard?.englishGloss }),
-    });
+    let completedRead;
+    const interpretTurn = async (task,text,context) => {
+      const input={...context,inputLanguage:heard.inputLanguage,...(text===question && {englishGloss:heard.englishGloss})};
+      if(task==='overview' && text===question){
+        const key=planKey(shop.id,id,previousId,text,input);
+        const entry=plans.get(key);
+        plans.delete(key);
+        if(entry && entry.expires>Date.now()){
+          const plan=await entry.prepared;
+          if(plan){
+            if(plan.scope==='shop' && !plan.action && !plan.clarification && plan.metrics?.length)
+              completedRead={key:planKey(shop.id,'completedRead',null,text,input),plan};
+            return plan;
+          }
+        }
+      }
+      return understand(task,text,input);
+    };
     let stockAnswer;
     if(!previous?.answer?.proposal && !previous?.answer?.work && !previous?.answer?.pendingAvailability){
       const stock=stockHints.lookup(shop.id,previousId,{transcript:question,inputLanguage:heard.inputLanguage});
       stockAnswer=await currentStockAnswer(store,shop.id,stock,previous?.answer.language || heard.inputLanguage);
     }
     const answer=stockAnswer || await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
-      shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,previousAnswer:previous?.answer,previousQuestion:previous?.transcript,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.inputLanguage,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
+      shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,...priorTurn(previous),detectedLanguage:heard?.inputLanguage,
     });
-    respond(committed?answer:await commit(()=>answer),question);
+    const savedAnswer=committed?answer:await commit(()=>answer);
+    if(completedRead && savedAnswer.facts?.length)
+      rememberPlan(completedRead.key,{prepared:completedRead.plan},120000);
+    respond(savedAnswer,question);
   });
   app.post('/api/overview/:id/speech',async(req,res)=>{
     const shop=requireRestaurant(req);

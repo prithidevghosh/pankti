@@ -599,3 +599,41 @@ test('a checked inventory question reads fresh balances and cannot use another s
   const other=await call('/overview/live/report',{method:'POST',token:'other',body:{...data,stockRead:'*'}});
   assert.doesNotMatch(other.text,/Rice|Oil/);
 });
+
+test('overlap intent planning with pause detection and consume it only for the accepted shop turn',async t=>{
+  const {name:database,db}=await testDatabase(t);
+  let prepared=0,replanned=0;
+  const plan=key=>({scope:'shop',period:'today',days:1,language:'hi-IN',metrics:[{key,label:key}],empty:'None',clarification:null,start:null,end:null});
+  const question='आज का सेल्स कितना हुआ है?';
+  const call=await start(t,{database,speech:async()=>({transcript:question,language:'hi-IN'}),
+    planOverviewEarly:async task=>{assert.equal(task,'overview');prepared++;return plan('billedSales');},
+    understand:async task=>{
+      if(task==='conversationTurn')return {decision:'ready',stockRead:null};
+      assert.equal(task,'overview');replanned++;return plan('billCount');
+    }});
+  for(const token of ['owner','other'])await call('/workspace',{method:'POST',body:restaurant,token});
+  const id=randomUUID(),audio=new FormData();
+  audio.append('audio',new Blob(['voice'],{type:'audio/wav'}),'question.wav');audio.append('attempt',id);
+  await call('/overview/live/turn-input',{method:'POST',body:audio});
+  assert.equal(await db.collection('overview_questions').countDocuments(),0);
+  const body={turnId:id,question,inputLanguage:'hi-IN',date:'2026-12-12',days:'1'};
+  const {menu}=await call('/menu',{method:'POST',body:[samosa]});
+  await call('/bills',{method:'POST',status:201,body:{request:randomUUID(),basket:[{item:menu[0].id,quantity:2}]}});
+  const answer=await call('/overview/live/report',{method:'POST',body});
+  assert.equal(prepared,1);assert.equal(replanned,0);
+  assert.equal(answer.facts[0].key,'billedSales');assert.match(answer.facts[0].value,/38/);
+  // Same recognized question and context, after the ledger changed.
+  await call('/bills',{method:'POST',status:201,body:{request:randomUUID(),basket:[{item:menu[0].id,quantity:1}]}});
+  const repeat=randomUUID();audio.set('attempt',repeat);
+  await call('/overview/live/turn-input',{method:'POST',body:audio});
+  const refreshed=await call('/overview/live/report',{method:'POST',body:{...body,turnId:repeat}});
+  assert.equal(prepared,1);assert.match(refreshed.facts[0].value,/57/);
+  const second=randomUUID();audio.set('attempt',second);
+  await call('/overview/live/turn-input',{method:'POST',body:audio});
+  const foreign=await call('/overview/live/report',{method:'POST',token:'other',body:{...body,turnId:second}});
+  assert.equal(foreign.facts[0].key,'billCount');
+  const third=randomUUID();audio.set('attempt',third);
+  await call('/overview/live/turn-input',{method:'POST',body:audio});
+  const corrected=await call('/overview/live/report',{method:'POST',body:{...body,turnId:third,question:'कितने बिल बने?'}});
+  assert.equal(corrected.facts[0].key,'billCount');
+});

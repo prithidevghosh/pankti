@@ -61,6 +61,7 @@ export async function createApp({
   readServiceWeather,
   forecastOptions,
   understand = interpret,
+  planOverviewEarly = understand===interpret ? interpret : null,
   scan = scanMenu,
   drawIngredient=process.env.OPENAI_API_KEY ? drawStockPrint : null,
   recipeWorker = false,
@@ -251,7 +252,7 @@ export async function createApp({
     res.json({ phrases: await store.forgetPhrase(requireRestaurant(req).id, req.params.id) }),
   );
   registerPrep(dashboard, { store, requireRestaurant, readServiceWeather, forecastOptions });
-  registerOverview(app,{ invoke, staffBlocked:whatsapp.blocked, store, requireRestaurant, upload, speech, understand, readAloud, streamAloud });
+  registerOverview(app,{ invoke, staffBlocked:whatsapp.blocked, store, requireRestaurant, upload, speech, understand, planOverviewEarly, readAloud, streamAloud });
   if(whatsapp.blocked)
     app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
   registerStaff(dashboard,{store,requireRestaurant,channel:whatsapp});
