@@ -264,7 +264,7 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
         message=>{if (!controller.signal.aborted) setEvents(previous=>[...previous,message]);});
       if (!controller.signal.aborted) {
         setRecord(updated);
-        setEvents(previous=>[...previous,'Kitchen forecast ready']);
+        setEvents(previous=>[...previous,{stage:'ready',message:'Kitchen forecast ready',firstService:updated.firstDate}]);
       }
     } catch (err) {
       if (!controller.signal.aborted) {

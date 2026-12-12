@@ -275,20 +275,3 @@
   .prep-next .cook-sheet {overflow:visible}
   .prep-page-nav,.prep-date-choice,.prep-basis {display:none}
 }
-
-.forecast-run,.forecast-run-log { margin:0 0 16px; padding:16px 20px; border-radius:16px; background:#edf2e8; color:#294637; }
-.forecast-run header {display:flex;align-items:center;gap:12px}
-.forecast-run h2 {font-size:1.35rem;margin:0}
-.forecast-run ol,.forecast-run-log ol {list-style:none;padding:0;margin:10px 0 0}
-.forecast-run li,.forecast-run-log li {position:relative;padding:5px 0 5px 21px;font-size:.9rem;line-height:1.45}
-.forecast-run li::before,.forecast-run-log li::before {content:'';position:absolute;top:12px;left:2px;width:7px;height:7px;border-radius:50%;background:#507059}
-.forecast-run li+li::after,.forecast-run-log li+li::after {position:absolute;content:'';top:-10px;left:5px;height:20px;border-left:1px solid #a0b6a2}
-.forecast-run-log {background:transparent;padding:6px 0}
-.forecast-run-log summary {width:fit-content;cursor:pointer;font-size:.9rem}
-@media(prefers-reduced-motion:no-preference) {
-  .forecast-run li {animation:prep-arrive .25s ease-out}
-  .forecast-run li:last-child::before {animation:prep-signal 1.4s ease-out infinite}
-  @keyframes prep-arrive {from {opacity:0;transform:translateY(4px)}}
-  @keyframes prep-signal {to {box-shadow:0 0 0 6px transparent} from {box-shadow:0 0 0 0 #50705966}}
-}
-@media print {.forecast-run,.forecast-run-log {display:none}}
