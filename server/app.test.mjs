@@ -384,3 +384,92 @@ test('prep replay keeps forecasts blind, decisions tenant-scoped and revealed sa
     body: { date: next.date, stage: 'revised', portions: { ...original, [offMenu]: 5 } },
   });
 });
+
+test('Overview looks up cross-area records and applies a grounded stock count once', async t=>{
+  const plan = {scope:'shop',period:'selected',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null};
+  const call=await start(t,{understand:async(task,text,ctx)=>{
+    if(task==='overview')return {...plan,action:{kind:text==='count'?'workspaceEdit':'workspaceRead',target:null}};
+    if(task==='inventoryLabels')return {labels:ctx.labels.map((l,index)=>({...l,index,category:'grain'}))};
+    assert.equal(task,'workspaceStep');
+    const step=(op,args={},message='Working')=>({op,args:JSON.stringify(args),text:message});
+    if(!ctx.observations.length)return step('inventory');
+    if(text==='count')return step('changeStock',{body:{version:ctx.observations[0].result.version,mode:'count',lines:[{name:'Rice',unit:'kg',quantity:4}]}},'Recorded 4 kg of rice.');
+    if(!ctx.observations[1])return step('vendors');
+    if(!ctx.observations[2])return step('prep');
+    assert.equal(ctx.observations[0].result.items.rows[0].quantity,4);
+    assert.equal(ctx.observations[1].result.balances.rows[0].due,50000);
+    assert.equal(ctx.observations[2].demo,true);
+    return step('answer',{},'4 kg rice, ₹500 due. The prep board shows an example.');
+  }});
+  await call('/workspace',{method:'POST',body:restaurant});
+  await call('/vendors',{method:'POST',body:{request:randomUUID(),entries:[{vendor:'Mohan',kind:'purchase',amount:50000,note:'Rice'}]}});
+  const ask=(question,id=randomUUID())=>call('/overview/live/report',{method:'POST',body:{question,turnId:id,date:'2026-12-12',days:'1'}});
+  const id=randomUUID();
+  const [first,again]=await Promise.all([ask('count',id),ask('count',id)]);
+  assert.deepEqual(first,again);
+  assert.equal((await call('/inventory')).activity.length,1);
+  assert.match((await ask('compare')).text,/₹500/);
+});
+
+test('Overview confirms exact UPI and staff changes, scopes confirmations to their owner and consumes them once',async t=>{
+  const plan={scope:'shop',period:'selected',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null};
+  const call=await start(t,{understand:async(task,text,ctx)=>{
+    if(task==='overview')return {...plan,action:{kind:'workspaceEdit',target:null}};
+    if(task==='workspaceConsent')return {decision:text==='yes'?'yes':'no',text:text==='yes'?'Saved.':'Cancelled.'};
+    if(text==='bank')return {op:'setRecipient',args:JSON.stringify({body:{address:'corner@upi',payee:'Corner Counter'}}),text:'Save this change?'};
+    if(text==='staff')return {op:'addStaff',args:JSON.stringify({body:{phone:'+919000006548',name:'Mira'}}),text:'Add Mira?'};
+    return {op:'clarify',args:'{}',text:'Which change?'};
+  }});
+  await call('/workspace',{method:'POST',body:restaurant});
+  await call('/workspace',{token:'other',method:'POST',body:{...restaurant,name:'Other'}});
+  const ask=(question,previousId,options={})=>call('/overview/live/report',{method:'POST',body:{turnId:randomUUID(),date:'2026-12-12',days:'1',question,previousId},...options});
+  const proposed=await ask('bank');
+  assert.match(proposed.text,/corner@upi/);assert.equal(proposed.proposal,undefined);
+  assert.equal((await call('/workspace')).restaurant.payee,null);
+  assert.equal((await ask('yes',proposed.id,{token:'other'})).changed,undefined);
+  await ask('no',proposed.id);
+  await ask('yes',proposed.id,{status:409});
+  const bank=await ask('bank');assert.equal((await ask('yes',bank.id)).changed,true);
+  assert.equal((await call('/workspace')).restaurant.payee,'Corner Counter');
+  const team=await ask('staff');assert.equal((await call('/staff')).staff.length,0);
+  await ask('yes',team.id);await ask('yes',team.id,{status:409});
+  assert.deepEqual((await call('/staff')).staff,[{phone:'+919000006548',name:'Mira'}]);
+  assert.deepEqual((await call('/staff',{token:'other'})).staff,[]);
+});
+
+test('Overview receives the verified quantities on a supplier bill once and preserves other dish prep amounts', async t => {
+  let invoiceId, next, dish;
+  const call = await start(t, {
+    readInvoice: async () => ({vendor:'Dairy',number:'D12',lines:[{name:'Paneer',unit:'kg',quantity:10,ratePaise:32000}]}),
+    speech: async () => 'Nine kilos arrived.',
+    understand: async (task,text,ctx) => {
+      if(task==='overview')return {scope:'shop',period:'selected',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null,action:{kind:'workspaceEdit',target:null}};
+      if(task==='deliveryClaim')return {claims:[{line:0,name:'Paneer',ordered:{quantity:10,unit:'kg'},received:{quantity:9,unit:'kg'}}]};
+      if(task==='inventoryLabels')return {labels:ctx.labels.map((l,index)=>({...l,index,category:'dairy'}))};
+      assert.equal(task,'workspaceStep');
+      if(text==='receive')return {op:'receiveInvoiceStock',args:JSON.stringify({params:{id:invoiceId}}),text:'Received the delivery.'};
+      return {op:'savePrep',args:JSON.stringify({body:{version:next.version,date:next.nextService.date,portions:{[dish]:8}}}),text:'Saved eight portions.'};
+    }
+  });
+  await call('/workspace',{method:'POST',body:restaurant});
+  const ask=question=>call('/overview/live/report',{method:'POST',body:{question,turnId:randomUUID(),date:'2026-12-12',days:'1'}});
+  const photo=new FormData();photo.append('bill',new Blob(['sample'],{type:'image/png'}),'invoice.png');
+  invoiceId=(await call('/vendor-invoices',{method:'POST',body:photo}))._id;
+  const audio=new FormData();audio.append('audio',new Blob(['speech'],{type:'audio/webm'}),'delivery.webm');audio.append('revision','0');
+  await call('/vendor-invoices/'+invoiceId+'/check',{method:'POST',body:audio});
+  assert.equal((await ask('receive')).changed,true);
+  assert.equal((await ask('receive')).changed,undefined);
+  const stock=await call('/inventory');
+  assert.equal(stock.items[0].quantity,9);
+  assert.equal(stock.activity.length,1);
+  next=await call('/prep/next');
+  const dishes=next.nextService.dishes;
+  dish=dishes[0].name;
+  const portions=Object.fromEntries(dishes.map(d=>[d.name,2]));
+  const costs={[dishes[1].name]:1500};
+  await call('/prep/next',{method:'PUT',body:{version:next.version,date:next.nextService.date,policy:'balanced',portions,costs}});
+  assert.equal((await ask('prep')).changed,true);
+  const saved=(await call('/prep/next')).saved;
+  assert.deepEqual(saved.portions,{...portions,[dish]:8});
+  assert.deepEqual(saved.costs,costs);
+});
