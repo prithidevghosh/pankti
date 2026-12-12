@@ -1,4 +1,5 @@
 import { v4 as randomUUID } from 'uuid';
+import {StreamedReply} from './StreamedReply.js';
 import {request} from './api.js';
 
 function wave(pcm,rate){
@@ -227,24 +228,48 @@ export class LiveOverviewCall {
     const id=this.voiceId;
     this.phase('Preparing voice');
     try{
-      const audio=this.replyAudio || (await request('/overview/'+id+'/speech',{body:{},signal:this.pending.signal})).audio;
+      if(this.replyAudio){await this.play(this.replyAudio,turn,id);return;}
+      const response=await fetch('/api/overview/'+id+'/speech',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stream:true}),signal:this.pending.signal,
+      });
+      if(!response.ok)throw Error('Speech unavailable.');
       if(!this.current(turn))return;
-      if(this.context.state!=='running')throw Error('Audio playback paused.');
-      await this.play(audio,turn,id);
-      if(this.current(turn))this.replyAudio=audio;
+      if(response.headers.get('Content-Type')?.startsWith('audio/pcm')){
+        const player=new StreamedReply(this.context,this.output);
+        const reader=response.body.getReader();
+        try{
+          while(this.current(turn)){
+            const {done,value}=await reader.read();
+            if(!this.current(turn))return;
+            if(done){this.replyAudio=player.finish();return;}
+            if(this.context.state!=='running')throw Error('Audio playback paused.');
+            if(player.append(value) && player!==this.playing)this.trackPlayback(player,id);
+          }
+        }finally{void reader.cancel().catch(()=>{});reader.releaseLock();}
+      }else{
+        const {audio}=await response.json();
+        await this.play(audio,turn,id);
+        if(this.current(turn))this.replyAudio=audio;
+      }
     }catch(error){
       if(!this.current(turn))return;
+      if(this.playing){this.playing.onended=null;this.playing.stop();this.playing.disconnect();this.playing=null;this.playingReplyId=null;}
       this.mark(id,'failed');
       this.message('Your answer is saved. Tap Play reply to hear it.');
       this.listen();
     }
   }
   async play(audio,turn,id){
-    const buffer=await this.context.decodeAudioData(Uint8Array.from(atob(audio),c=>c.charCodeAt(0)).buffer);
+    const buffer=audio instanceof AudioBuffer ? audio : await this.context.decodeAudioData(Uint8Array.from(atob(audio),c=>c.charCodeAt(0)).buffer);
     if(!this.current(turn))return;
     const source=this.context.createBufferSource();
     source.buffer=buffer;
     source.connect(this.output);
+    if(this.context.state!=='running'){source.disconnect();throw Error('Audio playback paused.');}
+    source.start();
+    this.trackPlayback(source,id);
+  }
+  trackPlayback(source,id){
     source.onended=()=>{
       source.disconnect();
       if(source!==this.playing)return;
@@ -253,8 +278,6 @@ export class LiveOverviewCall {
       this.playbackTailUntil=performance.now()+320;
       this.opening=false;this.listen();
     };
-    if(this.context.state!=='running'){source.disconnect();throw Error('Audio playback paused.');}
-    source.start();
     this.playing=source;this.playingReplyId=id;
     if(id)this.mark(id,'started');
     this.guardInterruption(true);this.phase('Speaking');

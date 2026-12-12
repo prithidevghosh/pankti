@@ -28,10 +28,10 @@ try{
     const startSource=AudioBufferSourceNode.prototype.start;
     let micContext;
     AudioBufferSourceNode.prototype.start=function(...args){
-      if(micContext && this.context!==micContext && this.buffer && window.lastWordAt){
+      if(micContext && this.context!==micContext && this.buffer && window.lastWordAt && window.replyLatencyMs===null){
         const pcm=this.buffer.getChannelData(0);
         const onset=pcm.findIndex(s=>Math.abs(s)>.004);
-        window.replyLatencyMs=performance.now()+1000*Math.max(onset,0)/this.buffer.sampleRate-window.lastWordAt;
+        if(onset>=0)window.replyLatencyMs=performance.now()+1000*(Math.max(0,(args[0]||0)-this.context.currentTime)+onset/this.buffer.sampleRate)-window.lastWordAt;
       }
       return startSource.apply(this,args);
     };

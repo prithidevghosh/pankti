@@ -372,13 +372,21 @@ export async function renderQr(uri) {
   return uri ? QRCode.toDataURL(uri, { margin: 4, width: 360, errorCorrectionLevel: 'M' }) : null;
 }
 
-export async function readOverviewAloud(text,language) {
-  const response=await fetch('https://api.sarvam.ai/text-to-speech',{
+async function overviewVoiceRequest(text,language,stream,signal) {
+  const response=await fetch('https://api.sarvam.ai/text-to-speech'+(stream?'/stream':''),{
     method:'POST',headers:{'Content-Type':'application/json','api-subscription-key':process.env.SARVAM_API_KEY},
-    body:JSON.stringify({text,language_code:language,model:'bulbul:v4-flash',speaker:process.env.SARVAM_OVERVIEW_SPEAKER || 'simran_hi_conversation'}),
-    signal:AbortSignal.timeout(12000),
+    body:JSON.stringify({text,language_code:language,model:'bulbul:v4-flash',speaker:process.env.SARVAM_OVERVIEW_SPEAKER || 'simran_hi_conversation',
+      ...(stream && {output_audio_codec:'linear16',speech_sample_rate:24000})}),
+    signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000),
   });
   if(!response.ok) throw httpError(502,'Audio is unavailable for this answer.');
+  return response;
+}
+export async function streamOverviewAloud(text,language,signal) {
+  return (await overviewVoiceRequest(text,language,true,signal)).body;
+}
+export async function readOverviewAloud(text,language) {
+  const response=await overviewVoiceRequest(text,language,false);
   const {audios}=await response.json();
   if(!audios?.[0]) throw httpError(502,'Audio is unavailable for this answer.');
   return audios[0];

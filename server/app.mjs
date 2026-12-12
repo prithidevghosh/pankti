@@ -23,7 +23,7 @@ import { openStore } from './store.mjs';
 import { voiceInput } from './services/voice-input.mjs';
 import { normalizeSignupTranscript, resolveSignupPhone } from './services/signup-phone.mjs';
 import { registerPhoneAuth, requestToken } from './phone-auth.mjs';
-import { readOverviewAloud, scanVendorInvoice, scanMenu, transcribe, interpret, decodeQr, renderQr } from './providers.mjs';
+import { streamOverviewAloud, readOverviewAloud, scanVendorInvoice, scanMenu, transcribe, interpret, decodeQr, renderQr } from './providers.mjs';
 import { httpError } from './errors.mjs';
 import { restaurantSchema, shortText, entrySchema } from './schemas.mjs';
 
@@ -57,6 +57,7 @@ export async function createApp({
   networkDemo = false,
   speech = transcribe,
   readAloud = readOverviewAloud,
+  streamAloud = readAloud===readOverviewAloud ? streamOverviewAloud : undefined,
   readServiceWeather,
   forecastOptions,
   understand = interpret,
@@ -248,7 +249,7 @@ export async function createApp({
     res.json({ phrases: await store.forgetPhrase(requireRestaurant(req).id, req.params.id) }),
   );
   registerPrep(dashboard, { store, requireRestaurant, readServiceWeather, forecastOptions });
-  registerOverview(app,{ invoke, staffBlocked:whatsapp.blocked, store, requireRestaurant, upload, speech, understand, readAloud });
+  registerOverview(app,{ invoke, staffBlocked:whatsapp.blocked, store, requireRestaurant, upload, speech, understand, readAloud, streamAloud });
   if(whatsapp.blocked)
     app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
   registerStaff(dashboard,{store,requireRestaurant,channel:whatsapp});

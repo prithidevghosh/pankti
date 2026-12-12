@@ -1,4 +1,6 @@
 import {stockReadHints,currentStockAnswer} from '../services/overview-stock-answer.mjs';
+import {Readable} from 'node:stream';
+import {pipeline} from 'node:stream/promises';
 import {voiceInput} from '../services/voice-input.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {greetingFor,openingWords,repeatsOpening} from '../services/overview-greeting.mjs';
@@ -6,7 +8,7 @@ import { z } from 'zod';
 import { overviewAnswer,speechLanguages } from '../services/overview-question.mjs';
 import { httpError } from '../errors.mjs';
 
-export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,invoke,staffBlocked}) {
+export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,streamAloud,invoke,staffBlocked}) {
   const greet=greetingFor(readAloud);
   const stockHints=stockReadHints();
   app.post('/api/overview/live/greeting',async(req,res)=>{
@@ -93,6 +95,23 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     if(!speechLanguages.has(reply.answer.language) || reply.answer.text.length>2500)
       throw httpError(422,'Audio is unavailable for this answer.');
     await store.markPlayback(shop.id,req.params.id,'requested');
+    if(req.body?.stream===true && streamAloud){
+      const controller=new AbortController();
+      const disconnected=()=>{if(!res.writableEnded)controller.abort();};
+      res.once('close',disconnected);
+      try{
+        const stream=await streamAloud(reply.answer.text,reply.answer.language,controller.signal);
+        res.set({'Content-Type':'audio/pcm','Cache-Control':'no-store'});
+        await pipeline(Readable.fromWeb(stream),res,{signal:controller.signal});
+        await store.markPlayback(shop.id,req.params.id,'generated');
+      }catch(error){
+        if(!controller.signal.aborted){
+          await store.markPlayback(shop.id,req.params.id,'synthesisFailed');
+          if(!res.headersSent)throw error;
+        }
+      }finally{res.off('close',disconnected);}
+      return;
+    }
     let audio;
     try{audio=await readAloud(reply.answer.text,reply.answer.language);}
     catch(error){await store.markPlayback(shop.id,req.params.id,'synthesisFailed');throw error;}
