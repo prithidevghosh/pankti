@@ -1,5 +1,6 @@
 import { ShopLocation } from './ShopLocation.jsx';
 import { openPhoneVerification } from './phone-email.js';
+import {OverviewStatement,OverviewReports} from './OverviewDaybook.jsx';
 import { OverviewVoice } from './OverviewVoice.jsx';
 import { WhatsAppStaff } from './WhatsAppStaff.jsx';
 import { Inventory } from './Inventory.jsx';
@@ -18,6 +19,7 @@ import { SignupVoice } from './SignupVoice.jsx';
 import { request, asRupees } from './api.js';
 import { Orders, Vendors, Menu, Bank } from './Operations.jsx';
 import './dashboard.css';
+import './overview-daybook.css';
 
 const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short' });
 const billDay = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' });
@@ -246,42 +248,6 @@ function Login({ onSignIn, mode, phoneEmailClientId }) {
   );
 }
 
-function HourlyChart({ values }) {
-  const maximum = Math.max(1, ...values);
-  return (
-    <div className="sales-chart" role="group" aria-label="Paid sales by hour, India time">
-      <div className="chart-level">
-        <span>{maximum === 1 && !values.some(Boolean) ? '₹0' : asRupees(maximum)}</span>
-        <span>₹0</span>
-      </div>
-      <div className="chart-inner">
-        <div className="chart-bars">
-          {values.map((value, hour) => (
-            <div
-              className="bar-slot"
-              key={hour}
-              title={hour.toString().padStart(2, '0') + ':00 · ' + asRupees(value)}
-              aria-label={hour + ':00, ' + asRupees(value)}
-            >
-              <div
-                style={{ height: Math.max(1, (value / maximum) * 100) + '%' }}
-                className={value ? 'bar' : 'bar empty-bar'}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="chart-labels">
-          <span>12 am</span>
-          <span>6 am</span>
-          <span>12 pm</span>
-          <span>6 pm</span>
-          <span>11 pm</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const destinations = [
   ['overview','Overview', ChartNoAxesColumn], ['orders','Orders', ReceiptText],
   ['prep','Tomorrow’s Prep', ClipboardList], ['inventory','Inventory', Boxes], ['vendors','Vendors', Truck], ['menu','Menu', BookOpen], ['bank','Bank details', Banknote],
@@ -424,12 +390,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
               </p>
             )}
             <h1>{view === 'profile' ? 'Your profile' : destinations.find(([id]) => id === view)[1]}</h1>
-            {view === 'overview' && !loading && analytics && <div className="daily-sales">
-              <span>Paid sales</span><strong>{asRupees(analytics.revenue)}</strong>
-            </div>}
           </div>
-          {view === 'overview' && <img className="masthead-print" src="/serving-hatch.webp"
-            alt="An indigo print of a shopkeeper surveying the counter beneath a raised shutter" />}
         </header>
         <div className="ledger-tools">
           <div className="ledger-controls">
@@ -479,54 +440,11 @@ function Ledger({ onSignOut, onSessionExpired }) {
           onSave={restaurant => setState(s => ({...s,restaurant}))}/></div>}
         {view === 'inventory' && restaurant && <Inventory key={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
         {view === 'prep' && restaurant && <TomorrowPrep toolbar={prepToolbar} onReload={() => setRevision(value => value + 1)} restaurantId={restaurant.id} revision={revision} onSessionExpired={onSessionExpired}/>}
+        {view === 'overview' && !loading && analytics && <OverviewStatement analytics={analytics} date={date} days={days}/>}
         <OverviewVoice onMenuChanged={()=>setRevision(v=>v+1)} date={date} days={days} visible={view === 'overview' && !!restaurant}/>
         {!loading && analytics && (
           <>
-            {view === 'overview' && <><div className="metrics">
-              <div>
-                <span>Bills created</span>
-                <strong>{analytics.orders}</strong>
-              </div>
-              <div>
-                <span>Payments recorded</span>
-                <strong>{analytics.paidCount}</strong>
-              </div>
-              <div>
-                <span>Average paid bill</span>
-                <strong>{asRupees(analytics.average)}</strong>
-              </div>
-            </div>
-            {!analytics.orders && date === today() && <section className="overview-next">
-              <div><h2>{state.menu?.length ? 'Take the first order' : 'Bring your menu to the counter'}</h2>
-              <p>{state.menu?.length ? 'Your dishes are ready for voice billing.' : 'A photo of the printed menu is enough to get started.'}</p></div>
-              <a href={state.menu?.length ? '#orders' : '#menu'}>{state.menu?.length ? 'Open orders' : 'Add menu'} <ArrowRight size={16}/></a>
-            </section>}
-            <section className="overview-next"><div><h2>Tomorrow’s Prep</h2><p>Choose tomorrow’s batch sizes and estimate the ingredient budget.</p></div><a href="#prep">Plan portions <ArrowRight size={16}/></a></section>
-            <div className="report-grid">
-              <section>
-                <h2>Sales by hour</h2>
-                {analytics.hourly.some(value => value !== 0) ? <HourlyChart values={analytics.hourly} /> : <p className="subtle">Hourly sales appear when you record the first payment in this period.</p>}
-              </section>
-              <section>
-                <h2>Top dishes</h2>
-                {analytics.items.length ? (
-                  <ol className="dishes">
-                    {analytics.items.map((item, index) => (
-                      <li key={item.name + item.variant}>
-                        <span className="rank">{index + 1}</span>
-                        <span>
-                          {item.name} {item.variant}
-                        </span>
-                        <strong>{item.quantity} sold</strong>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="subtle">Dishes appear when their bills are paid.</p>
-                )}
-              </section>
-            </div>
-            </>}
+            {view === 'overview' && <OverviewReports analytics={analytics} date={date} days={days} menuCount={state.menu?.length} showBill={showBill}/>}
             {view === 'orders' && <section className="bills" id="bills">
               <h2>Bills</h2>
               {analytics.bills.length ? (
