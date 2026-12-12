@@ -1,0 +1,169 @@
+dataset,outlet,date,method,dish_days,positive,sold,hits,absolute,excess,filled,prep_on_zero
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,production typical,67,15,23.0,5,15.0,2.0,10.0,2.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,production prep,67,15,23.0,3,64.0,64.0,23.0,42.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,production typical,67,38,97.0,1,86.0,0.0,11.0,0.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,production prep,67,38,97.0,16,50.0,19.0,66.0,11.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,production typical,67,25,44.0,1,38.0,4.0,10.0,4.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,production prep,67,25,44.0,10,58.0,54.0,40.0,34.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,production typical,67,11,15.0,2,17.0,7.0,5.0,6.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,production prep,67,11,15.0,1,86.0,84.0,13.0,61.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,production typical,67,26,37.0,4,29.0,2.0,10.0,2.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,production prep,67,26,37.0,8,67.0,63.0,33.0,34.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,production typical,67,16,26.0,2,22.0,4.0,8.0,3.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,production prep,67,16,26.0,5,69.0,69.0,26.0,44.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,production typical,67,11,20.0,0,20.0,7.0,7.0,5.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,production prep,67,11,20.0,4,79.0,78.0,19.0,64.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,production typical,69,26,52.0,6,35.0,8.0,25.0,6.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,production prep,69,26,52.0,5,93.0,90.0,49.0,52.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,production typical,69,45,199.0,3,167.0,1.0,33.0,1.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,production prep,69,45,199.0,5,135.0,38.0,102.0,17.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,production typical,69,27,59.0,4,42.0,10.0,27.0,7.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,production prep,69,27,59.0,7,114.0,113.0,58.0,65.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,production typical,69,16,30.0,5,30.0,16.0,16.0,16.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,production prep,69,16,30.0,0,134.0,132.0,28.0,101.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,production typical,69,22,43.0,5,41.0,16.0,18.0,10.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,production prep,69,22,43.0,3,120.0,115.0,38.0,67.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,production typical,69,21,35.0,4,30.0,13.0,18.0,7.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,production prep,69,21,35.0,2,119.0,118.0,34.0,67.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,production typical,69,21,29.0,6,25.0,13.0,17.0,9.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,production prep,69,21,29.0,4,119.0,119.0,29.0,64.0
+Delhi,Aura Pizzas - Sector 135,2025-01-24,production typical,67,14,25.0,0,24.0,3.0,4.0,3.0
+Delhi,Aura Pizzas - Sector 135,2025-01-24,production prep,67,14,25.0,4,70.0,64.0,19.0,50.0
+Delhi,Aura Pizzas - Sector 135,2025-01-25,production typical,67,23,50.0,0,45.0,2.0,7.0,2.0
+Delhi,Aura Pizzas - Sector 135,2025-01-25,production prep,67,23,50.0,8,58.0,45.0,37.0,35.0
+Delhi,Aura Pizzas - Sector 135,2025-01-26,production typical,67,12,16.0,3,11.0,2.0,7.0,2.0
+Delhi,Aura Pizzas - Sector 135,2025-01-26,production prep,67,12,16.0,3,76.0,76.0,16.0,55.0
+Delhi,Aura Pizzas - Sector 135,2025-01-27,production typical,67,6,11.0,0,14.0,6.0,3.0,6.0
+Delhi,Aura Pizzas - Sector 135,2025-01-27,production prep,67,6,11.0,4,71.0,71.0,11.0,68.0
+Delhi,Aura Pizzas - Sector 135,2025-01-28,production typical,68,15,24.0,3,21.0,3.0,6.0,3.0
+Delhi,Aura Pizzas - Sector 135,2025-01-28,production prep,68,15,24.0,5,64.0,62.0,22.0,49.0
+Delhi,Aura Pizzas - Sector 135,2025-01-29,production typical,68,8,15.0,1,14.0,4.0,5.0,4.0
+Delhi,Aura Pizzas - Sector 135,2025-01-29,production prep,68,8,15.0,3,70.0,70.0,15.0,57.0
+Delhi,Aura Pizzas - Sector 135,2025-01-30,production typical,68,8,10.0,2,13.0,6.0,3.0,6.0
+Delhi,Aura Pizzas - Sector 135,2025-01-30,production prep,68,8,10.0,1,75.0,73.0,8.0,65.0
+Delhi,Aura Pizzas - Sector 4,2025-01-24,production typical,68,29,71.0,7,54.0,8.0,25.0,7.0
+Delhi,Aura Pizzas - Sector 4,2025-01-24,production prep,68,29,71.0,8,109.0,95.0,57.0,51.0
+Delhi,Aura Pizzas - Sector 4,2025-01-25,production typical,68,40,159.0,1,129.0,3.0,33.0,2.0
+Delhi,Aura Pizzas - Sector 4,2025-01-25,production prep,68,40,159.0,7,101.0,47.0,105.0,28.0
+Delhi,Aura Pizzas - Sector 4,2025-01-26,production typical,68,25,66.0,7,44.0,8.0,30.0,7.0
+Delhi,Aura Pizzas - Sector 4,2025-01-26,production prep,68,25,66.0,5,107.0,100.0,59.0,58.0
+Delhi,Aura Pizzas - Sector 4,2025-01-27,production typical,68,19,36.0,5,29.0,12.0,19.0,10.0
+Delhi,Aura Pizzas - Sector 4,2025-01-27,production prep,68,19,36.0,0,130.0,126.0,32.0,78.0
+Delhi,Aura Pizzas - Sector 4,2025-01-28,production typical,68,19,40.0,7,29.0,10.0,21.0,6.0
+Delhi,Aura Pizzas - Sector 4,2025-01-28,production prep,68,19,40.0,1,123.0,119.0,36.0,67.0
+Delhi,Aura Pizzas - Sector 4,2025-01-29,production typical,68,19,40.0,8,23.0,7.0,24.0,6.0
+Delhi,Aura Pizzas - Sector 4,2025-01-29,production prep,68,19,40.0,3,111.0,111.0,40.0,63.0
+Delhi,Aura Pizzas - Sector 4,2025-01-30,production typical,68,24,50.0,4,41.0,11.0,20.0,8.0
+Delhi,Aura Pizzas - Sector 4,2025-01-30,production prep,68,24,50.0,8,106.0,103.0,47.0,64.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,production typical,58,5,8.0,2,6.0,1.0,3.0,0.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,production prep,58,5,8.0,0,64.0,61.0,5.0,50.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,production typical,58,19,33.0,1,31.0,1.0,3.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,production prep,58,19,33.0,7,44.0,39.0,28.0,29.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,production typical,59,21,35.0,0,35.0,2.0,2.0,2.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,production prep,59,21,35.0,6,54.0,44.0,25.0,33.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,production typical,59,5,9.0,0,8.0,2.0,3.0,2.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,production prep,59,5,9.0,1,63.0,63.0,9.0,57.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,production typical,59,14,18.0,1,18.0,2.0,2.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,production prep,59,14,18.0,7,56.0,54.0,16.0,40.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,production typical,60,9,11.0,1,10.0,2.0,3.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,production prep,60,9,11.0,3,57.0,57.0,11.0,45.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,production typical,60,6,6.0,1,9.0,4.0,1.0,4.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,production prep,60,6,6.0,1,60.0,60.0,6.0,55.0
+Delhi,Swaad - DLF Phase 1,2025-01-24,production typical,86,9,10.0,1,8.0,0.0,2.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-24,production prep,86,9,10.0,2,58.0,57.0,9.0,42.0
+Delhi,Swaad - DLF Phase 1,2025-01-25,production typical,86,9,11.0,1,9.0,0.0,2.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-25,production prep,86,9,11.0,8,54.0,54.0,11.0,51.0
+Delhi,Swaad - DLF Phase 1,2025-01-26,production typical,86,7,9.0,0,9.0,1.0,1.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-26,production prep,86,7,9.0,3,57.0,57.0,9.0,47.0
+Delhi,Swaad - DLF Phase 1,2025-01-27,production typical,86,6,7.0,0,8.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-27,production prep,86,6,7.0,4,66.0,65.0,6.0,64.0
+Delhi,Swaad - DLF Phase 1,2025-01-28,production typical,86,5,6.0,0,7.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-28,production prep,86,5,6.0,2,59.0,58.0,5.0,56.0
+Delhi,Swaad - DLF Phase 1,2025-01-29,production typical,86,7,7.0,0,8.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-29,production prep,86,7,7.0,4,58.0,58.0,7.0,55.0
+Delhi,Swaad - DLF Phase 1,2025-01-30,production typical,86,4,8.0,0,7.0,0.0,1.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-30,production prep,86,4,8.0,2,58.0,57.0,7.0,52.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,production typical,90,18,28.0,1,24.0,5.0,9.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,production prep,90,18,28.0,7,68.0,66.0,26.0,51.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,production typical,90,14,27.0,3,20.0,4.0,11.0,4.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,production prep,90,14,27.0,4,65.0,64.0,26.0,50.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,production typical,90,19,29.0,4,21.0,3.0,11.0,1.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,production prep,90,19,29.0,3,65.0,62.0,26.0,36.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,production typical,90,6,10.0,3,12.0,8.0,6.0,8.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,production prep,90,6,10.0,2,79.0,79.0,10.0,69.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,production typical,90,20,31.0,3,27.0,5.0,9.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,production prep,90,20,31.0,7,65.0,61.0,27.0,47.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,production typical,91,15,26.0,2,21.0,4.0,9.0,4.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,production prep,91,15,26.0,8,64.0,63.0,25.0,49.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,production typical,91,11,22.0,2,20.0,6.0,8.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,production prep,91,11,22.0,3,71.0,68.0,19.0,58.0
+Delhi,Swaad - Sector 135,2025-01-23,production typical,64,6,6.0,3,3.0,0.0,3.0,0.0
+Delhi,Swaad - Sector 135,2025-01-23,production prep,64,6,6.0,3,74.0,74.0,6.0,68.0
+Delhi,Swaad - Sector 135,2025-01-24,production typical,64,5,6.0,1,5.0,1.0,2.0,1.0
+Delhi,Swaad - Sector 135,2025-01-24,production prep,64,5,6.0,3,72.0,72.0,6.0,65.0
+Delhi,Swaad - Sector 135,2025-01-25,production typical,65,6,6.0,1,7.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-25,production prep,65,6,6.0,5,68.0,68.0,6.0,66.0
+Delhi,Swaad - Sector 135,2025-01-26,production typical,66,12,13.0,2,10.0,0.0,3.0,0.0
+Delhi,Swaad - Sector 135,2025-01-26,production prep,66,12,13.0,8,66.0,65.0,12.0,61.0
+Delhi,Swaad - Sector 135,2025-01-28,production typical,66,2,2.0,1,3.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-28,production prep,66,2,2.0,1,72.0,72.0,2.0,70.0
+Delhi,Swaad - Sector 135,2025-01-29,production typical,66,10,13.0,0,14.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-29,production prep,66,10,13.0,8,61.0,59.0,11.0,59.0
+Delhi,Swaad - Sector 135,2025-01-30,production typical,66,2,2.0,0,5.0,3.0,0.0,3.0
+Delhi,Swaad - Sector 135,2025-01-30,production prep,66,2,2.0,1,76.0,76.0,2.0,75.0
+Delhi,Swaad - Sector 4,2025-01-24,production typical,85,14,16.0,4,12.0,3.0,7.0,2.0
+Delhi,Swaad - Sector 4,2025-01-24,production prep,85,14,16.0,4,61.0,60.0,15.0,44.0
+Delhi,Swaad - Sector 4,2025-01-25,production typical,85,13,17.0,1,17.0,5.0,5.0,4.0
+Delhi,Swaad - Sector 4,2025-01-25,production prep,85,13,17.0,5,64.0,61.0,14.0,52.0
+Delhi,Swaad - Sector 4,2025-01-26,production typical,85,20,30.0,3,23.0,1.0,8.0,1.0
+Delhi,Swaad - Sector 4,2025-01-26,production prep,85,20,30.0,6,58.0,52.0,24.0,38.0
+Delhi,Swaad - Sector 4,2025-01-27,production typical,85,8,13.0,3,11.0,4.0,6.0,4.0
+Delhi,Swaad - Sector 4,2025-01-27,production prep,85,8,13.0,2,64.0,64.0,13.0,51.0
+Delhi,Swaad - Sector 4,2025-01-28,production typical,85,12,17.0,2,15.0,3.0,5.0,3.0
+Delhi,Swaad - Sector 4,2025-01-28,production prep,85,12,17.0,5,59.0,57.0,15.0,51.0
+Delhi,Swaad - Sector 4,2025-01-29,production typical,85,11,12.0,3,13.0,5.0,4.0,5.0
+Delhi,Swaad - Sector 4,2025-01-29,production prep,85,11,12.0,3,63.0,62.0,11.0,53.0
+Delhi,Swaad - Sector 4,2025-01-30,production typical,85,13,15.0,5,12.0,4.0,7.0,4.0
+Delhi,Swaad - Sector 4,2025-01-30,production prep,85,13,15.0,3,59.0,59.0,15.0,43.0
+Delhi,Swaad - Shahdara,2025-01-02,production typical,67,8,11.0,1,9.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-02,production prep,67,8,11.0,3,57.0,56.0,10.0,48.0
+Delhi,Swaad - Shahdara,2025-01-03,production typical,67,4,4.0,2,2.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-03,production prep,67,4,4.0,1,64.0,63.0,3.0,57.0
+Delhi,Swaad - Shahdara,2025-01-04,production typical,67,14,17.0,1,15.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-04,production prep,67,14,17.0,5,49.0,48.0,16.0,33.0
+Delhi,Swaad - Shahdara,2025-01-05,production typical,67,4,5.0,1,3.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-05,production prep,67,4,5.0,0,70.0,69.0,4.0,62.0
+Delhi,Swaad - Shahdara,2025-01-06,production typical,67,3,3.0,0,5.0,2.0,0.0,2.0
+Delhi,Swaad - Shahdara,2025-01-06,production prep,67,3,3.0,1,59.0,59.0,3.0,56.0
+Delhi,Swaad - Shahdara,2025-01-07,production typical,67,5,6.0,1,6.0,1.0,1.0,1.0
+Delhi,Swaad - Shahdara,2025-01-07,production prep,67,5,6.0,2,59.0,59.0,6.0,50.0
+Delhi,Swaad - Shahdara,2025-01-08,production typical,67,3,3.0,0,5.0,2.0,0.0,2.0
+Delhi,Swaad - Shahdara,2025-01-08,production prep,67,3,3.0,2,62.0,62.0,3.0,60.0
+Kolkata,Royale Place,2025-03-25,production typical,153,13,23.0,0,23.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-25,production prep,153,13,23.0,5,60.0,51.0,14.0,42.0
+Kolkata,Royale Place,2025-03-26,production typical,153,1,1.0,0,1.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-26,production prep,153,1,1.0,1,62.0,62.0,1.0,62.0
+Kolkata,Royale Place,2025-03-27,production typical,154,1,2.0,0,2.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-27,production prep,154,1,2.0,0,64.0,62.0,0.0,62.0
+Kolkata,Royale Place,2025-03-28,production typical,154,5,9.0,0,9.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-28,production prep,154,5,9.0,0,62.0,56.0,3.0,55.0
+Kolkata,Royale Place,2025-03-29,production typical,154,18,32.0,0,32.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-29,production prep,154,18,32.0,5,56.0,41.0,17.0,35.0
+Kolkata,Royale Place,2025-03-30,production typical,156,20,51.0,0,51.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-30,production prep,156,20,51.0,6,68.0,42.0,25.0,39.0
+Kolkata,Royale Place,2025-03-31,production typical,156,11,20.0,0,20.0,0.0,0.0,0.0
+Kolkata,Royale Place,2025-03-31,production prep,156,11,20.0,4,55.0,49.0,14.0,44.0
+Jalgaon,Jalgaon,2024-03-25,production typical,17,7,11.0,3,10.0,5.0,6.0,5.0
+Jalgaon,Jalgaon,2024-03-25,production prep,17,7,11.0,1,59.0,59.0,11.0,33.0
+Jalgaon,Jalgaon,2024-03-26,production typical,17,5,16.0,1,18.0,7.0,5.0,6.0
+Jalgaon,Jalgaon,2024-03-26,production prep,17,5,16.0,1,54.0,54.0,16.0,37.0
+Jalgaon,Jalgaon,2024-03-27,production typical,17,6,14.0,0,11.0,5.0,8.0,4.0
+Jalgaon,Jalgaon,2024-03-27,production prep,17,6,14.0,0,54.0,54.0,14.0,18.0
+Jalgaon,Jalgaon,2024-03-28,production typical,17,7,27.0,1,21.0,4.0,10.0,4.0
+Jalgaon,Jalgaon,2024-03-28,production prep,17,7,27.0,3,40.0,39.0,26.0,20.0
+Jalgaon,Jalgaon,2024-03-29,production typical,17,5,16.0,1,7.0,2.0,11.0,2.0
+Jalgaon,Jalgaon,2024-03-29,production prep,17,5,16.0,0,59.0,59.0,16.0,24.0
+Jalgaon,Jalgaon,2024-03-30,production typical,17,3,3.0,1,12.0,12.0,3.0,7.0
+Jalgaon,Jalgaon,2024-03-30,production prep,17,3,3.0,0,64.0,64.0,3.0,41.0
+Jalgaon,Jalgaon,2024-04-01,production typical,17,11,32.0,1,23.0,1.0,10.0,0.0
+Jalgaon,Jalgaon,2024-04-01,production prep,17,11,32.0,1,39.0,34.0,27.0,12.0
