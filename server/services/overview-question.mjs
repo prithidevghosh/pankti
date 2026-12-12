@@ -1,3 +1,4 @@
+import {currentStockAnswer,stockMetrics} from './overview-stock-answer.mjs';
 import {workspaceAnswer,confirmWorkspace} from './workspace-assistant.mjs';
 import {toolNames} from './shop-tool-catalog.mjs';
 import {performShopAction} from './shop-actions.mjs';
@@ -13,6 +14,7 @@ const shopFields = ['menuCount','businessName','ownerName','phone','city','gst',
 export const overviewMetrics = ['billedSales','collections','billCount','paidCount','paidValue','unpaidCount','partialCount','outstanding','topDish','vendorPurchases','vendorPaid','vendorDue','soldOut',...shopFields];
 const planSchema = z.object({
   action:z.object({kind:z.enum(toolNames),target:z.string().trim().min(1).max(200).nullable()}).nullish(),
+  stockIngredient:z.string().nullable().optional(),
   explicitBillNumber:z.number().int().positive().nullish(),
   vendorName:z.string().trim().max(160).nullish(),
   scope:z.enum(['shop','assistant','outside']).optional(),
@@ -20,7 +22,7 @@ const planSchema = z.object({
   courtesy:z.enum(['thanks','listening','identity','none']).optional(),
   period:z.enum(['today','yesterday','lastDays','calendar','selected','previous']), days:z.number().int(),
   start:z.iso.date().nullable(), end:z.iso.date().nullable(), language:z.string().regex(/^[a-z]{2,3}-IN$/),
-  metrics:z.array(z.object({key:z.enum([...overviewMetrics,...detailKeys]), label:z.string().trim().min(1).max(120)})).max(15),
+  metrics:z.array(z.object({key:z.enum([...overviewMetrics,...detailKeys,...stockMetrics]), label:z.string().trim().min(1).max(120)})).max(15),
   empty:z.string().trim().max(100), clarification:z.string().trim().max(300).nullable(),
 });
 export const speechLanguages = new Set(Object.keys(voiceLanguages));
@@ -37,11 +39,14 @@ export function overviewPlanInput(today,context){
 }
 
 export async function overviewAnswer(store, understand, restaurant, transcript, selected, today=indiaDay(), context={}) {
-  if(context.previousAnswer?.proposal) {
+  if(!context.splitRead && context.previousAnswer?.proposal) {
     const confirmed=await confirmWorkspace(store,understand,transcript,context);
     if(confirmed) return confirmed;
   }
   const plan = planSchema.parse(await understand('overview',transcript,overviewPlanInput(today,context)));
+  if(context.splitRead && (plan.scope!=='shop' || plan.clarification ||
+    (plan.action ? plan.action.kind!=='workspaceRead' : !plan.metrics.length)))
+    throw httpError(409,'Please repeat the complete request.');
   const detected=locale(context.detectedLanguage);
   const previous=locale(context.previousLanguage);
   const planned=locale(plan.language);
@@ -75,7 +80,22 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
     throw httpError(422,'Choose a past or current period of up to one year.');
   const requested=[...new Set(plan.metrics.map(m=>m.key))];
   const details=await operationalDetails(store,restaurant,requested,start,end,today,language,plan.vendorName,understand);
-  const keys=new Set(requested.filter(key=>!detailKeys.includes(key)));
+  const keys=new Set(requested.filter(key=>!detailKeys.includes(key) && !stockMetrics.includes(key)));
+  for(const {key,label} of plan.metrics.filter(metric=>stockMetrics.includes(metric.key))){
+    let text,value;
+    if(key==='inventoryCount'){
+      const {items}=await store.inventory(restaurant);
+      value=String(items.filter(item=>item.quantity>0).length);
+      text=language==='hi-IN'?'अभी रसोई में '+value+' तरह का सामान है।':language==='en-IN'?
+        'There are '+value+' kinds of ingredients in stock.':label+' · '+value+'.';
+    }else{
+      const stock=await currentStockAnswer(store,restaurant,plan.stockIngredient || '*',language);
+      if(!stock)return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:false});
+      text=value=stock.text;
+    }
+    details.spoken.push(text);
+    details.facts.push({key,label,value,start:today,end:today});
+  }
   if(keys.has('unpaidCount')) keys.add('partialCount');
   const values={};
   if ([...keys].some(k=>!k.startsWith('vendor') && k!=='soldOut' && !shopFields.includes(k))) Object.assign(values,await store.overviewFigures(restaurant,start,end));

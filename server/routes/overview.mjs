@@ -1,4 +1,3 @@
-import {stockReadHints,currentStockAnswer} from '../services/overview-stock-answer.mjs';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {voiceInput} from '../services/voice-input.mjs';
@@ -27,7 +26,6 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     res.json({ok:true});
   });
   const greet=greetingFor(readAloud);
-  const stockHints=stockReadHints();
   // Only prepare the model's interpretation. The report route remains the sole
   // place that can run tools or commit a change after turn acceptance.
   const plans=new Map();
@@ -82,12 +80,12 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
         const input={...overviewPlanInput(indiaDay(),{...priorTurn(previous),detectedLanguage:heard.inputLanguage}),
           inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
         key=planKey(shop.id,attempt,req.body.replyId,heard.transcript,input);
-        const known=plans.get(planKey(shop.id,'completedRead',null,heard.transcript,input));
-        if(known && known.expires>Date.now()){
-          rememberPlan(key,{prepared:known.prepared},30000);
+        const known=plans.get(key) || plans.get(planKey(shop.id,'completedRead',null,heard.transcript,input));
+        if(known?.separable && known.expires>Date.now()){
+          rememberPlan(key,{prepared:known.prepared,separable:true},30000);
           await log.write('ready',{reusedRead:true});
           trace('ready',heard.transcript);
-          return res.json({decision:'ready',...heard});
+          return res.json({decision:'ready',...heard,separableRead:true});
         }
         if(planning<8){
           planning++;
@@ -103,9 +101,11 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       }catch(error){trace('decisionFailed');await log.write('decisionFailed');throw error;}
       await log.write(decision);
       trace(decision,decision==='ready'?heard.transcript:undefined);
-      if(prepared && decision==='ready' && !result.stockRead)rememberPlan(key,{prepared},30000);
-      if(decision==='ready')stockHints.remember(shop.id,req.body.replyId,heard,result.stockRead);
-      return res.json(decision==='ready'?{decision,...heard}:{decision});
+      const separable=decision==='ready' && result.independentRead===true &&
+        !previous?.answer?.proposal && !previous?.answer?.work && !previous?.answer?.pendingAvailability;
+      // The full plan runs concurrently. Never hold a turn decision waiting for it.
+      if(prepared && decision==='ready') rememberPlan(key,{prepared,separable},30000);
+      return res.json(decision==='ready'?{decision,...heard,...(separable && {separableRead:true})}:{decision});
     }
     let addressed;
     try{
@@ -164,17 +164,13 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       }
       return understand(task,text,input);
     };
-    let stockAnswer;
-    if(!previous?.answer?.proposal && !previous?.answer?.work && !previous?.answer?.pendingAvailability){
-      const stock=stockHints.lookup(shop.id,previousId,{transcript:question,inputLanguage:heard.inputLanguage});
-      stockAnswer=await currentStockAnswer(store,shop.id,stock,previous?.answer.language || heard.inputLanguage);
-    }
-    const answer=stockAnswer || await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
+    const answer=await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
+      splitRead:req.body.splitRead===true,
       shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,...priorTurn(previous),detectedLanguage:heard?.inputLanguage,
     });
     const savedAnswer=committed?answer:await commit(()=>answer);
     if(completedRead && savedAnswer.facts?.length)
-      rememberPlan(completedRead.key,{prepared:completedRead.plan},120000);
+      rememberPlan(completedRead.key,{prepared:completedRead.plan,separable:true},120000);
     respond(savedAnswer,question);
   });
   app.post('/api/overview/:id/speech',async(req,res)=>{
@@ -214,7 +210,9 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
   app.post('/api/overview/:id/playback',async(req,res)=>{
     const shop=requireRestaurant(req);
     const stage=z.enum(['started','finished','interrupted','failed','pausedForSpeech','resumedAfterNoise']).parse(req.body.stage);
-    const exists=await store.markPlayback(shop.id,z.uuid().parse(req.params.id),stage);
+    const timing=stage==='started' ? z.object({speechEndToPlaybackMs:z.int().nonnegative(),
+      firstPauseToPlaybackMs:z.int().nonnegative()}).optional().parse(req.body.timing) : undefined;
+    const exists=await store.markPlayback(shop.id,z.uuid().parse(req.params.id),stage,timing);
     if(!exists)throw httpError(404,'Answer not found.');
     res.json({ok:true});
   });

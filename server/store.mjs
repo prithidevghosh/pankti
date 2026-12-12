@@ -153,9 +153,9 @@ export async function openStore(database, { wakeRecipes } = {}) {
       await db.collection('overview_voice_activity').updateOne({_id:restaurant},
         {$push:{events:{$each:[event],$slice:-48}}},{upsert:true});
     },
-    async markPlayback(restaurant,id,stage){
+    async markPlayback(restaurant,id,stage,timing){
       const result=await db.collection('overview_questions').updateOne(
-        {_id:id,restaurant},{$currentDate:{['playback.'+stage]:true}},
+        {_id:id,restaurant},{$currentDate:{['playback.'+stage]:true},...(timing && {$set:{'playback.timing':timing}})},
       );
       return result.matchedCount>0;
     },

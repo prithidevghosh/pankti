@@ -580,13 +580,13 @@ test('checking a conversational pause can wait, ignore chatter or accept either 
   await call('/overview/live/activity',{method:'POST',token:null,status:401,body:{attempt,stage:'micReady'}});
 });
 
-test('a checked inventory question reads fresh balances and cannot use another shop’s hint',async t=>{
+test('the full question plan reads fresh stock for the authenticated shop',async t=>{
   const question='What is in the kitchen?';
   const call=await start(t,{speech:async()=>({transcript:question,language:'en-IN'}),understand:async (task,text,ctx)=>{
     if(task==='inventoryLabels')return {labels:ctx.labels.map((row,index)=>({...row,index,category:'grain'}))};
     if(task==='conversationTurn')return {decision:'ready',stockRead:'*'};
     assert.equal(task,'overview');
-    return {period:'today',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null};
+    return {scope:'shop',period:'today',days:1,start:null,end:null,language:'en-IN',metrics:[{key:'stockQuantity',label:'Stock'}],empty:'None',clarification:null};
   }});
   for(const token of ['owner','other'])await call('/workspace',{method:'POST',body:restaurant,token});
   const audio=new FormData();audio.append('audio',new Blob(['question'],{type:'audio/wav'}),'question.wav');
@@ -636,4 +636,14 @@ test('overlap intent planning with pause detection and consume it only for the a
   await call('/overview/live/turn-input',{method:'POST',body:audio});
   const corrected=await call('/overview/live/report',{method:'POST',body:{...body,turnId:third,question:'कितने बिल बने?'}});
   assert.equal(corrected.facts[0].key,'billCount');
+});
+
+test('a read separated from later microphone audio cannot post a write after replanning',async t=>{
+  const call=await start(t,{understand:async()=>({scope:'shop',period:'today',days:1,start:null,end:null,
+    language:'en-IN',metrics:[],action:{kind:'workspaceEdit',target:null},empty:'None',clarification:null})});
+  await call('/workspace',{method:'POST',body:restaurant});
+  const before=await call('/inventory');
+  await call('/overview/live/report',{method:'POST',status:409,body:{question:'Change the stock',
+    splitRead:true,turnId:randomUUID(),date:'2026-12-12',days:'1'}});
+  assert.equal((await call('/inventory')).version,before.version);
 });
