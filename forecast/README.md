@@ -6,6 +6,8 @@ The dashboard’s **Refresh prediction** and the ledger publisher run the redesi
 
 ## Typical sales, daily volume and kitchen prep
 
+The [dish-level research and backtest](reports/india-dish-research/README.md) compares prep plans on the three Indian sources using the 85–105% dish target, portions served and surplus.
+
 The next-service sheet reports typical dish sales and an estimated total for the menu. A Chronos-2 forecast of outlet volume informs each dish’s share using recent services, matching weekdays and similar traffic. With fewer than 14 observed outlet days, the volume estimate uses recent sales. The original forecast continues to supply calibrated intervals, explicit owner analogues, calendar and weather model choices. The [research and matched backtest](reports/2026-12-12-menu-demand/README.md) includes an LSTM trained across outlets, boosted trees, and separate measurements for daily volume and dish-level demand.
 
 When an outlet has 42 recorded services, the standard plan uses the existing total planned portions as a ceiling and assigns the available portions to dishes by their estimated chance of selling each additional unit. Explicit quantile and prep policies retain their configured quantities. Protected dish choices and per-item costs are respected. Ingredient-order simulations use the point forecasts paired with their calibrated residuals.
