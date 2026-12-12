@@ -1,0 +1,86 @@
+dataset,window,method,days,dish_scored_days,dish_mae,dish_wape,outlet_mae,outlet_wape,outlet_mape,positive_days,band_hits
+Delhi,additional earlier check,50/50 outlet blend,140,0,,,11.371064,40.861111,66.217071,140,18
+Delhi,additional earlier check,bill count x median daily bill size,140,0,,,11.660190,41.900066,64.835068,140,15
+Delhi,additional earlier check,bill count x portions per bill,140,0,,,11.559596,41.538589,72.295507,140,21
+Delhi,additional earlier check,production,140,0,,,11.437536,41.099977,58.747471,140,22
+Delhi,additional earlier check,seven-day,140,140,0.462560,103.437500,13.379592,48.078615,86.746633,140,19
+Delhi,additional earlier check,weekday + recent,140,140,0.376558,84.205729,12.611310,45.317847,79.288546,140,14
+Delhi,additional earlier check,whole-menu total,140,0,,,11.467000,41.205851,60.728274,140,21
+Delhi,all scored dates,50/50 outlet blend,553,70,0.315904,84.708995,11.646607,43.098059,63.700442,553,57
+Delhi,all scored dates,bill count x median daily bill size,553,0,,,11.556628,42.765093,59.463709,553,76
+Delhi,all scored dates,bill count x portions per bill,553,0,,,11.635337,43.056352,64.370039,553,68
+Delhi,all scored dates,production,553,70,0.315904,84.708995,11.584609,42.868636,56.898813,553,72
+Delhi,all scored dates,seven-day,553,553,0.424033,106.386110,13.071299,48.370106,74.905801,553,58
+Delhi,all scored dates,weekday + recent,553,553,0.341155,85.592761,12.762674,47.228043,74.977488,553,56
+Delhi,all scored dates,whole-menu total,553,0,,,11.597251,42.915417,57.938395,553,72
+Delhi,older weeks,50/50 outlet blend,273,0,,,12.393156,45.646677,65.193482,273,24
+Delhi,older weeks,bill count x median daily bill size,273,0,,,11.986976,44.150628,58.896445,273,40
+Delhi,older weeks,bill count x portions per bill,273,0,,,12.142018,44.721681,63.558011,273,29
+Delhi,older weeks,production,273,0,,,12.159715,44.786860,57.442140,273,33
+Delhi,older weeks,seven-day,273,273,0.423375,106.266865,12.969649,47.770025,70.851660,273,27
+Delhi,older weeks,weekday + recent,273,273,0.344776,86.538462,13.628481,50.196646,77.476838,273,28
+Delhi,older weeks,whole-menu total,273,0,,,12.172155,44.832681,58.482482,273,32
+Delhi,previous week,50/50 outlet blend,70,0,,,9.875188,40.026819,69.546329,70,6
+Delhi,previous week,bill count x median daily bill size,70,0,,,10.098673,40.932665,63.553594,70,7
+Delhi,previous week,bill count x portions per bill,70,0,,,10.203200,41.356339,66.203102,70,7
+Delhi,previous week,production,70,0,,,10.163466,41.195287,61.969538,70,7
+Delhi,previous week,seven-day,70,70,0.374797,109.601464,11.304082,45.818513,75.823479,70,6
+Delhi,previous week,weekday + recent,70,70,0.292372,85.497962,10.807778,43.806858,81.266044,70,9
+Delhi,previous week,whole-menu total,70,0,,,10.161577,41.187632,61.783951,70,9
+Delhi,release week,50/50 outlet blend,70,70,0.315904,84.708995,11.057574,40.546369,46.998443,70,9
+Delhi,release week,bill count x median daily bill size,70,0,,,11.129104,40.808657,46.843433,70,14
+Delhi,release week,bill count x portions per bill,70,0,,,11.242898,41.225923,49.852952,70,11
+Delhi,release week,production,70,70,0.315904,84.708995,11.056989,40.544225,46.011795,70,10
+Delhi,release week,seven-day,70,70,0.409911,109.916856,14.618367,53.603233,66.117608,70,6
+Delhi,release week,weekday + recent,70,70,0.316397,84.841270,11.643651,42.695419,50.319353,70,5
+Delhi,release week,whole-menu total,70,0,,,11.051303,40.523376,46.391142,70,10
+Jalgaon,all scored dates,50/50 outlet blend,14,14,1.239496,95.779221,12.224586,55.566298,79.383407,14,1
+Jalgaon,all scored dates,production,14,14,1.239496,95.779221,11.358300,51.628636,79.210012,14,1
+Jalgaon,all scored dates,seven-day,14,14,1.399160,108.116883,12.479592,56.725417,81.931757,14,1
+Jalgaon,all scored dates,weekday + recent,14,14,1.155462,89.285714,13.539286,61.542208,81.856345,14,0
+Jalgaon,all scored dates,whole-menu total,14,0,,,11.358300,51.628636,79.210012,14,1
+Jalgaon,previous week,50/50 outlet blend,7,7,1.621849,102.116402,16.463137,60.974581,61.956825,7,1
+Jalgaon,previous week,production,7,7,1.621849,102.116402,13.905194,51.500718,47.705316,7,0
+Jalgaon,previous week,seven-day,7,7,1.764706,111.111111,16.163265,59.863946,64.104903,7,0
+Jalgaon,previous week,weekday + recent,7,7,1.512605,95.238095,19.550000,72.407407,78.507986,7,0
+Jalgaon,previous week,whole-menu total,7,0,,,13.905194,51.500718,47.705316,7,0
+Jalgaon,release week,50/50 outlet blend,7,7,0.857143,85.714286,7.986034,46.976671,96.809989,7,0
+Jalgaon,release week,production,7,7,0.857143,85.714286,8.811406,51.831801,110.714708,7,1
+Jalgaon,release week,seven-day,7,7,1.033613,103.361345,8.795918,51.740696,99.758610,7,1
+Jalgaon,release week,weekday + recent,7,7,0.798319,79.831933,7.528571,44.285714,85.204704,7,0
+Jalgaon,release week,whole-menu total,7,0,,,8.811406,51.831801,110.714708,7,1
+Kolkata,additional earlier check,50/50 outlet blend,14,0,,,14.048117,141.491828,502.496293,12,0
+Kolkata,additional earlier check,bill count x median daily bill size,14,0,,,11.157487,112.377567,279.148789,12,0
+Kolkata,additional earlier check,bill count x portions per bill,14,0,,,13.630499,137.285605,415.256555,12,0
+Kolkata,additional earlier check,production,14,0,,,12.006053,120.924279,310.778342,12,0
+Kolkata,additional earlier check,seven-day,14,14,0.140938,204.910714,11.316327,113.977390,271.391283,12,1
+Kolkata,additional earlier check,weekday + recent,14,14,0.074154,107.812500,17.433886,175.593097,701.656013,12,1
+Kolkata,additional earlier check,whole-menu total,14,0,,,12.194406,122.821352,330.784440,12,0
+Kolkata,all scored dates,50/50 outlet blend,56,7,0.127778,100.000000,14.708709,77.052173,254.637009,52,1
+Kolkata,all scored dates,bill count x median daily bill size,56,0,,,13.901670,72.824465,170.795182,52,1
+Kolkata,all scored dates,bill count x portions per bill,56,0,,,13.886940,72.747302,231.588970,52,4
+Kolkata,all scored dates,production,56,7,0.127778,100.000000,14.543612,76.187304,196.962084,52,2
+Kolkata,all scored dates,seven-day,56,56,0.194019,152.131783,13.931122,72.978752,196.916529,52,2
+Kolkata,all scored dates,weekday + recent,56,56,0.130623,102.422481,15.761696,82.568284,318.049446,52,1
+Kolkata,all scored dates,whole-menu total,56,0,,,14.547252,76.206372,203.514314,52,2
+Kolkata,older weeks,50/50 outlet blend,28,0,,,14.795150,60.653618,115.906070,27,1
+Kolkata,older weeks,bill count x median daily bill size,28,0,,,14.477887,59.352976,82.192691,27,1
+Kolkata,older weeks,bill count x portions per bill,28,0,,,13.290970,54.487139,97.242316,27,4
+Kolkata,older weeks,production,28,0,,,15.310113,62.764740,119.117641,27,1
+Kolkata,older weeks,seven-day,28,28,0.229377,140.308417,14.698980,60.259360,98.089481,27,1
+Kolkata,older weeks,weekday + recent,28,28,0.166422,101.799100,14.993948,61.468603,115.941350,27,0
+Kolkata,older weeks,whole-menu total,28,0,,,15.213382,62.368185,120.061518,27,1
+Kolkata,previous week,50/50 outlet blend,7,0,,,16.027847,108.927118,455.345193,6,0
+Kolkata,previous week,bill count x median daily bill size,7,0,,,14.736384,100.150183,383.900082,6,0
+Kolkata,previous week,bill count x portions per bill,7,0,,,16.189151,110.023353,506.314013,6,0
+Kolkata,previous week,production,7,0,,,15.862838,107.805692,393.009521,6,0
+Kolkata,previous week,seven-day,7,7,0.170201,184.126984,15.877551,107.905687,471.102293,6,0
+Kolkata,previous week,weekday + recent,7,7,0.095238,103.030303,16.192857,110.048544,517.680864,6,0
+Kolkata,previous week,whole-menu total,7,0,,,15.935751,108.301217,397.180820,6,0
+Kolkata,release week,50/50 outlet blend,7,7,0.127778,100.000000,14.364993,69.829825,192.804841,7,0
+Kolkata,release week,bill count x median daily bill size,7,0,,,16.250457,78.995278,144.137260,7,0
+Kolkata,release week,bill count x portions per bill,7,0,,,14.481493,70.396147,199.445877,7,0
+Kolkata,release week,production,7,7,0.127778,100.000000,15.233499,74.051732,134.064971,7,1
+Kolkata,release week,seven-day,7,7,0.175529,137.370600,14.142857,68.750000,215.419196,7,0
+Kolkata,release week,weekday + recent,7,7,0.127778,100.000000,15.057143,73.194444,268.885341,7,0
+Kolkata,release week,whole-menu total,7,0,,,15.199925,73.888524,141.226449,7,1
