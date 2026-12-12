@@ -22,7 +22,7 @@ await new Promise(resolve=>server.once('listening',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
 try{
-  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const page=await browser.newPage({locale:'en-IN',viewport:{width:390,height:844}});
   await page.addInitScript(noisyRoom=>{
     navigator.mediaDevices.getUserMedia=async()=>{
       const ctx=new AudioContext(), dest=ctx.createMediaStreamDestination();
@@ -64,6 +64,8 @@ try{
     const held=new Promise(resolve=>{release=resolve;});
     await page.route('**/overview/live/greeting',async route=>{await held;await route.continue();});
     await page.goto(origin);
+    // Older clients saved the last answer's detected language on this device.
+    await page.evaluate(()=>localStorage.setItem('pankti.voice.language','ta-IN'));
     for(const width of [320,390,1200]){
       await page.setViewportSize({width,height:844});
       const section=page.locator('.conversation-panel');
@@ -184,6 +186,10 @@ try{
   await page.getByRole('button',{name:'End conversation'}).click();
   assert.equal(await page.evaluate(()=>window.testMic.getAudioTracks()[0].readyState),'ended');
   if(panel){
+    await page.getByRole('button',{name:'Start conversation'}).click();
+    await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
+    assert.match(await page.locator('.conversation-reply').innerText(),/Hi, I’m Pankti/);
+    await page.getByRole('button',{name:'End conversation'}).click();
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.evaluate(()=>{
       navigator.mediaDevices.getUserMedia=()=>new Promise((resolve,reject)=>{

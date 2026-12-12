@@ -50,8 +50,7 @@ export class LiveOverviewCall {
     this.output.connect(this.processor,0,1);
     this.processor.connect(this.context.destination); // The processor outputs silence.
     this.processor.port.onmessage=({data})=>this.handle(data).catch(e=>this.recover(e));
-    let language=navigator.language;
-    try{language=localStorage.getItem('pankti.voice.language') || language;}catch{}
+    const language=navigator.language;
     this.openingLanguage=language;
     const turn=this.turn;
     this.pending=new AbortController();
@@ -164,7 +163,6 @@ export class LiveOverviewCall {
       this.reportPending=null;this.previousId=report.id;
       this.voiceId=report.voiceId;this.replyAudio=null;this.replayable(Boolean(this.voiceId));
       this.caption(report.text,!report.voiceId,report.sections || []);
-      try{localStorage.setItem('pankti.voice.language',report.language);}catch{}
       if(report.menuChanged || report.changed)this.changed();
       if(report.openTab)window.location.hash=report.openTab;
       if(this.voiceId)await this.speakReply(turn);
