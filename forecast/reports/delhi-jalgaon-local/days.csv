@@ -1,0 +1,155 @@
+dataset,outlet,date,method,dish_days,positive,sold,hits,absolute,excess,filled,prep_on_zero
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,current,67,15,23.0,5,15.0,2.0,10.0,2.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,Chronos trial,67,15,23.0,8,55.0,50.0,18.0,47.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,current,67,38,97.0,1,86.0,0.0,11.0,0.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,Chronos trial,67,38,97.0,9,83.0,27.0,41.0,22.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,current,67,25,44.0,1,38.0,4.0,10.0,4.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,Chronos trial,67,25,44.0,14,56.0,44.0,32.0,39.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,current,67,11,15.0,2,17.0,7.0,5.0,6.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,Chronos trial,67,11,15.0,6,65.0,63.0,13.0,57.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,current,67,26,37.0,4,29.0,2.0,10.0,2.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,Chronos trial,67,26,37.0,17,56.0,47.0,28.0,43.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,current,67,16,26.0,2,22.0,4.0,8.0,3.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,Chronos trial,67,16,26.0,6,65.0,58.0,19.0,52.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,current,67,11,20.0,0,20.0,7.0,7.0,5.0
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,Chronos trial,67,11,20.0,4,64.0,58.0,14.0,56.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,current,69,26,52.0,6,35.0,8.0,25.0,6.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,Chronos trial,69,26,52.0,13,51.0,38.0,39.0,35.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,current,69,45,199.0,3,167.0,1.0,33.0,1.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,Chronos trial,69,45,199.0,13,151.0,15.0,63.0,13.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,current,69,27,59.0,4,42.0,10.0,27.0,7.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,Chronos trial,69,27,59.0,12,79.0,59.0,39.0,52.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,current,69,16,30.0,5,30.0,16.0,16.0,16.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,Chronos trial,69,16,30.0,8,81.0,76.0,25.0,71.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,current,69,22,43.0,5,41.0,16.0,18.0,10.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,Chronos trial,69,22,43.0,6,83.0,70.0,30.0,57.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,current,69,21,35.0,4,30.0,13.0,18.0,7.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,Chronos trial,69,21,35.0,9,76.0,69.0,28.0,57.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,current,69,21,29.0,6,25.0,13.0,17.0,9.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,Chronos trial,69,21,29.0,11,69.0,67.0,27.0,54.0
+Delhi,Aura Pizzas - Sector 135,2025-01-24,current,67,14,25.0,0,24.0,3.0,4.0,3.0
+Delhi,Aura Pizzas - Sector 135,2025-01-24,Chronos trial,67,14,25.0,6,46.0,35.0,14.0,35.0
+Delhi,Aura Pizzas - Sector 135,2025-01-25,current,67,23,50.0,0,45.0,2.0,7.0,2.0
+Delhi,Aura Pizzas - Sector 135,2025-01-25,Chronos trial,67,23,50.0,8,55.0,28.0,23.0,27.0
+Delhi,Aura Pizzas - Sector 135,2025-01-26,current,67,12,16.0,3,11.0,2.0,7.0,2.0
+Delhi,Aura Pizzas - Sector 135,2025-01-26,Chronos trial,67,12,16.0,10,40.0,38.0,14.0,38.0
+Delhi,Aura Pizzas - Sector 135,2025-01-27,current,67,6,11.0,0,14.0,6.0,3.0,6.0
+Delhi,Aura Pizzas - Sector 135,2025-01-27,Chronos trial,67,6,11.0,2,52.0,47.0,6.0,47.0
+Delhi,Aura Pizzas - Sector 135,2025-01-28,current,68,15,24.0,3,21.0,3.0,6.0,3.0
+Delhi,Aura Pizzas - Sector 135,2025-01-28,Chronos trial,68,15,24.0,9,50.0,41.0,15.0,39.0
+Delhi,Aura Pizzas - Sector 135,2025-01-29,current,68,8,15.0,1,14.0,4.0,5.0,4.0
+Delhi,Aura Pizzas - Sector 135,2025-01-29,Chronos trial,68,8,15.0,5,46.0,43.0,12.0,43.0
+Delhi,Aura Pizzas - Sector 135,2025-01-30,current,68,8,10.0,2,13.0,6.0,3.0,6.0
+Delhi,Aura Pizzas - Sector 135,2025-01-30,Chronos trial,68,8,10.0,6,48.0,46.0,8.0,46.0
+Delhi,Aura Pizzas - Sector 4,2025-01-24,current,68,29,71.0,7,54.0,8.0,25.0,7.0
+Delhi,Aura Pizzas - Sector 4,2025-01-24,Chronos trial,68,29,71.0,12,67.0,39.0,43.0,35.0
+Delhi,Aura Pizzas - Sector 4,2025-01-25,current,68,40,159.0,1,129.0,3.0,33.0,2.0
+Delhi,Aura Pizzas - Sector 4,2025-01-25,Chronos trial,68,40,159.0,11,123.0,23.0,59.0,20.0
+Delhi,Aura Pizzas - Sector 4,2025-01-26,current,68,25,66.0,7,44.0,8.0,30.0,7.0
+Delhi,Aura Pizzas - Sector 4,2025-01-26,Chronos trial,68,25,66.0,8,67.0,47.0,46.0,39.0
+Delhi,Aura Pizzas - Sector 4,2025-01-27,current,68,19,36.0,5,29.0,12.0,19.0,10.0
+Delhi,Aura Pizzas - Sector 4,2025-01-27,Chronos trial,68,19,36.0,9,66.0,59.0,29.0,53.0
+Delhi,Aura Pizzas - Sector 4,2025-01-28,current,68,19,40.0,7,29.0,10.0,21.0,6.0
+Delhi,Aura Pizzas - Sector 4,2025-01-28,Chronos trial,68,19,40.0,6,68.0,57.0,29.0,46.0
+Delhi,Aura Pizzas - Sector 4,2025-01-29,current,68,19,40.0,8,23.0,7.0,24.0,6.0
+Delhi,Aura Pizzas - Sector 4,2025-01-29,Chronos trial,68,19,40.0,8,60.0,52.0,32.0,46.0
+Delhi,Aura Pizzas - Sector 4,2025-01-30,current,68,24,50.0,4,41.0,11.0,20.0,8.0
+Delhi,Aura Pizzas - Sector 4,2025-01-30,Chronos trial,68,24,50.0,10,63.0,48.0,35.0,40.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,current,58,5,8.0,2,6.0,1.0,3.0,0.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,Chronos trial,58,5,8.0,3,45.0,42.0,5.0,40.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,current,58,19,33.0,1,31.0,1.0,3.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,Chronos trial,58,19,33.0,11,41.0,27.0,19.0,27.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,current,59,21,35.0,0,35.0,2.0,2.0,2.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,Chronos trial,59,21,35.0,9,45.0,29.0,19.0,28.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,current,59,5,9.0,0,8.0,2.0,3.0,2.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,Chronos trial,59,5,9.0,3,50.0,47.0,6.0,47.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,current,59,14,18.0,1,18.0,2.0,2.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,Chronos trial,59,14,18.0,9,42.0,38.0,14.0,36.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,current,60,9,11.0,1,10.0,2.0,3.0,1.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,Chronos trial,60,9,11.0,6,47.0,45.0,9.0,43.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,current,60,6,6.0,1,9.0,4.0,1.0,4.0
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,Chronos trial,60,6,6.0,5,43.0,43.0,6.0,42.0
+Delhi,Swaad - DLF Phase 1,2025-01-24,current,86,9,10.0,1,8.0,0.0,2.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-24,Chronos trial,86,9,10.0,8,32.0,31.0,9.0,31.0
+Delhi,Swaad - DLF Phase 1,2025-01-25,current,86,9,11.0,1,9.0,0.0,2.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-25,Chronos trial,86,9,11.0,6,35.0,33.0,9.0,31.0
+Delhi,Swaad - DLF Phase 1,2025-01-26,current,86,7,9.0,0,9.0,1.0,1.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-26,Chronos trial,86,7,9.0,5,34.0,32.0,7.0,31.0
+Delhi,Swaad - DLF Phase 1,2025-01-27,current,86,6,7.0,0,8.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-27,Chronos trial,86,6,7.0,3,41.0,38.0,4.0,38.0
+Delhi,Swaad - DLF Phase 1,2025-01-28,current,86,5,6.0,0,7.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-28,Chronos trial,86,5,6.0,3,37.0,37.0,6.0,35.0
+Delhi,Swaad - DLF Phase 1,2025-01-29,current,86,7,7.0,0,8.0,1.0,0.0,1.0
+Delhi,Swaad - DLF Phase 1,2025-01-29,Chronos trial,86,7,7.0,5,40.0,38.0,5.0,38.0
+Delhi,Swaad - DLF Phase 1,2025-01-30,current,86,4,8.0,0,7.0,0.0,1.0,0.0
+Delhi,Swaad - DLF Phase 1,2025-01-30,Chronos trial,86,4,8.0,2,38.0,36.0,6.0,36.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,current,90,18,28.0,1,24.0,5.0,9.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,Chronos trial,90,18,28.0,12,54.0,48.0,22.0,48.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,current,90,14,27.0,3,20.0,4.0,11.0,4.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,Chronos trial,90,14,27.0,9,58.0,50.0,19.0,50.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,current,90,19,29.0,4,21.0,3.0,11.0,1.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,Chronos trial,90,19,29.0,9,56.0,49.0,22.0,43.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,current,90,6,10.0,3,12.0,8.0,6.0,8.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,Chronos trial,90,6,10.0,4,61.0,60.0,9.0,59.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,current,90,20,31.0,3,27.0,5.0,9.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,Chronos trial,90,20,31.0,11,57.0,48.0,22.0,46.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,current,91,15,26.0,2,21.0,4.0,9.0,4.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,Chronos trial,91,15,26.0,11,58.0,51.0,19.0,50.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,current,91,11,22.0,2,20.0,6.0,8.0,5.0
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,Chronos trial,91,11,22.0,5,60.0,53.0,15.0,51.0
+Delhi,Swaad - Sector 135,2025-01-23,current,64,6,6.0,3,3.0,0.0,3.0,0.0
+Delhi,Swaad - Sector 135,2025-01-23,Chronos trial,64,6,6.0,4,28.0,26.0,4.0,26.0
+Delhi,Swaad - Sector 135,2025-01-24,current,64,5,6.0,1,5.0,1.0,2.0,1.0
+Delhi,Swaad - Sector 135,2025-01-24,Chronos trial,64,5,6.0,4,28.0,27.0,5.0,27.0
+Delhi,Swaad - Sector 135,2025-01-25,current,65,6,6.0,1,7.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-25,Chronos trial,65,6,6.0,5,32.0,31.0,5.0,31.0
+Delhi,Swaad - Sector 135,2025-01-26,current,66,12,13.0,2,10.0,0.0,3.0,0.0
+Delhi,Swaad - Sector 135,2025-01-26,Chronos trial,66,12,13.0,9,30.0,28.0,11.0,27.0
+Delhi,Swaad - Sector 135,2025-01-28,current,66,2,2.0,1,3.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-28,Chronos trial,66,2,2.0,2,38.0,38.0,2.0,38.0
+Delhi,Swaad - Sector 135,2025-01-29,current,66,10,13.0,0,14.0,2.0,1.0,2.0
+Delhi,Swaad - Sector 135,2025-01-29,Chronos trial,66,10,13.0,6,33.0,30.0,10.0,29.0
+Delhi,Swaad - Sector 135,2025-01-30,current,66,2,2.0,0,5.0,3.0,0.0,3.0
+Delhi,Swaad - Sector 135,2025-01-30,Chronos trial,66,2,2.0,2,38.0,38.0,2.0,38.0
+Delhi,Swaad - Sector 4,2025-01-24,current,85,14,16.0,4,12.0,3.0,7.0,2.0
+Delhi,Swaad - Sector 4,2025-01-24,Chronos trial,85,14,16.0,9,45.0,42.0,13.0,40.0
+Delhi,Swaad - Sector 4,2025-01-25,current,85,13,17.0,1,17.0,5.0,5.0,4.0
+Delhi,Swaad - Sector 4,2025-01-25,Chronos trial,85,13,17.0,7,46.0,41.0,12.0,39.0
+Delhi,Swaad - Sector 4,2025-01-26,current,85,20,30.0,3,23.0,1.0,8.0,1.0
+Delhi,Swaad - Sector 4,2025-01-26,Chronos trial,85,20,30.0,11,46.0,35.0,19.0,35.0
+Delhi,Swaad - Sector 4,2025-01-27,current,85,8,13.0,3,11.0,4.0,6.0,4.0
+Delhi,Swaad - Sector 4,2025-01-27,Chronos trial,85,8,13.0,4,52.0,49.0,10.0,48.0
+Delhi,Swaad - Sector 4,2025-01-28,current,85,12,17.0,2,15.0,3.0,5.0,3.0
+Delhi,Swaad - Sector 4,2025-01-28,Chronos trial,85,12,17.0,7,49.0,44.0,12.0,44.0
+Delhi,Swaad - Sector 4,2025-01-29,current,85,11,12.0,3,13.0,5.0,4.0,5.0
+Delhi,Swaad - Sector 4,2025-01-29,Chronos trial,85,11,12.0,8,48.0,45.0,9.0,45.0
+Delhi,Swaad - Sector 4,2025-01-30,current,85,13,15.0,5,12.0,4.0,7.0,4.0
+Delhi,Swaad - Sector 4,2025-01-30,Chronos trial,85,13,15.0,10,44.0,42.0,13.0,41.0
+Delhi,Swaad - Shahdara,2025-01-02,current,67,8,11.0,1,9.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-02,Chronos trial,67,8,11.0,6,30.0,27.0,8.0,27.0
+Delhi,Swaad - Shahdara,2025-01-03,current,67,4,4.0,2,2.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-03,Chronos trial,67,4,4.0,2,34.0,32.0,2.0,32.0
+Delhi,Swaad - Shahdara,2025-01-04,current,67,14,17.0,1,15.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-04,Chronos trial,67,14,17.0,10,28.0,23.0,12.0,23.0
+Delhi,Swaad - Shahdara,2025-01-05,current,67,4,5.0,1,3.0,0.0,2.0,0.0
+Delhi,Swaad - Shahdara,2025-01-05,Chronos trial,67,4,5.0,2,34.0,32.0,3.0,32.0
+Delhi,Swaad - Shahdara,2025-01-06,current,67,3,3.0,0,5.0,2.0,0.0,2.0
+Delhi,Swaad - Shahdara,2025-01-06,Chronos trial,67,3,3.0,3,32.0,32.0,3.0,32.0
+Delhi,Swaad - Shahdara,2025-01-07,current,67,5,6.0,1,6.0,1.0,1.0,1.0
+Delhi,Swaad - Shahdara,2025-01-07,Chronos trial,67,5,6.0,4,30.0,29.0,5.0,29.0
+Delhi,Swaad - Shahdara,2025-01-08,current,67,3,3.0,0,5.0,2.0,0.0,2.0
+Delhi,Swaad - Shahdara,2025-01-08,Chronos trial,67,3,3.0,3,32.0,32.0,3.0,32.0
+Jalgaon,Jalgaon,2024-03-25,current,17,7,11.0,3,10.0,5.0,6.0,5.0
+Jalgaon,Jalgaon,2024-03-25,Chronos trial,17,7,11.0,2,27.0,25.0,9.0,19.0
+Jalgaon,Jalgaon,2024-03-26,current,17,5,16.0,1,18.0,7.0,5.0,6.0
+Jalgaon,Jalgaon,2024-03-26,Chronos trial,17,5,16.0,0,28.0,23.0,11.0,20.0
+Jalgaon,Jalgaon,2024-03-27,current,17,6,14.0,0,11.0,5.0,8.0,4.0
+Jalgaon,Jalgaon,2024-03-27,Chronos trial,17,6,14.0,2,22.0,21.0,13.0,15.0
+Jalgaon,Jalgaon,2024-03-28,current,17,7,27.0,1,21.0,4.0,10.0,4.0
+Jalgaon,Jalgaon,2024-03-28,Chronos trial,17,7,27.0,3,22.0,14.0,19.0,14.0
+Jalgaon,Jalgaon,2024-03-29,current,17,5,16.0,1,7.0,2.0,11.0,2.0
+Jalgaon,Jalgaon,2024-03-29,Chronos trial,17,5,16.0,2,22.0,22.0,16.0,16.0
+Jalgaon,Jalgaon,2024-03-30,current,17,3,3.0,1,12.0,12.0,3.0,7.0
+Jalgaon,Jalgaon,2024-03-30,Chronos trial,17,3,3.0,1,32.0,32.0,3.0,23.0
+Jalgaon,Jalgaon,2024-04-01,current,17,11,32.0,2,22.0,0.0,10.0,0.0
+Jalgaon,Jalgaon,2024-04-01,Chronos trial,17,11,32.0,2,23.0,12.0,21.0,7.0
