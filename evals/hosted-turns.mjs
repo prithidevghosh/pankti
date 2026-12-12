@@ -1,5 +1,8 @@
 // Isolated provider evaluation. No Pankti server, shop records or microphone access.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { readOverviewAloud } from '../server/providers.mjs';
@@ -14,8 +17,10 @@ const sentences = [
   ['कॉलीफ्लॉवर खत्म हो गया है किचन में, स्टॉक को ज़ीरो कर दो।', 'hi-IN'],
 ];
 assert.ok(
-  paths.length === 5 || (paths.length === 1 && paths[0] === '--synthesize'),
-  'Supply five audio files (sales, unfinished phrase, continuation, side conversation, stock update), or --synthesize.',
+  (paths[0] === '--track' && paths.length === 2) ||
+    paths.length === 5 ||
+    (paths.length === 1 && paths[0] === '--synthesize'),
+  'Supply five audio files (sales, unfinished phrase, continuation, side conversation, stock update), --synthesize, or --track DIRECTORY.',
 );
 const rate = 24000;
 async function clip(index) {
@@ -44,49 +49,91 @@ async function clip(index) {
   assert.ok(start >= 0 && last > start, 'Expected an audible fixture');
   return pcm.slice(start, last + 1);
 }
-const [sales, opening, ending, side, stock] = await Promise.all(sentences.map((_, i) => clip(i)));
-const passages = [];
-let seconds = 5;
-function add(name, audio, gain = 1) {
-  passages.push({ name, audio, gain, start: seconds, end: seconds + audio.length / rate });
-  seconds += audio.length / rate;
-}
-add('sales', sales);
-seconds += 4.8;
-add('opening', opening);
-seconds += 0.8;
-add('ending', ending);
-seconds += 5;
-add('side', side, 0.28);
-seconds += 5;
-add('repeat', sales);
-seconds += 5;
-add('stock', stock);
-seconds += 5;
-const track = Buffer.alloc(Math.ceil(seconds * rate) * 2);
-let random = 7;
-for (let i = 0; i < track.length / 2; i++) {
-  const t = i / rate;
-  random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
-  const hiss = (random / 2 ** 32) * 2 - 1;
-  const hit = t % 0.73;
-  const fan = 0.018 * Math.sin(2 * Math.PI * 91 * t) + 0.008 * hiss;
-  const clink =
-    0.145 * Math.exp(-hit * 65) * (Math.sin(2 * Math.PI * 1950 * t) + 0.6 * Math.sin(2 * Math.PI * 2830 * t));
-  track.writeInt16LE(Math.round(32767 * (fan + clink)), i * 2);
-}
-for (const { audio, gain, start } of passages) {
-  const offset = Math.round(start * rate);
-  for (let i = 0; i < audio.length; i++) {
-    const at = (i + offset) * 2,
-      s = track.readInt16LE(at) + Math.round(audio[i] * gain);
-    track.writeInt16LE(Math.max(-32768, Math.min(32767, s)), at);
+async function buildTrack() {
+  const [sales, opening, ending, side, stock] = await Promise.all(sentences.map((_, i) => clip(i)));
+  const passages = [];
+  let seconds = 5;
+  function add(name, audio, gain = 1) {
+    passages.push({ name, audio, gain, start: seconds, end: seconds + audio.length / rate });
+    seconds += audio.length / rate;
   }
+  add('sales', sales);
+  seconds += 4.8;
+  add('opening', opening);
+  seconds += 0.8;
+  add('ending', ending);
+  seconds += 5;
+  add('side', side, 0.28);
+  seconds += 5;
+  add('repeat', sales);
+  seconds += 5;
+  add('stock', stock);
+  seconds += 5;
+  const track = Buffer.alloc(Math.ceil(seconds * rate) * 2);
+  let random = 7;
+  for (let i = 0; i < track.length / 2; i++) {
+    const t = i / rate;
+    random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
+    const hiss = (random / 2 ** 32) * 2 - 1;
+    const hit = t % 0.73;
+    const fan = 0.018 * Math.sin(2 * Math.PI * 91 * t) + 0.008 * hiss;
+    const clink =
+      0.145 *
+      Math.exp(-hit * 65) *
+      (Math.sin(2 * Math.PI * 1950 * t) + 0.6 * Math.sin(2 * Math.PI * 2830 * t));
+    track.writeInt16LE(Math.round(32767 * (fan + clink)), i * 2);
+  }
+  for (const { audio, gain, start } of passages) {
+    const offset = Math.round(start * rate);
+    for (let i = 0; i < audio.length; i++) {
+      const at = (i + offset) * 2,
+        s = track.readInt16LE(at) + Math.round(audio[i] * gain);
+      track.writeInt16LE(Math.max(-32768, Math.min(32767, s)), at);
+    }
+  }
+  return { track, passages, seconds };
+}
+function loadTrack(directory) {
+  const { rate: storedRate, passages } = JSON.parse(readFileSync(join(directory, 'passages.json'), 'utf8'));
+  assert.equal(storedRate, rate);
+  const track = readFileSync(join(directory, 'track.s16le'));
+  return { track, passages, seconds: track.length / (rate * 2) };
+}
+const { track, passages, seconds } = paths[0] === '--track' ? loadTrack(paths[1]) : await buildTrack();
+// Export the same annotated track for an entirely offline endpoint comparison.
+if (process.env.TURN_EVAL_EXPORT_DIR) {
+  const output = process.env.TURN_EVAL_EXPORT_DIR;
+  writeFileSync(join(output, 'track.s16le'), track, { flag: 'wx' });
+  writeFileSync(
+    join(output, 'passages.json'),
+    JSON.stringify({
+      rate,
+      passages: passages.map(({ name, start, end }) => ({ name, start, end })),
+    }),
+    { flag: 'wx' },
+  );
+  process.exit(0);
 }
 const modes = process.env.TURN_EVAL_MODES?.split(',') || ['sarvam', 'openai-medium'];
-assert.ok(modes.every((m) => ['sarvam', 'openai-medium', 'openai-high'].includes(m)));
+assert.ok(modes.every((m) => ['sarvam', 'sarvam-pipecat', 'openai-medium', 'openai-high'].includes(m)));
 async function evaluate(mode) {
-  const sarvam = mode === 'sarvam';
+  const sarvam = mode.startsWith('sarvam');
+  const manual = mode === 'sarvam-pipecat';
+  let windows = [];
+  if (manual) {
+    const decisions = JSON.parse(readFileSync(process.env.TURN_EVAL_DECISIONS, 'utf8'));
+    assert.equal(
+      decisions.sha256,
+      createHash('sha256').update(track).digest('hex'),
+      'Use the identical audio track',
+    );
+    windows = decisions.events
+      .filter((e) => e.decision !== 'wait')
+      .map((e) => ({
+        start: e.start_s * 1000,
+        end: e.at_s * 1000 + e.compute_ms,
+      }));
+  }
   const secret = sarvam ? process.env.SARVAM_API_KEY : process.env.OPENAI_API_KEY;
   assert.ok(secret, 'Provider key missing for ' + mode);
   const wireRate = sarvam ? 16000 : rate;
@@ -117,13 +164,16 @@ async function evaluate(mode) {
   const url = sarvam
     ? 'wss://api.sarvam.ai/speech-to-text-realtime/ws?model=saaras%3Av4&language_code=auto&stream_type=fast&return_timestamps=true'
     : 'wss://api.openai.com/v1/realtime?model=gpt-realtime-mini';
-  const ws = new WebSocket(url, {
+  const ws = new WebSocket(url + (manual ? '&endpointing=manual' : ''), {
     headers: sarvam ? { 'api-subscription-key': secret } : { authorization: 'Bearer ' + secret },
   });
   const config = Promise.withResolvers();
   const items = new Map(),
     jobs = [];
-  let epoch, error;
+  let epoch,
+    error,
+    windowIndex = 0,
+    speaking = false;
   const clock = () => Math.round(performance.now() - epoch);
   function stop(why) {
     error = why;
@@ -160,10 +210,21 @@ async function evaluate(mode) {
       }
       if (e.utterance_idx == null) return;
       const row = items.get(e.utterance_idx) || {};
-      if (e.event === 'vad.speech_start') row.startEvent = clock();
-      if (e.event === 'vad.speech_end') row.endEvent = clock();
-      if (e.speech_start_s != null) row.start = Math.round(e.speech_start_s * 1000);
-      if (e.speech_end_s != null) row.end = Math.round(e.speech_end_s * 1000);
+      // Manual mode's service timestamps exclude unsubmitted room audio.
+      const window =
+        manual &&
+        windows[items.has(e.utterance_idx) ? [...items.keys()].indexOf(e.utterance_idx) : items.size];
+      if (window)
+        Object.assign(row, {
+          start: window.start,
+          end: window.end,
+          startEvent: window.start,
+          endEvent: window.end,
+        });
+      if (!manual && e.event === 'vad.speech_start') row.startEvent = clock();
+      if (!manual && e.event === 'vad.speech_end') row.endEvent = clock();
+      if (!manual && e.speech_start_s != null) row.start = Math.round(e.speech_start_s * 1000);
+      if (!manual && e.speech_end_s != null) row.end = Math.round(e.speech_end_s * 1000);
       if (e.event === 'transcript.partial' && e.text?.trim() && row.partialEvent == null)
         row.partialEvent = clock();
       if (e.event === 'transcript.final') finalText(row, e.text, e.language);
@@ -224,7 +285,23 @@ async function evaluate(mode) {
       if (error) throw error;
       const due = epoch + (offset / (wireRate * 2)) * 1000;
       if (due > performance.now()) await delay(due - performance.now());
-      const payload = audio.subarray(offset, offset + block).toString('base64');
+      let begin = offset;
+      if (manual) {
+        const elapsed = (offset / (wireRate * 2)) * 1000;
+        if (speaking && elapsed >= windows[windowIndex].end) {
+          ws.send(JSON.stringify({ event: 'speech_end' }));
+          speaking = false;
+          windowIndex++;
+        }
+        if (!speaking) {
+          if (!windows[windowIndex] || elapsed < windows[windowIndex].start) continue;
+          ws.send(JSON.stringify({ event: 'speech_start' }));
+          speaking = true;
+          // Release the local ring buffer so the first consonant reaches STT.
+          begin = Math.max(0, offset - wireRate * 2 * 0.16);
+        }
+      }
+      const payload = audio.subarray(begin, offset + block).toString('base64');
       ws.send(
         JSON.stringify(
           sarvam
@@ -236,6 +313,12 @@ async function evaluate(mode) {
     await delay(1200);
     if (error) throw error;
     await Promise.all(jobs);
+    if (manual)
+      assert.equal(
+        [...items.values()].filter((r) => r.textEvent != null).length,
+        windows.length,
+        'Missing final transcript for a local endpoint',
+      );
     const turns = [...items.values()]
       .filter((r) => r.startEvent != null)
       .map((r) => {
