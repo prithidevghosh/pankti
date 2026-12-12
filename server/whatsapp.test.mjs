@@ -39,7 +39,9 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
     return file.media;
   };
   let dish;
-  const understand = async (kind, msg) => {
+  const understand = async (kind, msg, context) => {
+    if (kind === 'inventoryLabels')
+      return { labels: context.labels.map((l) => ({ ...l, category: 'grain' })) };
     const action = {
       1: 'order',
       2: 'vendor',
@@ -68,7 +70,8 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
         recipientSource: 'named',
         editId: null,
       };
-    if (kind === 'inventory') return { lines: [{ name: 'Rice', quantity: 2, unit: 'kg' }] };
+    if (kind === 'inventory')
+      return { mode: 'receive', lines: [{ name: 'Rice', quantity: 2, unit: 'kg' }] };
     assert.fail(kind);
   };
   const { app, close } = await createApp({

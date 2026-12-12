@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import { stockPrintStore } from './services/stock-print.mjs';
+import { englishStockLines } from './services/stock-language.mjs';
+import { normalizeLegacyInventory } from './services/legacy-stock.mjs';
 import { z } from 'zod';
 import { increment } from './db/mongo.mjs';
 import { httpError } from './errors.mjs';
@@ -51,11 +54,20 @@ export const movement = z
 const hash = (...parts) => createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 const round = (n) => Math.round(n * 1e6) / 1e6;
 
+function stockIdentity(shop, name, unit) {
+  const normalized = units.get(unit.toLowerCase()) ?? { unit: unit.toLowerCase(), factor: 1 };
+  return { ...normalized, itemId: hash(shop, name.toLowerCase(), normalized.unit) };
+}
+
 export function inventoryStore(db, transaction) {
   const stock = db.collection('inventory_items'),
     history = db.collection('inventory_entries');
   const invoices = db.collection('vendor_invoices');
   return {
+    stockPrint: stockPrintStore(db),
+    englishStockLines: (shop, lines, understand) => englishStockLines(db, shop, lines, understand),
+    ensureEnglishInventory: (shop, understand) =>
+      normalizeLegacyInventory(db, transaction, shop, understand, stockIdentity),
     inventoryNames: (restaurant) => stock.distinct('name', { restaurant }),
     inventory: (restaurant) =>
       transaction(async (session) => {
@@ -146,9 +158,7 @@ export function inventoryStore(db, transaction) {
           counted = new Set(),
           created = new Date().toISOString();
         for (const row of data.lines) {
-          const rawUnit = row.unit.toLowerCase();
-          const { unit, factor } = units.get(rawUnit) ?? { unit: rawUnit, factor: 1 };
-          const itemId = hash(restaurant, row.name.toLowerCase(), unit);
+          const { unit, factor, itemId } = stockIdentity(restaurant, row.name, row.unit);
           const quantity = round(row.quantity * factor);
           if (
             (!quantity && data.mode !== 'count' && !data.billId) ||
@@ -178,6 +188,7 @@ export function inventoryStore(db, transaction) {
             {
               $set: {
                 name,
+                ...(row.category && { category: row.category, englishLabel: true }),
                 unit,
                 quantity: after,
                 updated: created,

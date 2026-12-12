@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { voiceInput } from './voice-input.mjs';
 import { basketSchema, vendorEntries } from '../schemas.mjs';
+import {stockVoiceMode} from './stock-language.mjs';
 import { movement } from '../inventory-store.mjs';
 import { httpError } from '../errors.mjs';
 import { indiaDay } from '../../shared/menu-availability.mjs';
@@ -83,27 +84,30 @@ export async function planStaffVoice({ store, understand, speech, channel }, row
       };
     };
   }
-  if (intent.action === 'inventory' && intent.mode) {
+  if (intent.action === 'inventory') {
+    await store.ensureEnglishInventory(shop,understand);
     const stock = await store.inventory(shop);
     const draft = await parse('inventory', {
       mode: intent.mode,
       items: stock.items.map((i) => i.name),
     });
+    const mode=stockVoiceMode(draft);
     const parsed = movement.safeParse({
       source: 'voice',
-      mode: intent.mode,
+      mode,
       request: row.request,
       version: stock.version,
       lines: draft.lines,
     });
     if (!parsed.success)
       return unclear('Say received, used or counted, then the ingredient, amount and unit.');
+    parsed.data.lines=await store.englishStockLines(shop,parsed.data.lines,understand);
     return async () => {
       await store.postInventory(shop, parsed.data);
       return {
         posted: true,
         summary:
-          { receive: 'Received', use: 'Used', count: 'Counted' }[intent.mode] +
+          { receive: 'Received', use: 'Used', count: 'Counted' }[mode] +
           ' ' +
           parsed.data.lines.map((i) => i.quantity + ' ' + i.unit + ' ' + i.name).join(', ') +
           '.',

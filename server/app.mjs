@@ -6,6 +6,7 @@ import { registerBillsRoutes } from './routes/bills.mjs';
 import { registerStaff,registerMetaWebhook } from './routes/whatsapp.mjs';
 import { metaChannel } from './services/whatsapp-meta.mjs';
 import { startStaffWorker } from './services/staff-voice.mjs';
+import {drawStockPrint} from './services/stock-print.mjs';
 import { registerInventory } from './routes/inventory.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
 import { registerVendorsRoutes } from './routes/vendors.mjs';
@@ -55,6 +56,7 @@ export async function createApp({
   forecastOptions,
   understand = interpret,
   scan = scanMenu,
+  drawIngredient=process.env.OPENAI_API_KEY ? drawStockPrint : null,
   recipeWorker = false,
   whatsapp=metaChannel(),
   staffWorker=false,
@@ -195,7 +197,7 @@ export async function createApp({
   if(whatsapp.blocked)
     app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
   registerStaff(app,{store,requireRestaurant,channel:whatsapp});
-  registerInventory(app, { store, requireRestaurant, upload, speech, understand });
+  registerInventory(app, { store, requireRestaurant, upload, speech, understand,drawIngredient });
   registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(app, { store, requireRestaurant });
   app.post('/api/voice/:task', upload.single('audio'), async (req, res) => {

@@ -35,10 +35,18 @@ test('owner adds staff, receives a WhatsApp stock update, sees the receipt and r
     speech: buffer ? transcribe : async () => 'Received five kilograms of rice',
     understand: buffer
       ? interpret
-      : async (kind) =>
-          kind === 'staffIntent'
-            ? { action: 'inventory', mode: 'receive', amount: null, method: null, itemized: false }
-            : { lines: [{ name: 'Rice', quantity: 5, unit: 'kg' }] },
+      : async (kind, msg, context) =>
+          kind === 'inventoryLabels'
+            ? { labels: context.labels.map((l) => ({ ...l, category: 'grain' })) }
+            : kind === 'staffIntent'
+              ? {
+                  action: 'inventory',
+                  mode: 'receive',
+                  amount: null,
+                  method: null,
+                  itemized: false,
+                }
+              : { mode: 'receive', lines: [{ name: 'Rice', quantity: 5, unit: 'kg' }] },
   });
   app.use(express.static('apps/web/dist'));
   const server = app.listen(0, '127.0.0.1');
