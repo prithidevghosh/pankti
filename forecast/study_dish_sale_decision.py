@@ -15,7 +15,7 @@ from study_dish_production import metrics
 FEATURES = ["binary_chronos", "count_chronos", "long_rate", "recent_rate", "weekday_rate",
             "last_sold", "log_size", "size_match"]
 RANKINGS = ["binary_chronos", "historical", "fitted"]
-PREVIOUS = "previous p95 trial"
+PREVIOUS = "Chronos default (p95)"
 
 
 def signals(history, target):
@@ -121,8 +121,15 @@ def run(root, jalgaon, output):
                 v = pd.concat(validation, ignore_index=True)
                 old_zero = float(v.loc[v.old & v.actual.eq(0), "size"].sum())
                 thresholds = options(v)
+                incumbent = metrics(v.actual, v["size"].where(v.old, 0))
+                thresholds = pd.concat([
+                    thresholds,
+                    pd.DataFrame([dict(threshold=0.5, hits=incumbent["hits"], zero=old_zero,
+                                       ranking="old")]),
+                ], ignore_index=True)
                 selected = {}
-                for name, budget in [("reduced zero-day portions", 0.8 * old_zero),
+                for name, budget in [("same validation budget", old_zero),
+                                     ("reduced zero-day portions", 0.8 * old_zero),
                                      ("zero on validation", 0.)]:
                     rule = choose(thresholds, budget)
                     selected[name] = rule
@@ -152,7 +159,8 @@ def run(root, jalgaon, output):
                     continue
                 gates = {PREVIOUS: row.old, "perfect sale decision (hindsight)": row.actual.gt(0)}
                 for name, rule in selected.items():
-                    gates[name] = row[rule.ranking + "_score"] >= rule.threshold
+                    gates[name] = (row.old if rule.ranking == "old"
+                                   else row[rule.ranking + "_score"] >= rule.threshold)
                 for name, gate in gates.items():
                     pred = row["size"].where(gate, 0)
                     score = metrics(row.actual, pred)

@@ -1,0 +1,34 @@
+dataset,outlet,method,validation_end,test_start,ranking,threshold,budget,validation_zero
+Delhi,Aura Pizzas - DLF Phase 1,same validation budget,2025-01-23,2025-01-24,historical,0.03548972964071255,923.0,901.0
+Delhi,Aura Pizzas - DLF Phase 1,reduced zero-day portions,2025-01-23,2025-01-24,binary_chronos,0.04917434517474013,738.4000000000001,713.0
+Delhi,Aura Pizzas - DLF Phase 1,zero on validation,2025-01-23,2025-01-24,historical,inf,0.0,0.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),same validation budget,2025-01-23,2025-01-24,fitted,0.038502542143325734,905.0,879.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),reduced zero-day portions,2025-01-23,2025-01-24,binary_chronos,0.04225620537598979,724.0,719.0
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),zero on validation,2025-01-23,2025-01-24,fitted,1.7794055818990828,0.0,0.0
+Delhi,Aura Pizzas - Sector 135,same validation budget,2025-01-23,2025-01-24,fitted,0.02910395890445554,854.0,832.0
+Delhi,Aura Pizzas - Sector 135,reduced zero-day portions,2025-01-23,2025-01-24,historical,0.060372807649997126,683.2,652.0
+Delhi,Aura Pizzas - Sector 135,zero on validation,2025-01-23,2025-01-24,historical,inf,0.0,0.0
+Delhi,Aura Pizzas - Sector 4,same validation budget,2025-01-23,2025-01-24,fitted,0.05978979094987372,821.0,799.0
+Delhi,Aura Pizzas - Sector 4,reduced zero-day portions,2025-01-23,2025-01-24,historical,0.13329797045122288,656.8000000000001,656.0
+Delhi,Aura Pizzas - Sector 4,zero on validation,2025-01-23,2025-01-24,binary_chronos,74.11074004732228,0.0,0.0
+Delhi,Aura Pizzas - Vasant Kunj,same validation budget,2024-12-29,2024-12-30,historical,0.027584293618737415,821.0,805.0
+Delhi,Aura Pizzas - Vasant Kunj,reduced zero-day portions,2024-12-29,2024-12-30,binary_chronos,0.03163302174919597,656.8000000000001,635.0
+Delhi,Aura Pizzas - Vasant Kunj,zero on validation,2024-12-29,2024-12-30,binary_chronos,3.0936068516119724,0.0,0.0
+Delhi,Swaad - DLF Phase 1,same validation budget,2025-01-23,2025-01-24,historical,0.051192290638920425,698.0,688.0
+Delhi,Swaad - DLF Phase 1,reduced zero-day portions,2025-01-23,2025-01-24,historical,0.07637960668822447,558.4,555.0
+Delhi,Swaad - DLF Phase 1,zero on validation,2025-01-23,2025-01-24,fitted,2.084946565125354,0.0,0.0
+Delhi,Swaad - Greater Kailash 2 (GK2),same validation budget,2025-01-23,2025-01-24,historical,0.031611426499547096,910.0,878.0
+Delhi,Swaad - Greater Kailash 2 (GK2),reduced zero-day portions,2025-01-23,2025-01-24,binary_chronos,0.03173272088253564,728.0,719.0
+Delhi,Swaad - Greater Kailash 2 (GK2),zero on validation,2025-01-23,2025-01-24,binary_chronos,38.166261687949856,0.0,0.0
+Delhi,Swaad - Sector 135,same validation budget,2025-01-22,2025-01-23,historical,0.035636528420180696,368.0,323.0
+Delhi,Swaad - Sector 135,reduced zero-day portions,2025-01-22,2025-01-23,fitted,0.04975513316229557,294.40000000000003,287.0
+Delhi,Swaad - Sector 135,zero on validation,2025-01-22,2025-01-23,binary_chronos,2.9683697777863807,0.0,0.0
+Delhi,Swaad - Sector 4,same validation budget,2025-01-23,2025-01-24,fitted,0.028044404203362638,812.0,808.0
+Delhi,Swaad - Sector 4,reduced zero-day portions,2025-01-23,2025-01-24,historical,0.06684109954004341,649.6,614.0
+Delhi,Swaad - Sector 4,zero on validation,2025-01-23,2025-01-24,historical,inf,0.0,0.0
+Delhi,Swaad - Shahdara,same validation budget,2025-01-01,2025-01-02,historical,0.05604903943361264,601.0,555.0
+Delhi,Swaad - Shahdara,reduced zero-day portions,2025-01-01,2025-01-02,historical,0.078060838493254,480.8,462.0
+Delhi,Swaad - Shahdara,zero on validation,2025-01-01,2025-01-02,historical,1.3565903645228456,0.0,0.0
+Jalgaon,Jalgaon,same validation budget,2024-03-24,2024-03-25,binary_chronos,0.03944792193692537,157.0,70.0
+Jalgaon,Jalgaon,reduced zero-day portions,2024-03-24,2024-03-25,binary_chronos,0.03944792193692537,125.60000000000001,70.0
+Jalgaon,Jalgaon,zero on validation,2024-03-24,2024-03-25,historical,1.6363274926920937,0.0,0.0
