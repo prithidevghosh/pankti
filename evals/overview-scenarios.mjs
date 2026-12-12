@@ -89,5 +89,9 @@ export function overviewScenarios(day) {
   add('menu','Is Tea available to order right now?',{words:['available|orderable|yes'],absent:['not available|unavailable|sold out']});
   add('menu','Can I order Paneer right now?',{words:['sold out|unavailable|not available|cannot|can.t']});
   add('prep','Tell me the predicted top dish in the prep example.',{prepTop:true});
+  add('measures','How much baking powder do I have left?',{words:['35\\.3 grams'],absent:['0\\.035','35\\.346']});
+  add('measures','बेकिंग पाउडर कितना बचा है?',{words:['35\\.3 ग्राम'],absent:['0\\.035','35\\.346']});
+  add('measures','How much vanilla extract is left in the kitchen?',{words:['87\\.7 millilit'],absent:['0\\.087','87\\.654']});
+  add('measures','Do I have baking soda, and if not, how much baking powder do I have instead?',{words:['35\\.3 (?:grams|g\\b)','no |not |don.t|no baking soda'],absent:['0\\.035','35\\.346']});
   return cases;
 }

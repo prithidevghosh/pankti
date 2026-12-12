@@ -34,7 +34,7 @@ function client(id) {
   };
 }
 
-async function seed(api) {
+async function seed(api,group) {
   const {restaurant:{id}}=await api('/workspace',{name:'Scenario Kitchen',city:'Delhi'});
   const {menu}=await api('/menu',[['Tea',20],['Dosa',100],['Paneer',180]].map(([name,rupees])=>({name,variant:'',category:'Kitchen',price:rupees*100})));
   const dish=name=>menu.find(i=>i.name===name);
@@ -50,7 +50,7 @@ async function seed(api) {
   await db.collection('bills').insertMany([bill(1,0,'Tea',2,[[0,40,'cash']]),bill(2,0,'Dosa',1,[[0,30,'upi']]),
     bill(3,1,'Dosa',4,[[1,150,'cash'],[0,250,'upi']]),bill(4,6,'Tea',1,[]),bill(5,8,'Tea',5,[[8,100,'cash']])]);
   await api('/inventory/entries',{request:randomUUID(),version:0,mode:'count',source:'manual',lines:[
-    {name:'Rice',unit:'kg',quantity:12.5},{name:'Oil',unit:'L',quantity:2}]});
+    {name:'Rice',unit:'kg',quantity:12.5},{name:'Oil',unit:'L',quantity:2},...(group==='measures'?[{name:'Baking powder',unit:'g',quantity:35.346},{name:'Vanilla extract',unit:'ml',quantity:87.654}]:[])]});
   await api('/vendors',{request:randomUUID(),entries:[{kind:'purchase',vendor:'Sonu',amount:20000,note:'Rice'},
     {kind:'purchase',vendor:'Meera',amount:8000,note:'Oil'},{kind:'payment',vendor:'Sonu',amount:5000,note:'Part payment'}]});
   const {balances}=await api('/vendors');
@@ -107,7 +107,7 @@ function check(answer, expected, saved, after, fixtures) {
 }
 
 async function run(c) {
-  const api=client(c.id), id=await seed(api);
+  const api=client(c.id), id=await seed(api,c.group);
   let previousId,answer,heard;
   async function ask(question,expected) {
     const before=await snapshot(id);
@@ -151,9 +151,16 @@ async function run(c) {
       assert.ok(pcm.length>1000 && pcm.some(byte=>byte!==0),'Silent or empty response audio');
       // The provider stream ends just before the server persists its audit event.
       const generated={restaurant:id,attempt:answer.id,task:'overviewReply',status:'generated'};
-      for(let n=0;n<50 && !await db.collection('voice_log').findOne(generated);n++)
-        await new Promise(resolve=>setTimeout(resolve,50));
-      assert.ok(await db.collection('voice_log').findOne(generated),'Speech audit event missing');
+      let completed=false;
+      for(let n=0;n<50 && !completed;n++){
+        const [log,question]=await Promise.all([
+          db.collection('voice_log').findOne(generated),
+          db.collection('overview_questions').findOne({_id:answer.id,restaurant:id,'playback.generated':{$exists:true}}),
+        ]);
+        completed=Boolean(log && question);
+        if(!completed)await new Promise(resolve=>setTimeout(resolve,50));
+      }
+      assert.ok(completed,'Speech generation or its audit event missing');
     }
     previousId=answer.id;
   }

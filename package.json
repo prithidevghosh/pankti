@@ -19,7 +19,7 @@
     "db:import-sqlite": "node --env-file-if-exists=.env server/import-sqlite.mjs",
     "voice:log": "node --env-file-if-exists=.env server/read-voice-log.mjs",
     "eval:overview": "node --env-file-if-exists=.env evals/overview-scenario-runner.mjs",
-    "eval:overview:audio": "node --env-file-if-exists=.env evals/overview-scenario-runner.mjs --audio rankings-1 rankings-5 rankings-7 sales-7 vendors-5 menu-2 compound-4 periods-3 stock-count-2 followups-2 staff-1",
+    "eval:overview:audio": "node --env-file-if-exists=.env evals/overview-scenario-runner.mjs --audio rankings-1 rankings-5 rankings-7 sales-7 vendors-5 menu-2 compound-4 periods-3 stock-count-2 followups-2 staff-1 measures-1 measures-2 measures-3 measures-4",
     "eval:overview:turns": "node --env-file-if-exists=.env evals/overview-turn-scenarios.mjs",
     "eval:voice": "node --env-file-if-exists=.env evals/voice-workflows.mjs",
     "prep:publish": "node --env-file-if-exists=.env forecast/publish-ledger.mjs",
