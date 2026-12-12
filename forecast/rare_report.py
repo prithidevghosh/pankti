@@ -95,6 +95,8 @@ def write(out=OUT, require_serving=True):
     ]
     a, b = [cal.loc["delhi", k] for k in ["previous", "new"]]
     u, v = [occ.loc["delhi", k] for k in ["uncalibrated", "calibrated"]]
+    london = summary.loc["london", "target"]
+    indonesia = summary.loc["indonesia", "target"]
     lines = [
         "# Rare-dish calibration and the 83% prep target",
         "",
@@ -102,7 +104,11 @@ def write(out=OUT, require_serving=True):
         "",
         "## Tests by dataset",
         "",
-        "Fill is the share of recorded portions covered. Extra portions are planned quantities above observed sales. Each comparison uses matched item-days or, for Genpact, reported meal-weeks. A dash indicates that the historical plan was unavailable on this sample.",
+        f"In London the proposed plan could serve {int(london.filled):,} of {int(london.demand):,} ordered portions ({london.fill:.2%}). In Indonesia it could serve {int(indonesia.filled):,} of {int(indonesia.demand):,} ({indonesia.fill:.2%}). A portion counts as served when enough of that same dish was prepared at that outlet on that day. A ticket can contain several portions.",
+        "",
+        "Fill measures service. Forecast accuracy measures how closely the predicted quantity matched sales. Preparing 120 portions of a dish when 100 sell gives 100% fill and 20 extra portions. The earlier [point forecast evaluation](../2026-12-12-revision/README.md#forecast-accuracy-and-calibration) reports the average absolute prediction error in portions per dish-day.",
+        "",
+        "Each comparison uses matched dish-days or, for Genpact, reported meal-weeks. A dash means that the historical plan was unavailable on this sample.",
         "",
         "| Source | Simple fill / extras | Previous Pankti fill / extras | 83% rule fill / extras | Weekly guard fill / extras | Outlets at 83%, primary rule |",
         "|---|---:|---:|---:|---:|---:|",
