@@ -143,7 +143,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
   });
   const structured = [
     {
-      index: 0,
+      index: 7,
       inputAmount: 0.5,
       referenceAmount: 1,
       referenceMetric: 160,
@@ -152,7 +152,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
       basis: 'Half the published chopped-onion cup weight.',
     },
     {
-      index: 1,
+      index: 13,
       inputAmount: 3,
       referenceAmount: 1,
       referenceMetric: 0.5,
@@ -161,7 +161,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
       basis: 'A provisional seasoning allowance for three portions.',
     },
     {
-      index: 2,
+      index: 19,
       inputAmount: 2,
       referenceAmount: 1,
       referenceMetric: 1,
@@ -172,6 +172,7 @@ test('research distinguishes cited conversions and planning allowances and rejec
   ];
   const fetcher = async (_url, init) => {
     const req = JSON.parse(init.body);
+    if (!req.tools) assert.deepEqual(req.text.format.schema.required, ['line_7', 'line_13', 'line_19']);
     return Response.json({
       status: 'completed',
       output: req.tools
@@ -193,7 +194,18 @@ test('research distinguishes cited conversions and planning allowances and rejec
               ],
             },
           ]
-        : [{ content: [{ type: 'output_text', text: JSON.stringify({ estimates: structured }) }] }],
+        : [
+            {
+              content: [
+                {
+                  type: 'output_text',
+                  text: JSON.stringify(
+                    Object.fromEntries(structured.map((r) => ['line_' + r.index, r])),
+                  ),
+                },
+              ],
+            },
+          ],
     });
   };
   const out = await researchMeasures(

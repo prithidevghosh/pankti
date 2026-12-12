@@ -22,9 +22,8 @@ export function measureTargets(recipe, pantry) {
     ];
   });
 }
-export const measureKey = (recipe, targets) => recipeRevision([3, recipe.portions, targets]);
+export const measureKey = (recipe, targets) => recipeRevision([4, recipe.portions, targets]);
 const entry = z.object({
-  index: z.number().int(),
   inputAmount: z.number().positive(),
   referenceAmount: z.number().positive(),
   referenceMetric: z.number().positive(),
@@ -69,7 +68,6 @@ export async function researchMeasures(
     type: 'object',
     additionalProperties: false,
     properties: {
-      index: { type: 'integer' },
       inputAmount: { type: 'number' },
       referenceAmount: { type: 'number' },
       referenceMetric: { type: 'number' },
@@ -77,19 +75,21 @@ export async function researchMeasures(
       basis: { type: 'string' },
       source: { type: ['integer', 'null'], enum: [...sources.keys(), null] },
     },
-    required: [
-      'index',
-      'inputAmount',
-      'referenceAmount',
-      'referenceMetric',
-      'unit',
-      'basis',
-      'source',
-    ],
+    required: ['inputAmount', 'referenceAmount', 'referenceMetric', 'unit', 'basis', 'source'],
   };
+  // Keep results attached to their original recipe lines even for sparse indices.
+  const slots = Object.fromEntries(
+    targets.map((target) => [
+      'line_' + target.index,
+      {
+        description: target.name + ': ' + target.sourceMeasure,
+        anyOf: [{ $ref: '#/$defs/amount' }, { type: 'null' }],
+      },
+    ]),
+  );
   const formatted = await response({
     instructions:
-      'Create practical provisional full-batch planning amounts for the cook to review. First use measured ingredient-specific evidence from the research. For these rows source must be the zero-based citation that supports the calculation. Otherwise, if a typical amount can reasonably be estimated, provide a clearly approximate kitchen starting amount with source=null. Explain the assumed grams per item, ingredient-specific prepared-volume weight, or seasoning allowance per serving and the scaling. Use the midpoint of ranges. Match requested dimensions, ingredient form and yield. Never claim an inferred amount is a published measurement. Omit guesses for ambiguous identities, non-food headings, and cooking or frying media whose consumed amount cannot reasonably be estimated. Cover every identifiable ingredient, including optional spices when used and seasonings described as to taste. If the research omitted a typical allowance, provide your own explicitly provisional allowance with null source. Return the raw operands for the server to scale: inputAmount and referenceAmount share a unit, referenceMetric is grams or ml for referenceAmount. Example: a half-inch piece and a three-inch reference weighing 1.5 g use 0.5, 3, 1.5 respectively. For per-serving allowances use the batch serving count, 1 and the grams or ml per serving. Explain the inputs in basis; omit the calculated total because the server computes it.',
+      'Create practical provisional full-batch planning amounts for the cook to review. First use measured ingredient-specific evidence from the research. For these rows source must be the zero-based citation that supports the calculation. Otherwise, if a typical amount can reasonably be estimated, provide a clearly approximate kitchen starting amount with source=null. Explain the assumed grams per item, ingredient-specific prepared-volume weight, or seasoning allowance per serving and the scaling. Use the midpoint of ranges. Match requested dimensions, ingredient form and yield. Never claim an inferred amount is a published measurement. Omit guesses for ambiguous identities, non-food headings, and cooking or frying media whose consumed amount cannot reasonably be estimated. Use a null line only for those genuinely unmeasurable cases. Cover every identifiable ingredient, including optional spices when used and seasonings described as to taste. If the research omitted a typical allowance, provide your own explicitly provisional allowance with null source. Return the raw operands for the server to scale: inputAmount and referenceAmount share a unit, referenceMetric is grams or ml for referenceAmount. Example: a half-inch piece and a three-inch reference weighing 1.5 g use 0.5, 3, 1.5 respectively. For per-serving allowances use the batch serving count, 1 and the grams or ml per serving. Explain the inputs in basis; omit the calculated total because the server computes it.',
     input: JSON.stringify({
       request: JSON.parse(input),
       findings: parts.map((p) => p.text),
@@ -102,8 +102,9 @@ export async function researchMeasures(
         strict: true,
         schema: {
           type: 'object',
-          properties: { estimates: { type: 'array', items: shape } },
-          required: ['estimates'],
+          $defs: { amount: shape },
+          properties: slots,
+          required: Object.keys(slots),
           additionalProperties: false,
         },
       },
@@ -111,25 +112,26 @@ export async function researchMeasures(
     max_output_tokens: 6000,
   });
   const output = formatted.flatMap((i) => i.content || []).find((p) => p.type === 'output_text');
-  const rows = z.array(entry).parse(JSON.parse(output?.text || '{}').estimates);
+  const answers = JSON.parse(output?.text || '{}');
   const accepted = [];
-  for (const row of rows) {
+  for (const target of targets) {
+    const line = answers['line_' + target.index];
+    if (line === null) continue;
+    const row = entry.parse(line);
     const { inputAmount, referenceAmount, referenceMetric, ...detail } = row;
     const quantity = Number(((inputAmount / referenceAmount) * referenceMetric).toPrecision(6));
-    const target = targets.find((t) => t.index === row.index);
     if (
-      !target ||
       (row.source != null && !sources[row.source]) ||
       (target.preferred && target.preferred !== row.unit) ||
       !Number.isFinite(quantity) ||
       quantity < 0.000001 ||
       quantity > 1e7 ||
-      quantity / portions > 10000 ||
-      rows.filter((r) => r.index === row.index).length !== 1
+      quantity / portions > 10000
     )
       continue;
     accepted.push({
       ...detail,
+      index: target.index,
       quantity,
       source: sources[row.source] ?? null,
       kind: row.source == null ? 'planning' : 'reference',
