@@ -45,6 +45,10 @@ test('a paid-bill confirmation keeps the conversation language and report date',
   const ask=(question,requestedReplyLanguage)=>overviewAnswer(store,async()=>({...plan,requestedReplyLanguage}),
     'shop',question,selected,today,context);
   assert.equal((await ask('So no paid bills?',null)).text,'आज एक भी बिल का पूरा भुगतान दर्ज नहीं है।');
+  const tamilFollowUp=await overviewAnswer(store,async()=>({...plan,language:'ta-IN'}),
+    'shop','இன்னைக்கு?',selected,today,{...context,detectedLanguage:'ta-IN'});
+  assert.equal(tamilFollowUp.language,'hi-IN');
+  assert.match(tamilFollowUp.text,/आज/);
   count=1;
   const corrected=await ask('तो मतलब एक भी paid bill नहीं है?',null);
   assert.equal(corrected.language,'hi-IN');

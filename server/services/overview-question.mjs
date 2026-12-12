@@ -35,11 +35,9 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   const detected=locale(context.detectedLanguage);
   const previous=locale(context.previousLanguage);
   const planned=locale(plan.language);
-  // Keep brief code-mixed follow-ups in the established language. Recognize
-  // a change when both the audio detector and transcript planner identify it.
-  const switched=detected && detected!=='en-IN' && detected===planned;
-  const language=locale(plan.requestedReplyLanguage) ||
-    (switched && detected) || previous || detected || planned || 'en-IN';
+  // A new call can start in any supported language. Only an explicit request
+  // changes the voice language once a reply has established it for this call.
+  const language=locale(plan.requestedReplyLanguage) || previous || detected || planned || 'en-IN';
   const copy = labels[language];
   if (plan.scope==='outside') return {language,text:scopeReply(language),facts:[]};
   if(plan.scope==='shop' && plan.action){
