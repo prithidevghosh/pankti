@@ -537,3 +537,20 @@ test('opening audio is checked before any conversation turn is saved',async t=>{
   assert.deepEqual(await check(),{addressed:true,transcript,inputLanguage:'en-IN'});
   assert.equal(await db.collection('overview_questions').countDocuments(),0);
 });
+
+test('checking a conversational pause can wait, ignore chatter or accept either speaker without saving a turn',async t=>{
+  const {name:database,db}=await testDatabase(t);
+  let decision='waiting';
+  const call=await start(t,{database,speech:async()=>({transcript:'question',language:'hi-IN'}),
+    understand:async(task)=>{assert.equal(task,'conversationTurn');return {decision};}});
+  await call('/workspace',{method:'POST',body:restaurant});
+  const body=new FormData();
+  body.append('audio',new Blob(['fixture'],{type:'audio/wav'}),'turn.wav');
+  const check=()=>call('/overview/live/turn-input',{method:'POST',body});
+  assert.deepEqual(await check(),{decision:'waiting'});
+  decision='background';
+  assert.deepEqual(await check(),{decision:'background'});
+  decision='ready';
+  assert.deepEqual(await check(),{decision:'ready',transcript:'question',inputLanguage:'hi-IN'});
+  assert.equal(await db.collection('overview_questions').countDocuments(),0);
+});

@@ -11,21 +11,31 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     requireRestaurant(req);
     res.json(await greet(z.string().max(40).optional().parse(req.body.language)));
   });
-  app.post(['/api/overview/live/opening-input','/api/overview/live/reply-input'],upload.single('audio'),async(req,res)=>{
+  app.post(['/api/overview/live/opening-input','/api/overview/live/reply-input','/api/overview/live/turn-input'],upload.single('audio'),async(req,res)=>{
     const shop=requireRestaurant(req);
     if(!req.file?.size || !req.file.mimetype.startsWith('audio/'))throw httpError(422,'Record your question first.');
     const opening=req.path.endsWith('/opening-input');
     let spokenText='';
+    let previousText='';
     if(opening) spokenText=openingWords(z.string().max(40).optional().parse(req.body.language)).text;
-    else if(req.body.replyId){
+    if(req.body.replyId){
       const reply=await store.overviewReply(shop.id,z.uuid().parse(req.body.replyId));
       if(!reply)throw httpError(404,'Answer not found.');
-      spokenText=reply.answer.text;
+      previousText=reply.answer.text;
+      if(req.path.endsWith('/reply-input'))spokenText=previousText;
     }
+    const semantic=req.path.endsWith('/turn-input') || req.body.checkTurn==='true';
+    const background=semantic ? {decision:'background'} : {addressed:false};
     let heard;
     try{heard=await voiceInput(speech,req.file,[],'transcribe');}
-    catch(error){if(error.status===422)return res.json({addressed:false});throw error;}
-    if(repeatsOpening(heard.transcript,spokenText))return res.json({addressed:false});
+    catch(error){if(error.status===422)return res.json(background);throw error;}
+    if(spokenText && repeatsOpening(heard.transcript,spokenText))return res.json(background);
+    if(semantic){
+      const result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
+        inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+      const decision=z.enum(['ready','waiting','background']).parse(result.decision);
+      return res.json(decision==='ready'?{decision,...heard}:{decision});
+    }
     const {addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
     res.json(addressed===true ? {addressed:true,...heard} : {addressed:false});
   });
