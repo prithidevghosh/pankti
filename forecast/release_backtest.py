@@ -219,6 +219,9 @@ def summarize(directory=OUTPUT):
     all_sets["dataset"] = "Combined"
     table = pd.concat([by, all_sets.reset_index().set_index(["dataset", "group"])])
     table["mae"] = table.absolute / table.n.where(table.n > 0)
+    table["absolute_error_per_ordered_portion"] = table.absolute / table.actual.where(
+        table.actual > 0
+    )
     table["baseline_mae"] = table.base_absolute / table.n.where(table.n > 0)
     table["within_one_rate"] = table.within_one / table.n.where(table.n > 0)
     table["issued_fill"] = table.filled / table.actual.where(table.actual > 0)
