@@ -11,11 +11,13 @@ import { httpError } from '../server/errors.mjs';
 import { connect } from '../server/db/mongo.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
 
+import { outletContext } from './outlet-context.mjs';
+
 const run = promisify(execFile);
 const script = fileURLToPath(new URL('./service.py', import.meta.url));
 const DAY = 86400000;
 
-export async function publishLedger({ db, restaurant, asOf, python = process.env.PANKTI_FORECAST_PYTHON || 'python3', now = Date.now }) {
+export async function publishLedger({ db, restaurant, asOf, python = process.env.PANKTI_FORECAST_PYTHON || 'python3', now = Date.now, readServiceWeather }) {
   z.string().date().parse(asOf);
   const started = now();
 
@@ -78,7 +80,8 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     const prior = await db.collection('prep_forecasts').findOne({
       '_id.restaurant': restaurant, '_id.date': { $lte: date }, 'forecastPolicy.selections': { $exists: true },
     }, { sort: { '_id.date': -1 }, projection: { forecastPolicy: 1 } });
-    await writeFile(settings, JSON.stringify({ ...shop.forecastSettings, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
+    const {settings: contextSettings, context} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather);
+    await writeFile(settings, JSON.stringify({ ...contextSettings, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     try {
       await run(python, [script, '--settings', settings, '--restaurant', restaurant, '--orders', orderPath, '--input', input, '--output', output, '--as-of', asOf,
       '--source', [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ')],
@@ -91,7 +94,9 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     }
     const bytes = await readFile(output);
     const result = JSON.parse(bytes);
-    const version = createHash('sha256').update(bytes).digest('hex');
+    if (context.calendar.status !== 'available') context.calendar = result.nextService.context.calendar;
+    result.nextService.context = context;
+    const version = createHash('sha256').update(JSON.stringify(result)).digest('hex');
     if (result.nextService?.date === date && !result.nextService.dishes?.length)
       throw httpError(422, 'The current menu needs an item with seven open days of sales history.');
     if (result.nextService?.date !== date)

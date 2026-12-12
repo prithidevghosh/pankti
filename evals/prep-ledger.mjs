@@ -10,8 +10,11 @@ import { publishLedger } from '../forecast/publish-ledger.mjs';
 test('issue bills, generate a CPU forecast for this shop, open the service sheet and save it', async t => {
   const { name, db } = await testDatabase(t);
   const serviceStart = Date.parse('2024-05-17T00:00:00+05:30');
-  const forecastOptions = { now: () => serviceStart + 4 * 3600000, python: process.env.PANKTI_FORECAST_PYTHON || 'python3' };
-  const { app, close } = await createApp({ database: name, localPhoneOnly: true, forecastOptions });
+  let clock = serviceStart - 8 * 3600000;
+  const readServiceWeather = async () => ({status: 'available', provider: 'OpenWeather',
+    rainMm: 7, temperatureC: 29, rainProbability: 0.6, retrievedAt: new Date(clock).toISOString()});
+  const forecastOptions = { now: () => clock, readServiceWeather, python: process.env.PANKTI_FORECAST_PYTHON || 'python3' };
+  const { app, close } = await createApp({ database: name, localPhoneOnly: true, forecastOptions, readServiceWeather });
   app.use(express.static('apps/web/dist'));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
@@ -58,6 +61,9 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
     await issue(owner, '2024-05-' + String(day).padStart(2, '0') + 'T12:00:00+05:30', quantities);
   }
   const options = { db, restaurant: owner.restaurant.id, asOf: '2024-05-16', ...forecastOptions };
+  const card = await owner.page.request.get(origin + '/api/prep/weather');
+  assert.equal((await card.json()).weather.rainMm, 7);
+  clock = serviceStart + 4 * 3600000;
   const first = await publishLedger(options);
   await issue(owner, '2024-05-17T04:00:00+05:30', { 'Daily thali': 99, 'Later special': 70 });
   await issue(other, '2024-05-15T12:00:00+05:30', { 'Unrelated dish': 99 });
@@ -76,6 +82,8 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   assert.equal(record.nextService.asOf, options.asOf);
   assert.equal(record.scorecard, null);
   assert.match(record.source, /Ledger QA Kitchen/);
+  assert.equal(record.nextService.context.weather.rainMm, 7);
+  assert.equal(record.nextService.context.calendar.status, 'available');
   assert.ok(record.nextService.dishes.some(d => d.name === 'Daily thali' && d.method === 'M1'));
   assert.ok(record.nextService.dishes.every(d => d.name !== 'Later special' && d.name !== 'Unrelated dish'));
   if (record.nextService.dishes.some(d => d.name === 'Seasonal special')) {

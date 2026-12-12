@@ -186,6 +186,26 @@ class ForecastTests(unittest.TestCase):
         result = issued_weather(pd.DatetimeIndex(["2024-02-02"]), "2024-01-31", cfg)
         self.assertEqual(result["rain_mm"].tolist(), [3])
 
+    def test_dashboard_calendar_and_weather_as_issued(self):
+        from local_calendar import CalendarSettings, features, issued_weather
+        from service import policy_fingerprint
+
+        dates = pd.DatetimeIndex(["2026-10-24", "2026-10-25"])
+        row = dict(date="2026-10-25", names=["Lakshmi Puja"], known_at="2025-11-27T18:29:59Z")
+        forecast = dict(valid_date="2026-10-25", issued_at="2026-10-24T10:30:00Z",
+                        rain_mm=2.5, temperature_c=28.2, rain_probability=0.4)
+        def config(snapshots):
+            return CalendarSettings.from_settings(dict(state="WB", weather=snapshots, dashboard_days=[row]))
+        first = config([forecast])
+        later = config([forecast, dict(forecast, issued_at="2026-10-25T10:30:00Z", rain_mm=99)])
+        self.assertEqual(features(dates, dates[0], first)["listed_festival"].tolist(), [0, 1])
+        self.assertEqual(issued_weather(dates, dates[0], later)["rain_mm"][1], 2.5)
+        self.assertEqual(issued_weather(dates, dates[0] - pd.Timedelta(days=1), later), {})
+        orders = pd.Series(index=dates, dtype=float)
+        history = pd.DataFrame({"tea":[2, 1]}, index=dates)
+        self.assertEqual(policy_fingerprint("a", history, orders, first, dates[0]),
+                         policy_fingerprint("a", history, orders, later, dates[0]))
+
     def test_policy_freeze_and_corrected_history(self):
         from unittest.mock import patch
 

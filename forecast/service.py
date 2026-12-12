@@ -27,6 +27,31 @@ QCOLS = [f"q{int(q * 100)}" for q in LEVELS]
 
 
 def policy_fingerprint(restaurant, history, orders, country, cutoff):
+    from dataclasses import replace
+    from local_calendar import CalendarSettings, decision_instant
+
+    if isinstance(country, CalendarSettings):
+        instant = decision_instant(cutoff, country)
+        end = (pd.Timestamp(cutoff) + 7 * DAY).date().isoformat()
+        country = replace(
+            country,
+            weather_json=json.dumps(
+                [
+                    r
+                    for r in json.loads(country.weather_json)
+                    if r["valid_date"] <= end and pd.Timestamp(r["issued_at"]) < instant
+                ],
+                sort_keys=True,
+            ),
+            dashboard_json=json.dumps(
+                [
+                    r
+                    for r in json.loads(country.dashboard_json)
+                    if r["date"] <= end and pd.Timestamp(r["known_at"]) < instant
+                ],
+                sort_keys=True,
+            ),
+        )
     digest = hashlib.sha256(
         f"dish-counts-v4|{REVISION}|{restaurant}|{country!r}|{cutoff}".encode()
     )
@@ -368,7 +393,12 @@ def snapshot(args):
     )
     settings = json.loads(args.settings.read_text()) if args.settings else {}
     country = settings.get("country", "IN")
-    if settings.get("state") or settings.get("events") or settings.get("weather"):
+    if (
+        settings.get("state")
+        or settings.get("events")
+        or settings.get("weather")
+        or settings.get("dashboard_days")
+    ):
         from local_calendar import CalendarSettings
 
         country = CalendarSettings.from_settings(settings)
@@ -491,6 +521,19 @@ def snapshot(args):
         )
     from ingredients import recommendation_from_settings
 
+    from local_calendar import official
+
+    source_country = settings.get("country", "IN")
+    state = settings.get("state") or ("ENG" if source_country == "GB" else None)
+    service_day = pd.Timestamp(date)
+    holiday = official(source_country, state, service_day.year).get(service_day.date())
+    fallback_calendar = dict(
+        status="available",
+        region=state or source_country,
+        source="https://holidays.readthedocs.io/en/latest/",
+        provider="Python Holidays",
+        events=[dict(name=holiday, type="Public holiday")] if holiday else [],
+    )
     return dict(
         ingredientOrders=recommendation_from_settings(args.as_of, out, settings),
         tierChanges=tier_changes(history, args.as_of),
@@ -501,6 +544,7 @@ def snapshot(args):
         scorecard=None,
         nextService=dict(
             date=date,
+            context=dict(calendar=fallback_calendar),
             asOf=args.as_of,
             channel="dine-in",
             dishes=dishes,
