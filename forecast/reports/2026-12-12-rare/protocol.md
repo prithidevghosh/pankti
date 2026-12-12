@@ -1,0 +1,7 @@
+# Rare-dish calibration and 83% fill
+
+The primary outcome is the fraction of recorded portions covered and simulated extra portions on the same 19,243 Delhi dish-days as the prior report. The goal is at least 83% fill and less surplus than the prior 17,216, with 14,685 as the simple-rule reference. A dish is intermittent when more than half its observed days up to the origin are zero. No changes to the scoring population or inclusive q85 criterion.
+
+Separate the probability of any sale from the positive quantity. Fit restaurant-specific occurrence corrections on earlier forecasts and evaluate sale probabilities, q85 quantile loss, the inclusive coverage gate and the discrete coverage interval. Make deterministic whole-portion plans. Across the menu, pick a probability cutoff using the last 28 completed service dates to meet the 83% target on earlier portions. Also show a sensitivity check with one weekly standard error of headroom. Report both operating rules even if either misses the target.
+
+Repeat on the earlier Delhi comparison, London, Indonesia and Balaji. Check the 28 service dates ending 24 December 2024 at the DLF Phase 1 outlet of each Delhi brand as a separate, previously unscored interval. Freeze the two rules before inspecting these results. Forecasts on each date may use outcomes from already completed services. Never use future outcomes or impose the 83% requirement on the scored dates after the fact.
