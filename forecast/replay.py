@@ -20,7 +20,7 @@ QUANTILE_LEVELS = [0.1, *POLICY_LEVELS.values(), 0.9]
 
 
 def read_sales(path):
-    rows = pd.read_csv(path, usecols=["date", "dish", "quantity"])
+    rows = pd.read_csv(path, usecols=["date", "dish", "quantity"], dtype={"dish": str})
     rows["date"] = pd.to_datetime(rows.date, format="%Y-%m-%d", errors="raise")
     if rows.isna().any().any() or (rows.dish.str.strip() == "").any():
         raise ValueError("Every row needs a date, dish and quantity")
