@@ -3,7 +3,6 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Check,
-  ChevronDown,
   ClipboardList,
   FilePlus2,
   Plus,
@@ -16,7 +15,6 @@ import './inventory.css';
 import { stockMeasure } from './stock-measure.js';
 import { InventoryDashboard } from './InventoryDashboard.jsx';
 
-const amount = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
 const date = (value) =>
   new Date(value).toLocaleString('en-IN', {
     day: 'numeric',
@@ -27,7 +25,6 @@ const date = (value) =>
   });
 const stateOf = (i) =>
   i.quantity === 0 ? 'empty' : i.threshold !== null && i.quantity <= i.threshold ? 'low' : 'ready';
-const stateName = { empty: 'Out of stock', low: 'Running low', ready: 'On hand' };
 const motionLabel = (entry) =>
   entry.simulatedOpening ? 'Opening stock' :
   entry.source === 'recipe-correction' ? 'Correction · Order #' + entry.orderNumber : entry.source === 'order' ? 'Order #' + entry.orderNumber : entry.source === 'bill'
@@ -42,8 +39,7 @@ export function Inventory({ revision, onSessionExpired }) {
   const [editor, setEditor] = useState(null),
     [search, setSearch] = useState(''),
     [filter, setFilter] = useState('all'),
-    [view, setView] = useState('ingredients'),
-    [expanded, setExpanded] = useState(null);
+    [view, setView] = useState('ingredients');
   const sequence = useRef(0),
     controller = useRef(null);
   const refresh = useCallback(async () => {
@@ -141,7 +137,6 @@ export function Inventory({ revision, onSessionExpired }) {
           </button>
         </p>
       )}
-      {data && <InventoryDashboard items={items} activity={activity} stale={Boolean(error)} />}
       {data && (
         <div className="inv-register">
           <div className="inv-register-head">
@@ -186,66 +181,10 @@ export function Inventory({ revision, onSessionExpired }) {
                   ))}
                 </div>
               )}
-              <div className="inv-stock">
-                {selected.map((i) => {
-                  const open = expanded === i._id,
-                    state = stateOf(i);
-                  const history = activity.flatMap((a) =>
-                    a.changes.filter((c) => c.itemId === i._id).map((c) => ({ a, c })),
-                  );
-                  return (
-                    <article key={i._id} className={'inv-item ' + state}>
-                      <button
-                        type="button"
-                        className="inv-item-head"
-                        aria-expanded={open}
-                        onClick={() => setExpanded(open ? null : i._id)}
-                      >
-                        <span className="inv-ingredient">
-                          <strong>{i.name}</strong>
-                          <small>{stateName[state]}</small>
-                        </span>
-                        <span className="inv-leader" aria-hidden="true" />
-                        <span className="inv-quantity">
-                          {stockMeasure(i.quantity,i.unit)}
-                        </span>
-                        <ChevronDown size={16} />
-                      </button>
-                      {open && (
-                        <div className="inv-item-detail">
-                          <p>
-                            {i.threshold === null
-                              ? 'No low-stock alert set'
-                              : 'Low-stock alert at ' +
-                                amount.format(i.threshold) +
-                                ' ' +
-                                i.unit}{' '}
-                            · Updated {date(i.updated)}
-                          </p>
-                          <button
-                            className="inv-secondary"
-                            onClick={() => setEditor({ kind: 'entry', item: i })}
-                          >
-                            Adjust {i.name}
-                          </button>
-                          {history.length > 0 && (
-                            <ul>
-                              {history.slice(0, 4).map(({ a, c }, idx) => (
-                                <li key={idx}>
-                                  {motionLabel(a)}{' '}
-                                  <span>
-                                    {changeAmount(c)} · {date(a.created)}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
+              {selected.length > 0 && (
+                <InventoryDashboard key={filter + '/' + search} items={selected} activity={activity}
+                  onAdjust={item => setEditor({ kind: 'entry', item })} />
+              )}
               {!selected.length && (
                 <div className="inv-empty">
                   <h3>

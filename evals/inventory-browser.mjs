@@ -66,10 +66,7 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await page.getByRole('link', { name: 'Inventory', exact: true }).click();
   await page.getByRole('heading', { name: 'No ingredients recorded yet' }).waitFor();
   const dashboard = page.getByRole('region', { name: 'Stock dashboard' });
-  await dashboard
-    .getByText('Your first count will appear here with its quantity and stock history.')
-    .waitFor();
-  assert.equal(await dashboard.getByRole('button').count(), 0);
+  assert.equal(await dashboard.count(), 0);
   await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
   await page.getByText('Your first stock change will appear here.').waitFor();
   await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
@@ -83,13 +80,12 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await dialog.getByRole('button', { name: 'Save stock change' }).click();
   const rice = page.locator('.inv-item-head').filter({ hasText: 'Rice' });
   await rice.getByText('5 kg', { exact: true }).waitFor();
-  await dashboard.getByText('Live inventory', { exact: true }).waitFor();
   await dashboard.getByRole('button', { name: 'Rice, 5 kg, on hand' }).waitFor();
   const art = dashboard.locator('.stock-portrait img');
   await art.waitFor();
   const artBox = await art.boundingBox(),
     numberBox = await dashboard.locator('.stock-food-value').boundingBox();
-  assert.ok(artBox.y + artBox.height <= numberBox.y, 'Portrait must clear its quantity');
+  assert.ok(artBox.x + artBox.width <= numberBox.x || artBox.y + artBox.height <= numberBox.y, 'Portrait must clear its quantity');
   const second = await context.newPage();
   await second.goto(origin + '/#inventory');
   await second.locator('.inv-item-head').getByText('5 kg', { exact: true }).waitFor();
@@ -181,6 +177,19 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
       fullPage: true,
     });
   }
+  const receipt = await page.request.post(origin + '/api/inventory/entries', { data: {
+    request: crypto.randomUUID(), mode: 'receive', source: 'manual', version: 0,
+    lines: ['Salt', 'Flour', 'Butter', 'Lentils', 'Cumin', 'Pepper'].map(name => ({ name, unit: 'kg', quantity: 1 })),
+  } });
+  assert.ok(receipt.ok(), await receipt.text());
+  await page.reload();
+  const rail = page.getByRole('group', { name: 'Ingredient shelf' });
+  await page.getByRole('button', { name: 'Next shelf' }).click();
+  await page.getByText('Shelf 2 of 2').waitFor();
+  await rail.focus();
+  await rail.press('Home');
+  await page.getByText('Shelf 1 of 2').waitFor();
+  assert.doesNotMatch(await page.locator('body').innerText(), /order reconciliation|simulated/i);
   await context.close();
   assert.equal(recordings, 1);
   assert.equal(scans, 2);

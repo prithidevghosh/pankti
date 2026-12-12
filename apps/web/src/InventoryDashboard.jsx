@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Activity, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { StockPortrait } from './StockPortrait.jsx';
 import { stockMeasure } from './stock-measure.js';
+import { usePageWheel } from './usePageWheel.js';
 import './inventory-dashboard.css';
 
 const stamp = new Intl.DateTimeFormat('en-IN', {
@@ -11,7 +12,7 @@ const stamp = new Intl.DateTimeFormat('en-IN', {
   hour: 'numeric',
   minute: '2-digit',
 });
-const shelfSize = 5;
+const shelfSize = 6;
 function movementSeries(item, activity) {
   return activity
     .slice()
@@ -142,113 +143,89 @@ function BalanceChart({ item, activity }) {
   );
 }
 
-export function InventoryDashboard({ items, activity, stale }) {
-  const stock = items;
-  const [unitChoice, setUnit] = useState(''),
-    [choice, setChoice] = useState(null);
-  const units = [...new Set(stock.map((i) => i.unit))];
-  const unit = units.includes(unitChoice) ? unitChoice : 'all';
-  const group = unit === 'all' ? stock : stock.filter((i) => i.unit === unit);
-  const active =
-    group.find((i) => i._id === choice) ??
-    group.find((i) => i.quantity > 0 && i.threshold != null && i.quantity <= i.threshold) ??
-    group[0];
-  const start = Math.floor(group.indexOf(active) / shelfSize) * shelfSize;
-  const visible = group.slice(start, start + shelfSize);
+export function InventoryDashboard({ items, activity, onAdjust }) {
+  const [unit, setUnit] = useState('all');
+  const [position, setPosition] = useState(0);
+  const [choice, setChoice] = useState(null);
+  const rail = useRef(null);
+  const units = [...new Set(items.map(item => item.unit))];
+  const group = units.includes(unit) ? items.filter(item => item.unit === unit) : items;
+  const pages = [];
+  for (let i = 0; i < group.length; i += shelfSize) pages.push(group.slice(i, i + shelfSize));
+  const current = Math.min(position, pages.length - 1);
+  const active = pages[current]?.find(item => item._id === choice);
+  usePageWheel(rail, pages.length);
+  function turn(index) {
+    const leaf = rail.current?.children[index];
+    if (!leaf) return;
+    rail.current.scrollTo({
+      left: leaf.offsetLeft,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
   return (
-    <section
-      className={'stock-dashboard' + (!active ? ' stock-dashboard-empty' : '')}
-      aria-label="Stock dashboard"
-    >
-      <div className="stock-shelf-panel">
-        <header className="stock-dash-heading">
-          <div>
-            <div className="stock-source">
-              <Activity size={14} />
-              {stale ? 'Last available stock' : 'Live inventory'}
-            </div>
-            <h2>Stock on the shelf</h2>
+    <section className="stock-dashboard" aria-label="Stock dashboard">
+      <header className="stock-dash-heading">
+        {pages.length > 1 ? (
+          <nav className="stock-shelf-footer" aria-label="Pantry shelves">
+            <button type="button" aria-label="Previous shelf" disabled={!current} onClick={() => turn(current - 1)}><ChevronLeft size={18}/></button>
+            <span aria-live="polite">Shelf {current + 1} of {pages.length}</span>
+            <button type="button" aria-label="Next shelf" disabled={current >= pages.length - 1} onClick={() => turn(current + 1)}><ChevronRight size={18}/></button>
+          </nav>
+        ) : <h3>Pantry shelf</h3>}
+        <select aria-label="Shelf unit" value={units.includes(unit) ? unit : 'all'} onChange={e => {
+          setUnit(e.target.value);
+          setChoice(null);
+          setPosition(0);
+          rail.current.scrollLeft = 0;
+        }}>
+          <option value="all">All units</option>
+          {units.map(u => <option key={u}>{u}</option>)}
+        </select>
+      </header>
+      <div ref={rail} className="stock-rail" role="group" aria-label="Ingredient shelf" tabIndex={0}
+        onScroll={e => {
+          const node = e.currentTarget;
+          if (node.clientWidth) setPosition(Math.round(node.scrollLeft / node.clientWidth));
+        }}
+        onKeyDown={e => {
+          const actions = { Home: 0, End: pages.length - 1, ArrowLeft: current - 1, ArrowRight: current + 1 };
+          if (!(e.key in actions)) return;
+          e.preventDefault();
+          rail.current.focus({ preventScroll: true });
+          turn(actions[e.key]);
+        }}>
+        {pages.map((page, index) => (
+          <div className="stock-page" key={index} inert={index !== current ? true : undefined}>
+            {page.map(item => {
+              const status = item.quantity === 0 ? 'Out of stock'
+                : item.threshold != null && item.quantity <= item.threshold ? 'Running low' : 'On hand';
+              return (
+                <button key={item._id} type="button" className="stock-food inv-item-head"
+                  aria-label={item.name + ', ' + stockMeasure(item.quantity, item.unit) + ', ' + status.toLowerCase()}
+                  aria-expanded={item === active} onClick={() => setChoice(item === active ? null : item._id)}>
+                  {index === current ? <StockPortrait item={item} /> : <span className="stock-portrait" />}
+                  <span className="stock-food-info">
+                    <strong>{item.name}</strong>
+                    <span className="stock-food-value">{stockMeasure(item.quantity, item.unit)}</span>
+                    <small className="stock-state" data-alert={status !== 'On hand'}>{status}</small>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          <label className="stock-unit">
-            Unit
-            <select
-              aria-label="Shelf unit"
-              value={unit}
-              onChange={(e) => {
-                setUnit(e.target.value);
-                setChoice(null);
-              }}
-            >
-              <option value="all">All units</option>
-              {units.map((u) => (
-                <option key={u}>{u}</option>
-              ))}
-            </select>
-          </label>
-        </header>
-        <p className="stock-hint">
-          {items.length
-            ? 'Select a food to see what arrived, what was used, and what remains.'
-            : 'Your first count will appear here with its quantity and stock history.'}
-        </p>
-        <div className="stock-shelf-foods" role="group" aria-label="Ingredient shelf">
-          {visible.map((i) => {
-            const status =
-              i.quantity === 0
-                ? 'empty'
-                : i.threshold != null && i.quantity <= i.threshold
-                  ? 'low'
-                  : 'ready';
-            return (
-              <button
-                type="button"
-                key={i._id}
-                aria-pressed={i === active}
-                aria-label={
-                  i.name +
-                  ', ' +
-                  stockMeasure(i.quantity, i.unit) +
-                  ', ' +
-                  { empty: 'out of stock', low: 'running low', ready: 'on hand' }[status]
-                }
-                className={'stock-food ' + status}
-                onClick={() => setChoice(i._id)}
-              >
-                <StockPortrait item={i} />
-                <span className="stock-food-value">{stockMeasure(i.quantity, i.unit)}</span>
-                <strong>{i.name}</strong>
-                <small className="stock-state">
-                  {{ empty: 'Empty', low: 'Low', ready: 'On hand' }[status]}
-                </small>
-              </button>
-            );
-          })}
-        </div>
-        <div className="stock-shelf-footer">
-          {group.length > shelfSize && (
-            <div>
-              <button
-                type="button"
-                aria-label="Previous shelf"
-                disabled={!start}
-                onClick={() => setChoice(group[start - shelfSize]._id)}
-              >
-                <ChevronLeft size={15} />
-              </button>
-              {1 + start / shelfSize} / {Math.ceil(group.length / shelfSize)}
-              <button
-                type="button"
-                aria-label="Next shelf"
-                disabled={start + shelfSize >= group.length}
-                onClick={() => setChoice(group[start + shelfSize]._id)}
-              >
-                <ChevronRight size={15} />
-              </button>
-            </div>
-          )}
-        </div>
+        ))}
       </div>
-      {active && <BalanceChart key={active._id} item={active} activity={activity} />}
+      {active && <div className="stock-detail">
+        <BalanceChart key={active._id} item={active} activity={activity}/>
+        <div className="stock-detail-actions">
+          <button type="button" className="inv-secondary" onClick={() => onAdjust(active)}>Adjust {active.name}</button>
+          <button type="button" aria-label="Close ingredient details" onClick={() => {
+            rail.current.querySelector('[aria-expanded="true"]')?.focus();
+            setChoice(null);
+          }}><X size={18}/></button>
+        </div>
+      </div>}
     </section>
   );
 }

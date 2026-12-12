@@ -118,10 +118,8 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   });
   const order = { request: randomUUID(), basket: [{ item: dish.id, quantity: 2 }] };
   await post('bills', order);
-  await page.goto(origin + '/#inventory');
-  const panel = page.locator('.inventory-reconcile');
-  await panel.getByRole('button', { name: 'Order #1', exact: true }).click();
-  await panel.getByRole('button', { name: 'Recipe for Mushroom Kadai' }).click();
+  await page.goto(origin + '/#menu');
+  await page.getByRole('button', { name: 'Recipe for Mushroom Kadai' }).click();
   const slip = page.getByRole('dialog');
   await slip.getByText('Looking up…', { exact: true }).first().waitFor();
   const saved = await db.collection('menu').findOne({ _id: dish.id });
@@ -170,9 +168,9 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   assert.equal(await slip.getByLabel('Tracking for Cloves').inputValue(), 'omit');
   assert.equal((await inventory()).items[0].quantity, 1.85);
   await slip.getByRole('button', { name: 'Confirm kitchen batch' }).click();
-  await panel.getByText('Kadai masala · 100 g → 94 g').waitFor();
-  await panel.getByRole('button', { name: 'Apply reviewed difference' }).click();
-  await panel.getByText('Stock diary updated.').waitFor();
+  await slip.getByRole('button', { name: 'Edit kitchen batch' }).waitFor();
+  const review = await (await page.request.get(origin + '/api/inventory/orders/1')).json();
+  await post('inventory/orders/1', { revision: review.revision });
   await post('bills', order);
   let stock = await inventory();
   assert.deepEqual(
@@ -192,7 +190,7 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
     version: stock.version,
     lines: [{ name: 'Button mushrooms', quantity: 1.6, unit: 'kg' }],
   });
-  await page.reload();
+  await page.goto(origin + '/#inventory');
   await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
   await page.getByText(/Expected 1.7 kg · counted 1.6 kg · difference -100 g/).waitFor();
 });
