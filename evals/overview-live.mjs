@@ -7,10 +7,11 @@ import {createApp} from '../server/app.mjs';
 import {testDatabase} from '../server/test-database.mjs';
 import {randomUUID} from 'node:crypto';
 
+const panel=process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
-const wavs=await Promise.all(process.argv.slice(confirmation || bengali?3:2).map(path=>readFile(path)));
-assert.ok(wavs.length>=2,'Supply question.wav, follow-up.wav and optionally unrelated questions as WAV files');
+const wavs=await Promise.all(process.argv.slice(confirmation || bengali || panel?3:2).map(path=>readFile(path)));
+assert.ok(wavs.length>=(panel?1:2),'Supply question.wav, follow-up.wav and optionally unrelated questions as WAV files');
 const cleanup=[];
 const {name}=await testDatabase({after:f=>cleanup.push(f)});
 const {app,close}=await createApp({database:name,localPhoneOnly:true});
@@ -38,39 +39,90 @@ try{
   });
   const post=async(path,data)=>(await page.request.post(origin+'/api'+path,{data})).json();
   await post('/auth/signup',{phone:'+919000001777',name:'QA',businessName:'Test Counter',client:'web'});
-  const {menu}=await post('/menu',[{name:'Butter Roti',variant:'',category:'Bread',price:3500}]);
-  await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
-  await page.goto(origin);await page.getByRole('button',{name:'Start conversation'}).click();
-  const state=page.locator('.conversation-state');
-  await state.filter({hasText:/^Speaking$/}).waitFor({timeout:35000});
+  if(!panel){
+    const {menu}=await post('/menu',[{name:'Butter Roti',variant:'',category:'Bread',price:3500}]);
+    await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
+  }
+  if(panel){
+    const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}]});
+    assert.ok(!seeded.error,JSON.stringify(seeded));
+    assert.ok((await (await page.request.get(origin+'/api/inventory')).json()).items.some(i=>i.name==='Rice' && i.quantity===12.5));
+    // Keep startup pending long enough to assert the mic becomes ready before the greeting.
+    let release;
+    const held=new Promise(resolve=>{release=resolve;});
+    await page.route('**/overview/live/greeting',async route=>{await held;await route.continue();});
+    await page.goto(origin);
+    for(const width of [320,390,1200]){
+      await page.setViewportSize({width,height:844});
+      const section=page.locator('.conversation-panel');
+      assert.ok(await section.evaluate(e=>e.scrollWidth<=e.clientWidth), 'Voice panel overflows at '+width);
+      if(process.env.PANKTI_QA_SCREENSHOTS)await section.screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/idle-'+width+'.png'});
+    }
+    await page.getByRole('button',{name:'Start conversation'}).click();
+    await page.getByRole('heading',{name:'Speak now'}).waitFor();
+    if(process.env.PANKTI_QA_SCREENSHOTS)await page.locator('.conversation-panel').screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/ready.png'});
+    release();
+  }else {await page.goto(origin);await page.getByRole('button',{name:'Start conversation'}).click();}
+  const state=page.locator('.conversation-panel');
+  await state.locator('h2').filter({hasText:/^Pankti is speaking$/}).waitFor({timeout:35000});
   assert.match(await page.locator('.conversation-reply').innerText(),/Pankti/);
   // Start the owner's first question during the opening greeting.
+  // Measure the painted rings so a UI that ignores its audio analysers fails the check.
+  async function ringRadius(rgb){
+    return page.locator('.conversation-orb').evaluate((canvas,colour)=>{
+      const w=canvas.width, pixels=canvas.getContext('2d').getImageData(0,0,w,w).data;
+      let radius=0;
+      for(let i=0;i<pixels.length;i+=4){
+        if(colour.some((v,k)=>Math.abs(v-pixels[i+k])>12)||pixels[i+3]<160)continue;
+        const pos=i/4;
+        radius=Math.max(radius,Math.hypot((pos%w+.5)/w-.5,(Math.floor(pos/w)+.5)/w-.5)*220);
+      }
+      return radius;
+    },rgb);
+  }
+  async function ringReacts(rgb,limit){
+    const deadline=Date.now()+3500;
+    while(Date.now()<deadline){if(await ringRadius(rgb)>limit)return;await new Promise(r=>setTimeout(r,40));}
+    assert.fail('Expected the voice spectrum to move its ring');
+  }
+  if(panel)await ringReacts([237,187,114],68);
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
-    const response=await reported;const report=await response.json();if(index>=2){
+    if(panel){
+      await page.getByRole('heading',{name:'I’m listening'}).waitFor();
+      await ringReacts([145,206,204],82);
+    }
+    const response=await reported;const report=await response.json();
+    if(panel){
+      assert.match(report.text,/12[.]5|twelve and a half/i);
+      await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
+      await page.getByRole('heading',{name:'Speak now'}).waitFor({timeout:30000});
+      break;
+    }
+    if(index>=2){
       assert.deepEqual(report.facts,[]);
       if(confirmation && index===2){
         assert.equal(report.language,'hi-IN');
         assert.match(report.text,/^मैं पंक्ति हूँ/);
       }
       assert.doesNotMatch(report.text,/delhi|दिल्ली|four|चार/i);
-      await state.filter({hasText:/^Speaking$/}).waitFor({timeout:35000});
+      await state.locator('h2').filter({hasText:/^Pankti is speaking$/}).waitFor({timeout:35000});
       assert.equal(await page.locator('.conversation-reply').innerText(),report.text);
-      await state.filter({hasText:/^Listening$/}).waitFor({timeout:30000});
+      await state.locator('h2').filter({hasText:/^Speak now$/}).waitFor({timeout:30000});
       console.log(confirmation && index===2 ? report.text : 'Spoken out-of-scope question redirected');
       continue;
     }
     assert.ok(report.facts?.length,JSON.stringify(report));
-    await state.filter({hasText:/^Speaking$/}).waitFor({timeout:35000});
+    await state.locator('h2').filter({hasText:/^Pankti is speaking$/}).waitFor({timeout:35000});
     if(bengali){
       assert.equal(report.language,'bn-IN');
       assert.match(report.text,/\p{Script=Bengali}/u);
       const fact=report.facts.find(f=>f.key===(index?'paidCount':'billedSales'));
       assert.ok(fact,JSON.stringify(report));
       console.log(report.text);
-      await state.filter({hasText:/^Listening$/}).waitFor({timeout:30000});
+      await state.locator('h2').filter({hasText:/^Speak now$/}).waitFor({timeout:30000});
       continue;
     }
     if(confirmation){
@@ -85,7 +137,7 @@ try{
         assert.equal(report.text,'आज एक भी बिल का पूरा भुगतान दर्ज नहीं है।');
       }
       console.log(report.text);
-      await state.filter({hasText:/^Listening$/}).waitFor({timeout:30000});
+      await state.locator('h2').filter({hasText:/^Speak now$/}).waitFor({timeout:30000});
       continue;
     }
     const fact=report.facts.find(f=>f.key==='topDish');
@@ -103,11 +155,25 @@ try{
     }
     assert.equal(Date.parse(firstDay)-Date.parse(fact.start),86400000);
     console.log(await page.locator('.conversation-reply').innerText());
-    await state.filter({hasText:/^Listening$/}).waitFor({timeout:30000});
+    await state.locator('h2').filter({hasText:/^Speak now$/}).waitFor({timeout:30000});
   }
   await page.getByRole('button',{name:'End conversation'}).click();
   assert.equal(await page.evaluate(()=>window.testMic.getAudioTracks()[0].readyState),'ended');
-  console.log('Two turns, server voice playback, and microphone release passed.');
+  if(panel){
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(()=>{
+      navigator.mediaDevices.getUserMedia=()=>new Promise((resolve,reject)=>{
+        window.denyMic=()=>reject(new DOMException('Microphone denied','NotAllowedError'));
+      });
+    });
+    await page.getByRole('button',{name:'Start conversation'}).click();
+    await page.getByRole('heading',{name:'Opening your mic…'}).waitFor();
+    assert.equal(await page.getByRole('heading',{name:'Speak now'}).count(),0);
+    await page.evaluate(()=>window.denyMic());
+    await page.getByRole('alert').filter({hasText:'Allow microphone access'}).waitFor();
+    await page.getByRole('button',{name:'Start conversation'}).waitFor();
+  }
+  console.log(panel?'Startup, both voice spectra, spoken reply and microphone release passed.':'Two turns, server voice playback, and microphone release passed.');
 } finally {
   await browser.close();await new Promise(r=>server.close(r));await close();
   for(const f of cleanup) await f();
