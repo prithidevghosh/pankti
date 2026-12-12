@@ -1,0 +1,35 @@
+dataset,outlet,intermittent,rank,mode,planned,age_below28
+delhi,Aura Pizzas - DLF Phase 1,False,,original,1304.0,0
+delhi,Aura Pizzas - DLF Phase 1,True,,original,1937.0,69
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),False,,original,2281.0,0
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),True,,original,1999.0,64
+delhi,Aura Pizzas - Sector 135,False,,original,834.0,0
+delhi,Aura Pizzas - Sector 135,True,,original,773.0,30
+delhi,Aura Pizzas - Sector 4,False,0.91,limited,2710.0,0
+delhi,Aura Pizzas - Sector 4,True,0.91,limited,1491.0,50
+delhi,Aura Pizzas - Vasant Kunj,False,0.92,limited,188.0,0
+delhi,Aura Pizzas - Vasant Kunj,True,0.92,limited,1323.0,67
+delhi,Swaad - DLF Phase 1,False,,original,101.0,0
+delhi,Swaad - DLF Phase 1,True,,original,2034.0,90
+delhi,Swaad - Greater Kailash 2 (GK2),False,,original,1053.0,1
+delhi,Swaad - Greater Kailash 2 (GK2),True,,original,908.0,85
+delhi,Swaad - Sector 135,False,,original,194.0,0
+delhi,Swaad - Sector 135,True,,original,637.0,299
+delhi,Swaad - Sector 4,False,,original,533.0,0
+delhi,Swaad - Sector 4,True,,original,806.0,78
+delhi,Swaad - Shahdara,False,,original,193.0,9
+delhi,Swaad - Shahdara,True,,original,1533.0,216
+balaji,Balaji,True,,original,2207.0,0
+london,London 1,False,,original,3554.0,0
+london,London 1,True,,original,6304.0,0
+london,London 2,False,,original,5015.0,0
+london,London 2,True,,original,2643.0,0
+indonesia,SHOP001,False,,original,7013.0,0
+indonesia,SHOP002,False,,original,319.0,0
+indonesia,SHOP002,True,,original,3805.0,0
+indonesia,SHOP003,False,0.92,limited,4977.0,0
+indonesia,SHOP003,True,0.92,limited,505.0,0
+delhi-earlier,Aura Pizzas - DLF Phase 1,False,0.89,limited,1128.0,0
+delhi-earlier,Aura Pizzas - DLF Phase 1,True,0.89,limited,1199.0,32
+delhi-earlier,Swaad - DLF Phase 1,False,,original,187.0,1
+delhi-earlier,Swaad - DLF Phase 1,True,,original,1675.0,292

@@ -1,0 +1,449 @@
+dataset,outlet,date,policy,rare,n,demand,filled,surplus,shortages
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,simple,True,49,50.0,32.0,27.0,11
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,simple,False,10,35.0,27.0,13.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,previous,True,49,50.0,35.0,16.0,11
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,previous,False,10,35.0,29.0,17.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,target,True,49,50.0,34.0,15.0,12
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,target,False,10,35.0,29.0,17.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,weekly guard,True,49,50.0,36.0,17.0,10
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-27,weekly guard,False,10,35.0,29.0,17.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,simple,True,48,10.0,9.0,52.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,simple,False,11,17.0,16.0,31.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,previous,True,48,10.0,9.0,40.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,previous,False,11,17.0,16.0,32.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,target,True,48,10.0,9.0,42.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,target,False,11,17.0,16.0,35.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,weekly guard,True,48,10.0,9.0,45.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-28,weekly guard,False,11,17.0,17.0,40.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,simple,True,48,12.0,8.0,54.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,simple,False,11,16.0,16.0,31.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,previous,True,48,12.0,8.0,43.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,previous,False,11,16.0,16.0,35.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,target,True,48,12.0,8.0,44.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,target,False,11,16.0,16.0,37.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,weekly guard,True,48,12.0,8.0,51.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-29,weekly guard,False,11,16.0,16.0,42.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,simple,True,48,8.0,7.0,55.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,simple,False,11,30.0,26.0,21.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,previous,True,48,8.0,7.0,39.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,previous,False,11,30.0,29.0,24.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,target,True,48,8.0,7.0,40.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,target,False,11,30.0,29.0,24.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,weekly guard,True,48,8.0,7.0,47.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-11-30,weekly guard,False,11,30.0,29.0,28.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,simple,True,48,6.0,6.0,52.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,simple,False,11,12.0,12.0,37.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,previous,True,48,6.0,5.0,39.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,previous,False,11,12.0,12.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,target,True,48,6.0,5.0,41.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,target,False,11,12.0,12.0,36.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,weekly guard,True,48,6.0,5.0,43.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-01,weekly guard,False,11,12.0,12.0,38.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,simple,True,48,13.0,11.0,43.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,simple,False,11,7.0,7.0,41.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,previous,True,48,13.0,10.0,33.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,previous,False,11,7.0,7.0,39.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,target,True,48,13.0,10.0,35.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,target,False,11,7.0,7.0,41.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,weekly guard,True,48,13.0,10.0,36.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-02,weekly guard,False,11,7.0,7.0,43.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,simple,True,48,45.0,24.0,31.0,12
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,simple,False,11,34.0,31.0,15.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,previous,True,48,45.0,26.0,19.0,12
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,previous,False,11,34.0,29.0,15.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,target,True,48,45.0,27.0,22.0,11
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,target,False,11,34.0,30.0,19.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,weekly guard,True,48,45.0,28.0,23.0,10
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-03,weekly guard,False,11,34.0,30.0,19.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,simple,True,48,8.0,7.0,55.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,simple,False,11,16.0,16.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,previous,True,48,8.0,7.0,46.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,previous,False,11,16.0,16.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,target,True,48,8.0,7.0,51.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,target,False,11,16.0,16.0,41.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,weekly guard,True,48,8.0,7.0,51.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-04,weekly guard,False,11,16.0,16.0,41.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,simple,True,48,2.0,2.0,56.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,simple,False,11,9.0,9.0,37.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,previous,True,48,2.0,1.0,47.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,previous,False,11,9.0,9.0,40.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,target,True,48,2.0,1.0,50.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,target,False,11,9.0,9.0,45.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,weekly guard,True,48,2.0,1.0,52.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-05,weekly guard,False,11,9.0,9.0,45.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,simple,True,49,24.0,16.0,39.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,simple,False,10,32.0,25.0,18.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,previous,True,49,24.0,17.0,37.0,7
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,previous,False,10,32.0,28.0,18.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,target,True,49,24.0,18.0,39.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,target,False,10,32.0,29.0,21.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,weekly guard,True,49,24.0,18.0,42.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-06,weekly guard,False,10,32.0,30.0,23.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,simple,True,49,16.0,14.0,46.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,simple,False,10,23.0,19.0,26.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,previous,True,49,16.0,12.0,39.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,previous,False,10,23.0,22.0,28.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,target,True,49,16.0,12.0,40.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,target,False,10,23.0,22.0,30.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,weekly guard,True,49,16.0,12.0,42.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-07,weekly guard,False,10,23.0,22.0,32.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,simple,True,49,20.0,17.0,42.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,simple,False,10,19.0,19.0,25.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,previous,True,49,20.0,14.0,36.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,previous,False,10,19.0,19.0,24.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,target,True,49,20.0,14.0,35.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,target,False,10,19.0,19.0,27.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,weekly guard,True,49,20.0,14.0,38.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-08,weekly guard,False,10,19.0,19.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,simple,True,49,8.0,8.0,53.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,simple,False,10,9.0,9.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,previous,True,49,8.0,7.0,41.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,previous,False,10,9.0,9.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,target,True,49,8.0,7.0,41.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,target,False,10,9.0,9.0,36.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,weekly guard,True,49,8.0,7.0,45.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-09,weekly guard,False,10,9.0,9.0,41.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,simple,True,49,14.0,13.0,46.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,simple,False,10,12.0,12.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,previous,True,49,14.0,11.0,41.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,previous,False,10,12.0,12.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,target,True,49,14.0,11.0,43.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,target,False,10,12.0,12.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,weekly guard,True,49,14.0,12.0,44.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-10,weekly guard,False,10,12.0,12.0,38.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,simple,True,48,8.0,8.0,47.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,simple,False,11,18.0,18.0,26.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,previous,True,48,8.0,7.0,43.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,previous,False,11,18.0,18.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,target,True,48,8.0,7.0,44.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,target,False,11,18.0,18.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,weekly guard,True,48,8.0,7.0,47.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-11,weekly guard,False,11,18.0,18.0,35.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,simple,True,48,13.0,11.0,45.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,simple,False,11,18.0,18.0,27.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,previous,True,48,13.0,12.0,34.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,previous,False,11,18.0,18.0,27.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,target,True,48,13.0,12.0,37.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,target,False,11,18.0,18.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,weekly guard,True,48,13.0,12.0,38.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-12,weekly guard,False,11,18.0,18.0,32.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,simple,True,48,26.0,21.0,37.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,simple,False,11,28.0,28.0,17.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,previous,True,48,26.0,22.0,27.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,previous,False,11,28.0,27.0,21.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,target,True,48,26.0,22.0,27.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,target,False,11,28.0,27.0,23.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,weekly guard,True,48,26.0,23.0,30.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-13,weekly guard,False,11,28.0,27.0,28.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,simple,True,48,59.0,24.0,33.0,9
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,simple,False,11,58.0,40.0,5.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,previous,True,48,59.0,29.0,19.0,10
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,previous,False,11,58.0,44.0,3.0,7
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,target,True,48,59.0,27.0,16.0,10
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,target,False,11,58.0,45.0,3.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,weekly guard,True,48,59.0,29.0,19.0,10
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-14,weekly guard,False,11,58.0,48.0,5.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,simple,True,48,13.0,12.0,52.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,simple,False,11,14.0,14.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,previous,True,48,13.0,11.0,37.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,previous,False,11,14.0,14.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,target,True,48,13.0,11.0,39.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,target,False,11,14.0,14.0,35.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,weekly guard,True,48,13.0,11.0,40.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-15,weekly guard,False,11,14.0,14.0,39.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,simple,True,48,15.0,8.0,54.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,simple,False,11,18.0,17.0,30.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,previous,True,48,15.0,8.0,39.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,previous,False,11,18.0,16.0,30.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,target,True,48,15.0,8.0,41.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,target,False,11,18.0,16.0,32.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,weekly guard,True,48,15.0,8.0,41.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-16,weekly guard,False,11,18.0,16.0,36.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,simple,True,48,13.0,12.0,52.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,simple,False,11,17.0,17.0,31.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,previous,True,48,13.0,13.0,38.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,previous,False,11,17.0,17.0,31.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,target,True,48,13.0,13.0,39.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,target,False,11,17.0,17.0,35.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,weekly guard,True,48,13.0,13.0,40.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-17,weekly guard,False,11,17.0,17.0,37.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,simple,True,49,13.0,7.0,58.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,simple,False,11,17.0,17.0,30.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,previous,True,49,13.0,6.0,43.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,previous,False,11,17.0,17.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,target,True,49,13.0,6.0,44.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,target,False,11,17.0,17.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,weekly guard,True,49,13.0,7.0,49.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-18,weekly guard,False,11,17.0,17.0,36.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,simple,True,50,23.0,15.0,53.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,simple,False,11,30.0,26.0,21.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,previous,True,50,23.0,11.0,38.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,previous,False,11,30.0,25.0,22.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,target,True,50,23.0,12.0,39.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,target,False,11,30.0,27.0,26.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,weekly guard,True,50,23.0,12.0,41.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-19,weekly guard,False,11,30.0,27.0,27.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,simple,True,51,20.0,17.0,52.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,simple,False,11,21.0,18.0,29.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,previous,True,51,20.0,14.0,40.0,4
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,previous,False,11,21.0,17.0,32.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,target,True,51,20.0,15.0,46.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,target,False,11,21.0,17.0,39.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,weekly guard,True,51,20.0,15.0,48.0,3
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-20,weekly guard,False,11,21.0,17.0,44.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,simple,True,51,41.0,27.0,42.0,5
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,simple,False,11,28.0,28.0,22.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,previous,True,51,41.0,22.0,31.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,previous,False,11,28.0,25.0,28.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,target,True,51,41.0,23.0,37.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,target,False,11,28.0,25.0,30.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,weekly guard,True,51,41.0,24.0,54.0,6
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-21,weekly guard,False,11,28.0,25.0,38.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,simple,True,51,13.0,12.0,53.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,simple,False,11,16.0,16.0,34.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,previous,True,51,13.0,12.0,40.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,previous,False,11,16.0,16.0,29.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,target,True,51,13.0,12.0,47.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,target,False,11,16.0,16.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,weekly guard,True,51,13.0,12.0,52.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-22,weekly guard,False,11,16.0,16.0,38.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,simple,True,51,18.0,15.0,51.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,simple,False,11,16.0,16.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,previous,True,51,18.0,14.0,38.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,previous,False,11,16.0,16.0,27.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,target,True,51,18.0,14.0,40.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,target,False,11,16.0,16.0,33.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,weekly guard,True,51,18.0,14.0,51.0,2
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-23,weekly guard,False,11,16.0,16.0,38.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,simple,True,51,15.0,13.0,51.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,simple,False,11,21.0,21.0,27.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,previous,True,51,15.0,14.0,41.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,previous,False,11,21.0,21.0,24.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,target,True,51,15.0,14.0,47.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,target,False,11,21.0,21.0,30.0,0
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,weekly guard,True,51,15.0,14.0,53.0,1
+delhi-december,Aura Pizzas - DLF Phase 1,2024-12-24,weekly guard,False,11,21.0,21.0,33.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-27,simple,True,67,7.0,6.0,25.0,1
+delhi-december,Swaad - DLF Phase 1,2024-11-27,simple,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-27,previous,True,67,7.0,6.0,25.0,1
+delhi-december,Swaad - DLF Phase 1,2024-11-27,previous,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-27,target,True,67,7.0,6.0,63.0,1
+delhi-december,Swaad - DLF Phase 1,2024-11-27,target,False,2,2.0,2.0,15.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-27,weekly guard,True,67,7.0,6.0,75.0,1
+delhi-december,Swaad - DLF Phase 1,2024-11-27,weekly guard,False,2,2.0,2.0,17.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,simple,True,67,7.0,5.0,24.0,2
+delhi-december,Swaad - DLF Phase 1,2024-11-28,simple,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,previous,True,67,7.0,5.0,24.0,2
+delhi-december,Swaad - DLF Phase 1,2024-11-28,previous,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,target,True,67,7.0,7.0,61.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,target,False,2,2.0,2.0,14.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,weekly guard,True,67,7.0,7.0,74.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-28,weekly guard,False,2,2.0,2.0,14.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,simple,True,68,12.0,10.0,18.0,2
+delhi-december,Swaad - DLF Phase 1,2024-11-29,simple,False,2,5.0,5.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,previous,True,68,12.0,10.0,18.0,2
+delhi-december,Swaad - DLF Phase 1,2024-11-29,previous,False,2,5.0,5.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,target,True,68,12.0,12.0,57.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,target,False,2,5.0,5.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,weekly guard,True,68,12.0,12.0,62.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-29,weekly guard,False,2,5.0,5.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-30,simple,True,69,16.0,10.0,18.0,5
+delhi-december,Swaad - DLF Phase 1,2024-11-30,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-30,previous,True,69,16.0,10.0,18.0,5
+delhi-december,Swaad - DLF Phase 1,2024-11-30,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-30,target,True,69,16.0,12.0,53.0,4
+delhi-december,Swaad - DLF Phase 1,2024-11-30,target,False,2,3.0,3.0,15.0,0
+delhi-december,Swaad - DLF Phase 1,2024-11-30,weekly guard,True,69,16.0,12.0,60.0,4
+delhi-december,Swaad - DLF Phase 1,2024-11-30,weekly guard,False,2,3.0,3.0,15.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-01,simple,True,69,12.0,5.0,26.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-01,simple,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-01,previous,True,69,12.0,5.0,26.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-01,previous,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-01,target,True,69,12.0,7.0,58.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-01,target,False,2,4.0,4.0,13.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-01,weekly guard,True,69,12.0,7.0,63.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-01,weekly guard,False,2,4.0,4.0,13.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,simple,True,69,9.0,6.0,26.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-02,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,previous,True,69,9.0,6.0,26.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-02,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,target,True,69,9.0,9.0,58.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,target,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,weekly guard,True,69,9.0,9.0,70.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-02,weekly guard,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-03,simple,True,69,8.0,6.0,20.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-03,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-03,previous,True,69,8.0,6.0,20.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-03,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-03,target,True,69,8.0,7.0,56.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-03,target,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-03,weekly guard,True,69,8.0,7.0,70.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-03,weekly guard,False,2,3.0,3.0,16.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-04,simple,True,69,7.0,6.0,21.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-04,simple,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-04,previous,True,69,7.0,6.0,21.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-04,previous,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-04,target,True,69,7.0,6.0,53.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-04,target,False,2,1.0,1.0,15.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-04,weekly guard,True,69,7.0,7.0,68.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-04,weekly guard,False,2,1.0,1.0,16.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,simple,True,69,7.0,7.0,20.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,previous,True,69,7.0,7.0,20.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,target,True,69,7.0,7.0,54.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,target,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,weekly guard,True,69,7.0,7.0,68.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-05,weekly guard,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,simple,True,69,8.0,6.0,21.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-06,simple,False,2,4.0,4.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,previous,True,69,8.0,6.0,21.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-06,previous,False,2,4.0,4.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,target,True,69,8.0,8.0,58.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,target,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,weekly guard,True,69,8.0,8.0,62.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-06,weekly guard,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,simple,True,70,10.0,7.0,19.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-07,simple,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,previous,True,70,10.0,7.0,19.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-07,previous,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,target,True,70,10.0,10.0,50.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,target,False,2,2.0,2.0,12.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,weekly guard,True,70,10.0,10.0,54.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-07,weekly guard,False,2,2.0,2.0,12.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-08,simple,True,70,13.0,7.0,15.0,5
+delhi-december,Swaad - DLF Phase 1,2024-12-08,simple,False,2,6.0,6.0,3.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-08,previous,True,70,13.0,7.0,15.0,5
+delhi-december,Swaad - DLF Phase 1,2024-12-08,previous,False,2,6.0,6.0,3.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-08,target,True,70,13.0,12.0,48.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-08,target,False,2,6.0,6.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-08,weekly guard,True,70,13.0,12.0,57.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-08,weekly guard,False,2,6.0,6.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,simple,True,71,5.0,4.0,20.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-09,simple,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,previous,True,71,5.0,4.0,20.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-09,previous,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,target,True,71,5.0,5.0,52.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,target,False,2,1.0,1.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,weekly guard,True,71,5.0,5.0,61.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-09,weekly guard,False,2,1.0,1.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-10,simple,True,72,11.0,7.0,18.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-10,simple,False,2,2.0,2.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-10,previous,True,72,11.0,7.0,18.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-10,previous,False,2,2.0,2.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-10,target,True,72,11.0,9.0,45.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-10,target,False,2,2.0,2.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-10,weekly guard,True,72,11.0,9.0,70.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-10,weekly guard,False,2,2.0,2.0,16.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-11,simple,True,72,7.0,4.0,23.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-11,simple,False,2,3.0,3.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-11,previous,True,72,7.0,4.0,23.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-11,previous,False,2,3.0,3.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-11,target,True,72,7.0,6.0,50.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-11,target,False,2,3.0,3.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-11,weekly guard,True,72,7.0,6.0,60.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-11,weekly guard,False,2,3.0,3.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,simple,True,72,6.0,4.0,22.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-12,simple,False,2,2.0,2.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,previous,True,72,6.0,4.0,22.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-12,previous,False,2,2.0,2.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,target,True,72,6.0,6.0,46.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,target,False,2,2.0,2.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,weekly guard,True,72,6.0,6.0,63.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-12,weekly guard,False,2,2.0,2.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-13,simple,True,72,33.0,11.0,14.0,12
+delhi-december,Swaad - DLF Phase 1,2024-12-13,simple,False,2,13.0,8.0,1.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-13,previous,True,72,33.0,11.0,14.0,12
+delhi-december,Swaad - DLF Phase 1,2024-12-13,previous,False,2,13.0,8.0,1.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-13,target,True,72,33.0,20.0,27.0,7
+delhi-december,Swaad - DLF Phase 1,2024-12-13,target,False,2,13.0,12.0,0.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-13,weekly guard,True,72,33.0,23.0,33.0,7
+delhi-december,Swaad - DLF Phase 1,2024-12-13,weekly guard,False,2,13.0,13.0,0.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-14,simple,True,72,18.0,12.0,20.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-14,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-14,previous,True,72,18.0,12.0,20.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-14,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-14,target,True,72,18.0,16.0,38.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-14,target,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-14,weekly guard,True,72,18.0,16.0,42.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-14,weekly guard,False,2,3.0,3.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,simple,True,72,1.0,1.0,33.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,simple,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,previous,True,72,1.0,1.0,33.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,previous,False,2,2.0,2.0,8.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,target,True,72,1.0,1.0,51.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,target,False,2,2.0,2.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,weekly guard,True,72,1.0,1.0,56.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-15,weekly guard,False,2,2.0,2.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,simple,True,72,5.0,4.0,24.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-16,simple,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,previous,True,72,5.0,4.0,24.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-16,previous,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,target,True,72,5.0,5.0,49.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,target,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,weekly guard,True,72,5.0,5.0,59.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-16,weekly guard,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,simple,True,73,10.0,7.0,22.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-17,simple,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,previous,True,73,10.0,7.0,22.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-17,previous,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,target,True,73,10.0,10.0,45.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,target,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,weekly guard,True,73,10.0,10.0,67.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-17,weekly guard,False,2,4.0,4.0,14.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-18,simple,True,74,13.0,7.0,22.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-18,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-18,previous,True,74,13.0,7.0,22.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-18,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-18,target,True,74,13.0,9.0,40.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-18,target,False,2,3.0,3.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-18,weekly guard,True,74,13.0,9.0,43.0,3
+delhi-december,Swaad - DLF Phase 1,2024-12-18,weekly guard,False,2,3.0,3.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-19,simple,True,74,6.0,5.0,26.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-19,simple,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-19,previous,True,74,6.0,5.0,26.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-19,previous,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-19,target,True,74,6.0,5.0,40.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-19,target,False,2,1.0,1.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-19,weekly guard,True,74,6.0,5.0,47.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-19,weekly guard,False,2,1.0,1.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-20,simple,True,74,23.0,16.0,15.0,7
+delhi-december,Swaad - DLF Phase 1,2024-12-20,simple,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-20,previous,True,74,23.0,16.0,15.0,7
+delhi-december,Swaad - DLF Phase 1,2024-12-20,previous,False,2,4.0,4.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-20,target,True,74,23.0,21.0,26.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-20,target,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-20,weekly guard,True,74,23.0,22.0,31.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-20,weekly guard,False,2,4.0,4.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-21,simple,True,74,11.0,6.0,21.0,5
+delhi-december,Swaad - DLF Phase 1,2024-12-21,simple,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-21,previous,True,74,11.0,6.0,21.0,5
+delhi-december,Swaad - DLF Phase 1,2024-12-21,previous,False,2,3.0,3.0,7.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-21,target,True,74,11.0,9.0,44.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-21,target,False,2,3.0,3.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-21,weekly guard,True,74,11.0,9.0,44.0,2
+delhi-december,Swaad - DLF Phase 1,2024-12-21,weekly guard,False,2,3.0,3.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-22,simple,True,74,9.0,5.0,24.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-22,simple,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-22,previous,True,74,9.0,5.0,24.0,4
+delhi-december,Swaad - DLF Phase 1,2024-12-22,previous,False,2,1.0,1.0,9.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-22,target,True,74,9.0,8.0,36.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-22,target,False,2,1.0,1.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-22,weekly guard,True,74,9.0,8.0,38.0,1
+delhi-december,Swaad - DLF Phase 1,2024-12-22,weekly guard,False,2,1.0,1.0,11.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,simple,True,75,1.0,1.0,31.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,simple,False,1,0.0,0.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,previous,True,75,1.0,1.0,31.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,previous,False,1,0.0,0.0,6.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,target,True,75,1.0,1.0,47.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,target,False,1,0.0,0.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,weekly guard,True,75,1.0,1.0,51.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-23,weekly guard,False,1,0.0,0.0,10.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,simple,True,75,3.0,3.0,29.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,simple,False,1,0.0,0.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,previous,True,75,3.0,3.0,29.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,previous,False,1,0.0,0.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,target,True,75,3.0,3.0,45.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,target,False,1,0.0,0.0,5.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,weekly guard,True,75,3.0,3.0,45.0,0
+delhi-december,Swaad - DLF Phase 1,2024-12-24,weekly guard,False,1,0.0,0.0,10.0,0

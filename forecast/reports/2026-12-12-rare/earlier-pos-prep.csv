@@ -1,0 +1,176 @@
+dataset,outlet,period,policy,n,demand,filled,surplus,shortages
+jalgaon,Jalgaon,2024-03-25 00:00:00,cold start,17,11.0,11.0,59.0,0
+jalgaon,Jalgaon,2024-03-26 00:00:00,cold start,17,16.0,16.0,54.0,0
+jalgaon,Jalgaon,2024-03-27 00:00:00,cold start,17,14.0,14.0,54.0,0
+jalgaon,Jalgaon,2024-03-28 00:00:00,cold start,17,27.0,26.0,39.0,1
+jalgaon,Jalgaon,2024-03-29 00:00:00,cold start,17,16.0,16.0,59.0,0
+jalgaon,Jalgaon,2024-03-30 00:00:00,cold start,17,3.0,3.0,64.0,0
+jalgaon,Jalgaon,2024-04-01 00:00:00,cold start,17,32.0,27.0,34.0,4
+kolkata,Royale Place,2025-03-04 00:00:00,simple,142,23.0,14.0,39.0,6
+kolkata,Royale Place,2025-03-04 00:00:00,target,142,23.0,21.0,147.0,2
+kolkata,Royale Place,2025-03-04 00:00:00,weekly guard,142,23.0,21.0,147.0,2
+kolkata,Royale Place,2025-03-05 00:00:00,simple,143,7.0,6.0,46.0,1
+kolkata,Royale Place,2025-03-05 00:00:00,target,143,7.0,7.0,166.0,0
+kolkata,Royale Place,2025-03-05 00:00:00,weekly guard,143,7.0,7.0,168.0,0
+kolkata,Royale Place,2025-03-06 00:00:00,simple,145,8.0,6.0,42.0,2
+kolkata,Royale Place,2025-03-06 00:00:00,target,145,8.0,7.0,160.0,1
+kolkata,Royale Place,2025-03-06 00:00:00,weekly guard,145,8.0,7.0,167.0,1
+kolkata,Royale Place,2025-03-07 00:00:00,simple,145,13.0,7.0,38.0,5
+kolkata,Royale Place,2025-03-07 00:00:00,target,145,13.0,12.0,152.0,1
+kolkata,Royale Place,2025-03-07 00:00:00,weekly guard,145,13.0,12.0,155.0,1
+kolkata,Royale Place,2025-03-08 00:00:00,simple,145,31.0,17.0,24.0,7
+kolkata,Royale Place,2025-03-08 00:00:00,target,145,31.0,25.0,131.0,3
+kolkata,Royale Place,2025-03-08 00:00:00,weekly guard,145,31.0,25.0,141.0,3
+kolkata,Royale Place,2025-03-09 00:00:00,simple,147,13.0,12.0,29.0,1
+kolkata,Royale Place,2025-03-09 00:00:00,target,147,13.0,13.0,150.0,0
+kolkata,Royale Place,2025-03-09 00:00:00,weekly guard,147,13.0,13.0,161.0,0
+kolkata,Royale Place,2025-03-10 00:00:00,simple,147,3.0,1.0,36.0,1
+kolkata,Royale Place,2025-03-10 00:00:00,target,147,3.0,3.0,140.0,0
+kolkata,Royale Place,2025-03-10 00:00:00,weekly guard,147,3.0,3.0,149.0,0
+kolkata,Royale Place,2025-03-11 00:00:00,simple,147,17.0,5.0,29.0,3
+kolkata,Royale Place,2025-03-11 00:00:00,target,147,17.0,16.0,138.0,1
+kolkata,Royale Place,2025-03-11 00:00:00,weekly guard,147,17.0,16.0,144.0,1
+kolkata,Royale Place,2025-03-12 00:00:00,simple,147,3.0,1.0,31.0,2
+kolkata,Royale Place,2025-03-12 00:00:00,target,147,3.0,3.0,141.0,0
+kolkata,Royale Place,2025-03-12 00:00:00,weekly guard,147,3.0,3.0,149.0,0
+kolkata,Royale Place,2025-03-13 00:00:00,simple,147,0.0,0.0,31.0,0
+kolkata,Royale Place,2025-03-13 00:00:00,target,147,0.0,0.0,134.0,0
+kolkata,Royale Place,2025-03-13 00:00:00,weekly guard,147,0.0,0.0,144.0,0
+kolkata,Royale Place,2025-03-14 00:00:00,simple,148,79.0,10.0,21.0,20
+kolkata,Royale Place,2025-03-14 00:00:00,target,148,79.0,49.0,74.0,12
+kolkata,Royale Place,2025-03-14 00:00:00,weekly guard,148,79.0,50.0,89.0,12
+kolkata,Royale Place,2025-03-15 00:00:00,simple,149,18.0,5.0,39.0,7
+kolkata,Royale Place,2025-03-15 00:00:00,target,149,18.0,16.0,148.0,1
+kolkata,Royale Place,2025-03-15 00:00:00,weekly guard,149,18.0,16.0,184.0,1
+kolkata,Royale Place,2025-03-16 00:00:00,simple,150,6.0,3.0,37.0,2
+kolkata,Royale Place,2025-03-16 00:00:00,target,150,6.0,5.0,154.0,1
+kolkata,Royale Place,2025-03-16 00:00:00,weekly guard,150,6.0,6.0,183.0,0
+kolkata,Royale Place,2025-03-17 00:00:00,simple,150,12.0,6.0,33.0,4
+kolkata,Royale Place,2025-03-17 00:00:00,target,150,12.0,9.0,135.0,2
+kolkata,Royale Place,2025-03-17 00:00:00,weekly guard,150,12.0,9.0,179.0,2
+kolkata,Royale Place,2025-03-18 00:00:00,simple,150,16.0,6.0,36.0,7
+kolkata,Royale Place,2025-03-18 00:00:00,target,150,16.0,12.0,150.0,3
+kolkata,Royale Place,2025-03-18 00:00:00,weekly guard,150,16.0,12.0,174.0,3
+kolkata,Royale Place,2025-03-19 00:00:00,simple,150,5.0,4.0,38.0,1
+kolkata,Royale Place,2025-03-19 00:00:00,target,150,5.0,4.0,160.0,1
+kolkata,Royale Place,2025-03-19 00:00:00,weekly guard,150,5.0,4.0,216.0,1
+kolkata,Royale Place,2025-03-20 00:00:00,simple,151,26.0,15.0,27.0,9
+kolkata,Royale Place,2025-03-20 00:00:00,target,151,26.0,25.0,126.0,1
+kolkata,Royale Place,2025-03-20 00:00:00,weekly guard,151,26.0,26.0,169.0,0
+kolkata,Royale Place,2025-03-21 00:00:00,simple,152,0.0,0.0,48.0,0
+kolkata,Royale Place,2025-03-21 00:00:00,target,152,0.0,0.0,154.0,0
+kolkata,Royale Place,2025-03-21 00:00:00,weekly guard,152,0.0,0.0,191.0,0
+kolkata,Royale Place,2025-03-22 00:00:00,simple,153,4.0,2.0,33.0,1
+kolkata,Royale Place,2025-03-22 00:00:00,target,153,4.0,4.0,137.0,0
+kolkata,Royale Place,2025-03-22 00:00:00,weekly guard,153,4.0,4.0,178.0,0
+kolkata,Royale Place,2025-03-23 00:00:00,simple,153,47.0,16.0,18.0,17
+kolkata,Royale Place,2025-03-23 00:00:00,target,153,47.0,40.0,108.0,5
+kolkata,Royale Place,2025-03-23 00:00:00,weekly guard,153,47.0,40.0,143.0,5
+kolkata,Royale Place,2025-03-24 00:00:00,simple,153,0.0,0.0,44.0,0
+kolkata,Royale Place,2025-03-24 00:00:00,target,153,0.0,0.0,130.0,0
+kolkata,Royale Place,2025-03-24 00:00:00,weekly guard,153,0.0,0.0,171.0,0
+kolkata,Royale Place,2025-03-25 00:00:00,simple,153,23.0,12.0,29.0,5
+kolkata,Royale Place,2025-03-25 00:00:00,target,153,23.0,17.0,125.0,3
+kolkata,Royale Place,2025-03-25 00:00:00,weekly guard,153,23.0,19.0,167.0,1
+kolkata,Royale Place,2025-03-26 00:00:00,simple,153,1.0,1.0,38.0,0
+kolkata,Royale Place,2025-03-26 00:00:00,target,153,1.0,1.0,137.0,0
+kolkata,Royale Place,2025-03-26 00:00:00,weekly guard,153,1.0,1.0,201.0,0
+kolkata,Royale Place,2025-03-27 00:00:00,simple,153,2.0,1.0,38.0,1
+kolkata,Royale Place,2025-03-27 00:00:00,target,153,2.0,1.0,139.0,1
+kolkata,Royale Place,2025-03-27 00:00:00,weekly guard,153,2.0,1.0,186.0,1
+kolkata,Royale Place,2025-03-28 00:00:00,simple,153,9.0,1.0,32.0,5
+kolkata,Royale Place,2025-03-28 00:00:00,target,153,9.0,4.0,148.0,4
+kolkata,Royale Place,2025-03-28 00:00:00,weekly guard,153,9.0,6.0,194.0,3
+kolkata,Royale Place,2025-03-29 00:00:00,simple,153,32.0,15.0,22.0,7
+kolkata,Royale Place,2025-03-29 00:00:00,target,153,32.0,29.0,127.0,3
+kolkata,Royale Place,2025-03-29 00:00:00,weekly guard,153,32.0,29.0,161.0,3
+kolkata,Royale Place,2025-03-30 00:00:00,simple,153,51.0,14.0,27.0,14
+kolkata,Royale Place,2025-03-30 00:00:00,target,153,51.0,36.0,120.0,7
+kolkata,Royale Place,2025-03-30 00:00:00,weekly guard,153,51.0,38.0,154.0,5
+kolkata,Royale Place,2025-03-31 00:00:00,simple,153,20.0,11.0,30.0,4
+kolkata,Royale Place,2025-03-31 00:00:00,target,153,20.0,19.0,150.0,1
+kolkata,Royale Place,2025-03-31 00:00:00,weekly guard,153,20.0,20.0,175.0,0
+bistro,Anonymized bistro,2024-12-04 00:00:00,simple,685,103.0,92.0,413.0,7
+bistro,Anonymized bistro,2024-12-04 00:00:00,target,685,103.0,89.0,379.0,12
+bistro,Anonymized bistro,2024-12-04 00:00:00,weekly guard,685,103.0,90.0,393.0,11
+bistro,Anonymized bistro,2024-12-05 00:00:00,simple,685,103.0,84.0,421.0,12
+bistro,Anonymized bistro,2024-12-05 00:00:00,target,685,103.0,88.0,367.0,13
+bistro,Anonymized bistro,2024-12-05 00:00:00,weekly guard,685,103.0,89.0,371.0,12
+bistro,Anonymized bistro,2024-12-06 00:00:00,simple,685,154.0,136.0,369.0,13
+bistro,Anonymized bistro,2024-12-06 00:00:00,target,685,154.0,138.0,328.0,14
+bistro,Anonymized bistro,2024-12-06 00:00:00,weekly guard,685,154.0,138.0,332.0,14
+bistro,Anonymized bistro,2024-12-07 00:00:00,simple,685,234.0,172.0,333.0,37
+bistro,Anonymized bistro,2024-12-07 00:00:00,target,685,234.0,188.0,287.0,31
+bistro,Anonymized bistro,2024-12-07 00:00:00,weekly guard,685,234.0,188.0,301.0,31
+bistro,Anonymized bistro,2024-12-08 00:00:00,simple,685,160.0,138.0,367.0,14
+bistro,Anonymized bistro,2024-12-08 00:00:00,target,685,160.0,138.0,349.0,19
+bistro,Anonymized bistro,2024-12-08 00:00:00,weekly guard,685,160.0,140.0,361.0,17
+bistro,Anonymized bistro,2024-12-09 00:00:00,simple,686,79.0,75.0,431.0,4
+bistro,Anonymized bistro,2024-12-09 00:00:00,target,686,79.0,72.0,354.0,6
+bistro,Anonymized bistro,2024-12-09 00:00:00,weekly guard,686,79.0,73.0,368.0,5
+bistro,Anonymized bistro,2024-12-10 00:00:00,simple,686,56.0,51.0,455.0,5
+bistro,Anonymized bistro,2024-12-10 00:00:00,target,686,56.0,51.0,373.0,5
+bistro,Anonymized bistro,2024-12-10 00:00:00,weekly guard,686,56.0,51.0,382.0,5
+bistro,Anonymized bistro,2024-12-11 00:00:00,simple,686,92.0,82.0,424.0,7
+bistro,Anonymized bistro,2024-12-11 00:00:00,target,686,92.0,76.0,341.0,13
+bistro,Anonymized bistro,2024-12-11 00:00:00,weekly guard,686,92.0,79.0,366.0,10
+bistro,Anonymized bistro,2024-12-12 00:00:00,simple,686,111.0,93.0,413.0,11
+bistro,Anonymized bistro,2024-12-12 00:00:00,target,686,111.0,87.0,336.0,15
+bistro,Anonymized bistro,2024-12-12 00:00:00,weekly guard,686,111.0,87.0,343.0,15
+bistro,Anonymized bistro,2024-12-13 00:00:00,simple,686,217.0,165.0,341.0,28
+bistro,Anonymized bistro,2024-12-13 00:00:00,target,686,217.0,176.0,259.0,31
+bistro,Anonymized bistro,2024-12-13 00:00:00,weekly guard,686,217.0,177.0,275.0,30
+bistro,Anonymized bistro,2024-12-14 00:00:00,simple,686,209.0,155.0,351.0,29
+bistro,Anonymized bistro,2024-12-14 00:00:00,target,686,209.0,160.0,312.0,25
+bistro,Anonymized bistro,2024-12-14 00:00:00,weekly guard,686,209.0,162.0,323.0,24
+bistro,Anonymized bistro,2024-12-15 00:00:00,simple,686,239.0,184.0,322.0,35
+bistro,Anonymized bistro,2024-12-15 00:00:00,target,686,239.0,190.0,275.0,34
+bistro,Anonymized bistro,2024-12-15 00:00:00,weekly guard,686,239.0,191.0,296.0,33
+bistro,Anonymized bistro,2024-12-16 00:00:00,simple,686,67.0,62.0,444.0,4
+bistro,Anonymized bistro,2024-12-16 00:00:00,target,686,67.0,59.0,382.0,8
+bistro,Anonymized bistro,2024-12-16 00:00:00,weekly guard,686,67.0,60.0,390.0,7
+bistro,Anonymized bistro,2024-12-17 00:00:00,simple,686,114.0,99.0,404.0,12
+bistro,Anonymized bistro,2024-12-17 00:00:00,target,686,114.0,99.0,333.0,12
+bistro,Anonymized bistro,2024-12-17 00:00:00,weekly guard,686,114.0,100.0,347.0,12
+bistro,Anonymized bistro,2024-12-18 00:00:00,simple,687,107.0,95.0,408.0,8
+bistro,Anonymized bistro,2024-12-18 00:00:00,target,687,107.0,95.0,319.0,11
+bistro,Anonymized bistro,2024-12-18 00:00:00,weekly guard,687,107.0,96.0,344.0,10
+bistro,Anonymized bistro,2024-12-19 00:00:00,simple,687,148.0,129.0,374.0,16
+bistro,Anonymized bistro,2024-12-19 00:00:00,target,687,148.0,130.0,283.0,16
+bistro,Anonymized bistro,2024-12-19 00:00:00,weekly guard,687,148.0,131.0,308.0,15
+bistro,Anonymized bistro,2024-12-20 00:00:00,simple,687,128.0,114.0,391.0,9
+bistro,Anonymized bistro,2024-12-20 00:00:00,target,687,128.0,112.0,313.0,13
+bistro,Anonymized bistro,2024-12-20 00:00:00,weekly guard,687,128.0,113.0,321.0,12
+bistro,Anonymized bistro,2024-12-21 00:00:00,simple,687,302.0,226.0,279.0,41
+bistro,Anonymized bistro,2024-12-21 00:00:00,target,687,302.0,236.0,211.0,40
+bistro,Anonymized bistro,2024-12-21 00:00:00,weekly guard,687,302.0,239.0,216.0,38
+bistro,Anonymized bistro,2024-12-22 00:00:00,simple,687,161.0,132.0,373.0,16
+bistro,Anonymized bistro,2024-12-22 00:00:00,target,687,161.0,134.0,325.0,16
+bistro,Anonymized bistro,2024-12-22 00:00:00,weekly guard,687,161.0,137.0,343.0,13
+bistro,Anonymized bistro,2024-12-23 00:00:00,simple,687,108.0,89.0,416.0,11
+bistro,Anonymized bistro,2024-12-23 00:00:00,target,687,108.0,95.0,325.0,10
+bistro,Anonymized bistro,2024-12-23 00:00:00,weekly guard,687,108.0,95.0,340.0,10
+bistro,Anonymized bistro,2024-12-24 00:00:00,simple,687,136.0,111.0,394.0,16
+bistro,Anonymized bistro,2024-12-24 00:00:00,target,687,136.0,103.0,315.0,24
+bistro,Anonymized bistro,2024-12-24 00:00:00,weekly guard,687,136.0,105.0,331.0,23
+bistro,Anonymized bistro,2024-12-25 00:00:00,simple,687,319.0,227.0,278.0,53
+bistro,Anonymized bistro,2024-12-25 00:00:00,target,687,319.0,241.0,194.0,52
+bistro,Anonymized bistro,2024-12-25 00:00:00,weekly guard,687,319.0,244.0,201.0,51
+bistro,Anonymized bistro,2024-12-26 00:00:00,simple,687,203.0,151.0,354.0,27
+bistro,Anonymized bistro,2024-12-26 00:00:00,target,687,203.0,166.0,291.0,25
+bistro,Anonymized bistro,2024-12-26 00:00:00,weekly guard,687,203.0,169.0,302.0,22
+bistro,Anonymized bistro,2024-12-27 00:00:00,simple,687,266.0,204.0,304.0,38
+bistro,Anonymized bistro,2024-12-27 00:00:00,target,687,266.0,217.0,254.0,30
+bistro,Anonymized bistro,2024-12-27 00:00:00,weekly guard,687,266.0,218.0,261.0,29
+bistro,Anonymized bistro,2024-12-28 00:00:00,simple,687,338.0,231.0,277.0,46
+bistro,Anonymized bistro,2024-12-28 00:00:00,target,687,338.0,265.0,239.0,40
+bistro,Anonymized bistro,2024-12-28 00:00:00,weekly guard,687,338.0,268.0,249.0,37
+bistro,Anonymized bistro,2024-12-29 00:00:00,simple,687,424.0,262.0,246.0,59
+bistro,Anonymized bistro,2024-12-29 00:00:00,target,687,424.0,297.0,212.0,55
+bistro,Anonymized bistro,2024-12-29 00:00:00,weekly guard,687,424.0,302.0,226.0,52
+bistro,Anonymized bistro,2024-12-30 00:00:00,simple,687,225.0,179.0,329.0,22
+bistro,Anonymized bistro,2024-12-30 00:00:00,target,687,225.0,189.0,335.0,26
+bistro,Anonymized bistro,2024-12-30 00:00:00,weekly guard,687,225.0,192.0,377.0,24
+bistro,Anonymized bistro,2024-12-31 00:00:00,simple,687,438.0,255.0,253.0,72
+bistro,Anonymized bistro,2024-12-31 00:00:00,target,687,438.0,298.0,227.0,67
+bistro,Anonymized bistro,2024-12-31 00:00:00,weekly guard,687,438.0,315.0,250.0,63

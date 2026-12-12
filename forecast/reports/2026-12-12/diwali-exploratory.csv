@@ -1,0 +1,505 @@
+outlet,date,method,n,sum_abs_error,sum_error
+Aura Pizzas - DLF Phase 1,2024-10-28,naive_last,56,21.0,-1.0
+Aura Pizzas - DLF Phase 1,2024-10-28,rolling_mean_3,56,32.666666666666664,21.333333333333332
+Aura Pizzas - DLF Phase 1,2024-10-28,rolling_mean_7,56,23.428571428571427,9.142857142857142
+Aura Pizzas - DLF Phase 1,2024-10-28,seasonal_naive_7,56,24.0,2.0
+Aura Pizzas - DLF Phase 1,2024-10-28,weekday_mean_4,56,18.0,-2.5
+Aura Pizzas - DLF Phase 1,2024-10-28,prior_month_mean,56,28.261989718455236,17.246775507378956
+Aura Pizzas - DLF Phase 1,2024-10-28,ets_or_arima,56,23.617666883979926,12.35791451429168
+Aura Pizzas - DLF Phase 1,2024-10-28,M1,56,17.782008346170187,-7.118941906839609
+Aura Pizzas - DLF Phase 1,2024-10-28,M2,56,17.410043697804213,-7.778726074844599
+Aura Pizzas - DLF Phase 1,2024-10-29,naive_last,56,96.0,-88.0
+Aura Pizzas - DLF Phase 1,2024-10-29,rolling_mean_3,56,85.66666666666666,-77.66666666666667
+Aura Pizzas - DLF Phase 1,2024-10-29,rolling_mean_7,56,85.42857142857143,-79.14285714285714
+Aura Pizzas - DLF Phase 1,2024-10-29,seasonal_naive_7,56,97.0,-97.0
+Aura Pizzas - DLF Phase 1,2024-10-29,weekday_mean_4,56,94.5,-89.0
+Aura Pizzas - DLF Phase 1,2024-10-29,prior_month_mean,56,86.06038889909578,-70.75322449262104
+Aura Pizzas - DLF Phase 1,2024-10-29,ets_or_arima,56,83.17482255015213,-76.22670581135799
+Aura Pizzas - DLF Phase 1,2024-10-29,M1,56,95.84066311456263,-95.4490278493613
+Aura Pizzas - DLF Phase 1,2024-10-29,M2,56,96.02327414602041,-95.44924367964268
+Aura Pizzas - DLF Phase 1,2024-10-30,naive_last,56,68.0,54.0
+Aura Pizzas - DLF Phase 1,2024-10-30,rolling_mean_3,56,43.66666666666667,-5.0000000000000036
+Aura Pizzas - DLF Phase 1,2024-10-30,rolling_mean_7,56,38.14285714285714,-11.285714285714288
+Aura Pizzas - DLF Phase 1,2024-10-30,seasonal_naive_7,56,49.0,-27.0
+Aura Pizzas - DLF Phase 1,2024-10-30,weekday_mean_4,56,36.5,-16.5
+Aura Pizzas - DLF Phase 1,2024-10-30,prior_month_mean,56,52.288891909495355,-16.753224492621044
+Aura Pizzas - DLF Phase 1,2024-10-30,ets_or_arima,56,43.52998124946286,-13.76456478179865
+Aura Pizzas - DLF Phase 1,2024-10-30,M1,56,43.018011666834354,-37.218557082116604
+Aura Pizzas - DLF Phase 1,2024-10-30,M2,56,44.531208941712976,-37.98686139844358
+Aura Pizzas - DLF Phase 1,2024-10-31,naive_last,56,46.0,2.0
+Aura Pizzas - DLF Phase 1,2024-10-31,rolling_mean_3,56,47.33333333333333,8.666666666666664
+Aura Pizzas - DLF Phase 1,2024-10-31,rolling_mean_7,56,39.714285714285715,-5.428571428571429
+Aura Pizzas - DLF Phase 1,2024-10-31,seasonal_naive_7,56,44.0,-32.0
+Aura Pizzas - DLF Phase 1,2024-10-31,weekday_mean_4,56,40.0,-13.5
+Aura Pizzas - DLF Phase 1,2024-10-31,prior_month_mean,56,40.69847741977052,-14.753224492621044
+Aura Pizzas - DLF Phase 1,2024-10-31,ets_or_arima,56,35.9006505655112,-12.569839048736092
+Aura Pizzas - DLF Phase 1,2024-10-31,M1,56,35.86040190607309,-31.862574614584446
+Aura Pizzas - DLF Phase 1,2024-10-31,M2,56,36.703749902546406,-33.811646185815334
+Aura Pizzas - DLF Phase 1,2024-11-01,naive_last,56,47.0,17.0
+Aura Pizzas - DLF Phase 1,2024-11-01,rolling_mean_3,56,51.666666666666664,36.33333333333333
+Aura Pizzas - DLF Phase 1,2024-11-01,rolling_mean_7,56,37.285714285714285,16.142857142857142
+Aura Pizzas - DLF Phase 1,2024-11-01,seasonal_naive_7,56,38.0,18.0
+Aura Pizzas - DLF Phase 1,2024-11-01,weekday_mean_4,56,36.75,3.25
+Aura Pizzas - DLF Phase 1,2024-11-01,prior_month_mean,56,32.453763440860214,1.227956989247311
+Aura Pizzas - DLF Phase 1,2024-11-01,ets_or_arima,56,35.17446621292642,5.677867437873919
+Aura Pizzas - DLF Phase 1,2024-11-01,M1,56,32.22054948657751,-11.710067994892597
+Aura Pizzas - DLF Phase 1,2024-11-01,M2,56,30.8155894652009,-15.7702701613307
+Aura Pizzas - DLF Phase 1,2024-11-02,naive_last,56,30.0,16.0
+Aura Pizzas - DLF Phase 1,2024-11-02,rolling_mean_3,56,31.999999999999996,27.999999999999996
+Aura Pizzas - DLF Phase 1,2024-11-02,rolling_mean_7,56,33.285714285714285,29.57142857142857
+Aura Pizzas - DLF Phase 1,2024-11-02,seasonal_naive_7,56,37.0,33.0
+Aura Pizzas - DLF Phase 1,2024-11-02,weekday_mean_4,56,40.25,38.75
+Aura Pizzas - DLF Phase 1,2024-11-02,prior_month_mean,56,23.29247311827957,17.22795698924731
+Aura Pizzas - DLF Phase 1,2024-11-02,ets_or_arima,56,25.68941632172119,20.047703295043966
+Aura Pizzas - DLF Phase 1,2024-11-02,M1,56,16.590861171483994,1.3986115157604218
+Aura Pizzas - DLF Phase 1,2024-11-02,M2,56,14.587965451180935,-1.4185697212815285
+Aura Pizzas - DLF Phase 1,2024-11-03,naive_last,56,21.0,-3.0
+Aura Pizzas - DLF Phase 1,2024-11-03,rolling_mean_3,56,30.0,13.333333333333332
+Aura Pizzas - DLF Phase 1,2024-11-03,rolling_mean_7,56,32.14285714285714,21.857142857142854
+Aura Pizzas - DLF Phase 1,2024-11-03,seasonal_naive_7,56,15.0,-3.0
+Aura Pizzas - DLF Phase 1,2024-11-03,weekday_mean_4,56,14.25,-3.75
+Aura Pizzas - DLF Phase 1,2024-11-03,prior_month_mean,56,23.131182795698923,14.227956989247314
+Aura Pizzas - DLF Phase 1,2024-11-03,ets_or_arima,56,24.394139066643444,14.53639637091296
+Aura Pizzas - DLF Phase 1,2024-11-03,M1,56,16.60239859856665,-5.4954982455819845
+Aura Pizzas - DLF Phase 1,2024-11-03,M2,56,16.50971270352602,-6.1689033433794975
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,naive_last,56,24.0,2.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,rolling_mean_3,56,30.666666666666664,14.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,rolling_mean_7,56,22.714285714285715,6.142857142857142
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,seasonal_naive_7,56,26.0,-6.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,weekday_mean_4,56,24.25,-4.75
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,prior_month_mean,56,34.84052882589732,26.309282422237132
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,ets_or_arima,56,29.577966001600988,18.5852959383138
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,M1,56,20.18820407614112,-7.399845454841852
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-28,M2,56,20.083738829940557,-5.835233721882105
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,naive_last,56,201.0,-199.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,rolling_mean_3,56,194.66666666666669,-191.33333333333334
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,rolling_mean_7,56,194.57142857142858,-192.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,seasonal_naive_7,56,198.0,-194.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,weekday_mean_4,56,202.25,-200.25
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,prior_month_mean,56,181.17903438996512,-172.69071757776288
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,ets_or_arima,56,184.44256978460194,-181.54655852926018
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,M1,56,206.08764243125916,-205.9083328321576
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-29,M2,56,205.15919974073768,-204.9373003207147
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,naive_last,56,176.0,176.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,rolling_mean_3,56,64.0,44.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,rolling_mean_7,56,46.0,11.714285714285715
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,seasonal_naive_7,56,39.0,-21.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,weekday_mean_4,56,48.0,0.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,prior_month_mean,56,41.47756586293436,3.309282422237131
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,ets_or_arima,56,45.6023864194874,11.742809894486495
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,M1,56,36.46997461095452,-20.07265457138419
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-30,M2,56,35.88413679972291,-22.651709374040365
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,naive_last,56,76.0,-60.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,rolling_mean_3,56,83.0,-9.000000000000002
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,rolling_mean_7,56,75.0,-45.28571428571429
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,seasonal_naive_7,56,93.0,-83.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,weekday_mean_4,56,76.0,-40.5
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,prior_month_mean,56,82.49108731288757,-56.690717577762875
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,ets_or_arima,56,78.03769778048826,-52.01279469877569
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,M1,56,87.48690662160516,-82.69990013167262
+Aura Pizzas - Greater Kailash 2 (GK2),2024-10-31,M2,56,86.42923969775438,-81.33773582428694
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,naive_last,56,88.0,74.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,rolling_mean_3,56,98.66666666666666,92.66666666666666
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,rolling_mean_7,56,50.85714285714286,40.57142857142857
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,seasonal_naive_7,56,42.0,10.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,weekday_mean_4,56,37.75,8.75
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,prior_month_mean,56,35.83870967741935,19.193548387096776
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,ets_or_arima,56,42.48691179495132,29.29723957988925
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,M1,56,30.969893898814917,-2.3885864727199078
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-01,M2,56,28.947725851088762,-7.03120731189847
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,naive_last,56,50.0,-20.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,rolling_mean_3,56,44.0,9.333333333333332
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,rolling_mean_7,56,44.857142857142854,19.14285714285714
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,seasonal_naive_7,56,64.0,-8.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,weekday_mean_4,56,53.25,25.25
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,prior_month_mean,56,38.03225806451613,-0.8064516129032238
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,ets_or_arima,56,39.826373111999644,3.9157375544977775
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,M1,56,38.66472568362951,-24.610187031328678
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-02,M2,56,39.264229100197554,-26.5479143448174
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,naive_last,57,51.0,3.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,rolling_mean_3,57,50.666666666666664,14.666666666666664
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,rolling_mean_7,57,53.142857142857146,23.428571428571427
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,seasonal_naive_7,57,40.0,-24.0
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,weekday_mean_4,57,34.75,-14.75
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,prior_month_mean,57,39.32795698924731,2.360215053763441
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,ets_or_arima,57,39.38773510769553,5.312294938677403
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,M1,57,35.97435937821865,-24.081958204507828
+Aura Pizzas - Greater Kailash 2 (GK2),2024-11-03,M2,57,35.75720477849245,-25.608234770596027
+Aura Pizzas - Sector 135,2024-10-28,naive_last,55,16.0,-4.0
+Aura Pizzas - Sector 135,2024-10-28,rolling_mean_3,55,15.333333333333332,1.3333333333333326
+Aura Pizzas - Sector 135,2024-10-28,rolling_mean_7,55,15.428571428571429,2.285714285714286
+Aura Pizzas - Sector 135,2024-10-28,seasonal_naive_7,55,14.0,-6.0
+Aura Pizzas - Sector 135,2024-10-28,weekday_mean_4,55,14.75,-1.75
+Aura Pizzas - Sector 135,2024-10-28,prior_month_mean,55,24.04702445308429,20.580357786417622
+Aura Pizzas - Sector 135,2024-10-28,ets_or_arima,55,16.186801649574306,9.902822940476087
+Aura Pizzas - Sector 135,2024-10-28,M1,55,11.55220764875412,-4.524240344762802
+Aura Pizzas - Sector 135,2024-10-28,M2,55,11.14181717298925,-2.312438080087304
+Aura Pizzas - Sector 135,2024-10-29,naive_last,55,94.0,-92.0
+Aura Pizzas - Sector 135,2024-10-29,rolling_mean_3,55,92.66666666666667,-90.66666666666667
+Aura Pizzas - Sector 135,2024-10-29,rolling_mean_7,55,93.14285714285714,-88.85714285714285
+Aura Pizzas - Sector 135,2024-10-29,seasonal_naive_7,55,92.0,-82.0
+Aura Pizzas - Sector 135,2024-10-29,weekday_mean_4,55,93.33333333333333,-85.66666666666667
+Aura Pizzas - Sector 135,2024-10-29,prior_month_mean,55,83.4665989526588,-71.41964221358238
+Aura Pizzas - Sector 135,2024-10-29,ets_or_arima,55,87.03318529055728,-83.05911108279427
+Aura Pizzas - Sector 135,2024-10-29,M1,55,94.67187541350722,-94.23060618713498
+Aura Pizzas - Sector 135,2024-10-29,M2,55,93.35570824332535,-92.76658592931926
+Aura Pizzas - Sector 135,2024-10-30,naive_last,55,91.0,85.0
+Aura Pizzas - Sector 135,2024-10-30,rolling_mean_3,55,32.33333333333333,22.333333333333332
+Aura Pizzas - Sector 135,2024-10-30,rolling_mean_7,55,22.428571428571427,7.857142857142857
+Aura Pizzas - Sector 135,2024-10-30,seasonal_naive_7,55,19.0,-3.0
+Aura Pizzas - Sector 135,2024-10-30,weekday_mean_4,55,29.5,11.0
+Aura Pizzas - Sector 135,2024-10-30,prior_month_mean,55,27.1776064636663,13.580357786417624
+Aura Pizzas - Sector 135,2024-10-30,ets_or_arima,55,25.305757084375134,12.87432721513165
+Aura Pizzas - Sector 135,2024-10-30,M1,55,17.19671291857958,-4.223849706351757
+Aura Pizzas - Sector 135,2024-10-30,M2,55,17.208693673834205,-4.708156714215875
+Aura Pizzas - Sector 135,2024-10-31,naive_last,55,46.0,-30.0
+Aura Pizzas - Sector 135,2024-10-31,rolling_mean_3,55,33.99999999999999,-4.0
+Aura Pizzas - Sector 135,2024-10-31,rolling_mean_7,55,38.857142857142854,-21.714285714285715
+Aura Pizzas - Sector 135,2024-10-31,seasonal_naive_7,55,41.0,-33.0
+Aura Pizzas - Sector 135,2024-10-31,weekday_mean_4,55,45.66666666666667,-18.833333333333332
+Aura Pizzas - Sector 135,2024-10-31,prior_month_mean,55,38.49028045634031,-15.419642213582378
+Aura Pizzas - Sector 135,2024-10-31,ets_or_arima,55,37.31001951373353,-19.636234581842388
+Aura Pizzas - Sector 135,2024-10-31,M1,55,38.46716255322099,-36.214657086879015
+Aura Pizzas - Sector 135,2024-10-31,M2,55,37.08978404663503,-34.04722854681313
+Aura Pizzas - Sector 135,2024-11-01,naive_last,55,35.0,21.0
+Aura Pizzas - Sector 135,2024-11-01,rolling_mean_3,55,41.99999999999999,29.333333333333332
+Aura Pizzas - Sector 135,2024-11-01,rolling_mean_7,55,24.57142857142857,3.9999999999999987
+Aura Pizzas - Sector 135,2024-11-01,seasonal_naive_7,55,24.0,-16.0
+Aura Pizzas - Sector 135,2024-11-01,weekday_mean_4,55,20.0,-11.0
+Aura Pizzas - Sector 135,2024-11-01,prior_month_mean,55,23.543249701314213,0.3174432497013139
+Aura Pizzas - Sector 135,2024-11-01,ets_or_arima,55,24.517177278922393,2.4833712811970177
+Aura Pizzas - Sector 135,2024-11-01,M1,55,16.607487838715315,-12.925930429250002
+Aura Pizzas - Sector 135,2024-11-01,M2,55,17.814154651015997,-13.25186613574624
+Aura Pizzas - Sector 135,2024-11-02,naive_last,55,17.0,7.0
+Aura Pizzas - Sector 135,2024-11-02,rolling_mean_3,55,20.33333333333334,10.999999999999998
+Aura Pizzas - Sector 135,2024-11-02,rolling_mean_7,55,22.428571428571427,13.285714285714285
+Aura Pizzas - Sector 135,2024-11-02,seasonal_naive_7,55,19.0,-1.0
+Aura Pizzas - Sector 135,2024-11-02,weekday_mean_4,55,33.25,26.75
+Aura Pizzas - Sector 135,2024-11-02,prior_month_mean,55,18.559976105137398,7.317443249701313
+Aura Pizzas - Sector 135,2024-11-02,ets_or_arima,55,18.19187876594894,9.297361999333996
+Aura Pizzas - Sector 135,2024-11-02,M1,55,14.21585994772613,-3.873859556391835
+Aura Pizzas - Sector 135,2024-11-02,M2,55,13.811694836243987,-4.074105942621827
+Aura Pizzas - Sector 135,2024-11-03,naive_last,56,21.0,1.0
+Aura Pizzas - Sector 135,2024-11-03,rolling_mean_3,56,33.0,12.999999999999998
+Aura Pizzas - Sector 135,2024-11-03,rolling_mean_7,56,31.428571428571427,14.57142857142857
+Aura Pizzas - Sector 135,2024-11-03,seasonal_naive_7,56,16.0,-12.0
+Aura Pizzas - Sector 135,2024-11-03,weekday_mean_4,56,25.25,4.75
+Aura Pizzas - Sector 135,2024-11-03,prior_month_mean,56,24.484109916367984,8.48410991636798
+Aura Pizzas - Sector 135,2024-11-03,ets_or_arima,56,26.484711773056834,9.00804918762119
+Aura Pizzas - Sector 135,2024-11-03,M1,56,14.611032092943788,-6.15362430177629
+Aura Pizzas - Sector 135,2024-11-03,M2,56,15.730465980246663,-5.914077391847968
+Aura Pizzas - Sector 4,2024-10-28,naive_last,57,45.0,9.0
+Aura Pizzas - Sector 4,2024-10-28,rolling_mean_3,57,42.666666666666664,17.333333333333332
+Aura Pizzas - Sector 4,2024-10-28,rolling_mean_7,57,34.0,7.714285714285714
+Aura Pizzas - Sector 4,2024-10-28,seasonal_naive_7,57,38.0,-2.0
+Aura Pizzas - Sector 4,2024-10-28,weekday_mean_4,57,34.5,0.5
+Aura Pizzas - Sector 4,2024-10-28,prior_month_mean,57,43.311802452358656,30.65170393019117
+Aura Pizzas - Sector 4,2024-10-28,ets_or_arima,57,38.924996565187705,20.776173306200345
+Aura Pizzas - Sector 4,2024-10-28,M1,57,28.28661374002695,-2.180671237409115
+Aura Pizzas - Sector 4,2024-10-28,M2,57,28.379402171820402,-0.2645411975681782
+Aura Pizzas - Sector 4,2024-10-29,naive_last,57,169.0,-167.0
+Aura Pizzas - Sector 4,2024-10-29,rolling_mean_3,57,159.33333333333334,-154.00000000000003
+Aura Pizzas - Sector 4,2024-10-29,rolling_mean_7,57,165.00000000000003,-159.0
+Aura Pizzas - Sector 4,2024-10-29,seasonal_naive_7,57,179.0,-175.0
+Aura Pizzas - Sector 4,2024-10-29,weekday_mean_4,57,169.75,-166.75
+Aura Pizzas - Sector 4,2024-10-29,prior_month_mean,57,152.9089357660437,-136.3482960698088
+Aura Pizzas - Sector 4,2024-10-29,ets_or_arima,57,157.79970452344267,-149.5089913214923
+Aura Pizzas - Sector 4,2024-10-29,M1,57,169.7112077139318,-168.72494295611978
+Aura Pizzas - Sector 4,2024-10-29,M2,57,168.69079817458987,-167.00704791024327
+Aura Pizzas - Sector 4,2024-10-30,naive_last,57,135.0,119.0
+Aura Pizzas - Sector 4,2024-10-30,rolling_mean_3,57,50.666666666666664,10.66666666666667
+Aura Pizzas - Sector 4,2024-10-30,rolling_mean_7,57,46.714285714285715,-15.000000000000002
+Aura Pizzas - Sector 4,2024-10-30,seasonal_naive_7,57,63.0,-45.0
+Aura Pizzas - Sector 4,2024-10-30,weekday_mean_4,57,54.25,-25.75
+Aura Pizzas - Sector 4,2024-10-30,prior_month_mean,57,54.0293423836917,-17.34829606980883
+Aura Pizzas - Sector 4,2024-10-30,ets_or_arima,57,52.278489635081776,-13.231807729192004
+Aura Pizzas - Sector 4,2024-10-30,M1,57,51.37213325873017,-38.698020216077566
+Aura Pizzas - Sector 4,2024-10-30,M2,57,53.25382159650326,-42.38923333585262
+Aura Pizzas - Sector 4,2024-10-31,naive_last,57,53.0,11.0
+Aura Pizzas - Sector 4,2024-10-31,rolling_mean_3,57,56.66666666666667,34.66666666666667
+Aura Pizzas - Sector 4,2024-10-31,rolling_mean_7,57,35.857142857142854,2.428571428571427
+Aura Pizzas - Sector 4,2024-10-31,seasonal_naive_7,57,56.0,-28.0
+Aura Pizzas - Sector 4,2024-10-31,weekday_mean_4,57,41.0,0.5
+Aura Pizzas - Sector 4,2024-10-31,prior_month_mean,57,46.58367619802551,-5.348296069808828
+Aura Pizzas - Sector 4,2024-10-31,ets_or_arima,57,36.967981804154434,-3.8770744210367933
+Aura Pizzas - Sector 4,2024-10-31,M1,57,39.48530940711498,-27.886453792452812
+Aura Pizzas - Sector 4,2024-10-31,M2,57,40.14956286549568,-28.68013894557953
+Aura Pizzas - Sector 4,2024-11-01,naive_last,58,46.0,26.0
+Aura Pizzas - Sector 4,2024-11-01,rolling_mean_3,58,85.0,73.66666666666666
+Aura Pizzas - Sector 4,2024-11-01,rolling_mean_7,58,50.14285714285714,32.71428571428571
+Aura Pizzas - Sector 4,2024-11-01,seasonal_naive_7,58,44.0,2.0
+Aura Pizzas - Sector 4,2024-11-01,weekday_mean_4,58,40.666666666666664,8.666666666666666
+Aura Pizzas - Sector 4,2024-11-01,prior_month_mean,58,44.015360983102916,16.98310291858679
+Aura Pizzas - Sector 4,2024-11-01,ets_or_arima,58,44.76090731161848,22.136298757079004
+Aura Pizzas - Sector 4,2024-11-01,M1,58,34.494876842945814,1.3512777052819729
+Aura Pizzas - Sector 4,2024-11-01,M2,58,35.01292998343706,-3.151293955743313
+Aura Pizzas - Sector 4,2024-11-02,naive_last,58,47.0,-9.0
+Aura Pizzas - Sector 4,2024-11-02,rolling_mean_3,58,46.666666666666664,11.999999999999998
+Aura Pizzas - Sector 4,2024-11-02,rolling_mean_7,58,50.285714285714285,23.428571428571427
+Aura Pizzas - Sector 4,2024-11-02,seasonal_naive_7,58,52.0,10.0
+Aura Pizzas - Sector 4,2024-11-02,weekday_mean_4,58,57.91666666666667,33.41666666666667
+Aura Pizzas - Sector 4,2024-11-02,prior_month_mean,58,39.91858678955453,7.983102918586791
+Aura Pizzas - Sector 4,2024-11-02,ets_or_arima,58,40.634823585736534,10.318614922634834
+Aura Pizzas - Sector 4,2024-11-02,M1,58,36.705033544451,-7.450387891381979
+Aura Pizzas - Sector 4,2024-11-02,M2,58,34.75178978219628,-11.289364214986563
+Aura Pizzas - Sector 4,2024-11-03,naive_last,58,54.0,-2.0
+Aura Pizzas - Sector 4,2024-11-03,rolling_mean_3,58,42.0,0.666666666666665
+Aura Pizzas - Sector 4,2024-11-03,rolling_mean_7,58,51.714285714285715,19.999999999999996
+Aura Pizzas - Sector 4,2024-11-03,seasonal_naive_7,58,45.0,-13.0
+Aura Pizzas - Sector 4,2024-11-03,weekday_mean_4,58,43.83333333333333,-3.166666666666667
+Aura Pizzas - Sector 4,2024-11-03,prior_month_mean,58,41.6605222734255,5.983102918586791
+Aura Pizzas - Sector 4,2024-11-03,ets_or_arima,58,41.59232211165363,5.919496269178679
+Aura Pizzas - Sector 4,2024-11-03,M1,58,34.44718138501048,-15.695136446505785
+Aura Pizzas - Sector 4,2024-11-03,M2,58,34.82911338284612,-17.81452278420329
+Aura Pizzas - Vasant Kunj,2024-10-28,naive_last,48,9.0,-3.0
+Aura Pizzas - Vasant Kunj,2024-10-28,rolling_mean_3,48,10.333333333333334,-2.333333333333334
+Aura Pizzas - Vasant Kunj,2024-10-28,rolling_mean_7,48,9.142857142857142,-3.142857142857144
+Aura Pizzas - Vasant Kunj,2024-10-28,seasonal_naive_7,48,9.0,-3.0
+Aura Pizzas - Vasant Kunj,2024-10-28,weekday_mean_4,48,12.583333333333332,0.08333333333333304
+Aura Pizzas - Vasant Kunj,2024-10-28,prior_month_mean,48,13.799828686761396,4.883750255388848
+Aura Pizzas - Vasant Kunj,2024-10-28,ets_or_arima,48,9.580632964895216,0.4651959482591168
+Aura Pizzas - Vasant Kunj,2024-10-28,M1,48,7.792184870690107,-7.328978259116411
+Aura Pizzas - Vasant Kunj,2024-10-28,M2,48,7.85941662825644,-7.029215758666396
+Aura Pizzas - Vasant Kunj,2024-10-29,naive_last,48,52.0,-50.0
+Aura Pizzas - Vasant Kunj,2024-10-29,rolling_mean_3,48,52.66666666666666,-51.33333333333333
+Aura Pizzas - Vasant Kunj,2024-10-29,rolling_mean_7,48,55.28571428571429,-52.714285714285715
+Aura Pizzas - Vasant Kunj,2024-10-29,seasonal_naive_7,48,54.0,-54.0
+Aura Pizzas - Vasant Kunj,2024-10-29,weekday_mean_4,48,55.583333333333336,-52.916666666666664
+Aura Pizzas - Vasant Kunj,2024-10-29,prior_month_mean,48,52.52472861441994,-45.11624974461115
+Aura Pizzas - Vasant Kunj,2024-10-29,ets_or_arima,48,52.45095958894623,-50.3346753382197
+Aura Pizzas - Vasant Kunj,2024-10-29,M1,48,57.01678565517068,-56.89002765342593
+Aura Pizzas - Vasant Kunj,2024-10-29,M2,48,56.953799495473504,-56.72195408307016
+Aura Pizzas - Vasant Kunj,2024-10-30,naive_last,48,54.0,40.0
+Aura Pizzas - Vasant Kunj,2024-10-30,rolling_mean_3,48,27.0,5.666666666666666
+Aura Pizzas - Vasant Kunj,2024-10-30,rolling_mean_7,48,21.285714285714285,-5.0
+Aura Pizzas - Vasant Kunj,2024-10-30,seasonal_naive_7,48,19.0,-15.0
+Aura Pizzas - Vasant Kunj,2024-10-30,weekday_mean_4,48,20.0,-4.5
+Aura Pizzas - Vasant Kunj,2024-10-30,prior_month_mean,48,22.41251857382116,-1.116249744611153
+Aura Pizzas - Vasant Kunj,2024-10-30,ets_or_arima,48,22.604616048191737,-0.20105068871866116
+Aura Pizzas - Vasant Kunj,2024-10-30,M1,48,17.38413572125137,-15.612411187961698
+Aura Pizzas - Vasant Kunj,2024-10-30,M2,48,17.601376697421074,-16.037114292383194
+Aura Pizzas - Vasant Kunj,2024-10-31,naive_last,48,28.0,-6.0
+Aura Pizzas - Vasant Kunj,2024-10-31,rolling_mean_3,48,32.66666666666667,3.9999999999999996
+Aura Pizzas - Vasant Kunj,2024-10-31,rolling_mean_7,48,27.714285714285715,-8.857142857142858
+Aura Pizzas - Vasant Kunj,2024-10-31,seasonal_naive_7,48,25.0,-19.0
+Aura Pizzas - Vasant Kunj,2024-10-31,weekday_mean_4,48,24.5,-11.5
+Aura Pizzas - Vasant Kunj,2024-10-31,prior_month_mean,48,28.81214835580388,-9.116249744611155
+Aura Pizzas - Vasant Kunj,2024-10-31,ets_or_arima,48,28.73220641786195,-6.713773949962643
+Aura Pizzas - Vasant Kunj,2024-10-31,M1,48,24.822745487093925,-21.778784282505512
+Aura Pizzas - Vasant Kunj,2024-10-31,M2,48,25.0319685600698,-21.073581758886576
+Aura Pizzas - Vasant Kunj,2024-11-01,naive_last,48,23.0,11.0
+Aura Pizzas - Vasant Kunj,2024-11-01,rolling_mean_3,48,28.333333333333332,20.333333333333332
+Aura Pizzas - Vasant Kunj,2024-11-01,rolling_mean_7,48,17.714285714285715,4.857142857142856
+Aura Pizzas - Vasant Kunj,2024-11-01,seasonal_naive_7,48,18.0,-8.0
+Aura Pizzas - Vasant Kunj,2024-11-01,weekday_mean_4,48,16.166666666666664,-8.333333333333334
+Aura Pizzas - Vasant Kunj,2024-11-01,prior_month_mean,48,15.438649021229667,-0.10973807554452764
+Aura Pizzas - Vasant Kunj,2024-11-01,ets_or_arima,48,18.217184226148284,5.872087699852064
+Aura Pizzas - Vasant Kunj,2024-11-01,M1,48,12.475521249696612,-11.196935312822461
+Aura Pizzas - Vasant Kunj,2024-11-01,M2,48,12.630696943029761,-11.159040370956063
+Aura Pizzas - Vasant Kunj,2024-11-02,naive_last,49,18.0,8.0
+Aura Pizzas - Vasant Kunj,2024-11-02,rolling_mean_3,49,23.333333333333332,13.33333333333333
+Aura Pizzas - Vasant Kunj,2024-11-02,rolling_mean_7,49,22.285714285714285,13.999999999999998
+Aura Pizzas - Vasant Kunj,2024-11-02,seasonal_naive_7,49,8.0,2.0
+Aura Pizzas - Vasant Kunj,2024-11-02,weekday_mean_4,49,25.166666666666664,18.166666666666664
+Aura Pizzas - Vasant Kunj,2024-11-02,prior_month_mean,49,16.354281775572098,7.9671850013785495
+Aura Pizzas - Vasant Kunj,2024-11-02,ets_or_arima,49,19.851639945929225,10.878370603882818
+Aura Pizzas - Vasant Kunj,2024-11-02,M1,49,8.694589402526617,-2.9677055217325687
+Aura Pizzas - Vasant Kunj,2024-11-02,M2,49,8.421173634007573,-3.2000460010021925
+Aura Pizzas - Vasant Kunj,2024-11-03,naive_last,49,25.0,-13.0
+Aura Pizzas - Vasant Kunj,2024-11-03,rolling_mean_3,49,23.999999999999996,-4.000000000000001
+Aura Pizzas - Vasant Kunj,2024-11-03,rolling_mean_7,49,23.57142857142857,0.7142857142857133
+Aura Pizzas - Vasant Kunj,2024-11-03,seasonal_naive_7,49,23.0,-13.0
+Aura Pizzas - Vasant Kunj,2024-11-03,weekday_mean_4,49,20.75,-10.25
+Aura Pizzas - Vasant Kunj,2024-11-03,prior_month_mean,49,21.148690377722634,-5.032814998621451
+Aura Pizzas - Vasant Kunj,2024-11-03,ets_or_arima,49,22.350605895663833,-3.897999217208527
+Aura Pizzas - Vasant Kunj,2024-11-03,M1,49,18.131583631038666,-16.828059196472168
+Aura Pizzas - Vasant Kunj,2024-11-03,M2,49,17.909200455993414,-16.540587712079287
+Swaad - DLF Phase 1,2024-10-28,naive_last,48,9.0,-7.0
+Swaad - DLF Phase 1,2024-10-28,rolling_mean_3,48,16.333333333333332,11.0
+Swaad - DLF Phase 1,2024-10-28,rolling_mean_7,48,15.57142857142857,10.14285714285714
+Swaad - DLF Phase 1,2024-10-28,seasonal_naive_7,48,11.0,-1.0
+Swaad - DLF Phase 1,2024-10-28,weekday_mean_4,48,9.25,-3.25
+Swaad - DLF Phase 1,2024-10-28,prior_month_mean,48,13.016054602787815,6.79165899839221
+Swaad - DLF Phase 1,2024-10-28,ets_or_arima,48,12.937714019947112,7.34786591588921
+Swaad - DLF Phase 1,2024-10-28,M1,48,7.544975213706493,-6.7374681904911995
+Swaad - DLF Phase 1,2024-10-28,M2,48,7.790441617369652,-6.774137929081917
+Swaad - DLF Phase 1,2024-10-29,naive_last,49,9.0,7.0
+Swaad - DLF Phase 1,2024-10-29,rolling_mean_3,49,6.333333333333332,5.0
+Swaad - DLF Phase 1,2024-10-29,rolling_mean_7,49,16.71428571428571,16.428571428571427
+Swaad - DLF Phase 1,2024-10-29,seasonal_naive_7,49,9.0,3.0
+Swaad - DLF Phase 1,2024-10-29,weekday_mean_4,49,8.0,4.5
+Swaad - DLF Phase 1,2024-10-29,prior_month_mean,49,15.51143921817243,13.791658998392212
+Swaad - DLF Phase 1,2024-10-29,ets_or_arima,49,12.222468598072052,11.616014799139275
+Swaad - DLF Phase 1,2024-10-29,M1,49,3.4287417382001877,-0.056227102875709534
+Swaad - DLF Phase 1,2024-10-29,M2,49,3.145161833614111,-0.4152793623507023
+Swaad - DLF Phase 1,2024-10-30,naive_last,49,11.0,-11.0
+Swaad - DLF Phase 1,2024-10-30,rolling_mean_3,49,12.333333333333332,-9.0
+Swaad - DLF Phase 1,2024-10-30,rolling_mean_7,49,17.0,5.0
+Swaad - DLF Phase 1,2024-10-30,seasonal_naive_7,49,43.0,33.0
+Swaad - DLF Phase 1,2024-10-30,weekday_mean_4,49,19.0,4.0
+Swaad - DLF Phase 1,2024-10-30,prior_month_mean,49,19.162338832774402,1.7916589983922107
+Swaad - DLF Phase 1,2024-10-30,ets_or_arima,49,16.66455394595576,-1.2531914865933427
+Swaad - DLF Phase 1,2024-10-30,M1,49,13.446981854736805,-11.686167024075985
+Swaad - DLF Phase 1,2024-10-30,M2,49,13.435753436759114,-11.610319523140788
+Swaad - DLF Phase 1,2024-10-31,naive_last,49,21.0,-1.0
+Swaad - DLF Phase 1,2024-10-31,rolling_mean_3,49,18.0,-6.0
+Swaad - DLF Phase 1,2024-10-31,rolling_mean_7,49,17.0,-0.7142857142857144
+Swaad - DLF Phase 1,2024-10-31,seasonal_naive_7,49,18.0,-2.0
+Swaad - DLF Phase 1,2024-10-31,weekday_mean_4,49,15.25,-5.25
+Swaad - DLF Phase 1,2024-10-31,prior_month_mean,49,17.083234089967302,1.7916589983922107
+Swaad - DLF Phase 1,2024-10-31,ets_or_arima,49,16.29367685726846,-0.3242615180807493
+Swaad - DLF Phase 1,2024-10-31,M1,49,14.211886519566178,-12.337199715897441
+Swaad - DLF Phase 1,2024-10-31,M2,49,14.263324473053217,-11.969691950827837
+Swaad - DLF Phase 1,2024-11-01,naive_last,49,11.0,5.0
+Swaad - DLF Phase 1,2024-11-01,rolling_mean_3,49,12.666666666666666,0.6666666666666661
+Swaad - DLF Phase 1,2024-11-01,rolling_mean_7,49,14.857142857142856,4.57142857142857
+Swaad - DLF Phase 1,2024-11-01,seasonal_naive_7,49,44.0,36.0
+Swaad - DLF Phase 1,2024-11-01,weekday_mean_4,49,22.333333333333332,13.0
+Swaad - DLF Phase 1,2024-11-01,prior_month_mean,49,14.584637008925432,3.8411654267441744
+Swaad - DLF Phase 1,2024-11-01,ets_or_arima,49,16.4170634448081,7.969653219871887
+Swaad - DLF Phase 1,2024-11-01,M1,49,9.121228970587254,-7.071913242340088
+Swaad - DLF Phase 1,2024-11-01,M2,49,9.140068316832185,-6.963631881400943
+Swaad - DLF Phase 1,2024-11-02,naive_last,52,18.0,-6.0
+Swaad - DLF Phase 1,2024-11-02,rolling_mean_3,52,16.999999999999996,-3.000000000000001
+Swaad - DLF Phase 1,2024-11-02,rolling_mean_7,52,15.999999999999998,-6.571428571428571
+Swaad - DLF Phase 1,2024-11-02,seasonal_naive_7,52,16.0,-4.0
+Swaad - DLF Phase 1,2024-11-02,weekday_mean_4,52,26.583333333333332,14.583333333333332
+Swaad - DLF Phase 1,2024-11-02,prior_month_mean,52,17.48880810664492,-1.5434499578712109
+Swaad - DLF Phase 1,2024-11-02,ets_or_arima,52,18.624714924560326,0.6778127596752213
+Swaad - DLF Phase 1,2024-11-02,M1,52,15.065746510401368,-13.01504178903997
+Swaad - DLF Phase 1,2024-11-02,M2,52,14.947248185053468,-12.994903003796935
+Swaad - DLF Phase 1,2024-11-03,naive_last,52,17.0,5.0
+Swaad - DLF Phase 1,2024-11-03,rolling_mean_3,52,14.666666666666666,2.666666666666666
+Swaad - DLF Phase 1,2024-11-03,rolling_mean_7,52,13.857142857142858,-1.0000000000000009
+Swaad - DLF Phase 1,2024-11-03,seasonal_naive_7,52,13.0,-9.0
+Swaad - DLF Phase 1,2024-11-03,weekday_mean_4,52,10.25,-4.25
+Swaad - DLF Phase 1,2024-11-03,prior_month_mean,52,14.660851117397609,3.4565500421287894
+Swaad - DLF Phase 1,2024-11-03,ets_or_arima,52,14.587412099765663,4.483377519444952
+Swaad - DLF Phase 1,2024-11-03,M1,52,9.579429667443037,-8.551015485078096
+Swaad - DLF Phase 1,2024-11-03,M2,52,10.103622436523438,-8.368627324700356
+Swaad - Greater Kailash 2 (GK2),2024-10-28,naive_last,58,37.0,-7.0
+Swaad - Greater Kailash 2 (GK2),2024-10-28,rolling_mean_3,58,43.333333333333336,23.333333333333336
+Swaad - Greater Kailash 2 (GK2),2024-10-28,rolling_mean_7,58,40.14285714285714,26.42857142857143
+Swaad - Greater Kailash 2 (GK2),2024-10-28,seasonal_naive_7,58,30.0,-4.0
+Swaad - Greater Kailash 2 (GK2),2024-10-28,weekday_mean_4,58,28.916666666666664,-11.083333333333334
+Swaad - Greater Kailash 2 (GK2),2024-10-28,prior_month_mean,58,34.632425873449115,12.220463600617274
+Swaad - Greater Kailash 2 (GK2),2024-10-28,ets_or_arima,58,33.77634442814299,15.826648336271454
+Swaad - Greater Kailash 2 (GK2),2024-10-28,M1,58,24.96310655400157,-11.548174519091845
+Swaad - Greater Kailash 2 (GK2),2024-10-28,M2,58,24.212804462760687,-13.48010790720582
+Swaad - Greater Kailash 2 (GK2),2024-10-29,naive_last,58,29.0,17.0
+Swaad - Greater Kailash 2 (GK2),2024-10-29,rolling_mean_3,58,22.0,15.999999999999998
+Swaad - Greater Kailash 2 (GK2),2024-10-29,rolling_mean_7,58,46.57142857142857,43.99999999999999
+Swaad - Greater Kailash 2 (GK2),2024-10-29,seasonal_naive_7,58,24.0,8.0
+Swaad - Greater Kailash 2 (GK2),2024-10-29,weekday_mean_4,58,15.25,1.75
+Swaad - Greater Kailash 2 (GK2),2024-10-29,prior_month_mean,58,31.461204341358012,27.220463600617272
+Swaad - Greater Kailash 2 (GK2),2024-10-29,ets_or_arima,58,34.56102529029342,30.86273225374388
+Swaad - Greater Kailash 2 (GK2),2024-10-29,M1,58,13.993754100054502,6.152077566832304
+Swaad - Greater Kailash 2 (GK2),2024-10-29,M2,58,13.035777166485786,3.836321547627449
+Swaad - Greater Kailash 2 (GK2),2024-10-30,naive_last,58,29.0,-19.0
+Swaad - Greater Kailash 2 (GK2),2024-10-30,rolling_mean_3,58,30.000000000000004,-10.000000000000002
+Swaad - Greater Kailash 2 (GK2),2024-10-30,rolling_mean_7,58,52.42857142857142,23.857142857142854
+Swaad - Greater Kailash 2 (GK2),2024-10-30,seasonal_naive_7,58,124.0,112.0
+Swaad - Greater Kailash 2 (GK2),2024-10-30,weekday_mean_4,58,56.91666666666667,25.416666666666668
+Swaad - Greater Kailash 2 (GK2),2024-10-30,prior_month_mean,58,40.88939540455657,8.220463600617274
+Swaad - Greater Kailash 2 (GK2),2024-10-30,ets_or_arima,58,41.40867297583717,6.68182047216204
+Swaad - Greater Kailash 2 (GK2),2024-10-30,M1,58,27.339649461209774,-16.24948174506426
+Swaad - Greater Kailash 2 (GK2),2024-10-30,M2,58,27.880548987537622,-15.910506051033735
+Swaad - Greater Kailash 2 (GK2),2024-10-31,naive_last,58,43.0,9.0
+Swaad - Greater Kailash 2 (GK2),2024-10-31,rolling_mean_3,58,34.666666666666664,1.9999999999999987
+Swaad - Greater Kailash 2 (GK2),2024-10-31,rolling_mean_7,58,36.285714285714285,16.857142857142854
+Swaad - Greater Kailash 2 (GK2),2024-10-31,seasonal_naive_7,58,49.0,21.0
+Swaad - Greater Kailash 2 (GK2),2024-10-31,weekday_mean_4,58,26.5,0.0
+Swaad - Greater Kailash 2 (GK2),2024-10-31,prior_month_mean,58,37.46248148056618,17.220463600617272
+Swaad - Greater Kailash 2 (GK2),2024-10-31,ets_or_arima,58,34.159571876012244,15.897797110255384
+Swaad - Greater Kailash 2 (GK2),2024-10-31,M1,58,22.95926235988736,-8.104009475558996
+Swaad - Greater Kailash 2 (GK2),2024-10-31,M2,58,22.765974704176188,-7.2061141692101955
+Swaad - Greater Kailash 2 (GK2),2024-11-01,naive_last,59,32.0,0.0
+Swaad - Greater Kailash 2 (GK2),2024-11-01,rolling_mean_3,59,23.0,-0.33333333333333437
+Swaad - Greater Kailash 2 (GK2),2024-11-01,rolling_mean_7,59,27.0,13.857142857142856
+Swaad - Greater Kailash 2 (GK2),2024-11-01,seasonal_naive_7,59,86.0,80.0
+Swaad - Greater Kailash 2 (GK2),2024-11-01,weekday_mean_4,59,37.5,24.0
+Swaad - Greater Kailash 2 (GK2),2024-11-01,prior_month_mean,59,25.0104655045749,9.978207440058775
+Swaad - Greater Kailash 2 (GK2),2024-11-01,ets_or_arima,59,27.208222377516563,15.391789867500208
+Swaad - Greater Kailash 2 (GK2),2024-11-01,M1,59,20.26198211312294,-10.099787801504135
+Swaad - Greater Kailash 2 (GK2),2024-11-01,M2,59,18.88192529976368,-8.314832553267479
+Swaad - Greater Kailash 2 (GK2),2024-11-02,naive_last,59,29.0,7.0
+Swaad - Greater Kailash 2 (GK2),2024-11-02,rolling_mean_3,59,27.333333333333332,9.999999999999998
+Swaad - Greater Kailash 2 (GK2),2024-11-02,rolling_mean_7,59,26.857142857142854,9.428571428571427
+Swaad - Greater Kailash 2 (GK2),2024-11-02,seasonal_naive_7,59,36.0,18.0
+Swaad - Greater Kailash 2 (GK2),2024-11-02,weekday_mean_4,59,51.75,38.75
+Swaad - Greater Kailash 2 (GK2),2024-11-02,prior_month_mean,59,31.36530421425232,16.97820744005877
+Swaad - Greater Kailash 2 (GK2),2024-11-02,ets_or_arima,59,34.39086402730346,20.31966811651494
+Swaad - Greater Kailash 2 (GK2),2024-11-02,M1,59,20.881888385862112,-0.5670424662530422
+Swaad - Greater Kailash 2 (GK2),2024-11-02,M2,59,19.994210861623287,-0.6889518946409225
+Swaad - Greater Kailash 2 (GK2),2024-11-03,naive_last,59,21.0,-1.0
+Swaad - Greater Kailash 2 (GK2),2024-11-03,rolling_mean_3,59,19.666666666666664,3.666666666666666
+Swaad - Greater Kailash 2 (GK2),2024-11-03,rolling_mean_7,59,18.999999999999996,5.857142857142858
+Swaad - Greater Kailash 2 (GK2),2024-11-03,seasonal_naive_7,59,18.0,6.0
+Swaad - Greater Kailash 2 (GK2),2024-11-03,weekday_mean_4,59,15.0,2.5
+Swaad - Greater Kailash 2 (GK2),2024-11-03,prior_month_mean,59,24.11369131102651,15.978207440058775
+Swaad - Greater Kailash 2 (GK2),2024-11-03,ets_or_arima,59,24.4737279112337,18.223675571690116
+Swaad - Greater Kailash 2 (GK2),2024-11-03,M1,59,13.305065531283617,-4.675314050167799
+Swaad - Greater Kailash 2 (GK2),2024-11-03,M2,59,12.53759628906846,-4.3104447685182095
+Swaad - Sector 4,2024-10-28,naive_last,57,15.0,3.0
+Swaad - Sector 4,2024-10-28,rolling_mean_3,57,29.666666666666664,27.0
+Swaad - Sector 4,2024-10-28,rolling_mean_7,57,25.142857142857146,17.42857142857143
+Swaad - Sector 4,2024-10-28,seasonal_naive_7,57,16.0,0.0
+Swaad - Sector 4,2024-10-28,weekday_mean_4,57,15.25,2.75
+Swaad - Sector 4,2024-10-28,prior_month_mean,57,25.838702606494717,16.48208884988096
+Swaad - Sector 4,2024-10-28,ets_or_arima,57,21.952358363459684,14.590578777124183
+Swaad - Sector 4,2024-10-28,M1,57,12.646750338375568,-2.2746783941984177
+Swaad - Sector 4,2024-10-28,M2,57,12.694256119430065,-2.6359857097268105
+Swaad - Sector 4,2024-10-29,naive_last,57,14.0,-4.0
+Swaad - Sector 4,2024-10-29,rolling_mean_3,57,10.333333333333334,-1.6666666666666672
+Swaad - Sector 4,2024-10-29,rolling_mean_7,57,21.42857142857143,13.428571428571427
+Swaad - Sector 4,2024-10-29,seasonal_naive_7,57,13.0,-5.0
+Swaad - Sector 4,2024-10-29,weekday_mean_4,57,14.0,-2.0
+Swaad - Sector 4,2024-10-29,prior_month_mean,57,21.467803135595243,12.48208884988096
+Swaad - Sector 4,2024-10-29,ets_or_arima,57,16.433441211307525,8.761268694668482
+Swaad - Sector 4,2024-10-29,M1,57,11.247829183936119,-5.880525723099709
+Swaad - Sector 4,2024-10-29,M2,57,11.526878539472818,-5.673304032534361
+Swaad - Sector 4,2024-10-30,naive_last,58,13.0,7.0
+Swaad - Sector 4,2024-10-30,rolling_mean_3,58,12.666666666666666,5.333333333333332
+Swaad - Sector 4,2024-10-30,rolling_mean_7,58,22.428571428571427,21.285714285714285
+Swaad - Sector 4,2024-10-30,seasonal_naive_7,58,46.0,44.0
+Swaad - Sector 4,2024-10-30,weekday_mean_4,58,17.5,14.5
+Swaad - Sector 4,2024-10-30,prior_month_mean,58,22.148755516547627,19.48208884988096
+Swaad - Sector 4,2024-10-30,ets_or_arima,58,19.510561616462436,15.60333000136422
+Swaad - Sector 4,2024-10-30,M1,58,7.151725919917226,0.6090062577277422
+Swaad - Sector 4,2024-10-30,M2,58,7.551075430586934,1.4870680887252092
+Swaad - Sector 4,2024-10-31,naive_last,58,20.0,-14.0
+Swaad - Sector 4,2024-10-31,rolling_mean_3,58,18.666666666666668,-10.666666666666668
+Swaad - Sector 4,2024-10-31,rolling_mean_7,58,18.999999999999996,0.9999999999999993
+Swaad - Sector 4,2024-10-31,seasonal_naive_7,58,19.0,-9.0
+Swaad - Sector 4,2024-10-31,weekday_mean_4,58,19.75,-11.25
+Swaad - Sector 4,2024-10-31,prior_month_mean,58,24.334998902791007,5.4820888498809595
+Swaad - Sector 4,2024-10-31,ets_or_arima,58,18.820425629893066,-1.0656845163633824
+Swaad - Sector 4,2024-10-31,M1,58,15.88231486082077,-14.60188539326191
+Swaad - Sector 4,2024-10-31,M2,58,14.917284762486815,-12.728650631383061
+Swaad - Sector 4,2024-11-01,naive_last,58,25.0,5.0
+Swaad - Sector 4,2024-11-01,rolling_mean_3,58,18.0,-2.000000000000001
+Swaad - Sector 4,2024-11-01,rolling_mean_7,58,23.0,7.285714285714285
+Swaad - Sector 4,2024-11-01,seasonal_naive_7,58,76.0,68.0
+Swaad - Sector 4,2024-11-01,weekday_mean_4,58,30.75,16.75
+Swaad - Sector 4,2024-11-01,prior_month_mean,58,23.67338709677419,3.544354838709677
+Swaad - Sector 4,2024-11-01,ets_or_arima,58,24.033897871655476,4.689636889776949
+Swaad - Sector 4,2024-11-01,M1,58,15.691003078594804,-8.557206517085433
+Swaad - Sector 4,2024-11-01,M2,58,16.585318945348263,-8.135678343474865
+Swaad - Sector 4,2024-11-02,naive_last,59,18.0,2.0
+Swaad - Sector 4,2024-11-02,rolling_mean_3,59,12.000000000000002,0.6666666666666663
+Swaad - Sector 4,2024-11-02,rolling_mean_7,59,13.000000000000002,-0.42857142857142894
+Swaad - Sector 4,2024-11-02,seasonal_naive_7,59,16.0,0.0
+Swaad - Sector 4,2024-11-02,weekday_mean_4,59,26.5,24.0
+Swaad - Sector 4,2024-11-02,prior_month_mean,59,14.976116625310173,5.621277915632753
+Swaad - Sector 4,2024-11-02,ets_or_arima,59,14.96484421796583,6.230482936436154
+Swaad - Sector 4,2024-11-02,M1,59,10.232675917446613,-6.165636591613293
+Swaad - Sector 4,2024-11-02,M2,59,9.662971578538418,-5.997299052774906
+Swaad - Sector 4,2024-11-03,naive_last,59,20.0,-2.0
+Swaad - Sector 4,2024-11-03,rolling_mean_3,59,21.0,0.9999999999999993
+Swaad - Sector 4,2024-11-03,rolling_mean_7,59,19.857142857142854,-2.428571428571429
+Swaad - Sector 4,2024-11-03,seasonal_naive_7,59,21.0,-3.0
+Swaad - Sector 4,2024-11-03,weekday_mean_4,59,22.25,0.75
+Swaad - Sector 4,2024-11-03,prior_month_mean,59,23.556761786600497,3.621277915632753
+Swaad - Sector 4,2024-11-03,ets_or_arima,59,22.437364012805983,2.9348494079802303
+Swaad - Sector 4,2024-11-03,M1,59,15.522064220160246,-9.316171158105135
+Swaad - Sector 4,2024-11-03,M2,59,15.51259252242744,-8.704069526866078

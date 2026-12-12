@@ -92,5 +92,9 @@ export function ShopWeather({ restaurantId, revision, onSessionExpired }) {
           : <><p role="status">{reasons[weather.reason] || 'Weather is temporarily unavailable.'}</p>
             <button type="button" onClick={() => setRetry(n => n + 1)}>Check again</button></>}
       </div>}
+    {result?.calendar?.status === 'available' && <p>
+      {result.calendar.events.map(e => e.name).join(' · ') || 'No listed holiday tomorrow'}
+      {' · '}<a href={result.calendar.source} target="_blank" rel="noreferrer">Outlet holiday calendar</a>
+    </p>}
   </section>;
 }

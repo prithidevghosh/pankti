@@ -1,0 +1,13 @@
+{
+  "outlet": "Swaad - DLF Phase 1",
+  "device": "mps",
+  "context": 8192,
+  "first": "2024-09-01",
+  "last": "2024-12-24",
+  "open_days": 114,
+  "validation": "2024-10-23",
+  "test": "2024-11-27",
+  "items": 86,
+  "zero_share": 0.8388587822760599,
+  "censored_days": null
+}

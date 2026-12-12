@@ -1,0 +1,15 @@
+h,intermittent,method,baseline
+1,False,weekday_mean_4,weekday_mean_4
+1,True,weekday_mean_4,weekday_mean_4
+2,False,weekday_mean_4,weekday_mean_4
+2,True,weekday_mean_4,weekday_mean_4
+3,False,weekday_mean_4,weekday_mean_4
+3,True,weekday_mean_4,weekday_mean_4
+4,False,weekday_mean_4,weekday_mean_4
+4,True,weekday_mean_4,weekday_mean_4
+5,False,weekday_mean_4,weekday_mean_4
+5,True,weekday_mean_4,weekday_mean_4
+6,False,weekday_mean_4,weekday_mean_4
+6,True,weekday_mean_4,weekday_mean_4
+7,False,weekday_mean_4,weekday_mean_4
+7,True,rolling_mean_3,rolling_mean_3

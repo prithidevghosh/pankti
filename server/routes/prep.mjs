@@ -3,19 +3,20 @@ import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { indiaDay } from '../../shared/menu-availability.mjs';
+import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
 import { httpError } from '../errors.mjs';
 
-let snapshot;
-async function loadReplay() {
-  if (!snapshot) {
-    const bytes = await readFile(new URL('../prep-replay.json', import.meta.url)).catch(() => {
-      throw httpError(503, 'The prep replay is unavailable. Generate the forecast snapshot first.');
+const snapshots = new Map();
+async function loadReplay(file = 'prep-replay.json') {
+  if (!snapshots.has(file)) {
+    const path = file === 'prep-example.json' ? new URL('../prep-example.json', import.meta.url) : new URL('../prep-replay.json', import.meta.url);
+    const bytes = await readFile(path).catch(() => {
+      throw httpError(503, 'The prep example is unavailable. Generate the forecast snapshot first.');
     });
-    const replay = JSON.parse(bytes);
-    snapshot = { ...replay, version: createHash('sha256').update(bytes).digest('hex') };
+    snapshots.set(file, { ...JSON.parse(bytes), version: createHash('sha256').update(bytes).digest('hex') });
   }
-  return snapshot;
+  return snapshots.get(file);
 }
 
 const serviceSchema = z.object({
@@ -56,34 +57,37 @@ function response(replay, day, stored) {
 }
 
 export function registerPrep(app, { store, requireRestaurant, readServiceWeather = serviceWeather, forecastOptions = {} }) {
+  const now = forecastOptions.now ?? Date.now;
   const weatherCache = new Map();
   const refreshes = new Map();
   app.get('/api/prep/weather', async (req, res) => {
     const { id, location, city, serviceHours } = requireRestaurant(req);
-    const date = indiaDay(Date.now() + 86400000);
+    const date = indiaDay(now() + 86400000);
     const hours = serviceHours ?? { start: 0, end: 24 };
     const key = JSON.stringify([date, location?.latitude, location?.longitude, hours.start, hours.end]);
     const prev = weatherCache.get(id);
     let forecast = prev?.forecast;
-    if (prev?.key !== key || prev.expires <= Date.now()) {
-      forecast = readServiceWeather({ location, date, serviceHours: hours });
-      const entry = { key, forecast, expires: Date.now() + 15 * 60000 };
+    if (prev?.key !== key || prev.expires <= now()) {
+      forecast = readServiceWeather({ location, date, serviceHours: hours, now, asOfMs: now() });
+      const entry = { key, forecast, expires: now() + 15 * 60000 };
       weatherCache.set(id, entry);
       if (weatherCache.size > 500) weatherCache.delete(weatherCache.keys().next().value);
       try {
-        if ((await forecast).status !== 'available') entry.expires = Date.now() + 15000;
+        const weather = await forecast;
+        if (weather.status === 'available') await store.archiveWeather?.(id, {location, serviceHours}, date, weather);
+        if (weather.status !== 'available') entry.expires = now() + 15000;
       } catch (err) {
         if (weatherCache.get(id) === entry) weatherCache.delete(id);
         throw err;
       }
     }
-    res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast });
+    res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast, calendar: calendarFor(location?.region, date, new Date(now()).toISOString()) });
   });
 
   async function nextContext(req) {
     const restaurant = requireRestaurant(req);
     const published = await store.nextForecast(restaurant.id);
-    const forecast = published ?? await loadReplay();
+    const forecast = published ?? await loadReplay('prep-example.json');
     if (!forecast.nextService?.dishes?.length)
       throw httpError(503, 'Generate a next-service forecast before planning this service.');
     const { version, source, nextService, scorecard } = forecast;
@@ -99,12 +103,12 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
   }
   app.get('/api/prep/next', async (req, res) => res.json(await nextPlan(req)));
   app.post('/api/prep/refresh', async (req, res) => {
-    const { id } = requireRestaurant(req);
-    const asOf = indiaDay((forecastOptions.now ?? Date.now)());
+    const { id, forecastCutoffHour = 4 } = requireRestaurant(req);
+    const asOf = indiaDay((forecastOptions.now ?? Date.now)() - (24 + forecastCutoffHour) * 3600000);
     const key = JSON.stringify([id, asOf]);
     let task = refreshes.get(key);
     if (!task) {
-      task = store.refreshForecast(id, asOf, forecastOptions).finally(() => refreshes.delete(key));
+      task = store.refreshForecast(id, asOf, {readServiceWeather, ...forecastOptions}).finally(() => refreshes.delete(key));
       refreshes.set(key, task);
     }
     await task;
@@ -125,7 +129,8 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     settings.excluded = [...new Set(settings.excluded)].sort();
     if (settings.excluded.some(name => !names.includes(name) || portions[name] !== 0))
       throw httpError(400, 'Off-menu dishes must have zero planned portions.');
-    const saved = { policy, portions, costs, service: settings };
+    const recommended = Object.fromEntries(view.nextService.dishes.map(dish => [dish.name, dish.plans?.[policy] ?? Math.round(dish.baseline)]));
+    const saved = { policy, portions, costs, service: settings, recommended };
     await store.saveKitchenPlan(id, saved, view.source, view.demo);
     res.json({ ...view, saved });
   });

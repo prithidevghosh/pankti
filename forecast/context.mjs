@@ -22,6 +22,23 @@ const bengalGazette = {
   '2026-10-20': 'Durga Puja, Maha Navami', '2026-10-21': 'Durga Puja, Vijayadashami',
   '2026-10-25': 'Lakshmi Puja',
 };
+const kolkata2025 = {
+  "2025-01-01": "New Year’s Day",
+  "2025-01-06": "Prakash Purab of Guru Gobind Singh Ji",
+  "2025-01-12": "Swami Vivekananda Jayanti",
+  "2025-01-23": "Netaji Jayanti",
+  "2025-01-26": "Republic Day",
+  "2025-02-02": "Saraswati Puja",
+  "2025-02-03": "Day after Saraswati Puja",
+  "2025-02-12": "Guru Rabidas Jayanti",
+  "2025-02-13": "Shab-e-Barat",
+  "2025-02-14": "Thakur Panchanan Barma Jayanti",
+  "2025-02-26": "Shivaratri",
+  "2025-03-14": "Doljatra / Holi",
+  "2025-03-15": "Day after Doljatra",
+  "2025-03-27": "Shri Harichand Thakur Jayanti",
+  "2025-03-31": "Eid-ul-Fitr"
+};
 const maharashtra = {
   '2024-03-08': 'Mahashivratri',
   '2024-03-25': 'Holi (Second Day)',
@@ -31,6 +48,10 @@ function slug(region) {
   const value = String(region ?? '').trim();
   return codes[value.toUpperCase().replace(/^IN-/, '')] ??
     value.toLowerCase().replaceAll('&', 'and').replace(/\s+/g, '-');
+}
+export function stateCode(region) {
+  const id = slug(region);
+  return Object.keys(codes).find(code => codes[code] === id);
 }
 function yearSnapshot(year) {
   if (!yearly.has(year)) {
@@ -60,6 +81,15 @@ export function calendarFor(region, date, asOf = new Date().toISOString()) {
     if (until < Date.parse(knownAt)) return {...unknown, reason: 'calendar_not_yet_published'};
     const events = maharashtra[date] ? [{name: maharashtra[date], type: 'Public holiday'}] : [];
     return {status: 'available', region: id, events, source: GAZETTE, knownAt};
+  }
+  if (id === 'west-bengal' && date >= '2025-01-01' && date <= '2025-03-31') {
+    const amendment = date === '2025-02-13';
+    const knownAt = amendment ? '2025-02-11T23:59:59+05:30' : '2024-12-31T23:59:59+05:30';
+    if (until < Date.parse(knownAt)) return {...unknown, reason: 'calendar_not_yet_published'};
+    const source = amendment ? 'https://wbbse.wb.gov.in/ReadWriteData/Notification/133838397478619849.pdf' :
+      'https://finance.wb.gov.in/writereaddata/4712-F%28P2%29.pdf';
+    return {status: 'available', region: id, source, knownAt,
+      events: kolkata2025[date] ? [{name: kolkata2025[date], type: 'Listed observance'}] : []};
   }
   const snapshot = yearSnapshot(date.slice(0, 4));
   const entry = snapshot?.regions.find(r => r.slug === id);

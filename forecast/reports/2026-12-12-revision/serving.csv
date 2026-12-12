@@ -1,0 +1,169 @@
+outlet,date,policy,n,insufficient,actual,filled,surplus,shortages,absolute_error
+Aura Pizzas - DLF Phase 1,2025-01-03,original,64,2,22.0,18.0,102.0,2,41.19125158869721
+Aura Pizzas - DLF Phase 1,2025-01-03,revised,64,2,22.0,18.0,102.0,2,31.132895960564074
+Aura Pizzas - DLF Phase 1,2025-01-04,original,65,1,37.0,36.0,84.0,1,29.31191802459745
+Aura Pizzas - DLF Phase 1,2025-01-04,revised,65,1,37.0,36.0,84.0,1,25.817740888515985
+Aura Pizzas - DLF Phase 1,2025-01-05,original,65,2,25.0,24.0,93.0,1,30.323513146798387
+Aura Pizzas - DLF Phase 1,2025-01-05,revised,65,2,25.0,24.0,93.0,1,22.805090934619415
+Aura Pizzas - DLF Phase 1,2025-01-06,original,65,2,13.0,13.0,106.0,0,37.68108588627311
+Aura Pizzas - DLF Phase 1,2025-01-06,revised,65,2,13.0,13.0,106.0,0,27.892684793483898
+Aura Pizzas - DLF Phase 1,2025-01-07,original,66,1,23.0,21.0,93.0,2,30.983653799018118
+Aura Pizzas - DLF Phase 1,2025-01-07,revised,66,1,23.0,21.0,93.0,2,27.333228124698277
+Aura Pizzas - DLF Phase 1,2025-01-08,original,66,1,29.0,27.0,87.0,2,33.901623372858396
+Aura Pizzas - DLF Phase 1,2025-01-08,revised,66,1,29.0,27.0,87.0,2,22.94783245073422
+Aura Pizzas - DLF Phase 1,2025-01-09,original,66,1,23.0,23.0,93.0,0,29.64177169399361
+Aura Pizzas - DLF Phase 1,2025-01-09,revised,66,1,23.0,23.0,93.0,0,21.79207045004836
+Aura Pizzas - DLF Phase 1,2025-01-10,original,66,1,23.0,22.0,94.0,1,27.308262116330756
+Aura Pizzas - DLF Phase 1,2025-01-10,revised,66,1,23.0,22.0,94.0,1,25.78021232838686
+Aura Pizzas - DLF Phase 1,2025-01-11,original,67,0,18.0,18.0,96.0,0,30.648537004138138
+Aura Pizzas - DLF Phase 1,2025-01-11,revised,67,0,18.0,18.0,96.0,0,20.331822771429614
+Aura Pizzas - DLF Phase 1,2025-01-12,original,67,0,32.0,28.0,85.0,3,34.64757221837305
+Aura Pizzas - DLF Phase 1,2025-01-12,revised,67,0,32.0,28.0,85.0,3,33.39899841522534
+Aura Pizzas - DLF Phase 1,2025-01-13,original,67,0,19.0,19.0,97.0,0,27.617181650389178
+Aura Pizzas - DLF Phase 1,2025-01-13,revised,67,0,19.0,19.0,97.0,0,22.735112028737145
+Aura Pizzas - DLF Phase 1,2025-01-14,original,67,0,57.0,42.0,74.0,10,49.40541080745588
+Aura Pizzas - DLF Phase 1,2025-01-14,revised,67,0,57.0,42.0,74.0,10,48.92250746256285
+Aura Pizzas - DLF Phase 1,2025-01-15,original,67,0,19.0,19.0,101.0,0,30.558255215403218
+Aura Pizzas - DLF Phase 1,2025-01-15,revised,67,0,19.0,19.0,101.0,0,20.723422994073864
+Aura Pizzas - DLF Phase 1,2025-01-16,original,67,0,26.0,26.0,89.0,0,26.481641973809513
+Aura Pizzas - DLF Phase 1,2025-01-16,revised,67,0,26.0,26.0,89.0,0,20.612936762164907
+Aura Pizzas - DLF Phase 1,2025-01-17,original,67,0,33.0,32.0,84.0,1,31.81630617522174
+Aura Pizzas - DLF Phase 1,2025-01-17,revised,67,0,33.0,32.0,84.0,1,27.045841850084436
+Aura Pizzas - DLF Phase 1,2025-01-18,original,67,0,26.0,23.0,96.0,1,33.68439411214607
+Aura Pizzas - DLF Phase 1,2025-01-18,revised,67,0,26.0,23.0,96.0,1,29.46976207392662
+Aura Pizzas - DLF Phase 1,2025-01-19,original,67,0,17.0,17.0,99.0,0,29.748165247014928
+Aura Pizzas - DLF Phase 1,2025-01-19,revised,67,0,17.0,17.0,99.0,0,25.539206931719
+Aura Pizzas - DLF Phase 1,2025-01-20,original,67,0,15.0,14.0,101.0,1,30.07308852147041
+Aura Pizzas - DLF Phase 1,2025-01-20,revised,67,0,15.0,14.0,101.0,1,18.25891175352795
+Aura Pizzas - DLF Phase 1,2025-01-21,original,67,0,21.0,17.0,95.0,3,26.376506584680715
+Aura Pizzas - DLF Phase 1,2025-01-21,revised,67,0,21.0,17.0,95.0,3,18.185060415142168
+Aura Pizzas - DLF Phase 1,2025-01-22,original,67,0,27.0,25.0,87.0,2,31.890884272511368
+Aura Pizzas - DLF Phase 1,2025-01-22,revised,67,0,27.0,25.0,87.0,2,26.894802275841574
+Aura Pizzas - DLF Phase 1,2025-01-23,original,67,0,13.0,13.0,102.0,0,25.510256419086236
+Aura Pizzas - DLF Phase 1,2025-01-23,revised,67,0,13.0,13.0,102.0,0,20.014094573669343
+Aura Pizzas - DLF Phase 1,2025-01-24,original,67,0,23.0,22.0,91.0,1,22.036167286713095
+Aura Pizzas - DLF Phase 1,2025-01-24,revised,67,0,23.0,22.0,91.0,1,16.043825994169964
+Aura Pizzas - DLF Phase 1,2025-01-25,original,67,2,97.0,72.0,41.0,13,74.76266708320873
+Aura Pizzas - DLF Phase 1,2025-01-25,revised,67,2,97.0,72.0,41.0,13,80.01390148168771
+Aura Pizzas - DLF Phase 1,2025-01-26,original,67,3,44.0,41.0,78.0,3,37.22262715562098
+Aura Pizzas - DLF Phase 1,2025-01-26,revised,67,3,44.0,41.0,78.0,3,35.32472073012242
+Aura Pizzas - DLF Phase 1,2025-01-27,original,67,4,15.0,13.0,108.0,1,30.820662472916716
+Aura Pizzas - DLF Phase 1,2025-01-27,revised,67,4,15.0,13.0,108.0,1,18.775504281095976
+Aura Pizzas - DLF Phase 1,2025-01-28,original,67,5,37.0,35.0,78.0,2,32.58923746844522
+Aura Pizzas - DLF Phase 1,2025-01-28,revised,67,5,37.0,35.0,78.0,2,29.433564665705212
+Aura Pizzas - DLF Phase 1,2025-01-29,original,67,5,26.0,26.0,92.0,0,28.76704480557502
+Aura Pizzas - DLF Phase 1,2025-01-29,revised,67,5,26.0,26.0,92.0,0,21.588200486249637
+Aura Pizzas - DLF Phase 1,2025-01-30,original,67,5,20.0,20.0,95.0,0,30.805151338770067
+Aura Pizzas - DLF Phase 1,2025-01-30,revised,67,5,20.0,20.0,95.0,0,21.442999412324195
+Aura Pizzas - Sector 4,2025-01-03,original,66,1,29.0,28.0,124.0,1,46.231950844854076
+Aura Pizzas - Sector 4,2025-01-03,revised,66,1,29.0,28.0,119.0,1,36.946236559139784
+Aura Pizzas - Sector 4,2025-01-04,original,66,1,48.0,45.0,110.0,2,45.133640552995395
+Aura Pizzas - Sector 4,2025-01-04,revised,66,1,48.0,46.0,106.0,2,39.41935483870968
+Aura Pizzas - Sector 4,2025-01-05,original,67,0,66.0,62.0,93.0,1,44.814036018974775
+Aura Pizzas - Sector 4,2025-01-05,revised,67,0,66.0,60.0,85.0,3,40.385464590403345
+Aura Pizzas - Sector 4,2025-01-06,original,67,0,47.0,43.0,115.0,3,57.078559447131404
+Aura Pizzas - Sector 4,2025-01-06,revised,67,0,47.0,42.0,100.0,3,53.50713087570283
+Aura Pizzas - Sector 4,2025-01-07,original,67,0,25.0,25.0,133.0,0,53.80720423235803
+Aura Pizzas - Sector 4,2025-01-07,revised,67,0,25.0,25.0,127.0,0,36.95006137521517
+Aura Pizzas - Sector 4,2025-01-08,original,67,0,47.0,45.0,111.0,2,53.581289977247266
+Aura Pizzas - Sector 4,2025-01-08,revised,67,0,47.0,45.0,112.0,2,49.0098614058187
+Aura Pizzas - Sector 4,2025-01-09,original,67,0,40.0,39.0,107.0,1,44.564805776292836
+Aura Pizzas - Sector 4,2025-01-09,revised,67,0,40.0,39.0,107.0,1,38.99337720486426
+Aura Pizzas - Sector 4,2025-01-10,original,67,1,66.0,62.0,87.0,3,49.49403454315277
+Aura Pizzas - Sector 4,2025-01-10,revised,67,1,66.0,61.0,84.0,5,49.49403454315278
+Aura Pizzas - Sector 4,2025-01-11,original,67,1,48.0,41.0,110.0,4,58.0431534359532
+Aura Pizzas - Sector 4,2025-01-11,revised,67,1,48.0,40.0,108.0,5,52.04315343595321
+Aura Pizzas - Sector 4,2025-01-12,original,67,1,60.0,57.0,99.0,3,46.02834340105958
+Aura Pizzas - Sector 4,2025-01-12,revised,67,1,60.0,55.0,93.0,4,42.456914829631
+Aura Pizzas - Sector 4,2025-01-13,original,67,1,36.0,33.0,119.0,2,43.24906273114104
+Aura Pizzas - Sector 4,2025-01-13,revised,67,1,36.0,33.0,112.0,2,35.249062731141045
+Aura Pizzas - Sector 4,2025-01-14,original,67,1,108.0,89.0,62.0,12,68.03863355520822
+Aura Pizzas - Sector 4,2025-01-14,revised,67,1,108.0,89.0,62.0,11,66.3243478409225
+Aura Pizzas - Sector 4,2025-01-15,original,67,1,33.0,32.0,124.0,1,48.157283348009884
+Aura Pizzas - Sector 4,2025-01-15,revised,67,1,33.0,33.0,124.0,0,41.72871191943845
+Aura Pizzas - Sector 4,2025-01-16,original,68,0,60.0,41.0,114.0,6,72.1415948495841
+Aura Pizzas - Sector 4,2025-01-16,revised,68,0,60.0,42.0,106.0,5,62.28445199244125
+Aura Pizzas - Sector 4,2025-01-17,original,68,0,72.0,56.0,102.0,4,68.49503321059838
+Aura Pizzas - Sector 4,2025-01-17,revised,68,0,72.0,54.0,95.0,6,62.78074749631267
+Aura Pizzas - Sector 4,2025-01-18,original,68,0,77.0,69.0,86.0,6,50.09983456993158
+Aura Pizzas - Sector 4,2025-01-18,revised,68,0,77.0,72.0,85.0,4,44.528405998503004
+Aura Pizzas - Sector 4,2025-01-19,original,68,0,58.0,54.0,100.0,4,49.86144781006234
+Aura Pizzas - Sector 4,2025-01-19,revised,68,0,58.0,56.0,95.0,2,47.00430495291948
+Aura Pizzas - Sector 4,2025-01-20,original,68,0,17.0,16.0,138.0,1,54.14162364801229
+Aura Pizzas - Sector 4,2025-01-20,revised,68,0,17.0,17.0,136.0,0,41.71305221944086
+Aura Pizzas - Sector 4,2025-01-21,original,68,0,26.0,26.0,129.0,0,50.15161071731473
+Aura Pizzas - Sector 4,2025-01-21,revised,68,0,26.0,26.0,130.0,0,38.29446786017187
+Aura Pizzas - Sector 4,2025-01-22,original,68,0,48.0,46.0,103.0,2,48.91227734452843
+Aura Pizzas - Sector 4,2025-01-22,revised,68,0,48.0,48.0,105.0,0,48.197991630242726
+Aura Pizzas - Sector 4,2025-01-23,original,68,0,39.0,35.0,117.0,2,43.5157139473659
+Aura Pizzas - Sector 4,2025-01-23,revised,68,0,39.0,35.0,114.0,2,38.94428537593734
+Aura Pizzas - Sector 4,2025-01-24,original,68,0,71.0,55.0,97.0,5,60.35408412417921
+Aura Pizzas - Sector 4,2025-01-24,revised,68,0,71.0,56.0,91.0,6,62.78265555275064
+Aura Pizzas - Sector 4,2025-01-25,original,68,0,159.0,106.0,49.0,19,119.93403378589088
+Aura Pizzas - Sector 4,2025-01-25,revised,68,0,159.0,107.0,43.0,22,120.21974807160517
+Aura Pizzas - Sector 4,2025-01-26,original,68,1,66.0,59.0,98.0,5,51.81497458083563
+Aura Pizzas - Sector 4,2025-01-26,revised,68,1,66.0,60.0,95.0,5,45.100688866549916
+Aura Pizzas - Sector 4,2025-01-27,original,68,3,36.0,34.0,126.0,2,51.39402793025092
+Aura Pizzas - Sector 4,2025-01-27,revised,68,3,36.0,33.0,122.0,3,42.53688507310807
+Aura Pizzas - Sector 4,2025-01-28,original,68,3,40.0,37.0,122.0,2,48.696860308471365
+Aura Pizzas - Sector 4,2025-01-28,revised,68,3,40.0,38.0,120.0,2,36.554003165614226
+Aura Pizzas - Sector 4,2025-01-29,original,68,3,40.0,40.0,118.0,0,48.17879802936233
+Aura Pizzas - Sector 4,2025-01-29,revised,68,3,40.0,40.0,118.0,0,33.03594088650519
+Aura Pizzas - Sector 4,2025-01-30,original,68,3,50.0,46.0,109.0,3,53.86015176388526
+Aura Pizzas - Sector 4,2025-01-30,revised,68,3,50.0,48.0,104.0,2,44.860151763885256
+Aura Pizzas - Vasant Kunj,2024-12-09,original,55,2,4.0,3.0,56.0,1,15.509523809523806
+Aura Pizzas - Vasant Kunj,2024-12-09,revised,55,2,4.0,4.0,46.0,0,5.366666666666667
+Aura Pizzas - Vasant Kunj,2024-12-10,original,55,2,18.0,13.0,45.0,2,22.557142857142853
+Aura Pizzas - Vasant Kunj,2024-12-10,revised,55,2,18.0,15.0,40.0,1,15.700000000000001
+Aura Pizzas - Vasant Kunj,2024-12-11,original,55,2,4.0,4.0,53.0,0,11.223809523809523
+Aura Pizzas - Vasant Kunj,2024-12-11,revised,55,2,4.0,4.0,46.0,0,5.366666666666666
+Aura Pizzas - Vasant Kunj,2024-12-12,original,55,2,21.0,17.0,40.0,4,20.540392438357788
+Aura Pizzas - Vasant Kunj,2024-12-12,revised,55,2,21.0,15.0,35.0,5,19.968963866929215
+Aura Pizzas - Vasant Kunj,2024-12-13,original,55,3,11.0,10.0,48.0,1,12.418698205160243
+Aura Pizzas - Vasant Kunj,2024-12-13,revised,55,3,11.0,9.0,43.0,2,8.704412490874528
+Aura Pizzas - Vasant Kunj,2024-12-14,original,57,1,24.0,17.0,41.0,5,22.73250431439706
+Aura Pizzas - Vasant Kunj,2024-12-14,revised,57,1,24.0,20.0,36.0,2,22.30393288582563
+Aura Pizzas - Vasant Kunj,2024-12-15,original,57,1,16.0,12.0,48.0,4,18.22380952380952
+Aura Pizzas - Vasant Kunj,2024-12-15,revised,57,1,16.0,13.0,40.0,3,14.366666666666667
+Aura Pizzas - Vasant Kunj,2024-12-16,original,57,1,12.0,11.0,51.0,1,17.275519670333182
+Aura Pizzas - Vasant Kunj,2024-12-16,revised,57,1,12.0,9.0,44.0,3,9.704091098904609
+Aura Pizzas - Vasant Kunj,2024-12-17,original,57,1,19.0,15.0,46.0,3,20.15974535984652
+Aura Pizzas - Vasant Kunj,2024-12-17,revised,57,1,19.0,16.0,38.0,3,18.302602502703667
+Aura Pizzas - Vasant Kunj,2024-12-18,original,57,1,16.0,12.0,48.0,3,21.563998985716275
+Aura Pizzas - Vasant Kunj,2024-12-18,revised,57,1,16.0,10.0,44.0,5,15.706856128573417
+Aura Pizzas - Vasant Kunj,2024-12-19,original,58,0,3.0,3.0,58.0,0,15.875220536972794
+Aura Pizzas - Vasant Kunj,2024-12-19,revised,58,0,3.0,3.0,54.0,0,6.303791965544224
+Aura Pizzas - Vasant Kunj,2024-12-20,original,58,0,11.0,8.0,51.0,2,15.421592081444604
+Aura Pizzas - Vasant Kunj,2024-12-20,revised,58,0,11.0,8.0,47.0,2,10.707306367158889
+Aura Pizzas - Vasant Kunj,2024-12-21,original,58,0,14.0,14.0,49.0,0,14.79540654168952
+Aura Pizzas - Vasant Kunj,2024-12-21,revised,58,0,14.0,14.0,45.0,0,10.366835113118093
+Aura Pizzas - Vasant Kunj,2024-12-22,original,58,0,36.0,24.0,38.0,7,29.79172022537816
+Aura Pizzas - Vasant Kunj,2024-12-22,revised,58,0,36.0,29.0,25.0,4,32.36314879680673
+Aura Pizzas - Vasant Kunj,2024-12-23,original,58,0,19.0,18.0,47.0,1,19.2246322179834
+Aura Pizzas - Vasant Kunj,2024-12-23,revised,58,0,19.0,18.0,37.0,1,16.224632217983405
+Aura Pizzas - Vasant Kunj,2024-12-24,original,58,0,17.0,12.0,52.0,4,18.659969476752337
+Aura Pizzas - Vasant Kunj,2024-12-24,revised,58,0,17.0,13.0,44.0,3,15.374255191038053
+Aura Pizzas - Vasant Kunj,2024-12-25,original,58,0,19.0,15.0,48.0,2,20.6074234533168
+Aura Pizzas - Vasant Kunj,2024-12-25,revised,58,0,19.0,16.0,41.0,1,17.03599488188823
+Aura Pizzas - Vasant Kunj,2024-12-26,original,58,1,40.0,23.0,42.0,7,41.05931844015917
+Aura Pizzas - Vasant Kunj,2024-12-26,revised,58,1,40.0,24.0,32.0,9,38.05931844015916
+Aura Pizzas - Vasant Kunj,2024-12-27,original,58,1,3.0,3.0,63.0,0,19.363137120611608
+Aura Pizzas - Vasant Kunj,2024-12-27,revised,58,1,3.0,3.0,58.0,0,6.648851406325896
+Aura Pizzas - Vasant Kunj,2024-12-28,original,58,1,11.0,10.0,54.0,1,18.499900832204588
+Aura Pizzas - Vasant Kunj,2024-12-28,revised,58,1,11.0,11.0,47.0,0,12.642757975061734
+Aura Pizzas - Vasant Kunj,2024-12-29,original,58,2,9.0,7.0,57.0,1,18.80032578380335
+Aura Pizzas - Vasant Kunj,2024-12-29,revised,58,2,9.0,8.0,51.0,1,5.371754355231921
+Aura Pizzas - Vasant Kunj,2024-12-30,original,58,2,8.0,5.0,58.0,1,16.60240220902931
+Aura Pizzas - Vasant Kunj,2024-12-30,revised,58,2,8.0,5.0,50.0,1,6.03097363760074
+Aura Pizzas - Vasant Kunj,2024-12-31,original,58,2,33.0,22.0,43.0,7,28.40462081829707
+Aura Pizzas - Vasant Kunj,2024-12-31,revised,58,2,33.0,27.0,33.0,5,31.40462081829707
+Aura Pizzas - Vasant Kunj,2025-01-01,original,59,1,35.0,26.0,42.0,6,30.973735167609153
+Aura Pizzas - Vasant Kunj,2025-01-01,revised,59,1,35.0,22.0,38.0,9,33.25944945332344
+Aura Pizzas - Vasant Kunj,2025-01-02,original,59,1,9.0,9.0,59.0,0,19.514611965523155
+Aura Pizzas - Vasant Kunj,2025-01-02,revised,59,1,9.0,9.0,54.0,0,7.6574691083802975
+Aura Pizzas - Vasant Kunj,2025-01-03,original,59,1,18.0,14.0,52.0,4,22.62289919949118
+Aura Pizzas - Vasant Kunj,2025-01-03,revised,59,1,18.0,14.0,45.0,3,18.337184913776895
+Aura Pizzas - Vasant Kunj,2025-01-04,original,60,0,11.0,10.0,58.0,1,16.725321323354763
+Aura Pizzas - Vasant Kunj,2025-01-04,revised,60,0,11.0,11.0,49.0,0,11.01103560906905
+Aura Pizzas - Vasant Kunj,2025-01-05,original,60,0,6.0,5.0,61.0,1,16.725749187846702
+Aura Pizzas - Vasant Kunj,2025-01-05,revised,60,0,6.0,5.0,53.0,1,11.01146347356099

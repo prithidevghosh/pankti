@@ -1,0 +1,13 @@
+{
+  "outlet": "Swaad - Shahdara",
+  "context": 8192,
+  "first": "2024-10-28",
+  "last": "2025-01-08",
+  "open_days": 72,
+  "validation": "2024-11-26",
+  "test": "2024-12-12",
+  "items": 68,
+  "zero_share": 0.8741241241241241,
+  "censored_days": null,
+  "device": "mps"
+}

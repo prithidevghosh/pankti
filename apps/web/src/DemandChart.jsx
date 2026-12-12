@@ -18,7 +18,7 @@ export function ForecastInputs({ context }) {
     calendar.events?.map(event => event.name).filter(Boolean).join(', ') || 'No listed public holiday' : 'Official calendar coverage unavailable';
   return <div className="forecast-inputs">
     <span><CloudRain size={17} aria-hidden="true"/>{weatherText}</span>
-    <span><CalendarDays size={17} aria-hidden="true"/>{eventText}</span>
+    <span><CalendarDays size={17} aria-hidden="true"/>{eventText}{calendar?.source && <> · <a href={calendar.source} target="_blank" rel="noreferrer">View calendar</a></>}</span>
   </div>;
 }
 

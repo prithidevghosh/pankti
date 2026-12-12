@@ -1,0 +1,449 @@
+dataset,outlet,date,policy,rare,n,demand,filled,surplus,shortages
+london,London 1,2019-07-07,simple,True,222,25.0,4.0,26.0,18
+london,London 1,2019-07-07,simple,False,26,68.0,66.0,67.0,1
+london,London 1,2019-07-07,previous,True,222,25.0,23.0,213.0,2
+london,London 1,2019-07-07,previous,False,26,68.0,66.0,86.0,2
+london,London 1,2019-07-07,target,True,222,25.0,17.0,86.0,7
+london,London 1,2019-07-07,target,False,26,68.0,63.0,85.0,4
+london,London 1,2019-07-07,weekly guard,True,222,25.0,17.0,98.0,7
+london,London 1,2019-07-07,weekly guard,False,26,68.0,64.0,90.0,4
+london,London 1,2019-07-08,simple,True,222,21.0,1.0,9.0,19
+london,London 1,2019-07-08,simple,False,26,30.0,30.0,66.0,0
+london,London 1,2019-07-08,previous,True,222,21.0,20.0,204.0,1
+london,London 1,2019-07-08,previous,False,26,30.0,30.0,72.0,0
+london,London 1,2019-07-08,target,True,222,21.0,16.0,76.0,5
+london,London 1,2019-07-08,target,False,26,30.0,30.0,109.0,0
+london,London 1,2019-07-08,weekly guard,True,222,21.0,18.0,95.0,3
+london,London 1,2019-07-08,weekly guard,False,26,30.0,30.0,116.0,0
+london,London 1,2019-07-09,simple,True,222,17.0,2.0,41.0,12
+london,London 1,2019-07-09,simple,False,26,32.0,30.0,59.0,1
+london,London 1,2019-07-09,previous,True,222,17.0,14.0,206.0,2
+london,London 1,2019-07-09,previous,False,26,32.0,32.0,60.0,0
+london,London 1,2019-07-09,target,True,222,17.0,12.0,84.0,4
+london,London 1,2019-07-09,target,False,26,32.0,32.0,106.0,0
+london,London 1,2019-07-09,weekly guard,True,222,17.0,12.0,102.0,4
+london,London 1,2019-07-09,weekly guard,False,26,32.0,32.0,116.0,0
+london,London 1,2019-07-10,simple,True,222,15.0,4.0,18.0,10
+london,London 1,2019-07-10,simple,False,26,27.0,27.0,63.0,0
+london,London 1,2019-07-10,previous,True,222,15.0,14.0,203.0,1
+london,London 1,2019-07-10,previous,False,26,27.0,27.0,68.0,0
+london,London 1,2019-07-10,target,True,222,15.0,10.0,85.0,4
+london,London 1,2019-07-10,target,False,26,27.0,27.0,111.0,0
+london,London 1,2019-07-10,weekly guard,True,222,15.0,11.0,94.0,3
+london,London 1,2019-07-10,weekly guard,False,26,27.0,27.0,117.0,0
+london,London 1,2019-07-11,simple,True,221,36.0,8.0,23.0,24
+london,London 1,2019-07-11,simple,False,27,61.0,54.0,41.0,3
+london,London 1,2019-07-11,previous,True,221,36.0,34.0,180.0,2
+london,London 1,2019-07-11,previous,False,27,61.0,59.0,42.0,2
+london,London 1,2019-07-11,target,True,221,36.0,31.0,66.0,5
+london,London 1,2019-07-11,target,False,27,61.0,61.0,78.0,0
+london,London 1,2019-07-11,weekly guard,True,221,36.0,31.0,79.0,5
+london,London 1,2019-07-11,weekly guard,False,27,61.0,61.0,85.0,0
+london,London 1,2019-07-12,simple,True,221,42.0,12.0,41.0,24
+london,London 1,2019-07-12,simple,False,27,62.0,60.0,96.0,2
+london,London 1,2019-07-12,previous,True,221,42.0,39.0,197.0,3
+london,London 1,2019-07-12,previous,False,27,62.0,62.0,98.0,0
+london,London 1,2019-07-12,target,True,221,42.0,24.0,77.0,16
+london,London 1,2019-07-12,target,False,27,62.0,61.0,85.0,1
+london,London 1,2019-07-12,weekly guard,True,221,42.0,29.0,87.0,11
+london,London 1,2019-07-12,weekly guard,False,27,62.0,62.0,90.0,0
+london,London 1,2019-07-13,simple,True,220,48.0,18.0,64.0,19
+london,London 1,2019-07-13,simple,False,28,97.0,95.0,91.0,2
+london,London 1,2019-07-13,previous,True,220,48.0,41.0,195.0,7
+london,London 1,2019-07-13,previous,False,28,97.0,97.0,90.0,0
+london,London 1,2019-07-13,target,True,220,48.0,32.0,71.0,14
+london,London 1,2019-07-13,target,False,28,97.0,96.0,65.0,1
+london,London 1,2019-07-13,weekly guard,True,220,48.0,32.0,79.0,14
+london,London 1,2019-07-13,weekly guard,False,28,97.0,97.0,71.0,0
+london,London 1,2019-07-14,simple,True,220,40.0,9.0,14.0,22
+london,London 1,2019-07-14,simple,False,28,70.0,69.0,79.0,1
+london,London 1,2019-07-14,previous,True,220,40.0,34.0,194.0,6
+london,London 1,2019-07-14,previous,False,28,70.0,68.0,77.0,2
+london,London 1,2019-07-14,target,True,220,40.0,22.0,67.0,14
+london,London 1,2019-07-14,target,False,28,70.0,68.0,75.0,2
+london,London 1,2019-07-14,weekly guard,True,220,40.0,24.0,82.0,13
+london,London 1,2019-07-14,weekly guard,False,28,70.0,68.0,83.0,2
+london,London 1,2019-07-15,simple,True,221,16.0,2.0,19.0,11
+london,London 1,2019-07-15,simple,False,27,27.0,26.0,71.0,1
+london,London 1,2019-07-15,previous,True,221,16.0,13.0,208.0,2
+london,London 1,2019-07-15,previous,False,27,27.0,26.0,76.0,1
+london,London 1,2019-07-15,target,True,221,16.0,9.0,71.0,6
+london,London 1,2019-07-15,target,False,27,27.0,27.0,110.0,0
+london,London 1,2019-07-15,weekly guard,True,221,16.0,10.0,92.0,5
+london,London 1,2019-07-15,weekly guard,False,27,27.0,27.0,117.0,0
+london,London 1,2019-07-16,simple,True,220,38.0,4.0,12.0,26
+london,London 1,2019-07-16,simple,False,28,58.0,48.0,43.0,4
+london,London 1,2019-07-16,previous,True,220,38.0,30.0,178.0,6
+london,London 1,2019-07-16,previous,False,28,58.0,50.0,43.0,4
+london,London 1,2019-07-16,target,True,220,38.0,20.0,70.0,14
+london,London 1,2019-07-16,target,False,28,58.0,56.0,82.0,1
+london,London 1,2019-07-16,weekly guard,True,220,38.0,22.0,79.0,13
+london,London 1,2019-07-16,weekly guard,False,28,58.0,57.0,89.0,1
+london,London 1,2019-07-17,simple,True,220,11.0,0.0,13.0,11
+london,London 1,2019-07-17,simple,False,28,17.0,16.0,73.0,1
+london,London 1,2019-07-17,previous,True,220,11.0,11.0,195.0,0
+london,London 1,2019-07-17,previous,False,28,17.0,17.0,76.0,0
+london,London 1,2019-07-17,target,True,220,11.0,9.0,73.0,2
+london,London 1,2019-07-17,target,False,28,17.0,17.0,119.0,0
+london,London 1,2019-07-17,weekly guard,True,220,11.0,9.0,93.0,2
+london,London 1,2019-07-17,weekly guard,False,28,17.0,17.0,125.0,0
+london,London 1,2019-07-18,simple,True,220,77.0,4.0,31.0,21
+london,London 1,2019-07-18,simple,False,28,64.0,52.0,51.0,7
+london,London 1,2019-07-18,previous,True,220,77.0,25.0,185.0,3
+london,London 1,2019-07-18,previous,False,28,64.0,57.0,46.0,6
+london,London 1,2019-07-18,target,True,220,77.0,15.0,73.0,11
+london,London 1,2019-07-18,target,False,28,64.0,62.0,73.0,2
+london,London 1,2019-07-18,weekly guard,True,220,77.0,15.0,86.0,11
+london,London 1,2019-07-18,weekly guard,False,28,64.0,62.0,79.0,2
+london,London 1,2019-07-19,simple,True,220,78.0,14.0,26.0,48
+london,London 1,2019-07-19,simple,False,28,161.0,131.0,23.0,10
+london,London 1,2019-07-19,previous,True,220,78.0,65.0,214.0,12
+london,London 1,2019-07-19,previous,False,28,161.0,135.0,22.0,11
+london,London 1,2019-07-19,target,True,220,78.0,46.0,65.0,26
+london,London 1,2019-07-19,target,False,28,161.0,131.0,18.0,12
+london,London 1,2019-07-19,weekly guard,True,220,78.0,49.0,75.0,25
+london,London 1,2019-07-19,weekly guard,False,28,161.0,131.0,19.0,12
+london,London 1,2019-07-20,simple,True,220,54.0,17.0,31.0,27
+london,London 1,2019-07-20,simple,False,28,137.0,116.0,68.0,2
+london,London 1,2019-07-20,previous,True,220,54.0,48.0,189.0,4
+london,London 1,2019-07-20,previous,False,28,137.0,123.0,67.0,3
+london,London 1,2019-07-20,target,True,220,54.0,42.0,78.0,8
+london,London 1,2019-07-20,target,False,28,137.0,114.0,49.0,4
+london,London 1,2019-07-20,weekly guard,True,220,54.0,44.0,92.0,7
+london,London 1,2019-07-20,weekly guard,False,28,137.0,122.0,62.0,4
+london,London 1,2019-07-21,simple,True,220,34.0,7.0,33.0,22
+london,London 1,2019-07-21,simple,False,28,53.0,51.0,84.0,1
+london,London 1,2019-07-21,previous,True,220,34.0,30.0,194.0,4
+london,London 1,2019-07-21,previous,False,28,53.0,51.0,101.0,1
+london,London 1,2019-07-21,target,True,220,34.0,23.0,93.0,10
+london,London 1,2019-07-21,target,False,28,53.0,50.0,107.0,2
+london,London 1,2019-07-21,weekly guard,True,220,34.0,25.0,106.0,9
+london,London 1,2019-07-21,weekly guard,False,28,53.0,51.0,132.0,2
+london,London 1,2019-07-22,simple,True,221,15.0,1.0,15.0,13
+london,London 1,2019-07-22,simple,False,27,13.0,12.0,76.0,1
+london,London 1,2019-07-22,previous,True,221,15.0,15.0,197.0,0
+london,London 1,2019-07-22,previous,False,27,13.0,13.0,84.0,0
+london,London 1,2019-07-22,target,True,221,15.0,12.0,97.0,3
+london,London 1,2019-07-22,target,False,27,13.0,13.0,136.0,0
+london,London 1,2019-07-22,weekly guard,True,221,15.0,12.0,114.0,3
+london,London 1,2019-07-22,weekly guard,False,27,13.0,13.0,164.0,0
+london,London 1,2019-07-23,simple,True,221,23.0,5.0,35.0,17
+london,London 1,2019-07-23,simple,False,27,34.0,33.0,66.0,1
+london,London 1,2019-07-23,previous,True,221,23.0,22.0,186.0,1
+london,London 1,2019-07-23,previous,False,27,34.0,31.0,58.0,2
+london,London 1,2019-07-23,target,True,221,23.0,18.0,94.0,5
+london,London 1,2019-07-23,target,False,27,34.0,34.0,116.0,0
+london,London 1,2019-07-23,weekly guard,True,221,23.0,18.0,108.0,5
+london,London 1,2019-07-23,weekly guard,False,27,34.0,34.0,136.0,0
+london,London 1,2019-07-24,simple,True,222,16.0,2.0,9.0,13
+london,London 1,2019-07-24,simple,False,26,35.0,31.0,47.0,2
+london,London 1,2019-07-24,previous,True,222,16.0,15.0,197.0,1
+london,London 1,2019-07-24,previous,False,26,35.0,32.0,56.0,2
+london,London 1,2019-07-24,target,True,222,16.0,13.0,96.0,3
+london,London 1,2019-07-24,target,False,26,35.0,35.0,111.0,0
+london,London 1,2019-07-24,weekly guard,True,222,16.0,14.0,111.0,2
+london,London 1,2019-07-24,weekly guard,False,26,35.0,35.0,130.0,0
+london,London 1,2019-07-25,simple,True,221,31.0,2.0,75.0,22
+london,London 1,2019-07-25,simple,False,27,44.0,42.0,64.0,1
+london,London 1,2019-07-25,previous,True,221,31.0,25.0,189.0,2
+london,London 1,2019-07-25,previous,False,27,44.0,42.0,62.0,2
+london,London 1,2019-07-25,target,True,221,31.0,21.0,85.0,5
+london,London 1,2019-07-25,target,False,27,44.0,44.0,104.0,0
+london,London 1,2019-07-25,weekly guard,True,221,31.0,23.0,99.0,4
+london,London 1,2019-07-25,weekly guard,False,27,44.0,44.0,121.0,0
+london,London 1,2019-07-26,simple,True,221,73.0,33.0,49.0,29
+london,London 1,2019-07-26,simple,False,27,133.0,115.0,55.0,6
+london,London 1,2019-07-26,previous,True,221,73.0,63.0,165.0,6
+london,London 1,2019-07-26,previous,False,27,133.0,118.0,44.0,7
+london,London 1,2019-07-26,target,True,221,73.0,48.0,79.0,19
+london,London 1,2019-07-26,target,False,27,133.0,115.0,50.0,8
+london,London 1,2019-07-26,weekly guard,True,221,73.0,50.0,83.0,18
+london,London 1,2019-07-26,weekly guard,False,27,133.0,120.0,55.0,8
+london,London 1,2019-07-27,simple,True,221,72.0,21.0,33.0,32
+london,London 1,2019-07-27,simple,False,27,163.0,131.0,55.0,7
+london,London 1,2019-07-27,previous,True,221,72.0,59.0,183.0,8
+london,London 1,2019-07-27,previous,False,27,163.0,144.0,50.0,6
+london,London 1,2019-07-27,target,True,221,72.0,48.0,82.0,18
+london,London 1,2019-07-27,target,False,27,163.0,132.0,44.0,7
+london,London 1,2019-07-27,weekly guard,True,221,72.0,52.0,95.0,15
+london,London 1,2019-07-27,weekly guard,False,27,163.0,139.0,50.0,5
+london,London 1,2019-07-28,simple,True,222,39.0,11.0,26.0,24
+london,London 1,2019-07-28,simple,False,26,94.0,73.0,46.0,5
+london,London 1,2019-07-28,previous,True,222,39.0,37.0,198.0,2
+london,London 1,2019-07-28,previous,False,26,94.0,85.0,67.0,3
+london,London 1,2019-07-28,target,True,222,39.0,32.0,95.0,6
+london,London 1,2019-07-28,target,False,26,94.0,86.0,80.0,3
+london,London 1,2019-07-28,weekly guard,True,222,39.0,32.0,113.0,6
+london,London 1,2019-07-28,weekly guard,False,26,94.0,87.0,95.0,3
+london,London 1,2019-07-29,simple,True,222,18.0,1.0,14.0,16
+london,London 1,2019-07-29,simple,False,26,39.0,38.0,45.0,1
+london,London 1,2019-07-29,previous,True,222,18.0,17.0,201.0,1
+london,London 1,2019-07-29,previous,False,26,39.0,39.0,55.0,0
+london,London 1,2019-07-29,target,True,222,18.0,13.0,98.0,5
+london,London 1,2019-07-29,target,False,26,39.0,39.0,125.0,0
+london,London 1,2019-07-29,weekly guard,True,222,18.0,14.0,118.0,4
+london,London 1,2019-07-29,weekly guard,False,26,39.0,39.0,138.0,0
+london,London 1,2019-07-30,simple,True,221,42.0,7.0,16.0,30
+london,London 1,2019-07-30,simple,False,27,41.0,38.0,67.0,2
+london,London 1,2019-07-30,previous,True,221,42.0,36.0,180.0,5
+london,London 1,2019-07-30,previous,False,27,41.0,36.0,49.0,3
+london,London 1,2019-07-30,target,True,221,42.0,30.0,83.0,9
+london,London 1,2019-07-30,target,False,27,41.0,40.0,125.0,1
+london,London 1,2019-07-30,weekly guard,True,221,42.0,32.0,103.0,7
+london,London 1,2019-07-30,weekly guard,False,27,41.0,40.0,144.0,1
+london,London 1,2019-07-31,simple,True,221,31.0,3.0,12.0,24
+london,London 1,2019-07-31,simple,False,27,56.0,43.0,39.0,6
+london,London 1,2019-07-31,previous,True,221,31.0,29.0,186.0,1
+london,London 1,2019-07-31,previous,False,27,56.0,50.0,41.0,4
+london,London 1,2019-07-31,target,True,221,31.0,22.0,90.0,7
+london,London 1,2019-07-31,target,False,27,56.0,56.0,103.0,0
+london,London 1,2019-07-31,weekly guard,True,221,31.0,22.0,104.0,7
+london,London 1,2019-07-31,weekly guard,False,27,56.0,56.0,123.0,0
+london,London 1,2019-08-01,simple,True,221,29.0,4.0,27.0,21
+london,London 1,2019-08-01,simple,False,27,36.0,36.0,76.0,0
+london,London 1,2019-08-01,previous,True,221,29.0,25.0,195.0,3
+london,London 1,2019-08-01,previous,False,27,36.0,36.0,75.0,0
+london,London 1,2019-08-01,target,True,221,29.0,22.0,94.0,5
+london,London 1,2019-08-01,target,False,27,36.0,36.0,123.0,0
+london,London 1,2019-08-01,weekly guard,True,221,29.0,23.0,108.0,4
+london,London 1,2019-08-01,weekly guard,False,27,36.0,36.0,140.0,0
+london,London 1,2019-08-02,simple,True,221,45.0,20.0,53.0,21
+london,London 1,2019-08-02,simple,False,27,87.0,86.0,85.0,1
+london,London 1,2019-08-02,previous,True,221,45.0,42.0,200.0,3
+london,London 1,2019-08-02,previous,False,27,87.0,87.0,81.0,0
+london,London 1,2019-08-02,target,True,221,45.0,34.0,101.0,11
+london,London 1,2019-08-02,target,False,27,87.0,86.0,94.0,1
+london,London 1,2019-08-02,weekly guard,True,221,45.0,34.0,104.0,11
+london,London 1,2019-08-02,weekly guard,False,27,87.0,86.0,99.0,1
+london,London 1,2019-08-03,simple,True,221,55.0,25.0,47.0,26
+london,London 1,2019-08-03,simple,False,27,107.0,103.0,98.0,3
+london,London 1,2019-08-03,previous,True,221,55.0,53.0,193.0,2
+london,London 1,2019-08-03,previous,False,27,107.0,100.0,95.0,4
+london,London 1,2019-08-03,target,True,221,55.0,41.0,88.0,14
+london,London 1,2019-08-03,target,False,27,107.0,100.0,86.0,4
+london,London 1,2019-08-03,weekly guard,True,221,55.0,42.0,101.0,13
+london,London 1,2019-08-03,weekly guard,False,27,107.0,100.0,91.0,4
+london,London 2,2019-07-07,simple,True,267,25.0,15.0,86.0,8
+london,London 2,2019-07-07,simple,False,35,77.0,77.0,142.0,0
+london,London 2,2019-07-07,previous,True,267,25.0,15.0,86.0,8
+london,London 2,2019-07-07,previous,False,35,77.0,76.0,143.0,1
+london,London 2,2019-07-07,target,True,267,25.0,18.0,74.0,6
+london,London 2,2019-07-07,target,False,35,77.0,75.0,136.0,1
+london,London 2,2019-07-07,weekly guard,True,267,25.0,18.0,76.0,6
+london,London 2,2019-07-07,weekly guard,False,35,77.0,75.0,138.0,1
+london,London 2,2019-07-08,simple,True,267,20.0,5.0,37.0,14
+london,London 2,2019-07-08,simple,False,35,28.0,27.0,93.0,1
+london,London 2,2019-07-08,previous,True,267,20.0,5.0,37.0,14
+london,London 2,2019-07-08,previous,False,35,28.0,27.0,103.0,1
+london,London 2,2019-07-08,target,True,267,20.0,10.0,66.0,9
+london,London 2,2019-07-08,target,False,35,28.0,28.0,176.0,0
+london,London 2,2019-07-08,weekly guard,True,267,20.0,11.0,76.0,9
+london,London 2,2019-07-08,weekly guard,False,35,28.0,28.0,179.0,0
+london,London 2,2019-07-09,simple,True,267,26.0,14.0,56.0,12
+london,London 2,2019-07-09,simple,False,35,50.0,50.0,69.0,0
+london,London 2,2019-07-09,previous,True,267,26.0,14.0,56.0,12
+london,London 2,2019-07-09,previous,False,35,50.0,48.0,59.0,2
+london,London 2,2019-07-09,target,True,267,26.0,13.0,73.0,13
+london,London 2,2019-07-09,target,False,35,50.0,50.0,151.0,0
+london,London 2,2019-07-09,weekly guard,True,267,26.0,13.0,79.0,13
+london,London 2,2019-07-09,weekly guard,False,35,50.0,50.0,153.0,0
+london,London 2,2019-07-10,simple,True,267,19.0,9.0,62.0,8
+london,London 2,2019-07-10,simple,False,35,60.0,53.0,71.0,2
+london,London 2,2019-07-10,previous,True,267,19.0,9.0,62.0,8
+london,London 2,2019-07-10,previous,False,35,60.0,57.0,71.0,2
+london,London 2,2019-07-10,target,True,267,19.0,15.0,72.0,4
+london,London 2,2019-07-10,target,False,35,60.0,60.0,140.0,0
+london,London 2,2019-07-10,weekly guard,True,267,19.0,15.0,81.0,4
+london,London 2,2019-07-10,weekly guard,False,35,60.0,60.0,145.0,0
+london,London 2,2019-07-11,simple,True,268,38.0,21.0,62.0,15
+london,London 2,2019-07-11,simple,False,34,91.0,79.0,67.0,3
+london,London 2,2019-07-11,previous,True,268,38.0,21.0,62.0,15
+london,London 2,2019-07-11,previous,False,34,91.0,86.0,71.0,3
+london,London 2,2019-07-11,target,True,268,38.0,25.0,68.0,13
+london,London 2,2019-07-11,target,False,34,91.0,91.0,104.0,0
+london,London 2,2019-07-11,weekly guard,True,268,38.0,25.0,79.0,13
+london,London 2,2019-07-11,weekly guard,False,34,91.0,91.0,111.0,0
+london,London 2,2019-07-12,simple,True,268,47.0,29.0,95.0,12
+london,London 2,2019-07-12,simple,False,34,136.0,136.0,109.0,0
+london,London 2,2019-07-12,previous,True,268,47.0,29.0,95.0,12
+london,London 2,2019-07-12,previous,False,34,136.0,135.0,110.0,1
+london,London 2,2019-07-12,target,True,268,47.0,29.0,82.0,11
+london,London 2,2019-07-12,target,False,34,136.0,132.0,78.0,3
+london,London 2,2019-07-12,weekly guard,True,268,47.0,30.0,85.0,11
+london,London 2,2019-07-12,weekly guard,False,34,136.0,132.0,82.0,3
+london,London 2,2019-07-13,simple,True,269,68.0,51.0,115.0,15
+london,London 2,2019-07-13,simple,False,33,146.0,142.0,120.0,4
+london,London 2,2019-07-13,previous,True,269,68.0,51.0,115.0,15
+london,London 2,2019-07-13,previous,False,33,146.0,143.0,173.0,2
+london,London 2,2019-07-13,target,True,269,68.0,45.0,71.0,23
+london,London 2,2019-07-13,target,False,33,146.0,138.0,87.0,5
+london,London 2,2019-07-13,weekly guard,True,269,68.0,47.0,77.0,21
+london,London 2,2019-07-13,weekly guard,False,33,146.0,140.0,93.0,4
+london,London 2,2019-07-14,simple,True,269,41.0,21.0,84.0,14
+london,London 2,2019-07-14,simple,False,33,92.0,89.0,106.0,2
+london,London 2,2019-07-14,previous,True,269,41.0,21.0,84.0,14
+london,London 2,2019-07-14,previous,False,33,92.0,91.0,110.0,1
+london,London 2,2019-07-14,target,True,269,41.0,28.0,65.0,10
+london,London 2,2019-07-14,target,False,33,92.0,91.0,103.0,1
+london,London 2,2019-07-14,weekly guard,True,269,41.0,28.0,73.0,10
+london,London 2,2019-07-14,weekly guard,False,33,92.0,91.0,107.0,1
+london,London 2,2019-07-15,simple,True,269,31.0,10.0,34.0,18
+london,London 2,2019-07-15,simple,False,33,39.0,39.0,70.0,0
+london,London 2,2019-07-15,previous,True,269,31.0,10.0,34.0,18
+london,London 2,2019-07-15,previous,False,33,39.0,39.0,84.0,0
+london,London 2,2019-07-15,target,True,269,31.0,19.0,58.0,12
+london,London 2,2019-07-15,target,False,33,39.0,39.0,143.0,0
+london,London 2,2019-07-15,weekly guard,True,269,31.0,19.0,67.0,12
+london,London 2,2019-07-15,weekly guard,False,33,39.0,39.0,147.0,0
+london,London 2,2019-07-16,simple,True,268,31.0,11.0,67.0,16
+london,London 2,2019-07-16,simple,False,34,81.0,64.0,59.0,4
+london,London 2,2019-07-16,previous,True,268,31.0,11.0,67.0,16
+london,London 2,2019-07-16,previous,False,34,81.0,62.0,36.0,5
+london,London 2,2019-07-16,target,True,268,31.0,21.0,60.0,7
+london,London 2,2019-07-16,target,False,34,81.0,78.0,107.0,2
+london,London 2,2019-07-16,weekly guard,True,268,31.0,23.0,69.0,6
+london,London 2,2019-07-16,weekly guard,False,34,81.0,78.0,112.0,2
+london,London 2,2019-07-17,simple,True,270,28.0,11.0,66.0,15
+london,London 2,2019-07-17,simple,False,32,39.0,38.0,80.0,1
+london,London 2,2019-07-17,previous,True,270,28.0,11.0,66.0,15
+london,London 2,2019-07-17,previous,False,32,39.0,39.0,77.0,0
+london,London 2,2019-07-17,target,True,270,28.0,15.0,70.0,12
+london,London 2,2019-07-17,target,False,32,39.0,39.0,140.0,0
+london,London 2,2019-07-17,weekly guard,True,270,28.0,16.0,74.0,12
+london,London 2,2019-07-17,weekly guard,False,32,39.0,39.0,144.0,0
+london,London 2,2019-07-18,simple,True,270,53.0,25.0,63.0,18
+london,London 2,2019-07-18,simple,False,32,72.0,68.0,80.0,3
+london,London 2,2019-07-18,previous,True,270,53.0,25.0,63.0,18
+london,London 2,2019-07-18,previous,False,32,72.0,70.0,76.0,2
+london,London 2,2019-07-18,target,True,270,53.0,32.0,54.0,15
+london,London 2,2019-07-18,target,False,32,72.0,69.0,107.0,3
+london,London 2,2019-07-18,weekly guard,True,270,53.0,35.0,62.0,13
+london,London 2,2019-07-18,weekly guard,False,32,72.0,69.0,112.0,3
+london,London 2,2019-07-19,simple,True,268,56.0,40.0,81.0,15
+london,London 2,2019-07-19,simple,False,34,174.0,162.0,77.0,6
+london,London 2,2019-07-19,previous,True,268,56.0,40.0,81.0,15
+london,London 2,2019-07-19,previous,False,34,174.0,167.0,82.0,3
+london,London 2,2019-07-19,target,True,268,56.0,35.0,60.0,20
+london,London 2,2019-07-19,target,False,34,174.0,152.0,44.0,12
+london,London 2,2019-07-19,weekly guard,True,268,56.0,35.0,69.0,20
+london,London 2,2019-07-19,weekly guard,False,34,174.0,156.0,50.0,10
+london,London 2,2019-07-20,simple,True,267,74.0,42.0,97.0,28
+london,London 2,2019-07-20,simple,False,35,189.0,169.0,73.0,5
+london,London 2,2019-07-20,previous,True,267,74.0,42.0,97.0,28
+london,London 2,2019-07-20,previous,False,35,189.0,188.0,130.0,1
+london,London 2,2019-07-20,target,True,267,74.0,44.0,65.0,27
+london,London 2,2019-07-20,target,False,35,189.0,168.0,51.0,8
+london,London 2,2019-07-20,weekly guard,True,267,74.0,45.0,67.0,26
+london,London 2,2019-07-20,weekly guard,False,35,189.0,168.0,53.0,8
+london,London 2,2019-07-21,simple,True,267,37.0,27.0,62.0,10
+london,London 2,2019-07-21,simple,False,35,67.0,65.0,111.0,1
+london,London 2,2019-07-21,previous,True,267,37.0,27.0,62.0,10
+london,London 2,2019-07-21,previous,False,35,67.0,67.0,137.0,0
+london,London 2,2019-07-21,target,True,267,37.0,23.0,60.0,14
+london,London 2,2019-07-21,target,False,35,67.0,67.0,127.0,0
+london,London 2,2019-07-21,weekly guard,True,267,37.0,24.0,67.0,13
+london,London 2,2019-07-21,weekly guard,False,35,67.0,67.0,132.0,0
+london,London 2,2019-07-22,simple,True,268,12.0,5.0,50.0,7
+london,London 2,2019-07-22,simple,False,34,46.0,44.0,69.0,2
+london,London 2,2019-07-22,previous,True,268,12.0,5.0,50.0,7
+london,London 2,2019-07-22,previous,False,34,46.0,43.0,65.0,2
+london,London 2,2019-07-22,target,True,268,12.0,9.0,69.0,3
+london,London 2,2019-07-22,target,False,34,46.0,44.0,140.0,2
+london,London 2,2019-07-22,weekly guard,True,268,12.0,9.0,77.0,3
+london,London 2,2019-07-22,weekly guard,False,34,46.0,44.0,143.0,2
+london,London 2,2019-07-23,simple,True,268,30.0,16.0,64.0,13
+london,London 2,2019-07-23,simple,False,34,31.0,31.0,94.0,0
+london,London 2,2019-07-23,previous,True,268,30.0,16.0,64.0,13
+london,London 2,2019-07-23,previous,False,34,31.0,29.0,78.0,2
+london,London 2,2019-07-23,target,True,268,30.0,14.0,68.0,15
+london,London 2,2019-07-23,target,False,34,31.0,31.0,155.0,0
+london,London 2,2019-07-23,weekly guard,True,268,30.0,18.0,73.0,11
+london,London 2,2019-07-23,weekly guard,False,34,31.0,31.0,159.0,0
+london,London 2,2019-07-24,simple,True,268,12.0,6.0,71.0,6
+london,London 2,2019-07-24,simple,False,34,51.0,50.0,71.0,1
+london,London 2,2019-07-24,previous,True,268,12.0,6.0,71.0,6
+london,London 2,2019-07-24,previous,False,34,51.0,49.0,66.0,1
+london,London 2,2019-07-24,target,True,268,12.0,8.0,75.0,4
+london,London 2,2019-07-24,target,False,34,51.0,49.0,134.0,1
+london,London 2,2019-07-24,weekly guard,True,268,12.0,9.0,79.0,3
+london,London 2,2019-07-24,weekly guard,False,34,51.0,49.0,136.0,1
+london,London 2,2019-07-25,simple,True,269,34.0,20.0,73.0,14
+london,London 2,2019-07-25,simple,False,33,111.0,95.0,54.0,5
+london,London 2,2019-07-25,previous,True,269,34.0,20.0,73.0,14
+london,London 2,2019-07-25,previous,False,33,111.0,99.0,53.0,6
+london,London 2,2019-07-25,target,True,269,34.0,20.0,70.0,14
+london,London 2,2019-07-25,target,False,33,111.0,105.0,78.0,4
+london,London 2,2019-07-25,weekly guard,True,269,34.0,21.0,76.0,13
+london,London 2,2019-07-25,weekly guard,False,33,111.0,107.0,82.0,3
+london,London 2,2019-07-26,simple,True,270,67.0,42.0,81.0,18
+london,London 2,2019-07-26,simple,False,32,133.0,126.0,107.0,4
+london,London 2,2019-07-26,previous,True,270,67.0,42.0,81.0,18
+london,London 2,2019-07-26,previous,False,32,133.0,127.0,123.0,2
+london,London 2,2019-07-26,target,True,270,67.0,41.0,56.0,20
+london,London 2,2019-07-26,target,False,32,133.0,121.0,74.0,4
+london,London 2,2019-07-26,weekly guard,True,270,67.0,45.0,70.0,16
+london,London 2,2019-07-26,weekly guard,False,32,133.0,123.0,78.0,3
+london,London 2,2019-07-27,simple,True,271,85.0,56.0,94.0,24
+london,London 2,2019-07-27,simple,False,31,214.0,197.0,48.0,9
+london,London 2,2019-07-27,previous,True,271,85.0,56.0,94.0,24
+london,London 2,2019-07-27,previous,False,31,214.0,204.0,99.0,6
+london,London 2,2019-07-27,target,True,271,85.0,54.0,58.0,27
+london,London 2,2019-07-27,target,False,31,214.0,187.0,25.0,11
+london,London 2,2019-07-27,weekly guard,True,271,85.0,55.0,62.0,26
+london,London 2,2019-07-27,weekly guard,False,31,214.0,189.0,28.0,11
+london,London 2,2019-07-28,simple,True,270,58.0,27.0,62.0,25
+london,London 2,2019-07-28,simple,False,32,124.0,105.0,48.0,6
+london,London 2,2019-07-28,previous,True,270,58.0,27.0,62.0,25
+london,London 2,2019-07-28,previous,False,32,124.0,119.0,75.0,3
+london,London 2,2019-07-28,target,True,270,58.0,32.0,51.0,20
+london,London 2,2019-07-28,target,False,32,124.0,119.0,71.0,3
+london,London 2,2019-07-28,weekly guard,True,270,58.0,34.0,61.0,18
+london,London 2,2019-07-28,weekly guard,False,32,124.0,119.0,73.0,3
+london,London 2,2019-07-29,simple,True,271,25.0,12.0,48.0,10
+london,London 2,2019-07-29,simple,False,31,42.0,42.0,69.0,0
+london,London 2,2019-07-29,previous,True,271,25.0,12.0,48.0,10
+london,London 2,2019-07-29,previous,False,31,42.0,42.0,66.0,0
+london,London 2,2019-07-29,target,True,271,25.0,12.0,62.0,11
+london,London 2,2019-07-29,target,False,31,42.0,42.0,141.0,0
+london,London 2,2019-07-29,weekly guard,True,271,25.0,13.0,66.0,10
+london,London 2,2019-07-29,weekly guard,False,31,42.0,42.0,143.0,0
+london,London 2,2019-07-30,simple,True,270,30.0,12.0,72.0,15
+london,London 2,2019-07-30,simple,False,32,55.0,54.0,67.0,1
+london,London 2,2019-07-30,previous,True,270,30.0,12.0,72.0,15
+london,London 2,2019-07-30,previous,False,32,55.0,52.0,48.0,3
+london,London 2,2019-07-30,target,True,270,30.0,23.0,60.0,7
+london,London 2,2019-07-30,target,False,32,55.0,55.0,127.0,0
+london,London 2,2019-07-30,weekly guard,True,270,30.0,25.0,66.0,5
+london,London 2,2019-07-30,weekly guard,False,32,55.0,55.0,129.0,0
+london,London 2,2019-07-31,simple,True,271,20.0,11.0,64.0,8
+london,London 2,2019-07-31,simple,False,31,9.0,9.0,98.0,0
+london,London 2,2019-07-31,previous,True,271,20.0,11.0,64.0,8
+london,London 2,2019-07-31,previous,False,31,9.0,9.0,104.0,0
+london,London 2,2019-07-31,target,True,271,20.0,16.0,65.0,4
+london,London 2,2019-07-31,target,False,31,9.0,9.0,169.0,0
+london,London 2,2019-07-31,weekly guard,True,271,20.0,16.0,69.0,4
+london,London 2,2019-07-31,weekly guard,False,31,9.0,9.0,171.0,0
+london,London 2,2019-08-01,simple,True,270,33.0,21.0,80.0,11
+london,London 2,2019-08-01,simple,False,32,66.0,66.0,97.0,0
+london,London 2,2019-08-01,previous,True,270,33.0,21.0,80.0,11
+london,London 2,2019-08-01,previous,False,32,66.0,65.0,92.0,1
+london,London 2,2019-08-01,target,True,270,33.0,21.0,61.0,12
+london,London 2,2019-08-01,target,False,32,66.0,62.0,114.0,3
+london,London 2,2019-08-01,weekly guard,True,270,33.0,22.0,66.0,11
+london,London 2,2019-08-01,weekly guard,False,32,66.0,63.0,116.0,2
+london,London 2,2019-08-02,simple,True,269,53.0,37.0,78.0,14
+london,London 2,2019-08-02,simple,False,33,115.0,114.0,106.0,1
+london,London 2,2019-08-02,previous,True,269,53.0,37.0,78.0,14
+london,London 2,2019-08-02,previous,False,33,115.0,114.0,131.0,1
+london,London 2,2019-08-02,target,True,269,53.0,34.0,53.0,17
+london,London 2,2019-08-02,target,False,33,115.0,107.0,85.0,6
+london,London 2,2019-08-02,weekly guard,True,269,53.0,34.0,57.0,17
+london,London 2,2019-08-02,weekly guard,False,33,115.0,108.0,88.0,6
+london,London 2,2019-08-03,simple,True,269,99.0,61.0,82.0,30
+london,London 2,2019-08-03,simple,False,33,203.0,190.0,66.0,6
+london,London 2,2019-08-03,previous,True,269,99.0,61.0,82.0,30
+london,London 2,2019-08-03,previous,False,33,203.0,198.0,108.0,3
+london,London 2,2019-08-03,target,True,269,99.0,52.0,42.0,38
+london,London 2,2019-08-03,target,False,33,203.0,178.0,31.0,12
+london,London 2,2019-08-03,weekly guard,True,269,99.0,53.0,45.0,37
+london,London 2,2019-08-03,weekly guard,False,33,203.0,178.0,32.0,12

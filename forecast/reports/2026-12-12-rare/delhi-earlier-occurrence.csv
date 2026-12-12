@@ -1,0 +1,175 @@
+dataset,outlet,h,stage,bin,n,predicted,sold,brier_sum
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,0,367,21.669338143728364,21.0,19.507419988328458
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,1,429,60.36030502502828,66.0,55.546031504528
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,2,194,46.962140086898955,43.0,33.3448255174181
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,3,171,61.75130757494244,65.0,40.0685762086317
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,4,129,56.51829645147319,61.0,32.48381925888158
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,uncalibrated,5,36,19.278315206062427,21.0,8.957821005808901
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,0,567,31.400334146813353,47.0,42.68728774815524
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,1,325,46.841553902099676,58.0,47.933963439794574
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,2,121,29.15083472675432,34.0,24.427197420485495
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,3,177,63.242970770025764,72.0,42.31742526625245
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,4,99,43.56390759169733,46.0,24.46775835244517
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,5,35,18.722744404920764,20.0,8.461710474035486
+delhi-earlier,Aura Pizzas - DLF Phase 1,1,calibrated,6,2,1.2108080410183915,0.0,0.7330634295536518
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,0,358,21.320696347496472,22.0,20.31990679860967
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,1,414,58.71600963958385,62.0,52.238235685996834
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,2,181,43.90503199534523,45.0,33.494384147698504
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,3,162,58.5711559308798,64.0,38.46764760591488
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,4,131,57.49617496321774,56.0,32.25777347434686
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,uncalibrated,5,31,16.69185849506869,20.0,7.68013183928694
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,0,543,31.261997447653947,43.0,39.248975386036705
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,1,327,47.29792696376003,62.0,50.81040028985976
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,2,117,28.51869259833029,35.0,24.600100900002637
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,3,184,64.95865331246642,75.0,44.93434006098548
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,4,86,37.71892489201934,41.0,21.580715944065542
+delhi-earlier,Aura Pizzas - DLF Phase 1,2,calibrated,5,20,10.608625883167797,13.0,5.03344883948468
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,0,344,20.491305389694276,18.0,16.91081076837805
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,1,396,56.00069760032213,59.0,49.94389898345781
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,2,174,41.92728342187645,39.0,30.004419038323178
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,3,166,60.40277766938183,61.0,38.26084273233313
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,4,120,53.25651854540628,53.0,30.142443235062455
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,uncalibrated,5,27,14.653531617248648,17.0,6.572791378795559
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,0,512,28.51736269525292,38.0,34.75385060283148
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,1,303,43.42314184070217,53.0,44.06392430750139
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,2,120,28.75992701963447,29.0,22.002783718309395
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,3,164,58.65088348331045,66.0,39.73064194058978
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,4,98,43.323093133249046,43.0,24.576174560200336
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,5,29,15.661405690244571,18.0,6.94687932526199
+delhi-earlier,Aura Pizzas - DLF Phase 1,3,calibrated,6,1,0.6094035986914224,0.0,0.37137274609805615
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,0,329,19.612373427100763,17.0,16.043821736379886
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,1,382,54.00990909324712,57.0,48.4537220346196
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,2,164,39.336821901809756,39.0,29.489952606406106
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,3,148,53.281518020110724,53.0,33.15374840405358
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,4,128,56.204152746504874,51.0,31.453100008808818
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,uncalibrated,5,26,14.046337907823746,18.0,6.324867235007914
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,0,507,27.689863645488145,41.0,37.255324534873985
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,1,292,42.037821056633064,50.0,41.73610246326216
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,2,110,26.847478301200482,26.0,20.38013240643384
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,3,167,58.96639566436151,73.0,42.14159363856254
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,4,80,35.27385920683061,31.0,19.288381657142004
+delhi-earlier,Aura Pizzas - DLF Phase 1,4,calibrated,5,21,11.450620280178608,14.0,5.117103009484667
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,0,321,19.326348229799553,17.0,15.99556802219071
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,1,362,51.38272534423677,52.0,44.57777640715782
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,2,153,36.434727655159335,38.0,28.435681309769315
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,3,141,50.36978191603565,44.0,29.945027341012242
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,4,125,54.892139837595835,56.0,31.143085225964985
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,uncalibrated,5,25,13.527956823981446,16.0,6.118602448746427
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,0,489,26.084309792308744,37.0,33.91909045483238
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,1,273,38.94570376614024,48.0,40.06870859922925
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,2,104,25.130302997937324,28.0,20.837200527043926
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,3,148,52.77252749944099,56.0,34.27422806761943
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,4,89,39.466957380550426,38.0,21.92379378188794
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,5,23,12.667444413378721,15.0,5.688450400158892
+delhi-earlier,Aura Pizzas - DLF Phase 1,5,calibrated,6,1,0.607711250230939,1.0,0.15389046319537297
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,0,307,18.43932687113646,14.0,13.467898153044732
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,1,349,49.50930035657637,55.0,46.31942148114423
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,2,148,35.32869032291091,36.0,27.316305439505392
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,3,124,44.005749767053885,37.0,25.7765589656138
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,4,126,55.121743997067895,57.0,31.223275123885028
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,uncalibrated,5,24,12.916103428439051,15.0,5.969881692979032
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,0,452,24.46604053039168,34.0,31.07291445110681
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,1,268,38.00466128089917,50.0,40.85346376230672
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,2,115,27.84522372949081,24.0,19.791270532494302
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,3,139,49.30403004604165,54.0,33.19208450862152
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,4,83,36.50152326716907,40.0,20.705374023812197
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,5,19,10.419787690745022,11.0,4.6716622756032695
+delhi-earlier,Aura Pizzas - DLF Phase 1,6,calibrated,6,2,1.2138164094425867,1.0,0.5133937846789581
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,0,294,17.66751099752105,13.0,12.635816241170518
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,1,330,46.52230592967784,58.0,47.830082876357594
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,2,146,34.744172618137476,34.0,25.75737443370506
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,3,116,41.076466147629795,34.0,24.125641806227733
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,4,121,53.01296502300536,60.0,30.206891951257965
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,5,21,11.267009732840691,11.0,5.199359889212827
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,uncalibrated,6,1,0.6078120438872184,0.0,0.36943548069435794
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,0,428,22.874974772898426,30.0,27.65787184353619
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,1,260,37.21783024772084,50.0,41.4540321734088
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,2,99,24.05572614724276,29.0,21.061861285117338
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,3,117,41.40323333820438,37.0,25.062882201564715
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,4,98,43.089181830951595,49.0,24.641333361850997
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,5,23,12.483803611346108,14.0,5.529348105495505
+delhi-earlier,Aura Pizzas - DLF Phase 1,7,calibrated,6,4,2.4849064635690556,1.0,1.3131070777752853
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,0,552,36.80949021102895,34.0,31.800339665762884
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,1,582,84.26496014602307,52.0,49.35809213397341
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,2,229,55.85400660467269,44.0,35.56095594586103
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,3,147,50.59459430717846,52.0,33.13288051943558
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,4,73,32.58847460114846,37.0,17.992843883333535
+delhi-earlier,Swaad - DLF Phase 1,1,uncalibrated,5,23,12.108453440680968,11.0,5.622484891603599
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,0,552,36.809490211028944,34.0,31.80033966576288
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,1,582,84.26496014602307,52.0,49.35809213397341
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,2,229,55.85400660467269,44.0,35.56095594586103
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,3,147,50.59459430717846,52.0,33.132880519435574
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,4,73,32.58847460114846,37.0,17.99284388333354
+delhi-earlier,Swaad - DLF Phase 1,1,calibrated,5,23,12.108453440680968,11.0,5.622484891603599
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,0,535,35.831637826503766,34.0,31.924182309498025
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,1,544,78.8100594094881,50.0,47.50171631308591
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,2,228,55.848895578487706,45.0,36.06814959086283
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,3,141,48.66289059835589,50.0,32.10935343055436
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,4,65,28.860971155284638,30.0,16.09505274590169
+delhi-earlier,Swaad - DLF Phase 1,2,uncalibrated,5,25,13.066149892256906,16.0,6.167700355282005
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,0,535,35.831637826503766,34.0,31.924182309498025
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,1,544,78.8100594094881,50.0,47.50171631308591
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,2,228,55.8488955784877,45.0,36.06814959086283
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,3,141,48.66289059835589,50.0,32.10935343055436
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,4,65,28.860971155284638,30.0,16.09505274590169
+delhi-earlier,Swaad - DLF Phase 1,2,calibrated,5,25,13.066149892256906,16.0,6.167700355282005
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,0,513,34.518500812095716,36.0,33.58389644548651
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,1,513,74.66265192323816,47.0,44.52438049866613
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,2,222,54.52276336817548,44.0,35.26563776186789
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,3,139,48.238236373091596,50.0,32.12878945731127
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,4,62,27.79976647594041,34.0,15.685758633501049
+delhi-earlier,Swaad - DLF Phase 1,3,uncalibrated,5,21,11.020545798770122,11.0,5.191610086188461
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,0,513,34.518500812095716,36.0,33.5838964454865
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,1,513,74.66265192323816,47.0,44.52438049866613
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,2,222,54.52276336817549,44.0,35.26563776186789
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,3,139,48.238236373091596,50.0,32.12878945731127
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,4,62,27.79976647594041,34.0,15.685758633501049
+delhi-earlier,Swaad - DLF Phase 1,3,calibrated,5,21,11.020545798770122,11.0,5.191610086188461
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,0,470,31.076202006056462,34.0,31.64542254415198
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,1,506,73.06072428088243,49.0,45.36286883427657
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,2,214,52.51935608829377,37.0,31.170074713150196
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,3,129,44.61701881998731,47.0,29.999743953425956
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,4,59,25.98684196976599,32.0,14.981085399072228
+delhi-earlier,Swaad - DLF Phase 1,4,uncalibrated,5,24,12.473939146146364,13.0,5.9626461160094895
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,0,470,31.076202006056462,34.0,31.64542254415198
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,1,506,73.06072428088243,49.0,45.36286883427657
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,2,214,52.519356088293776,37.0,31.170074713150196
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,3,129,44.61701881998731,47.0,29.99974395342596
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,4,59,25.98684196976599,32.0,14.981085399072226
+delhi-earlier,Swaad - DLF Phase 1,4,calibrated,5,24,12.473939146146364,13.0,5.9626461160094895
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,0,450,29.780544121729942,32.0,29.650054293102517
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,1,478,69.45122855310095,44.0,41.11852198208388
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,2,204,50.19801352086493,34.0,29.473480064535927
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,3,123,42.452947459481294,49.0,29.48303276225695
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,4,65,29.03183402878162,33.0,15.975248549645416
+delhi-earlier,Swaad - DLF Phase 1,5,uncalibrated,5,16,8.39459789438665,9.0,4.0440859850317565
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,0,450,29.780544121729942,32.0,29.650054293102517
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,1,478,69.45122855310095,44.0,41.118521982083884
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,2,204,50.19801352086493,34.0,29.473480064535924
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,3,123,42.4529474594813,49.0,29.48303276225695
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,4,65,29.03183402878162,33.0,15.975248549645416
+delhi-earlier,Swaad - DLF Phase 1,5,calibrated,5,16,8.39459789438665,9.0,4.0440859850317565
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,0,432,28.6214173469684,30.0,27.909763797836717
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,1,452,66.14070634646318,41.0,38.5464047286961
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,2,191,46.95027023669786,35.0,28.88003514494894
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,3,119,41.18255399259696,44.0,27.28578277743881
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,4,59,26.21546172066237,31.0,15.118612369149774
+delhi-earlier,Swaad - DLF Phase 1,6,uncalibrated,5,17,8.850636896612338,11.0,4.237140473185054
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,0,432,28.621417346968407,30.0,27.909763797836717
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,1,452,66.14070634646318,41.0,38.5464047286961
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,2,191,46.95027023669786,35.0,28.88003514494894
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,3,119,41.18255399259696,44.0,27.28578277743881
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,4,59,26.21546172066237,31.0,15.118612369149774
+delhi-earlier,Swaad - DLF Phase 1,6,calibrated,5,17,8.850636896612338,11.0,4.237140473185054
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,0,406,26.70538187213166,30.0,27.78277783029295
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,1,440,64.70776958036507,38.0,36.36494253203436
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,2,171,42.143175521136655,31.0,26.00970474356945
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,3,120,41.589640814792205,43.0,27.172539537452856
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,4,55,24.63346610697514,31.0,14.234022109472313
+delhi-earlier,Swaad - DLF Phase 1,7,uncalibrated,5,14,7.390554518639623,8.0,3.457194401982611
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,0,406,26.70538187213166,30.0,27.78277783029295
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,1,440,64.70776958036507,38.0,36.36494253203436
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,2,171,42.143175521136655,31.0,26.00970474356945
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,3,120,41.589640814792205,43.0,27.172539537452856
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,4,55,24.63346610697514,31.0,14.234022109472313
+delhi-earlier,Swaad - DLF Phase 1,7,calibrated,5,14,7.390554518639623,8.0,3.457194401982611

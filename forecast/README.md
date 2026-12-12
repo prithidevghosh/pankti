@@ -1,6 +1,62 @@
-# Reproduce the prep replay
+# Pankti demand forecasting
 
-The signed-in app opens the shop’s last published forecast, or the Jalgaon example in `server/prep-replay.json` if none exists. Refresh prediction and the operator command both start the CPU publisher. Each needs Python 3.11, the packages below, and the frozen Amazon Chronos-2 checkpoint, which is downloaded on first use. For the local dashboard set `PANKTI_FORECAST_PYTHON` to the interpreter created below and restart the Node server. The importer retrieves the public sales sheet and creates a local daily export. [Dataset notes](DATA-SOURCE.md) · [Model card](https://huggingface.co/amazon/chronos-2)
+The ledger forecasts menu-item quantities for each of the next seven service days. The checkout keeps stable menu IDs across renames. The shop can save its own final portions, ingredient costs and outcome independently of the model recommendation. The [revised prep comparison](reports/2026-12-12-revision/README.md) evaluates the current rule against the [original study](reports/2026-12-12/README.md).
+
+## Rare dishes and the all-dataset acceptance check
+
+The [rare-dish backtest](reports/2026-12-12-rare/README.md) compares measured sales with simulated prep. Rare means a dish sold zero on more than half its observed service days. The service fits the chance of a sale and the size of a positive sale separately. The default prep setting, `previous`, keeps the previous whole-portion plans. The proposed `rare_prep: "target"` operating rule aims to cover 83% of recorded **portions**, using only completed services. Set `rare_prep` in the shop’s forecast settings to opt in. Omit an explicit shop quantile when opting in: explicit quantiles and per-dish cost settings override the target rule.
+
+Evaluate every forecast change on Delhi NCR, London takeaway, Indonesian POS, Balaji, Royale Place Kolkata, the anonymized bistro, and Jalgaon. Keep the short Jalgaon cold-start replay separate. Include Genpact at weekly frequency and record Dhaka’s data limitations until dated portion counts are available. Report aggregate and per-outlet results. A Delhi pass alone does not establish that the rule meets the 83% target across kitchens.
+
+Run the complete matrix from the repository root. The runner verifies the six guide sources and imports the Jalgaon snapshot when needed. Place local copies of the [Kolkata workbook and bistro order folder](benchmarks/kolkata/README.md) in `.data/rebuild/earlier/kolkata.xlsx` and `.data/rebuild/earlier/bistro-orders/`, or supply `--kolkata` and `--bistro`. Raw workbooks and order lines stay local.
+
+```sh
+.data/forecast-env/bin/python forecast/all_datasets.py
+```
+
+The optional `--check-target` switch on the report command exits unsuccessfully if any established daily dataset, separate Delhi check, or individual outlet misses 83% on the reported portions. The report is still written. Use `PANKTI_FORECAST_DEVICE=mps` on supported Macs for accelerated inference.
+
+## Outlet weather and holiday dates
+
+The kitchen forecast takes weather from Pankti’s OpenWeather integration for the outlet’s saved location and service hours. The dashboard and daily capture job save the provider reply before service. Entries from uploaded weather files are excluded from dashboard-issued predictions. The evening collector runs on the long-running server when the provider key is configured. Hosted cron runs at 19:00 India time and requires the server-side `CRON_SECRET`. Model selection uses earlier services to decide whether calendar or weather inputs help. To assess live weather, compare predictions issued before the same service against its eventual sales. Historical sales without a matching Pankti forecast cannot establish that accuracy.
+
+[Browse the 2026 state holiday lists](calendars/HOLIDAYS-2026.md).
+
+## Run locally
+
+From the application repository root:
+
+```sh
+uv venv --python 3.11 .data/forecast-env
+uv pip install --python .data/forecast-env/bin/python -r forecast/requirements.txt
+.data/forecast-env/bin/python forecast/test_service.py
+.data/forecast-env/bin/python forecast/run_study.py
+```
+
+The study downloads and verifies the six public sources in `run_study.py`. Run `python forecast/revision_backtest.py` after the original study to repeat the paired revision and kitchen-service checks. Raw orders stay in the ignored `.data/rebuild` directory. Outlet-level results are CSVs and can be inspected as the run progresses. `--summarize-only` rebuilds the tables from existing completed outlet reports. For a single study, use `evaluate_service.py --dataset delhi` or `--dataset london --contexts 30 60 90 180 --modes M1`.
+
+A shop can supply order lines, or a unique daily dish-quantity export:
+
+```sh
+.data/forecast-env/bin/python forecast/service.py --restaurant shop-1 --as-of 2025-01-30 \
+  --input orders.csv --raw-lines --source 'Shop ledger' --output prediction.json
+```
+
+Raw lines require restaurant_id, order_id, order_ts (with UTC offset), item_id, quantity and status. line_id is supported when available. The kitchen day ends at 04:00 India time by default. Use --cutoff to change it. The Python intake also accepts an operating calendar, launch/removal dates and dated stockouts. Unknown service dates and censored targets remain missing. Probable sellouts are reported separately. Model output includes the point estimate, seven quantiles, method, confidence and automatic-order eligibility per item, date and horizon. The kitchen sheet consumes the first horizon. Uncalibrated forecasts remain review-only. Consistency uses daily open-day CV and is fixed from completed prior-month history, with tier changes returned in the snapshot. If the requested cost quantile is outside the model grid, the output records both the requested and available quantiles.
+
+For a live ledger refresh, set `PANKTI_FORECAST_PYTHON` to the installed interpreter and use the existing Refresh prediction control or `npm run prep:publish -- --restaurant <id> --as-of YYYY-MM-DD --python <interpreter>`. Supply the last completed business date. Chronos weights are fetched at a pinned revision and cached. Docker includes the CPU Python runtime. Node-only serverless deployments need a Python worker for live refresh.
+
+## Prep and ordering
+
+At fewer than seven observed open days the service returns insufficient history. At seven to thirteen it uses a three-open-day average. At fourteen it can run the pretrained CPU model. At twenty-eight days confidence becomes normal. With enough prior service dates, the shop compares seven simple rules with Chronos on earlier, completed services by horizon and intermittency. Calibration uses signed residuals. Quantiles are clipped at zero and kept monotonic. The selector favours a simple rule unless a challenger has lower validation MASE and a significant paired squared-error improvement.
+
+For established dishes, the kitchen compares the previous q85 prep plan with whole portions estimated from each dish’s sales. It changes the next-day prep rule only when earlier weekly results support maintaining fill with less surplus. The prior q85 rule remains available when evidence is insufficient. Explicit owner quantile and cost settings override that choice, including q90 for highly perishable items. Pass `--settings forecast/settings.example.json` to configure the maintained country/state holiday calendar and known-in-advance local events. Each local event has a kind, name, start, end and known_on date. An event enters a validation origin only after its known_on date. A settings JSON can override the quantile by item or set shortage and surplus costs. The forecast records the selected method even if the owner changes tomorrow's quantity. Very variable and cold-start items require review. The system creates no vendor purchases.
+
+`ingredients.recommend_ingredients` accepts recipes or explicit usage ratios, dated stock lots, unit pack sizes, lead times, shelf lives and validation error paths. It adds correlated item/day quantities before taking a multi-day quantile, consumes the oldest lots first, and flags pack sizes that conflict with freshness. The simulator reports monetary spoilage only when actual ingredient costs are supplied. None of the public daily order datasets includes those operational records.
+
+## Historical experiments
+
+The archived Jalgaon blind replay remains accessible for existing practice plans. The following instructions reproduce that older experiment. The live publisher uses service.py, and the demo kitchen sheet uses prep-example.json.
 
 From the repository root:
 

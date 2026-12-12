@@ -1,0 +1,872 @@
+dataset,outlet,h,stage,bin,n,predicted,sold,brier_sum
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,0,521,26.42492957520395,18.0,17.29876165826338
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,1,348,52.12003156912243,46.0,39.29972127748203
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,2,197,49.35327073474443,40.0,31.380283862934103
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,3,223,78.50308906814246,65.0,46.240775212797644
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,4,193,85.82199270370575,72.0,45.93293852072608
+delhi,Aura Pizzas - DLF Phase 1,1,uncalibrated,5,44,22.7560581533131,20.0,11.127956297620337
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,0,516,20.786961633992856,18.0,17.218470914077255
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,1,280,41.360148646773226,35.0,30.32917522307647
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,2,248,61.650613857651116,41.0,36.395821574535475
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,3,199,70.18473071087985,63.0,43.02886237705033
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,4,194,86.57072419864505,70.0,46.09419342562859
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,5,84,44.79595763400943,33.0,21.932731756333638
+delhi,Aura Pizzas - DLF Phase 1,1,calibrated,6,5,3.1006162480762303,1.0,1.6579037910041508
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,0,505,25.73524747387313,19.0,18.127692627304558
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,1,327,48.58356084217533,42.0,36.09608720624712
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,2,193,47.84449224549385,42.0,32.435259487733504
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,3,213,74.81926785852059,59.0,43.38064935180914
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,4,196,87.4321125655554,73.0,47.1201102258881
+delhi,Aura Pizzas - DLF Phase 1,2,uncalibrated,5,36,18.694024410029538,20.0,9.06925316392756
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,0,485,20.270842275101412,19.0,17.907306381746302
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,1,265,38.915676844132285,30.0,26.344338991644108
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,2,238,58.766537391261636,45.0,37.461454684673114
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,3,198,69.62524341268465,60.0,41.698164899447164
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,4,194,86.57327249500494,63.0,45.518246894028835
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,5,86,45.88334977192866,38.0,22.10936161361914
+delhi,Aura Pizzas - DLF Phase 1,2,calibrated,6,4,2.4792661489429113,0.0,1.5372351498985466
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,0,490,25.254854680534145,19.0,17.98460877778257
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,1,310,45.9987315960262,40.0,34.35278655748317
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,2,193,48.23353293980358,42.0,32.585212615941884
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,3,198,69.73939199567164,57.0,41.1774321563863
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,4,186,82.86334616273929,68.0,44.070917992827944
+delhi,Aura Pizzas - DLF Phase 1,3,uncalibrated,5,37,19.215962924085748,18.0,9.31527457219267
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,0,466,20.625114257276117,18.0,16.917006713720134
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,1,251,37.43554712897031,26.0,23.676967435980682
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,2,229,57.06688739675167,47.0,37.989171342181166
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,3,190,67.25212939775638,56.0,40.09442781941167
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,4,189,84.60409541910838,61.0,44.092397878648626
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,5,85,45.34774844863006,35.0,21.912574323228178
+delhi,Aura Pizzas - DLF Phase 1,3,calibrated,6,4,2.4627774091875767,1.0,1.2928249138791468
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,0,461,23.371042696368413,17.0,16.163267992970724
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,1,304,44.499066158888624,38.0,32.91519868956775
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,2,187,46.527390457640166,44.0,33.50945062080858
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,3,193,68.06466356776637,58.0,41.003642614699004
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,4,179,80.10583783694202,64.0,42.422638194155795
+delhi,Aura Pizzas - DLF Phase 1,4,uncalibrated,5,34,17.64645664764692,17.0,8.513036546153085
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,0,443,19.560901775125544,18.0,16.74836618381961
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,1,238,35.2751391783018,26.0,22.920458604747797
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,2,216,53.386660940679526,44.0,35.26425708690906
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,3,183,64.42906278309196,54.0,38.637243323604054
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,4,182,81.41077607948827,58.0,42.3763453361433
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,5,92,49.297842262878575,37.0,23.8671925001914
+delhi,Aura Pizzas - DLF Phase 1,4,calibrated,6,4,2.4682882697327835,1.0,1.2411043861993472
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,0,446,22.827447029600783,16.0,15.27750245095617
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,1,289,42.52298981891315,36.0,31.244854599306226
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,2,178,44.51127684882984,48.0,34.42285647073988
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,3,183,64.5590611596401,51.0,37.45113177819641
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,4,169,75.38753469158092,61.0,40.27960740317636
+delhi,Aura Pizzas - DLF Phase 1,5,uncalibrated,5,37,19.179884067665142,19.0,9.137482485315033
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,0,420,18.901225994997517,15.0,14.149303092707147
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,1,232,34.44777708650237,26.0,22.935853543497124
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,2,209,51.869188689080715,45.0,34.74488972553924
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,3,167,58.75674131103389,50.0,35.4237620689767
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,4,183,81.82786695937051,55.0,42.26649495664641
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,5,87,46.53843464067462,38.0,22.387018626710482
+delhi,Aura Pizzas - DLF Phase 1,5,calibrated,6,4,2.488227736765233,2.0,1.0689222167462729
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,0,425,21.765641160919987,16.0,15.152421161687865
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,1,278,40.72606774763376,35.0,30.107022496510464
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,2,164,40.65591507968365,46.0,32.308998229936925
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,3,178,62.1535132557023,51.0,36.473106151222
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,4,169,75.47594210673137,57.0,39.38507733045381
+delhi,Aura Pizzas - DLF Phase 1,6,uncalibrated,5,32,16.660485088768116,16.0,7.963137974142786
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,0,401,18.536764167211405,14.0,13.209383710820212
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,1,230,33.94530242697252,22.0,20.558139164287596
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,2,193,47.438447302562395,45.0,33.86774433630878
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,3,174,60.971910669527205,54.0,37.619019983286265
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,4,171,76.30557360538745,51.0,39.819383021820244
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,5,74,39.16650900039894,33.0,18.942139150845165
+delhi,Aura Pizzas - DLF Phase 1,6,calibrated,6,3,1.8249934990387198,2.0,0.6756417277527558
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,0,405,20.74554774970266,13.0,12.605574207076213
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,1,266,39.01881249863187,36.0,30.819073576061122
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,2,158,39.305568165264454,43.0,30.618393436383883
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,3,168,58.84084563331029,47.0,34.68652111289718
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,4,160,71.32548734874058,63.0,38.14528707497749
+delhi,Aura Pizzas - DLF Phase 1,7,uncalibrated,5,33,17.248082825466447,14.0,8.216285229642478
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,0,368,17.76131719439487,10.0,9.76126349094531
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,1,224,33.05614737670597,24.0,21.93642889508889
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,2,183,45.36166262238525,36.0,29.168116208617214
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,3,172,60.95312697685058,59.0,39.2375170108793
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,4,162,72.83668110788501,53.0,37.62674041213556
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,5,80,42.66166384188423,33.0,20.311390703827858
+delhi,Aura Pizzas - DLF Phase 1,7,calibrated,6,1,0.6146076173779174,1.0,0.14852728858312575
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,0,322,16.813681538868376,10.0,9.589468190320254
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,1,192,29.809497124743487,20.0,18.31690036970091
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,2,294,72.54421080254704,74.0,55.49967675724557
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,3,293,102.38132925331337,97.0,65.08646180622496
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,4,208,92.2483984810119,78.0,48.584120622316014
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,5,56,29.511576802467573,32.0,13.564185562995817
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,uncalibrated,6,2,1.239560703643477,2.0,0.28950223975758593
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,0,355,15.148600691545484,8.0,7.97959812853742
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,1,165,25.800483497267585,24.0,20.648985767198006
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,2,244,60.64361853290967,56.0,43.286354485232806
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,3,290,101.84859236963932,96.0,64.73521390350433
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,4,217,96.1792992855133,79.0,51.51427054935647
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,5,73,39.272008154315564,34.0,18.601383138934853
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),1,calibrated,6,23,14.88055410817191,16.0,5.070790138223204
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,0,313,16.52335787126868,11.0,10.393902897839986
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,1,183,28.6046009878202,19.0,17.494917397670896
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,2,283,69.98990413865359,75.0,55.29063682887683
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,3,280,97.80313819374004,92.0,62.11572286355951
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,4,203,89.98803507134767,80.0,48.07389077070505
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,5,55,29.013511456957666,34.0,13.15700134624384
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,uncalibrated,6,1,0.6253634397795464,1.0,0.14035255225381352
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,0,343,15.085363896496936,9.0,8.80051480605341
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,1,163,25.46871808151088,26.0,21.786337747400697
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,2,243,60.469282972710886,61.0,45.32079335710673
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,3,297,104.56770097800532,98.0,66.01593366178814
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,4,195,86.83274620131107,74.0,46.51987606206607
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,5,61,32.862372555971305,34.0,14.947100335978645
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),2,calibrated,6,16,10.260737460907201,10.0,3.710696080153154
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,0,302,15.979895590976351,9.0,8.589525938589297
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,1,176,27.516971032200093,23.0,19.991894832662606
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,2,271,66.86750702836042,68.0,50.51961876841672
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,3,278,97.43813338628091,90.0,61.08381989894468
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,4,191,84.95585953789482,77.0,45.40461729461336
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,5,50,26.388894344267676,30.0,12.02917711868923
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,uncalibrated,6,1,0.6158296360791455,1.0,0.14758686851508176
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,0,321,14.869048154786952,7.0,6.902053988998256
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,1,146,22.37197327753787,26.0,21.19985111826344
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,2,240,59.547683635938625,47.0,38.54682933768471
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,3,290,102.27294123101962,98.0,65.65839086992492
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,4,198,87.99411528570516,76.0,47.87774643777735
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,5,59,31.60128769174196,35.0,14.196080780455095
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),3,calibrated,6,15,9.483478823472618,9.0,3.6184821172152315
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,0,284,14.806479691612665,6.0,6.03815112259319
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,1,178,27.618452639544714,23.0,20.211338249267996
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,2,259,64.17042099276672,66.0,48.48105921490608
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,3,252,87.8873788267274,84.0,55.73911135045397
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,4,194,85.600579258785,77.0,45.80998788877861
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,5,52,27.30617618297608,31.0,12.59655920640891
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,uncalibrated,6,1,0.6061061348738638,1.0,0.1551523769840068
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,0,293,14.53133218114914,6.0,6.018970031536352
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,1,140,20.886841555120267,18.0,15.396471748166972
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,2,230,57.728610114018515,49.0,38.63061631091353
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,3,271,95.66114300702968,94.0,60.34970420778041
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,4,208,92.0519754004781,75.0,49.47315522525622
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,5,67,35.854171418605006,41.0,16.065966247262
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4,calibrated,6,11,6.93335632373942,5.0,2.9628366423004424
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,0,279,14.873593507707787,10.0,9.356029518466823
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,1,163,25.600101980417257,17.0,15.45734400743285
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,2,251,62.150765629472005,64.0,46.8371793450668
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,3,246,86.18194293499519,84.0,55.1856285753925
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,4,182,80.7886500918539,75.0,43.37380328512673
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,5,49,25.686561051206386,29.0,11.950434158401585
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,uncalibrated,6,1,0.6193933300335986,1.0,0.14486143722291317
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,0,280,14.083225826284172,9.0,8.479842941363923
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,1,139,20.525123062425287,13.0,12.083121415453146
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,2,219,55.02780032674832,46.0,36.49693769716505
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,3,276,97.5039041363818,94.0,61.41952670114399
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,4,185,82.20346428898492,80.0,45.6740910446255
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,5,65,34.662482568411725,33.0,16.31118852198083
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),5,calibrated,6,7,4.3884834424306725,5.0,1.45439296808153
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,0,267,14.264749082149223,9.0,8.469988450729591
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,1,153,23.876234513093813,15.0,13.852821329988844
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,2,252,62.74729049144817,62.0,46.177619445429016
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,3,227,79.93783100193495,80.0,51.80510750349458
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,4,179,79.49756402669605,75.0,42.69647519210079
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,5,43,22.59692335638857,28.0,10.300646641552143
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,uncalibrated,6,1,0.6089624244044423,1.0,0.15291038552765154
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,0,273,13.847115520015846,9.0,8.41822790490874
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,1,131,19.557656105159992,13.0,11.719611941131577
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,2,200,50.453226611099,38.0,31.336435160123116
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,3,260,91.96243274455429,88.0,57.894534965837764
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,4,182,80.87451255865139,80.0,44.81110947410383
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,5,70,37.45029170314784,37.0,17.20001222932003
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),6,calibrated,6,6,3.7782649783672384,5.0,1.0597127692488733
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,0,254,13.582857661152484,8.0,7.599240570473233
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,1,151,23.746311003411506,17.0,14.992262155754247
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,2,236,58.77725190543802,58.0,42.94904785818807
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,3,209,73.33412756163875,70.0,46.43458719116075
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,4,181,79.90529837700248,78.0,43.759424371341936
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,uncalibrated,5,42,22.075073653478842,25.0,10.242192462392152
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,0,248,13.059883284222039,6.0,5.904926368086967
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,1,122,17.561566877664678,12.0,10.835926315482471
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,2,192,48.398626830259644,33.0,28.72757276026617
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,3,247,87.40499500389785,80.0,54.40841552985479
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,4,191,84.82470725949193,89.0,47.551709244323746
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,5,69,37.01564618589092,33.0,17.470677316301238
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),7,calibrated,6,4,2.517317673130018,3.0,0.7754839400424497
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,0,670,28.99016262749039,21.0,20.054909859923967
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,1,420,62.1731361969296,51.0,45.57338792058363
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,2,348,85.35927916767433,63.0,53.02611942654604
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,3,107,35.97319448677227,27.0,20.753486177627902
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,4,14,6.34354621304727,11.0,3.9692962235858333
+delhi,Aura Pizzas - Sector 135,1,uncalibrated,5,7,3.698193732914505,4.0,1.778609617375414
+delhi,Aura Pizzas - Sector 135,1,calibrated,0,668,23.180678931241612,21.0,19.662855961040606
+delhi,Aura Pizzas - Sector 135,1,calibrated,1,517,78.15200041333927,75.0,64.2765639640293
+delhi,Aura Pizzas - Sector 135,1,calibrated,2,305,73.01782104742905,54.0,45.168439190863694
+delhi,Aura Pizzas - Sector 135,1,calibrated,3,54,17.65078677112591,12.0,9.83785123094681
+delhi,Aura Pizzas - Sector 135,1,calibrated,4,11,4.9295733905079295,8.0,3.01828209814418
+delhi,Aura Pizzas - Sector 135,1,calibrated,5,11,5.823780301950233,7.0,2.809127775300151
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,0,651,28.451887236455786,23.0,21.657988635133016
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,1,399,59.17809307810006,47.0,42.217644001875726
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,2,332,81.44892639544635,61.0,51.04618891008235
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,3,105,35.18184229699009,24.0,19.51628344532731
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,4,14,6.208211863671231,9.0,3.7992262750759487
+delhi,Aura Pizzas - Sector 135,2,uncalibrated,5,7,3.671106473902439,5.0,1.7369874647388708
+delhi,Aura Pizzas - Sector 135,2,calibrated,0,638,22.83668720594444,19.0,17.81798505552835
+delhi,Aura Pizzas - Sector 135,2,calibrated,1,487,74.16011962651513,75.0,63.72962953649005
+delhi,Aura Pizzas - Sector 135,2,calibrated,2,308,73.81291385791178,48.0,42.367219934870846
+delhi,Aura Pizzas - Sector 135,2,calibrated,3,54,17.686736195441735,13.0,10.124652710493734
+delhi,Aura Pizzas - Sector 135,2,calibrated,4,12,5.406681355801539,9.0,3.2511049957008837
+delhi,Aura Pizzas - Sector 135,2,calibrated,5,9,4.75368821589214,5.0,2.1822401354733008
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,0,628,27.44580559742802,23.0,21.531086509142394
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,1,387,57.53378835867315,48.0,42.45798381023438
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,2,312,76.75397575649261,55.0,46.784222430793804
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,3,103,34.379498342785126,25.0,19.58069830865979
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,4,16,7.134668611674069,11.0,4.318018766076057
+delhi,Aura Pizzas - Sector 135,3,uncalibrated,5,5,2.6559700146966483,3.0,1.2538200745242283
+delhi,Aura Pizzas - Sector 135,3,calibrated,0,613,22.751996021819238,17.0,16.06428732747809
+delhi,Aura Pizzas - Sector 135,3,calibrated,1,472,71.84111393565013,76.0,63.93433980913345
+delhi,Aura Pizzas - Sector 135,3,calibrated,2,300,71.4265469498906,45.0,40.348994974655085
+delhi,Aura Pizzas - Sector 135,3,calibrated,3,48,15.653728733318264,15.0,10.159243816746848
+delhi,Aura Pizzas - Sector 135,3,calibrated,4,12,5.451475389864767,8.0,3.157029835280442
+delhi,Aura Pizzas - Sector 135,3,calibrated,5,6,3.1304547270516703,4.0,1.4673446747478127
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,0,601,26.07765201968032,23.0,21.486908398002743
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,1,374,55.53586914399429,47.0,41.332091781383916
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,2,301,74.19091644576723,50.0,43.37740860864292
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,3,100,33.58977206158309,24.0,18.86943749305794
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,4,14,6.241199877358667,11.0,3.995154193602695
+delhi,Aura Pizzas - Sector 135,4,uncalibrated,5,5,2.6000706933071105,3.0,1.2645499858221443
+delhi,Aura Pizzas - Sector 135,4,calibrated,0,581,22.594223581935328,17.0,16.110724593969444
+delhi,Aura Pizzas - Sector 135,4,calibrated,1,455,69.57916318968802,68.0,58.311840724138825
+delhi,Aura Pizzas - Sector 135,4,calibrated,2,301,72.01182155903282,49.0,42.51721519646047
+delhi,Aura Pizzas - Sector 135,4,calibrated,3,42,13.772906971066782,12.0,8.627929403416623
+delhi,Aura Pizzas - Sector 135,4,calibrated,4,12,5.44574335495889,9.0,3.345892228665278
+delhi,Aura Pizzas - Sector 135,4,calibrated,5,4,2.0320585370422783,3.0,0.9920678035668014
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,0,577,25.06277023850542,20.0,18.93923736962399
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,1,363,54.12591390641927,45.0,39.93252177553542
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,2,289,71.93391134134802,50.0,43.135338925865206
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,3,92,31.1797350046204,23.0,17.68259219809604
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,4,14,6.235372316073839,9.0,3.615426616531532
+delhi,Aura Pizzas - Sector 135,5,uncalibrated,5,4,2.0737741826739553,2.0,1.0401315557403799
+delhi,Aura Pizzas - Sector 135,5,calibrated,0,548,22.154629726063895,17.0,15.93021516523479
+delhi,Aura Pizzas - Sector 135,5,calibrated,1,440,67.47605357805233,66.0,55.585976226044934
+delhi,Aura Pizzas - Sector 135,5,calibrated,2,297,71.24550226506565,45.0,40.4137301072019
+delhi,Aura Pizzas - Sector 135,5,calibrated,3,39,12.774033199099447,10.0,7.361101479648231
+delhi,Aura Pizzas - Sector 135,5,calibrated,4,14,6.343294734740284,11.0,3.985440669153288
+delhi,Aura Pizzas - Sector 135,5,calibrated,5,1,0.5116187708676028,0.0,0.26175376670407663
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,0,552,23.833249485331258,21.0,19.61428458786525
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,1,340,50.12174932151924,40.0,35.80490368717966
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,2,280,69.16082461735559,49.0,41.71537961754075
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,3,92,30.868112506379635,20.0,16.671029447863837
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,4,15,6.595910941506544,11.0,4.186311976008966
+delhi,Aura Pizzas - Sector 135,6,uncalibrated,5,4,2.073966674321885,2.0,0.9965494227763287
+delhi,Aura Pizzas - Sector 135,6,calibrated,0,530,22.35493100236938,16.0,15.055006715720861
+delhi,Aura Pizzas - Sector 135,6,calibrated,1,444,67.97698043682784,60.0,52.15289703231602
+delhi,Aura Pizzas - Sector 135,6,calibrated,2,268,63.79466821193007,49.0,41.27009499153172
+delhi,Aura Pizzas - Sector 135,6,calibrated,3,30,9.918164946550284,11.0,6.548941253797213
+delhi,Aura Pizzas - Sector 135,6,calibrated,4,11,4.902767814841024,7.0,2.9837079549148595
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,0,534,23.359034082013324,21.0,19.675041352384085
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,1,320,47.632424829070516,37.0,33.51532749996349
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,2,263,64.9919916800874,46.0,39.289523735128505
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,3,92,30.73554087012443,23.0,17.62487209244987
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,4,14,6.081998124653,8.0,3.5616137466049773
+delhi,Aura Pizzas - Sector 135,7,uncalibrated,5,4,2.0515012914673947,2.0,1.0167235478174637
+delhi,Aura Pizzas - Sector 135,7,calibrated,0,491,22.083624887297958,14.0,13.389569441092744
+delhi,Aura Pizzas - Sector 135,7,calibrated,1,413,63.320047307578335,57.0,49.29198702640872
+delhi,Aura Pizzas - Sector 135,7,calibrated,2,287,68.3761153914498,47.0,41.01027741885997
+delhi,Aura Pizzas - Sector 135,7,calibrated,3,26,8.632157702884674,13.0,6.981640488959339
+delhi,Aura Pizzas - Sector 135,7,calibrated,4,10,4.368994359852292,6.0,2.6716274718417656
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,0,321,14.889494041703543,9.0,8.70861560549459
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,1,216,34.35918775928867,33.0,27.832166189045267
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,2,244,59.07284698802432,58.0,43.75115073450638
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,3,339,120.46940927842468,124.0,78.94502919471519
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,4,151,66.7961795613679,56.0,35.48531721390168
+delhi,Aura Pizzas - Sector 4,1,uncalibrated,5,46,23.79063441792011,25.0,11.540559559768946
+delhi,Aura Pizzas - Sector 4,1,calibrated,0,306,10.424315130873925,6.0,5.759334311892827
+delhi,Aura Pizzas - Sector 4,1,calibrated,1,175,27.687206732708354,26.0,22.331281963101425
+delhi,Aura Pizzas - Sector 4,1,calibrated,2,265,66.87750828510413,65.0,48.723491682375794
+delhi,Aura Pizzas - Sector 4,1,calibrated,3,279,97.73544928020048,88.0,60.223919863048195
+delhi,Aura Pizzas - Sector 4,1,calibrated,4,231,103.38883833266746,96.0,56.40063103847159
+delhi,Aura Pizzas - Sector 4,1,calibrated,5,57,30.550068875289178,24.0,14.663329363435341
+delhi,Aura Pizzas - Sector 4,1,calibrated,6,4,2.447928651057662,0.0,1.498162408144726
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,0,309,14.348417447470311,10.0,9.500052425170946
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,1,208,33.06535918794869,31.0,26.295957837960444
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,2,241,58.7758153223711,59.0,44.00381350038306
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,3,320,114.01983168562819,114.0,74.13116195827416
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,4,144,63.48174426737143,59.0,34.593009685067116
+delhi,Aura Pizzas - Sector 4,2,uncalibrated,5,48,24.811563838644453,26.0,11.955064035008157
+delhi,Aura Pizzas - Sector 4,2,calibrated,0,289,9.88450082194874,5.0,4.90729512245952
+delhi,Aura Pizzas - Sector 4,2,calibrated,1,162,25.780742912432437,27.0,22.639070436098315
+delhi,Aura Pizzas - Sector 4,2,calibrated,2,255,64.41315003536539,55.0,43.15055958145288
+delhi,Aura Pizzas - Sector 4,2,calibrated,3,272,94.99046992907978,97.0,61.66938373536889
+delhi,Aura Pizzas - Sector 4,2,calibrated,4,233,104.14909104305617,89.0,56.067574048028945
+delhi,Aura Pizzas - Sector 4,2,calibrated,5,54,28.938867084231365,25.0,13.632059043968182
+delhi,Aura Pizzas - Sector 4,2,calibrated,6,5,3.0554555043938167,1.0,1.63935317605919
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,0,297,13.889674006041155,10.0,9.441328920323102
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,1,196,31.00381574518382,30.0,25.158162707102115
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,2,241,58.99045436240503,56.0,42.270591273311844
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,3,299,106.58132768834315,108.0,69.65261359239834
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,4,150,66.23278136661273,60.0,36.48492457152412
+delhi,Aura Pizzas - Sector 4,3,uncalibrated,5,40,20.760233645065984,24.0,9.944883389582007
+delhi,Aura Pizzas - Sector 4,3,calibrated,0,276,9.063978715771356,5.0,4.8155247999642254
+delhi,Aura Pizzas - Sector 4,3,calibrated,1,154,24.58945532688175,26.0,21.40993188261418
+delhi,Aura Pizzas - Sector 4,3,calibrated,2,246,62.407078318144855,54.0,41.75688848601034
+delhi,Aura Pizzas - Sector 4,3,calibrated,3,257,89.63365162535234,90.0,57.68814035809041
+delhi,Aura Pizzas - Sector 4,3,calibrated,4,225,100.34669935443429,87.0,53.800662879682505
+delhi,Aura Pizzas - Sector 4,3,calibrated,5,60,32.212571447242965,23.0,15.836431753245577
+delhi,Aura Pizzas - Sector 4,3,calibrated,6,5,3.073175182775543,3.0,1.2072537057290484
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,0,283,13.113346524598688,7.0,6.777911606392285
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,1,192,30.359099702017033,28.0,23.459270940344386
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,2,223,54.391440278995304,49.0,38.162815021700354
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,3,298,105.8764780998612,107.0,69.09493245951785
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,4,144,63.87574295655305,61.0,35.0167604490984
+delhi,Aura Pizzas - Sector 4,4,uncalibrated,5,36,18.671776453406533,20.0,8.984193592560688
+delhi,Aura Pizzas - Sector 4,4,calibrated,0,268,8.57968155150122,3.0,3.015203625226756
+delhi,Aura Pizzas - Sector 4,4,calibrated,1,140,22.298950351909745,18.0,15.736821601579006
+delhi,Aura Pizzas - Sector 4,4,calibrated,2,220,55.514185525837135,48.0,37.76376377846695
+delhi,Aura Pizzas - Sector 4,4,calibrated,3,242,84.1808075588716,80.0,52.820992121575124
+delhi,Aura Pizzas - Sector 4,4,calibrated,4,218,97.52351057504026,86.0,52.32776015483731
+delhi,Aura Pizzas - Sector 4,4,calibrated,5,80,42.82124869798507,35.0,20.497765297495533
+delhi,Aura Pizzas - Sector 4,4,calibrated,6,8,5.005871896179405,2.0,2.672459112524
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,0,270,12.504511285886117,6.0,5.886842208213462
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,1,183,28.77716919491821,22.0,19.254022597662118
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,2,223,54.647715882136865,49.0,38.55677554130921
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,3,274,97.59411347211247,99.0,63.909647413882276
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,4,140,61.67767606631132,57.0,33.95107227620992
+delhi,Aura Pizzas - Sector 4,5,uncalibrated,5,39,20.20383239042719,22.0,9.670631436223463
+delhi,Aura Pizzas - Sector 4,5,calibrated,0,248,7.706297622969334,1.0,1.2971176417730894
+delhi,Aura Pizzas - Sector 4,5,calibrated,1,130,20.563639546838488,13.0,12.204102092108034
+delhi,Aura Pizzas - Sector 4,5,calibrated,2,215,54.147629821548634,44.0,35.95589520807874
+delhi,Aura Pizzas - Sector 4,5,calibrated,3,245,85.30862901021027,79.0,53.326318661575414
+delhi,Aura Pizzas - Sector 4,5,calibrated,4,214,95.78324329482805,84.0,51.95252040486284
+delhi,Aura Pizzas - Sector 4,5,calibrated,5,69,37.05172492307043,33.0,17.549158186873814
+delhi,Aura Pizzas - Sector 4,5,calibrated,6,8,5.027960284924947,1.0,2.88306531171515
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,0,255,11.627825745850792,5.0,5.0507630763335705
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,1,175,27.12607397423646,24.0,20.477463259413412
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,2,220,53.987375627078684,51.0,38.948211208029775
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,3,255,90.81121338653148,89.0,58.341124872410056
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,4,138,60.456082002740054,60.0,34.02774645557223
+delhi,Aura Pizzas - Sector 4,6,uncalibrated,5,39,20.26645528774533,23.0,9.618581491562066
+delhi,Aura Pizzas - Sector 4,6,calibrated,0,238,7.230474754498578,1.0,1.273295015349418
+delhi,Aura Pizzas - Sector 4,6,calibrated,1,130,20.6458663541759,18.0,15.667863987416533
+delhi,Aura Pizzas - Sector 4,6,calibrated,2,209,52.86698366697827,43.0,34.64497232147359
+delhi,Aura Pizzas - Sector 4,6,calibrated,3,235,81.6774938388663,71.0,49.94546315150532
+delhi,Aura Pizzas - Sector 4,6,calibrated,4,207,92.54201786343327,92.0,50.70001200086668
+delhi,Aura Pizzas - Sector 4,6,calibrated,5,55,29.644694025231797,25.0,14.510570888931193
+delhi,Aura Pizzas - Sector 4,6,calibrated,6,8,4.9868616904930425,2.0,2.6377631626933082
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,0,245,11.231113697659335,5.0,5.016849604658333
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,1,166,25.952370386425287,26.0,21.70331437498117
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,2,208,50.866872202487315,45.0,35.28590320137697
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,3,253,90.322418088675,91.0,58.46596164961594
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,4,129,56.997061453266284,54.0,31.33094311678638
+delhi,Aura Pizzas - Sector 4,7,uncalibrated,5,34,17.756939915614602,20.0,8.322414448834804
+delhi,Aura Pizzas - Sector 4,7,calibrated,0,221,7.072375128891194,1.0,1.2496154749840356
+delhi,Aura Pizzas - Sector 4,7,calibrated,1,114,18.03668864134218,20.0,16.25584797051314
+delhi,Aura Pizzas - Sector 4,7,calibrated,2,203,51.42854665498029,43.0,33.79885212109755
+delhi,Aura Pizzas - Sector 4,7,calibrated,3,235,81.79987328290102,63.0,47.21287354953357
+delhi,Aura Pizzas - Sector 4,7,calibrated,4,203,90.61316210877115,86.0,49.63081189066735
+delhi,Aura Pizzas - Sector 4,7,calibrated,5,54,28.99578028312087,27.0,13.9441661904066
+delhi,Aura Pizzas - Sector 4,7,calibrated,6,5,3.0977330338569784,1.0,1.6834368554535273
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,0,521,26.195568236977426,22.0,20.835795204964917
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,1,499,75.09876726859763,73.0,61.989243082745844
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,2,270,67.05824336860513,66.0,48.95197813621252
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,3,118,40.01531914937396,40.0,26.610566713024607
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,4,88,39.1707313884215,42.0,22.058724206093892
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,5,19,10.126006621976174,13.0,4.586357686207589
+delhi,Aura Pizzas - Vasant Kunj,1,uncalibrated,6,2,1.2031298126014676,1.0,0.5224482865575146
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,0,521,26.195568236977426,22.0,20.835795204964917
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,1,499,75.09876726859764,73.0,61.98924308274583
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,2,270,67.05824336860513,66.0,48.95197813621252
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,3,118,40.01531914937396,40.0,26.610566713024607
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,4,88,39.1707313884215,42.0,22.058724206093896
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,5,19,10.126006621976174,13.0,4.586357686207589
+delhi,Aura Pizzas - Vasant Kunj,1,calibrated,6,2,1.2031298126014676,1.0,0.5224482865575146
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,0,503,25.3906258049381,23.0,21.758657049050534
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,1,478,71.98062290043319,72.0,60.91497710168113
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,2,264,65.6354763010973,64.0,47.94775231335406
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,3,118,40.504717914315975,45.0,28.260799250521444
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,4,75,33.55466342254045,36.0,18.760318813299943
+delhi,Aura Pizzas - Vasant Kunj,2,uncalibrated,5,23,12.272564733523527,15.0,5.563615152589
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,0,503,25.390625804938104,23.0,21.758657049050534
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,1,478,71.98062290043319,72.0,60.91497710168113
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,2,264,65.6354763010973,64.0,47.94775231335406
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,3,118,40.504717914315975,45.0,28.260799250521444
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,4,75,33.55466342254045,36.0,18.760318813299943
+delhi,Aura Pizzas - Vasant Kunj,2,calibrated,5,23,12.272564733523527,15.0,5.563615152589
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,0,481,24.188865505392577,21.0,20.130585758016267
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,1,457,68.38809131107729,71.0,59.700032089630795
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,2,262,64.8380521709935,64.0,47.79777510369398
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,3,111,38.23026011168342,38.0,25.42405967862621
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,4,73,32.610183068802094,38.0,18.759709754119736
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,5,20,10.623081442667264,14.0,4.857484944130026
+delhi,Aura Pizzas - Vasant Kunj,3,uncalibrated,6,1,0.6034163033315333,1.0,0.1572786284632264
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,0,481,24.188865505392577,21.0,20.130585758016267
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,1,457,68.38809131107729,71.0,59.700032089630795
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,2,262,64.8380521709935,64.0,47.79777510369398
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,3,111,38.23026011168342,38.0,25.42405967862621
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,4,73,32.61018306880209,38.0,18.759709754119736
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,5,20,10.623081442667264,14.0,4.857484944130026
+delhi,Aura Pizzas - Vasant Kunj,3,calibrated,6,1,0.6034163033315333,1.0,0.1572786284632264
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,0,458,22.899079248283606,22.0,20.90469278040557
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,1,452,67.94402327817168,69.0,58.37081527172063
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,2,245,61.01681000424435,65.0,47.226870931925745
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,3,106,36.68641240828018,40.0,24.942310204946303
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,4,68,30.501734249744022,36.0,17.16798935158388
+delhi,Aura Pizzas - Vasant Kunj,4,uncalibrated,5,20,10.681523902737336,12.0,4.825556932711411
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,0,458,22.899079248283606,22.0,20.90469278040557
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,1,452,67.94402327817168,69.0,58.37081527172063
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,2,245,61.01681000424435,65.0,47.226870931925745
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,3,106,36.68641240828018,40.0,24.942310204946306
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,4,68,30.501734249744022,36.0,17.16798935158388
+delhi,Aura Pizzas - Vasant Kunj,4,calibrated,5,20,10.681523902737336,12.0,4.825556932711411
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,0,436,21.61910000258721,21.0,19.899387685272192
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,1,437,65.69644693180126,64.0,54.275585697663566
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,2,235,58.50922271188156,60.0,43.897954414394235
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,3,103,35.73324993445042,40.0,24.727986578163666
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,4,64,28.808411424450753,34.0,16.22735350268364
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,5,17,9.04992093709706,10.0,4.16440903882924
+delhi,Aura Pizzas - Vasant Kunj,5,uncalibrated,6,1,0.6077068498913865,1.0,0.1538939156221392
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,0,436,21.61910000258721,21.0,19.899387685272195
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,1,437,65.69644693180126,64.0,54.275585697663566
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,2,235,58.50922271188156,60.0,43.897954414394235
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,3,103,35.73324993445042,40.0,24.727986578163666
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,4,64,28.808411424450753,34.0,16.227353502683645
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,5,17,9.04992093709706,10.0,4.16440903882924
+delhi,Aura Pizzas - Vasant Kunj,5,calibrated,6,1,0.6077068498913865,1.0,0.1538939156221392
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,0,417,20.72415973789223,18.0,17.117634489351637
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,1,417,62.642530080291124,63.0,53.56852233093666
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,2,229,57.00115250524013,62.0,44.417514532727225
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,3,90,30.977072965590498,34.0,21.131030451260614
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,4,65,28.96744900409757,34.0,16.318153780615468
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,5,18,9.522561568936988,11.0,4.18658320735219
+delhi,Aura Pizzas - Vasant Kunj,6,uncalibrated,6,1,0.6003740547744884,0.0,0.36044900564636034
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,0,417,20.72415973789223,18.0,17.117634489351637
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,1,417,62.642530080291124,63.0,53.56852233093666
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,2,229,57.00115250524013,62.0,44.417514532727225
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,3,90,30.977072965590498,34.0,21.131030451260614
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,4,65,28.96744900409757,34.0,16.318153780615468
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,5,18,9.522561568936988,11.0,4.18658320735219
+delhi,Aura Pizzas - Vasant Kunj,6,calibrated,6,1,0.6003740547744884,0.0,0.36044900564636034
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,0,392,19.207452070314712,17.0,16.251132758721944
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,1,408,60.99920887254456,63.0,53.18376286813375
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,2,209,51.82300022128928,52.0,37.83447613140477
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,3,93,31.752872178060034,34.0,21.41711286247967
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,4,62,27.702424534601512,29.0,15.461084768308897
+delhi,Aura Pizzas - Vasant Kunj,7,uncalibrated,5,17,9.080534874709684,12.0,4.07744329344782
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,0,392,19.207452070314712,17.0,16.251132758721944
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,1,408,60.99920887254456,63.0,53.18376286813375
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,2,209,51.82300022128928,52.0,37.83447613140477
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,3,93,31.752872178060034,34.0,21.41711286247967
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,4,62,27.70242453460151,29.0,15.461084768308897
+delhi,Aura Pizzas - Vasant Kunj,7,calibrated,5,17,9.080534874709684,12.0,4.07744329344782
+delhi,Swaad - DLF Phase 1,1,uncalibrated,0,1472,61.20984694154096,32.0,30.848634695647398
+delhi,Swaad - DLF Phase 1,1,uncalibrated,1,352,45.394655594302286,34.0,30.95579173289028
+delhi,Swaad - DLF Phase 1,1,uncalibrated,2,162,41.60887000230068,34.0,27.550508274337567
+delhi,Swaad - DLF Phase 1,1,uncalibrated,3,219,75.85728821100936,60.0,44.192127103925614
+delhi,Swaad - DLF Phase 1,1,uncalibrated,4,54,23.223568069962703,12.0,11.893443742103807
+delhi,Swaad - DLF Phase 1,1,calibrated,0,1767,43.15137593942713,59.0,55.295555676260236
+delhi,Swaad - DLF Phase 1,1,calibrated,1,159,23.89723636040776,29.0,23.752143487785304
+delhi,Swaad - DLF Phase 1,1,calibrated,2,206,51.75571143365418,50.0,37.879689394351374
+delhi,Swaad - DLF Phase 1,1,calibrated,3,111,37.873827332408275,31.0,22.976293496966527
+delhi,Swaad - DLF Phase 1,1,calibrated,4,16,6.680407625174167,3.0,3.352751234898649
+delhi,Swaad - DLF Phase 1,2,uncalibrated,0,1424,59.62624843735938,30.0,29.031408032508956
+delhi,Swaad - DLF Phase 1,2,uncalibrated,1,336,43.508475175200246,32.0,29.15758221770484
+delhi,Swaad - DLF Phase 1,2,uncalibrated,2,148,38.210436336021544,32.0,25.735483824133617
+delhi,Swaad - DLF Phase 1,2,uncalibrated,3,212,73.34438486868314,59.0,43.29261168171083
+delhi,Swaad - DLF Phase 1,2,uncalibrated,4,53,22.73564629379972,12.0,11.526230931274787
+delhi,Swaad - DLF Phase 1,2,uncalibrated,5,1,0.5036239605868046,0.0,0.2536370936771393
+delhi,Swaad - DLF Phase 1,2,calibrated,0,1703,42.04339210057759,54.0,50.71806372388885
+delhi,Swaad - DLF Phase 1,2,calibrated,1,147,22.15065373248654,29.0,23.466944270541084
+delhi,Swaad - DLF Phase 1,2,calibrated,2,196,49.398664432723834,47.0,35.901170124767795
+delhi,Swaad - DLF Phase 1,2,calibrated,3,109,36.91536434473688,33.0,23.19277784398529
+delhi,Swaad - DLF Phase 1,2,calibrated,4,19,7.989524276865022,2.0,3.642114847978284
+delhi,Swaad - DLF Phase 1,3,uncalibrated,0,1369,57.22073218951375,30.0,28.798917980327367
+delhi,Swaad - DLF Phase 1,3,uncalibrated,1,327,42.498089861809696,32.0,28.593810706447698
+delhi,Swaad - DLF Phase 1,3,uncalibrated,2,142,37.15901571254967,30.0,24.139984391625006
+delhi,Swaad - DLF Phase 1,3,uncalibrated,3,199,68.96490964446852,57.0,40.95147032105149
+delhi,Swaad - DLF Phase 1,3,uncalibrated,4,51,21.812702031028905,10.0,10.907380646435072
+delhi,Swaad - DLF Phase 1,3,uncalibrated,5,1,0.5023063280233179,1.0,0.24769899112563326
+delhi,Swaad - DLF Phase 1,3,calibrated,0,1648,41.039516215404134,51.0,48.00703215512754
+delhi,Swaad - DLF Phase 1,3,calibrated,1,138,21.3458642692086,30.0,24.023517286464564
+delhi,Swaad - DLF Phase 1,3,calibrated,2,195,48.91906440515649,48.0,36.35159634547297
+delhi,Swaad - DLF Phase 1,3,calibrated,3,98,33.304261641640345,28.0,20.895923932213073
+delhi,Swaad - DLF Phase 1,3,calibrated,4,10,4.230830573962693,3.0,2.226010745407212
+delhi,Swaad - DLF Phase 1,4,uncalibrated,0,1321,55.561847647206434,28.0,27.29904967497074
+delhi,Swaad - DLF Phase 1,4,uncalibrated,1,307,39.95869146933519,30.0,27.0945087296994
+delhi,Swaad - DLF Phase 1,4,uncalibrated,2,139,36.511028068571534,32.0,25.09290088633922
+delhi,Swaad - DLF Phase 1,4,uncalibrated,3,186,64.38348274148368,51.0,37.606152734822906
+delhi,Swaad - DLF Phase 1,4,uncalibrated,4,51,21.747295575350574,13.0,11.443348007087854
+delhi,Swaad - DLF Phase 1,4,uncalibrated,5,1,0.5144923085209836,1.0,0.23571771848528378
+delhi,Swaad - DLF Phase 1,4,calibrated,0,1592,37.513324561736894,51.0,48.09675048935628
+delhi,Swaad - DLF Phase 1,4,calibrated,1,123,19.022896221938957,27.0,21.58907945228816
+delhi,Swaad - DLF Phase 1,4,calibrated,2,190,47.326266698251985,47.0,35.529990021234205
+delhi,Swaad - DLF Phase 1,4,calibrated,3,90,30.637001546403543,28.0,19.799953944697005
+delhi,Swaad - DLF Phase 1,4,calibrated,4,10,4.186045913077483,2.0,1.9785413957715088
+delhi,Swaad - DLF Phase 1,5,uncalibrated,0,1265,53.22395561582526,28.0,27.086072173922794
+delhi,Swaad - DLF Phase 1,5,uncalibrated,1,290,37.49309977313844,28.0,25.532040413654606
+delhi,Swaad - DLF Phase 1,5,uncalibrated,2,131,33.98098359763293,33.0,24.885293097358925
+delhi,Swaad - DLF Phase 1,5,uncalibrated,3,185,63.77943903315273,50.0,36.976125016213295
+delhi,Swaad - DLF Phase 1,5,uncalibrated,4,49,20.961772206824566,10.0,10.57708362620853
+delhi,Swaad - DLF Phase 1,5,calibrated,0,1524,35.96741533034579,53.0,49.596495894883645
+delhi,Swaad - DLF Phase 1,5,calibrated,1,118,18.267755520534394,25.0,19.829822618812113
+delhi,Swaad - DLF Phase 1,5,calibrated,2,177,43.84946883971352,44.0,32.963512220990125
+delhi,Swaad - DLF Phase 1,5,calibrated,3,90,30.5183195152653,26.0,19.149187433223897
+delhi,Swaad - DLF Phase 1,5,calibrated,4,11,4.557906561402276,1.0,2.089246700575359
+delhi,Swaad - DLF Phase 1,6,uncalibrated,0,1205,50.565282941160646,24.0,23.61561849502945
+delhi,Swaad - DLF Phase 1,6,uncalibrated,1,282,36.24942118276412,29.0,25.921702050966424
+delhi,Swaad - DLF Phase 1,6,uncalibrated,2,120,30.965940271163298,27.0,21.105732626562187
+delhi,Swaad - DLF Phase 1,6,uncalibrated,3,177,60.57438806414413,50.0,36.057944472163925
+delhi,Swaad - DLF Phase 1,6,uncalibrated,4,52,22.16748686892103,12.0,11.378417478290318
+delhi,Swaad - DLF Phase 1,6,calibrated,0,1459,33.627471224796636,48.0,45.07226694577943
+delhi,Swaad - DLF Phase 1,6,calibrated,1,120,18.779743661444623,25.0,20.06354934896903
+delhi,Swaad - DLF Phase 1,6,calibrated,2,173,42.89377277386801,50.0,35.304213500412786
+delhi,Swaad - DLF Phase 1,6,calibrated,3,77,26.418794779173655,18.0,14.817608903875517
+delhi,Swaad - DLF Phase 1,6,calibrated,4,7,2.9087192561137782,1.0,1.381928646224945
+delhi,Swaad - DLF Phase 1,7,uncalibrated,0,1149,48.168376994484206,24.0,23.455257663333693
+delhi,Swaad - DLF Phase 1,7,uncalibrated,1,275,35.38467644758249,28.0,24.80593222072537
+delhi,Swaad - DLF Phase 1,7,uncalibrated,2,121,31.66654717212095,27.0,21.184456897340787
+delhi,Swaad - DLF Phase 1,7,uncalibrated,3,163,56.20796059652473,48.0,33.763464838606446
+delhi,Swaad - DLF Phase 1,7,uncalibrated,4,47,20.04527046721224,12.0,10.31541698887328
+delhi,Swaad - DLF Phase 1,7,uncalibrated,5,1,0.5056323347430798,0.0,0.2556640579377379
+delhi,Swaad - DLF Phase 1,7,calibrated,0,1395,32.406479820701406,46.0,43.12138408755524
+delhi,Swaad - DLF Phase 1,7,calibrated,1,115,17.898385865752324,29.0,22.268414984871473
+delhi,Swaad - DLF Phase 1,7,calibrated,2,168,41.63270962875549,43.0,31.041212626396145
+delhi,Swaad - DLF Phase 1,7,calibrated,3,74,25.40127224391064,20.0,15.200936991001816
+delhi,Swaad - DLF Phase 1,7,calibrated,4,4,1.7424087571885196,1.0,0.8891605069966733
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,0,1128,48.938098020324915,31.0,29.239321351245295
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,1,477,66.9955563076561,56.0,48.88081170958134
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,2,234,57.44899068865909,52.0,40.026254680004385
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,3,188,64.836236533663,52.0,38.85301862527739
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,4,70,31.950760325365792,33.0,17.33569144079825
+delhi,Swaad - Greater Kailash 2 (GK2),1,uncalibrated,5,20,10.254344652489296,6.0,5.12782357340944
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,0,1402,43.13644672828562,58.0,53.70407910548191
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,1,357,50.86100592768848,57.0,47.97164348766579
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,2,171,42.483740324934416,51.0,35.617627388296114
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,3,126,43.148123969482,40.0,27.020324024508167
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,4,56,24.66980172751304,23.0,13.493749473296743
+delhi,Swaad - Greater Kailash 2 (GK2),1,calibrated,5,5,2.6391016492904815,1.0,1.330330861574128
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,0,1088,47.329642619206524,31.0,29.22411273631668
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,1,466,65.72826970967805,51.0,45.58745830880666
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,2,216,53.36644235478915,53.0,39.88200719230316
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,3,186,64.26608359476442,52.0,38.25656711213905
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,4,67,30.719501954319117,29.0,16.231700272340078
+delhi,Swaad - Greater Kailash 2 (GK2),2,uncalibrated,5,16,8.294463425619668,7.0,4.060657089756697
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,0,1354,42.020055590760286,55.0,51.23292968139801
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,1,341,48.5773246704066,57.0,47.92083622563686
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,2,168,42.06276463288833,47.0,33.68385386958404
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,3,119,41.0665138310279,37.0,25.746746140049844
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,4,53,23.46064919124804,25.0,13.252209935457556
+delhi,Swaad - Greater Kailash 2 (GK2),2,calibrated,5,4,2.123122613191403,2.0,1.08003990543318
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,0,1049,45.811482334532975,29.0,27.434451003499163
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,1,448,63.230363529495236,50.0,44.3069858150931
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,2,205,50.904766273242174,47.0,36.39758072231653
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,3,173,59.40508089437992,47.0,35.1556135716511
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,4,74,33.65529804123386,32.0,17.895666886036746
+delhi,Swaad - Greater Kailash 2 (GK2),3,uncalibrated,5,12,6.1409776054052125,4.0,3.013432151031004
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,0,1305,41.0319851803841,54.0,49.97664399652854
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,1,321,45.683566588888645,54.0,44.883268743576394
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,2,169,42.500220640214636,40.0,30.441997344228955
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,3,113,39.22781347140972,37.0,24.904502709521132
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,4,49,21.665858329409275,22.0,12.307167420456974
+delhi,Swaad - Greater Kailash 2 (GK2),3,calibrated,5,4,2.092361221280134,2.0,0.967674292730104
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,0,1007,43.958003268841,29.0,27.178717759766606
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,1,439,62.50112462617642,49.0,43.32957149873825
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,2,183,45.62411491730567,40.0,31.47170167316836
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,3,173,59.315799021881766,49.0,36.04340577953039
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,4,68,31.007012119547035,27.0,16.511372643780664
+delhi,Swaad - Greater Kailash 2 (GK2),4,uncalibrated,5,13,6.697578529114546,5.0,3.339237478120986
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,0,1245,38.829528642850065,53.0,48.871405518554646
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,1,322,45.649733060385294,49.0,41.51711297177805
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,2,154,38.53219614144884,41.0,30.168911056411773
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,3,112,38.45330072429833,41.0,25.414192120729673
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,4,47,20.609365696916388,14.0,10.607320569324948
+delhi,Swaad - Greater Kailash 2 (GK2),4,calibrated,5,3,1.5736837035349995,1.0,0.7828237340301369
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,0,972,42.78007496905049,27.0,25.42809781396148
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,1,406,57.67120443240135,49.0,42.788475689417226
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,2,188,46.594252122330204,41.0,32.11564174135475
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,3,159,54.59182528193932,46.0,33.79596126858492
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,4,66,29.95116872233474,29.0,16.210745236501346
+delhi,Swaad - Greater Kailash 2 (GK2),5,uncalibrated,5,14,7.247257194079804,4.0,3.5522510605743287
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,0,1210,37.68239516037677,50.0,46.33734861471018
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,1,295,41.675728926961746,51.0,42.70754170262904
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,2,152,38.20459618472099,46.0,32.4135480321403
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,3,97,33.32673503246474,28.0,19.845696441276512
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,4,45,19.786331491807356,18.0,11.192863335541336
+delhi,Swaad - Greater Kailash 2 (GK2),5,calibrated,5,6,3.07469570135067,3.0,1.5158428516815277
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,0,937,41.592174168142286,25.0,23.766963321685633
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,1,378,53.75544146860507,48.0,41.31868731090608
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,2,179,44.026022874041374,39.0,30.260783377211325
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,3,158,54.11944092329609,46.0,33.47287732680353
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,4,60,27.178580407797305,25.0,14.620090439141121
+delhi,Swaad - Greater Kailash 2 (GK2),6,uncalibrated,5,15,7.7112607501947545,6.0,3.7874262613353653
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,0,1156,36.36253027528057,47.0,43.547804302666435
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,1,289,40.811816376401936,53.0,43.63810845558372
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,2,149,37.83096590755727,43.0,30.671897989939822
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,3,89,30.451236948964755,29.0,19.03668476320004
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,4,42,18.50961707921196,16.0,10.10620368387734
+delhi,Swaad - Greater Kailash 2 (GK2),6,calibrated,5,2,1.0358076916020091,1.0,0.4878198234307092
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,0,896,39.80456361712391,24.0,22.751185283812948
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,1,363,51.60946855805892,43.0,37.906651891958646
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,2,174,43.23123620557875,43.0,32.19810004544593
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,3,146,50.21683660019322,43.0,30.977106952178126
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,4,55,24.873040323754278,21.0,13.024383427450255
+delhi,Swaad - Greater Kailash 2 (GK2),7,uncalibrated,5,15,7.820829049324349,7.0,3.8650530828683576
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,0,1108,35.91657535799038,49.0,44.96407884964091
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,1,256,36.35581286567238,40.0,33.61538399357586
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,2,149,37.26355997967089,47.0,32.968548700555274
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,3,90,30.846530271852053,25.0,18.148524248193887
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,4,39,17.133056664199515,18.0,9.665999844718154
+delhi,Swaad - Greater Kailash 2 (GK2),7,calibrated,5,7,3.6366755124299024,2.0,1.8128374753727752
+delhi,Swaad - Sector 135,1,uncalibrated,0,665,37.93714573194184,25.0,24.043166948774882
+delhi,Swaad - Sector 135,1,uncalibrated,1,384,55.60938172070016,45.0,39.50502688900428
+delhi,Swaad - Sector 135,1,uncalibrated,2,190,45.51411504487302,38.0,30.162770826619973
+delhi,Swaad - Sector 135,1,uncalibrated,3,46,15.782023245536879,7.0,7.486927396279353
+delhi,Swaad - Sector 135,1,uncalibrated,4,25,11.203685799112298,11.0,6.04303323704596
+delhi,Swaad - Sector 135,1,uncalibrated,5,13,6.885561073992243,5.0,3.4823752125291034
+delhi,Swaad - Sector 135,1,calibrated,0,665,37.93714573194184,25.0,24.043166948774882
+delhi,Swaad - Sector 135,1,calibrated,1,384,55.60938172070016,45.0,39.505026889004284
+delhi,Swaad - Sector 135,1,calibrated,2,190,45.51411504487302,38.0,30.162770826619973
+delhi,Swaad - Sector 135,1,calibrated,3,46,15.782023245536879,7.0,7.486927396279353
+delhi,Swaad - Sector 135,1,calibrated,4,25,11.203685799112298,11.0,6.04303323704596
+delhi,Swaad - Sector 135,1,calibrated,5,13,6.885561073992243,5.0,3.4823752125291034
+delhi,Swaad - Sector 135,2,uncalibrated,0,628,36.17773943740682,22.0,21.32530759620361
+delhi,Swaad - Sector 135,2,uncalibrated,1,367,52.92989178604403,43.0,37.632791283180126
+delhi,Swaad - Sector 135,2,uncalibrated,2,188,45.56737685800179,37.0,30.276865558835482
+delhi,Swaad - Sector 135,2,uncalibrated,3,39,13.354877918172095,9.0,7.4692054479305865
+delhi,Swaad - Sector 135,2,uncalibrated,4,24,10.530576129346581,10.0,5.811487912774471
+delhi,Swaad - Sector 135,2,uncalibrated,5,15,8.024933072877394,7.0,3.9837726294527274
+delhi,Swaad - Sector 135,2,calibrated,0,628,36.17773943740682,22.0,21.325307596203608
+delhi,Swaad - Sector 135,2,calibrated,1,367,52.92989178604404,43.0,37.632791283180126
+delhi,Swaad - Sector 135,2,calibrated,2,188,45.56737685800179,37.0,30.276865558835482
+delhi,Swaad - Sector 135,2,calibrated,3,39,13.354877918172095,9.0,7.4692054479305865
+delhi,Swaad - Sector 135,2,calibrated,4,24,10.530576129346583,10.0,5.811487912774471
+delhi,Swaad - Sector 135,2,calibrated,5,15,8.024933072877394,7.0,3.9837726294527274
+delhi,Swaad - Sector 135,3,uncalibrated,0,593,34.525689943081815,22.0,21.178829986155566
+delhi,Swaad - Sector 135,3,uncalibrated,1,348,50.424181086360136,40.0,35.267209277509025
+delhi,Swaad - Sector 135,3,uncalibrated,2,179,43.5602591701786,40.0,31.338749070997565
+delhi,Swaad - Sector 135,3,uncalibrated,3,43,14.664305622365502,8.0,7.577726145289805
+delhi,Swaad - Sector 135,3,uncalibrated,4,25,11.159550575712526,13.0,6.003067541020553
+delhi,Swaad - Sector 135,3,uncalibrated,5,12,6.4453475413467425,3.0,3.3081991682463663
+delhi,Swaad - Sector 135,3,calibrated,0,593,34.525689943081815,22.0,21.178829986155566
+delhi,Swaad - Sector 135,3,calibrated,1,348,50.424181086360136,40.0,35.267209277509025
+delhi,Swaad - Sector 135,3,calibrated,2,179,43.56025917017859,40.0,31.338749070997565
+delhi,Swaad - Sector 135,3,calibrated,3,43,14.664305622365502,8.0,7.577726145289804
+delhi,Swaad - Sector 135,3,calibrated,4,25,11.159550575712526,13.0,6.003067541020553
+delhi,Swaad - Sector 135,3,calibrated,5,12,6.4453475413467425,3.0,3.3081991682463663
+delhi,Swaad - Sector 135,4,uncalibrated,0,557,32.71845782121303,23.0,21.871099955610745
+delhi,Swaad - Sector 135,4,uncalibrated,1,328,47.20022465302372,34.0,30.5029301210136
+delhi,Swaad - Sector 135,4,uncalibrated,2,175,42.33712150000268,37.0,30.08964494514461
+delhi,Swaad - Sector 135,4,uncalibrated,3,44,15.02584524176612,10.0,8.373818773188658
+delhi,Swaad - Sector 135,4,uncalibrated,4,23,10.27181396518877,10.0,5.677495510724457
+delhi,Swaad - Sector 135,4,uncalibrated,5,13,6.90864534410987,6.0,3.4292194597305645
+delhi,Swaad - Sector 135,4,calibrated,0,557,32.71845782121302,23.0,21.871099955610745
+delhi,Swaad - Sector 135,4,calibrated,1,328,47.20022465302372,34.0,30.5029301210136
+delhi,Swaad - Sector 135,4,calibrated,2,175,42.33712150000268,37.0,30.08964494514461
+delhi,Swaad - Sector 135,4,calibrated,3,44,15.02584524176612,10.0,8.37381877318866
+delhi,Swaad - Sector 135,4,calibrated,4,23,10.27181396518877,10.0,5.677495510724457
+delhi,Swaad - Sector 135,4,calibrated,5,13,6.90864534410987,6.0,3.4292194597305645
+delhi,Swaad - Sector 135,5,uncalibrated,0,516,30.368631721425533,20.0,19.25122580431409
+delhi,Swaad - Sector 135,5,uncalibrated,1,321,46.04968988615541,25.0,23.918502918095932
+delhi,Swaad - Sector 135,5,uncalibrated,2,167,40.64121192356659,33.0,27.458070017470767
+delhi,Swaad - Sector 135,5,uncalibrated,3,43,14.678087816062627,10.0,8.040532936474108
+delhi,Swaad - Sector 135,5,uncalibrated,4,24,10.883870244485022,10.0,5.760540400924368
+delhi,Swaad - Sector 135,5,uncalibrated,5,11,5.923157571892766,5.0,2.9784543229181337
+delhi,Swaad - Sector 135,5,calibrated,0,516,30.368631721425537,20.0,19.25122580431409
+delhi,Swaad - Sector 135,5,calibrated,1,321,46.04968988615541,25.0,23.918502918095932
+delhi,Swaad - Sector 135,5,calibrated,2,167,40.64121192356659,33.0,27.458070017470767
+delhi,Swaad - Sector 135,5,calibrated,3,43,14.678087816062627,10.0,8.040532936474108
+delhi,Swaad - Sector 135,5,calibrated,4,24,10.883870244485022,10.0,5.760540400924368
+delhi,Swaad - Sector 135,5,calibrated,5,11,5.923157571892766,5.0,2.9784543229181337
+delhi,Swaad - Sector 135,6,uncalibrated,0,475,28.196729899874107,17.0,16.608612409088334
+delhi,Swaad - Sector 135,6,uncalibrated,1,307,43.89089146578726,23.0,22.545960715678905
+delhi,Swaad - Sector 135,6,uncalibrated,2,165,40.150286147840404,34.0,27.398527964345213
+delhi,Swaad - Sector 135,6,uncalibrated,3,40,13.46403804839351,7.0,6.693972864280609
+delhi,Swaad - Sector 135,6,uncalibrated,4,23,10.300896106677769,9.0,5.403095768242064
+delhi,Swaad - Sector 135,6,uncalibrated,5,10,5.299117697090848,5.0,2.675807823772016
+delhi,Swaad - Sector 135,6,uncalibrated,6,2,1.2222456046775996,0.0,0.747135611479656
+delhi,Swaad - Sector 135,6,calibrated,0,475,28.196729899874107,17.0,16.60861240908833
+delhi,Swaad - Sector 135,6,calibrated,1,307,43.89089146578726,23.0,22.545960715678905
+delhi,Swaad - Sector 135,6,calibrated,2,165,40.150286147840404,34.0,27.398527964345213
+delhi,Swaad - Sector 135,6,calibrated,3,40,13.46403804839351,7.0,6.6939728642806084
+delhi,Swaad - Sector 135,6,calibrated,4,23,10.300896106677772,9.0,5.403095768242064
+delhi,Swaad - Sector 135,6,calibrated,5,10,5.299117697090848,5.0,2.675807823772016
+delhi,Swaad - Sector 135,6,calibrated,6,2,1.2222456046775996,0.0,0.747135611479656
+delhi,Swaad - Sector 135,7,uncalibrated,0,440,26.198440578097916,13.0,12.91167372761642
+delhi,Swaad - Sector 135,7,uncalibrated,1,291,41.216066399210305,17.0,18.156502050695735
+delhi,Swaad - Sector 135,7,uncalibrated,2,164,39.961600733032824,26.0,23.19683191389059
+delhi,Swaad - Sector 135,7,uncalibrated,3,38,12.75513714302226,9.0,7.33391869681265
+delhi,Swaad - Sector 135,7,uncalibrated,4,21,9.41832948949523,8.0,5.096209831409226
+delhi,Swaad - Sector 135,7,uncalibrated,5,11,5.931697358944849,5.0,2.862478193763222
+delhi,Swaad - Sector 135,7,uncalibrated,6,2,1.2051754403667432,0.0,0.7262338563990347
+delhi,Swaad - Sector 135,7,calibrated,0,440,26.198440578097916,13.0,12.91167372761642
+delhi,Swaad - Sector 135,7,calibrated,1,291,41.216066399210305,17.0,18.156502050695735
+delhi,Swaad - Sector 135,7,calibrated,2,164,39.961600733032824,26.0,23.19683191389059
+delhi,Swaad - Sector 135,7,calibrated,3,38,12.75513714302226,9.0,7.33391869681265
+delhi,Swaad - Sector 135,7,calibrated,4,21,9.41832948949523,8.0,5.096209831409225
+delhi,Swaad - Sector 135,7,calibrated,5,11,5.931697358944849,5.0,2.862478193763222
+delhi,Swaad - Sector 135,7,calibrated,6,2,1.2051754403667432,0.0,0.7262338563990347
+delhi,Swaad - Sector 4,1,uncalibrated,0,1309,50.61454039005601,34.0,32.741770264230276
+delhi,Swaad - Sector 4,1,uncalibrated,1,416,58.01162061120905,50.0,44.49772672785164
+delhi,Swaad - Sector 4,1,uncalibrated,2,162,40.5554933927305,45.0,32.61373048585976
+delhi,Swaad - Sector 4,1,uncalibrated,3,133,45.52803482135896,29.0,24.57541154741768
+delhi,Swaad - Sector 4,1,uncalibrated,4,68,30.01750624231506,29.0,16.501854132415797
+delhi,Swaad - Sector 4,1,uncalibrated,5,21,11.321836356814373,6.0,5.68405600665334
+delhi,Swaad - Sector 4,1,uncalibrated,6,1,0.6034994269373245,1.0,0.15721270443903007
+delhi,Swaad - Sector 4,1,calibrated,0,1309,50.61454039005601,34.0,32.741770264230276
+delhi,Swaad - Sector 4,1,calibrated,1,416,58.01162061120905,50.0,44.49772672785164
+delhi,Swaad - Sector 4,1,calibrated,2,162,40.5554933927305,45.0,32.61373048585976
+delhi,Swaad - Sector 4,1,calibrated,3,133,45.52803482135896,29.0,24.57541154741768
+delhi,Swaad - Sector 4,1,calibrated,4,68,30.01750624231506,29.0,16.501854132415797
+delhi,Swaad - Sector 4,1,calibrated,5,21,11.321836356814373,6.0,5.68405600665334
+delhi,Swaad - Sector 4,1,calibrated,6,1,0.6034994269373245,1.0,0.15721270443903007
+delhi,Swaad - Sector 4,2,uncalibrated,0,1264,48.90304256440464,34.0,32.683569948824186
+delhi,Swaad - Sector 4,2,uncalibrated,1,402,56.034398106441756,51.0,44.873794346343985
+delhi,Swaad - Sector 4,2,uncalibrated,2,149,37.43192037349347,38.0,28.599853121378935
+delhi,Swaad - Sector 4,2,uncalibrated,3,134,45.88316854422758,37.0,27.292100605331036
+delhi,Swaad - Sector 4,2,uncalibrated,4,62,27.42440513836442,25.0,14.710376901774081
+delhi,Swaad - Sector 4,2,uncalibrated,5,20,10.762936266003319,6.0,5.419586318028175
+delhi,Swaad - Sector 4,2,uncalibrated,6,1,0.6165765163197126,1.0,0.14701356783752764
+delhi,Swaad - Sector 4,2,calibrated,0,1264,48.90304256440464,34.0,32.683569948824186
+delhi,Swaad - Sector 4,2,calibrated,1,402,56.034398106441756,51.0,44.873794346343985
+delhi,Swaad - Sector 4,2,calibrated,2,149,37.43192037349347,38.0,28.599853121378935
+delhi,Swaad - Sector 4,2,calibrated,3,134,45.88316854422758,37.0,27.292100605331036
+delhi,Swaad - Sector 4,2,calibrated,4,62,27.42440513836442,25.0,14.710376901774081
+delhi,Swaad - Sector 4,2,calibrated,5,20,10.762936266003319,6.0,5.419586318028175
+delhi,Swaad - Sector 4,2,calibrated,6,1,0.6165765163197126,1.0,0.14701356783752764
+delhi,Swaad - Sector 4,3,uncalibrated,0,1214,46.79440740701698,29.0,28.302623591321407
+delhi,Swaad - Sector 4,3,uncalibrated,1,386,53.5044621088669,47.0,41.384187297095245
+delhi,Swaad - Sector 4,3,uncalibrated,2,146,36.510529263177176,35.0,26.842335702938914
+delhi,Swaad - Sector 4,3,uncalibrated,3,130,44.761913487259974,37.0,26.873171152186927
+delhi,Swaad - Sector 4,3,uncalibrated,4,57,25.09685782549686,24.0,13.596938272924785
+delhi,Swaad - Sector 4,3,uncalibrated,5,20,10.774227708586485,6.0,5.3819058517066924
+delhi,Swaad - Sector 4,3,uncalibrated,6,1,0.6010386387425851,0.0,0.36124744526153973
+delhi,Swaad - Sector 4,3,calibrated,0,1214,46.79440740701698,29.0,28.302623591321407
+delhi,Swaad - Sector 4,3,calibrated,1,386,53.5044621088669,47.0,41.384187297095245
+delhi,Swaad - Sector 4,3,calibrated,2,146,36.510529263177176,35.0,26.842335702938914
+delhi,Swaad - Sector 4,3,calibrated,3,130,44.761913487259974,37.0,26.873171152186927
+delhi,Swaad - Sector 4,3,calibrated,4,57,25.09685782549686,24.0,13.596938272924785
+delhi,Swaad - Sector 4,3,calibrated,5,20,10.774227708586485,6.0,5.3819058517066924
+delhi,Swaad - Sector 4,3,calibrated,6,1,0.6010386387425851,0.0,0.36124744526153973
+delhi,Swaad - Sector 4,4,uncalibrated,0,1168,45.195636575453705,28.0,27.260087638762144
+delhi,Swaad - Sector 4,4,uncalibrated,1,366,50.55428489112283,42.0,37.8058546372651
+delhi,Swaad - Sector 4,4,uncalibrated,2,144,35.98403547483733,40.0,29.29990790025701
+delhi,Swaad - Sector 4,4,uncalibrated,3,123,42.53093652431921,34.0,25.103689991712937
+delhi,Swaad - Sector 4,4,uncalibrated,4,56,24.594576646780745,24.0,13.382470886651783
+delhi,Swaad - Sector 4,4,uncalibrated,5,18,9.720437020058661,6.0,4.770639215389105
+delhi,Swaad - Sector 4,4,uncalibrated,6,1,0.6047582859588218,0.0,0.36573258443585205
+delhi,Swaad - Sector 4,4,calibrated,0,1168,45.195636575453705,28.0,27.260087638762144
+delhi,Swaad - Sector 4,4,calibrated,1,366,50.55428489112283,42.0,37.8058546372651
+delhi,Swaad - Sector 4,4,calibrated,2,144,35.98403547483733,40.0,29.29990790025701
+delhi,Swaad - Sector 4,4,calibrated,3,123,42.53093652431921,34.0,25.103689991712937
+delhi,Swaad - Sector 4,4,calibrated,4,56,24.594576646780745,24.0,13.382470886651783
+delhi,Swaad - Sector 4,4,calibrated,5,18,9.720437020058661,6.0,4.770639215389105
+delhi,Swaad - Sector 4,4,calibrated,6,1,0.6047582859588218,0.0,0.36573258443585205
+delhi,Swaad - Sector 4,5,uncalibrated,0,1114,42.69324087357919,27.0,26.236412956168053
+delhi,Swaad - Sector 4,5,uncalibrated,1,359,49.62986077735573,37.0,33.90321952330528
+delhi,Swaad - Sector 4,5,uncalibrated,2,134,33.523307750334105,38.0,27.885306501151067
+delhi,Swaad - Sector 4,5,uncalibrated,3,122,42.347624510750485,36.0,25.885141590016183
+delhi,Swaad - Sector 4,5,uncalibrated,4,53,23.446421199425984,23.0,12.931026212976889
+delhi,Swaad - Sector 4,5,uncalibrated,5,15,8.206519767432495,5.0,4.09984276729814
+delhi,Swaad - Sector 4,5,uncalibrated,6,1,0.6177462188289241,0.0,0.381610390877433
+delhi,Swaad - Sector 4,5,calibrated,0,1114,42.693240873579185,27.0,26.236412956168053
+delhi,Swaad - Sector 4,5,calibrated,1,359,49.62986077735573,37.0,33.90321952330528
+delhi,Swaad - Sector 4,5,calibrated,2,134,33.523307750334105,38.0,27.88530650115107
+delhi,Swaad - Sector 4,5,calibrated,3,122,42.347624510750485,36.0,25.885141590016183
+delhi,Swaad - Sector 4,5,calibrated,4,53,23.446421199425984,23.0,12.93102621297689
+delhi,Swaad - Sector 4,5,calibrated,5,15,8.206519767432495,5.0,4.09984276729814
+delhi,Swaad - Sector 4,5,calibrated,6,1,0.6177462188289241,0.0,0.381610390877433
+delhi,Swaad - Sector 4,6,uncalibrated,0,1070,41.215964155248614,27.0,26.11079328063459
+delhi,Swaad - Sector 4,6,uncalibrated,1,338,46.79541291394665,38.0,33.983965497578296
+delhi,Swaad - Sector 4,6,uncalibrated,2,129,32.05413277489997,34.0,25.29347479466673
+delhi,Swaad - Sector 4,6,uncalibrated,3,114,39.400349204688055,37.0,25.23610358030585
+delhi,Swaad - Sector 4,6,uncalibrated,4,54,23.83248803547507,23.0,13.146235340075641
+delhi,Swaad - Sector 4,6,uncalibrated,5,14,7.667884630209312,6.0,3.691141007772403
+delhi,Swaad - Sector 4,6,uncalibrated,6,1,0.6082438285961925,0.0,0.3699605550253544
+delhi,Swaad - Sector 4,6,calibrated,0,1070,41.21596415524861,27.0,26.11079328063459
+delhi,Swaad - Sector 4,6,calibrated,1,338,46.795412913946656,38.0,33.983965497578296
+delhi,Swaad - Sector 4,6,calibrated,2,129,32.05413277489997,34.0,25.29347479466673
+delhi,Swaad - Sector 4,6,calibrated,3,114,39.400349204688055,37.0,25.236103580305848
+delhi,Swaad - Sector 4,6,calibrated,4,54,23.83248803547507,23.0,13.146235340075641
+delhi,Swaad - Sector 4,6,calibrated,5,14,7.667884630209312,6.0,3.691141007772403
+delhi,Swaad - Sector 4,6,calibrated,6,1,0.6082438285961925,0.0,0.3699605550253544
+delhi,Swaad - Sector 4,7,uncalibrated,0,1016,38.775771673255974,20.0,20.052144464781968
+delhi,Swaad - Sector 4,7,uncalibrated,1,334,46.33475296964145,41.0,36.09180593507177
+delhi,Swaad - Sector 4,7,uncalibrated,2,125,31.61033797253587,32.0,24.120367274298843
+delhi,Swaad - Sector 4,7,uncalibrated,3,98,34.046813952362854,33.0,21.987005616822017
+delhi,Swaad - Sector 4,7,uncalibrated,4,56,24.657488935276543,23.0,13.479919119618604
+delhi,Swaad - Sector 4,7,uncalibrated,5,12,6.587238880841969,5.0,3.1945923021690352
+delhi,Swaad - Sector 4,7,uncalibrated,6,1,0.6226423589404233,0.0,0.3876835071468949
+delhi,Swaad - Sector 4,7,calibrated,0,1016,38.775771673255974,20.0,20.052144464781968
+delhi,Swaad - Sector 4,7,calibrated,1,334,46.33475296964145,41.0,36.09180593507177
+delhi,Swaad - Sector 4,7,calibrated,2,125,31.61033797253587,32.0,24.120367274298843
+delhi,Swaad - Sector 4,7,calibrated,3,98,34.046813952362854,33.0,21.987005616822017
+delhi,Swaad - Sector 4,7,calibrated,4,56,24.657488935276543,23.0,13.479919119618604
+delhi,Swaad - Sector 4,7,calibrated,5,12,6.587238880841969,5.0,3.1945923021690352
+delhi,Swaad - Sector 4,7,calibrated,6,1,0.6226423589404233,0.0,0.3876835071468949
+delhi,Swaad - Shahdara,1,uncalibrated,0,1008,43.72737998842176,19.0,19.39673397094913
+delhi,Swaad - Shahdara,1,uncalibrated,1,393,58.171079300921605,46.0,40.84437751283912
+delhi,Swaad - Shahdara,1,uncalibrated,2,202,49.49969356146231,43.0,34.42033535113214
+delhi,Swaad - Shahdara,1,uncalibrated,3,113,39.416647730641245,36.0,24.742560053943578
+delhi,Swaad - Shahdara,1,uncalibrated,4,28,12.088149351694579,12.0,6.97662029976168
+delhi,Swaad - Shahdara,1,uncalibrated,5,2,1.014923740612915,1.0,0.4904711190013048
+delhi,Swaad - Shahdara,1,calibrated,0,1269,37.68299709597423,45.0,42.432423272344046
+delhi,Swaad - Shahdara,1,calibrated,1,284,40.71137708991397,55.0,44.60644168338747
+delhi,Swaad - Shahdara,1,calibrated,2,119,28.77511828755226,30.0,22.083848257028144
+delhi,Swaad - Shahdara,1,calibrated,3,64,21.546823300105792,24.0,14.969754606702118
+delhi,Swaad - Shahdara,1,calibrated,4,10,4.243225427405496,3.0,2.2198853600294215
+delhi,Swaad - Shahdara,2,uncalibrated,0,978,42.863383662438494,21.0,21.024361138113346
+delhi,Swaad - Shahdara,2,uncalibrated,1,370,54.90526717734203,37.0,34.06948205210053
+delhi,Swaad - Shahdara,2,uncalibrated,2,198,48.83477379397412,43.0,33.89705059469158
+delhi,Swaad - Shahdara,2,uncalibrated,3,104,36.55031748777339,31.0,21.86465312937714
+delhi,Swaad - Shahdara,2,uncalibrated,4,29,12.490363084287974,12.0,7.041062981686781
+delhi,Swaad - Shahdara,2,uncalibrated,5,2,1.039293979887455,0.0,0.5401444204443333
+delhi,Swaad - Shahdara,2,calibrated,0,1240,36.20323356030242,43.0,40.87757906109887
+delhi,Swaad - Shahdara,2,calibrated,1,269,38.58418371996146,48.0,39.66664667027842
+delhi,Swaad - Shahdara,2,calibrated,2,114,27.948233611288078,32.0,23.06175216822595
+delhi,Swaad - Shahdara,2,calibrated,3,51,17.223348610724422,20.0,12.018343611702015
+delhi,Swaad - Shahdara,2,calibrated,4,7,3.011792656359725,1.0,1.463729278057737
+delhi,Swaad - Shahdara,3,uncalibrated,0,940,41.3058323084806,18.0,18.403469601344142
+delhi,Swaad - Shahdara,3,uncalibrated,1,354,52.3128403001353,34.0,31.484571026235134
+delhi,Swaad - Shahdara,3,uncalibrated,2,184,45.183622768354965,33.0,27.941092898567568
+delhi,Swaad - Shahdara,3,uncalibrated,3,105,36.42740277074832,32.0,22.23337208340168
+delhi,Swaad - Shahdara,3,uncalibrated,4,33,14.156735721399174,11.0,7.75945806459691
+delhi,Swaad - Shahdara,3,calibrated,0,1166,33.57407641273613,37.0,35.218472780669956
+delhi,Swaad - Shahdara,3,calibrated,1,256,35.968676398706705,38.0,31.939494521984034
+delhi,Swaad - Shahdara,3,calibrated,2,122,29.02240811728176,30.0,22.13934638197842
+delhi,Swaad - Shahdara,3,calibrated,3,64,21.83064932861587,20.0,13.617191831958785
+delhi,Swaad - Shahdara,3,calibrated,4,8,3.3798978160601507,3.0,1.931365381225968
+delhi,Swaad - Shahdara,4,uncalibrated,0,893,38.78156664975795,16.0,16.422491959791387
+delhi,Swaad - Shahdara,4,uncalibrated,1,347,50.97673582044858,29.0,27.956748671318067
+delhi,Swaad - Shahdara,4,uncalibrated,2,173,42.139637716376214,34.0,27.45412267061701
+delhi,Swaad - Shahdara,4,uncalibrated,3,110,38.189048697420496,32.0,22.560830441317762
+delhi,Swaad - Shahdara,4,uncalibrated,4,28,12.288913406677475,8.0,6.30784397000492
+delhi,Swaad - Shahdara,4,calibrated,0,1090,31.9764263056775,33.0,31.186666279298855
+delhi,Swaad - Shahdara,4,calibrated,1,272,38.35319968746513,33.0,28.439363827291594
+delhi,Swaad - Shahdara,4,calibrated,2,121,29.477536656318307,29.0,22.134619718831402
+delhi,Swaad - Shahdara,4,calibrated,3,56,19.078622114156737,19.0,12.632545446383638
+delhi,Swaad - Shahdara,4,calibrated,4,12,5.015531461841408,5.0,2.87547430611578
+delhi,Swaad - Shahdara,5,uncalibrated,0,853,36.85569703616447,16.0,16.24893622433713
+delhi,Swaad - Shahdara,5,uncalibrated,1,330,48.00521942947522,28.0,26.533391390660192
+delhi,Swaad - Shahdara,5,uncalibrated,2,172,41.8137827827523,33.0,26.76751310778281
+delhi,Swaad - Shahdara,5,uncalibrated,3,99,34.12602487070956,25.0,19.450607857186085
+delhi,Swaad - Shahdara,5,uncalibrated,4,31,13.249101746656992,11.0,7.393431312121429
+delhi,Swaad - Shahdara,5,uncalibrated,5,1,0.5118085599594117,0.0,0.26194800204772667
+delhi,Swaad - Shahdara,5,calibrated,0,1074,29.725792800493082,33.0,31.171352518806202
+delhi,Swaad - Shahdara,5,calibrated,1,238,33.638398622402065,34.0,28.532969375475496
+delhi,Swaad - Shahdara,5,calibrated,2,106,25.556155798334306,26.0,19.399313032174973
+delhi,Swaad - Shahdara,5,calibrated,3,59,20.226718696126984,17.0,12.173458661577234
+delhi,Swaad - Shahdara,5,calibrated,4,9,3.9163461644977264,3.0,2.140491152988757
+delhi,Swaad - Shahdara,6,uncalibrated,0,820,35.66597159678956,15.0,15.250478914608625
+delhi,Swaad - Shahdara,6,uncalibrated,1,310,45.31885610523531,25.0,24.039404256553254
+delhi,Swaad - Shahdara,6,uncalibrated,2,171,42.07405720234925,33.0,26.88831136772719
+delhi,Swaad - Shahdara,6,uncalibrated,3,88,30.63491931795692,26.0,18.438461904641166
+delhi,Swaad - Shahdara,6,uncalibrated,4,31,13.401878440608527,9.0,7.030261623633078
+delhi,Swaad - Shahdara,6,uncalibrated,5,1,0.5341659362439382,0.0,0.285333247443363
+delhi,Swaad - Shahdara,6,calibrated,0,1051,27.835165016489025,31.0,29.42270878828747
+delhi,Swaad - Shahdara,6,calibrated,1,216,30.855151047686107,33.0,27.854133878456466
+delhi,Swaad - Shahdara,6,calibrated,2,98,23.62572912993751,27.0,19.602432612954214
+delhi,Swaad - Shahdara,6,calibrated,3,47,16.04253369414409,15.0,10.015071180911118
+delhi,Swaad - Shahdara,6,calibrated,4,9,3.907911761230162,2.0,2.0611944305258896
+delhi,Swaad - Shahdara,7,uncalibrated,0,786,34.33432186073568,14.0,14.309297990900353
+delhi,Swaad - Shahdara,7,uncalibrated,1,295,43.46797241613878,24.0,23.08524387895102
+delhi,Swaad - Shahdara,7,uncalibrated,2,160,39.52148393279501,33.0,26.01138000707324
+delhi,Swaad - Shahdara,7,uncalibrated,3,82,28.521582079439867,19.0,15.613458941707105
+delhi,Swaad - Shahdara,7,uncalibrated,4,33,14.313520652833725,10.0,7.6793511331772235
+delhi,Swaad - Shahdara,7,calibrated,0,987,27.93478668183629,29.0,27.399663132938798
+delhi,Swaad - Shahdara,7,calibrated,1,216,31.065768438676262,31.0,26.202312986417816
+delhi,Swaad - Shahdara,7,calibrated,2,101,24.651009928416855,24.0,18.35835608897826
+delhi,Swaad - Shahdara,7,calibrated,3,46,15.899314119551462,14.0,9.82633933780214
+delhi,Swaad - Shahdara,7,calibrated,4,6,2.627758591407618,2.0,1.4931806536184966

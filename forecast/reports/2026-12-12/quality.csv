@@ -1,0 +1,17 @@
+dataset,outlet,orders,open_days,unknown_days,observed_item_days,zero_item_days,under14,flagged_dates
+delhi,Aura Pizzas - DLF Phase 1,2504,152,0,8823,6255,5,3
+delhi,Aura Pizzas - Greater Kailash 2 (GK2),4348,150,2,8871,5395,0,22
+delhi,Aura Pizzas - Sector 135,2026,152,0,8835,6746,1,8
+delhi,Aura Pizzas - Sector 4,4550,152,0,9020,5406,3,16
+delhi,Aura Pizzas - Vasant Kunj,916,127,0,6061,4868,2,10
+delhi,Swaad - DLF Phase 1,1049,150,2,9291,8024,0,11
+delhi,Swaad - Greater Kailash 2 (GK2),2729,152,0,10821,8210,1,11
+delhi,Swaad - Sector 135,351,76,76,3302,2811,4,6
+delhi,Swaad - Sector 4,1713,152,0,10302,8521,1,8
+delhi,Swaad - Shahdara,330,72,1,3996,3493,1,0
+london,London 1,13397,1210,223,245271,200607,0,5
+london,London 2,19658,1120,207,259217,202911,0,12
+indonesia,SHOP001,26250,272,0,25531,7909,0,0
+indonesia,SHOP002,10817,272,0,25418,15726,0,0
+indonesia,SHOP003,16753,272,0,25486,12011,0,0
+balaji,Balaji,1000,348,16,2410,1586,0,1
