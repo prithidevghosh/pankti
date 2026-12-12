@@ -22,6 +22,8 @@ Run the active evaluation from the repository root with the existing Delhi CSV a
 .data/forecast-env/bin/python forecast/all_datasets.py
 ```
 
+The active runner fits the current and trial forecasts using only prior services, writes the same next-service JSON as the local forecast command, and scores its dish estimates against the following service. By default it saves per-service results and dataset totals under `.data/forecast-evaluation/`. Add `--trial-dish-forecast` to a local `forecast/service.py` command to try the sale-size estimator on your own ledger. The switch applies to the next-day dish point estimate. Standard kitchen prep quantities and the dashboard default continue to use the current policy.
+
 ## Rare dishes and the historical cross-country study
 
 The [rare-dish backtest](reports/2026-12-12-rare/README.md) compares measured sales with simulated prep. Rare means a dish sold zero on more than half its observed service days. The service fits the chance of a sale and the size of a positive sale separately. The standard whole-portion policy provides the starting budget. An explicit `rare_prep: "previous"` setting keeps its per-dish quantities. The proposed `rare_prep: "target"` operating rule aims to cover 83% of recorded **portions**, using only completed services. Set `rare_prep` in the shop’s forecast settings to opt in. Omit an explicit shop quantile when opting in: explicit quantiles and per-dish cost settings override the target rule.
@@ -50,10 +52,10 @@ From the application repository root:
 uv venv --python 3.11 .data/forecast-env
 uv pip install --python .data/forecast-env/bin/python -r forecast/requirements.txt
 .data/forecast-env/bin/python forecast/test_service.py
-.data/forecast-env/bin/python forecast/run_study.py
+.data/forecast-env/bin/python forecast/all_datasets.py
 ```
 
-The study downloads and verifies the six public sources in `run_study.py`. Run `python forecast/revision_backtest.py` after the original study to repeat the paired revision and kitchen-service checks. Raw orders stay in the ignored `.data/rebuild` directory. Outlet-level results are CSVs and can be inspected as the run progresses. `--summarize-only` rebuilds the tables from existing completed outlet reports. For a single study, use `evaluate_service.py --dataset delhi` or `--dataset london --contexts 30 60 90 180 --modes M1`.
+The active runner reads the existing Delhi and Jalgaon data locally. Use `--root` for the directory containing `delhi.csv` and `--jalgaon` for the reconstructed daily CSV.
 
 A shop can supply order lines, or a unique daily dish-quantity export:
 
