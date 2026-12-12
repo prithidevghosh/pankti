@@ -140,10 +140,11 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     await link.click();
     await verifyKitchenPlan(page, origin);
     await page.getByRole('button', { name:'Prep plan',exact:true }).click();
-    const future = '2027-03-01';
+    const beyond = '2027-03-01';
     const datePicker = page.getByLabel('Forecast date', {exact:true});
-    await datePicker.fill(future);
-    await page.getByText(/Long-range outlook/).waitFor();
+    const future = await datePicker.getAttribute('max');
+    assert.equal((await page.request.get(origin+'/api/prep/next?date='+beyond)).status(),422);
+    await Promise.all([page.waitForResponse(r=>r.url().includes('/prep/next?date='+future)),datePicker.fill(future)]);
     const futureURL = origin + '/api/prep/next?date=' + future;
     const planning = await (await page.request.get(futureURL)).json();
     assert.equal(planning.saved,null);

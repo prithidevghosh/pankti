@@ -1,3 +1,4 @@
+import { ForecastRun, refreshChronos } from './ForecastRun.jsx';
 import { ShopWeather } from './ShopWeather.jsx';
 import { usePageWheel } from './usePageWheel.js';
 import { PrepSavings } from './PrepSavings.jsx';
@@ -24,7 +25,7 @@ function suggested(dishes, policy) {
   return Object.fromEntries(dishes.map(dish => [dish.name, batchFor(dish, policy)]));
 }
 
-function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, restaurantId, revision, toolbar, onUpdated }) {
+function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, restaurantId, revision, toolbar, runForecast, refreshing }) {
   const { nextService, source, scorecard } = record;
   const { dishes, date, asOf } = nextService;
   const saved = record.saved;
@@ -36,29 +37,10 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
   ));
   const [service, setService] = useState(saved?.service || { event: '', excluded: [] });
   const [saving, setSaving] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const [refreshError, setRefreshError] = useState('');
-  const job = useRef(null);
   const busy = saving || refreshing || changingDate;
-  useEffect(() => () => job.current?.abort(), []);
-  async function refresh() {
-    if (busy || job.current) return;
-    if (status === 'Unsaved changes' && !window.confirm('Replace your unsaved portion edits with a new prediction?')) return;
-    const controller = new AbortController();
-    job.current = controller;
-    setRefreshing(true);
-    setRefreshError('');
-    try {
-      const updated = await request('/prep/refresh' + (record.demo ? '?upcoming=1' : '?date=' + date), { method: 'POST', signal: controller.signal });
-      if (!controller.signal.aborted) onUpdated(updated);
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      if (err.status === 401) onSessionExpired();
-      else setRefreshError(err.message);
-    } finally {
-      if (!controller.signal.aborted) setRefreshing(false);
-      job.current = null;
-    }
+  function refresh() {
+    if (busy || (status === 'Unsaved changes' && !window.confirm('Replace your unsaved portion edits with a new prediction?'))) return;
+    runForecast(record.demo ? null : date);
   }
   const [status, setStatus] = useState(saved ? 'Kitchen plan saved' : '');
   const [error, setError] = useState('');
@@ -138,18 +120,15 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
     </button>, toolbar)}
     <header className="prep-hero">
       <div className="prep-dateline">
-        <label className="prep-date-choice">Forecast date<input type="date" aria-label="Forecast date" min={record.firstDate} value={date} disabled={busy}
+        <label className="prep-date-choice">Forecast date<input type="date" aria-label="Forecast date" min={record.earliestDate ?? record.firstDate} max={record.lastDate} value={date} disabled={busy}
           onChange={e => {
             if (e.target.value && e.target.validity.valid && (status !== 'Unsaved changes' || window.confirm('Leave your unsaved portion edits?'))) selectDate(e.target.value);
           }}/></label>
-        {record.demo && <span>Jalgaon sample plan</span>}
-      {refreshing ? <p className="forecast-feedback" role="status">Updating tomorrow’s portions from your latest dine-in bills and local conditions…</p> :
-        refreshError ? <p className="forecast-feedback" role="alert">{refreshError}</p> :
-        record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST</small>}
+        {record.demo ? <span>Jalgaon sample plan</span> : <span>Chronos-2 · 7-day forecast</span>}
+      {record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST</small>}
       </div>
       <span className="prep-print-date">{formatDate(date)}</span>
     </header>
-    {nextService.basis === 'weekday-outlook' && <p className="prep-basis">Long-range outlook based on matching weekdays in the available sales history. Refresh closer to service for the seven-day model forecast.</p>}
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
     <PrepSavings savings={record.savings} date={date}/>
     <form onSubmit={save} onInvalid={event => {
@@ -272,6 +251,29 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
   useEffect(() => { if (record) onExampleChange?.(record.demo); }, [record, onExampleChange]);
   const pending = useRef(null);
   const [changingDate,setChangingDate] = useState(false);
+  const [refreshing,setRefreshing] = useState(false);
+  const [events,setEvents] = useState([]);
+  const running = useRef(null);
+  async function runForecast(date) {
+    if (running.current) return;
+    const controller = new AbortController();
+    running.current = controller;
+    setError(''); setEvents([]); setRefreshing(true);
+    try {
+      const updated = await refreshChronos(date ? 'date='+date : 'upcoming=1', controller.signal,
+        message=>{if (!controller.signal.aborted) setEvents(previous=>[...previous,message]);});
+      if (!controller.signal.aborted) {
+        setRecord(updated);
+        setEvents(previous=>[...previous,'Kitchen forecast ready']);
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        if (err.status===401) onSessionExpired(); else setError(err.message);
+      }
+    } finally {
+      if (running.current===controller) { running.current=null; setRefreshing(false); }
+    }
+  }
   async function load(date) {
     pending.current?.abort();
     const controller = new AbortController();
@@ -287,12 +289,15 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
     } finally { if(!controller.signal.aborted) setChangingDate(false); }
   }
   useEffect(() => {
-    setRecord(null);
+    setRecord(null); setEvents([]); setRefreshing(false);
     void load();
-    return () => pending.current?.abort();
+    return () => {pending.current?.abort(); running.current?.abort(); running.current=null;};
   }, [restaurantId, revision, onSessionExpired]);
-  if (!record) return <p className="notice" role={error ? 'alert' : 'status'}>{error || 'Loading the kitchen forecast…'}</p>;
-  return <>{error && <p className="notice" role="alert">{error}</p>}
-    <KitchenSheet key={record.version + record.nextService.date} selectDate={load} changingDate={changingDate} toolbar={toolbar}
-      onUpdated={setRecord} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/></>;
+  return <><ForecastRun events={events} running={refreshing}/>
+    {error && <p className="notice" role="alert">{error}</p>}
+    {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={load} changingDate={changingDate} toolbar={toolbar}
+      refreshing={refreshing} runForecast={runForecast} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>
+      : error ? <button type="button" className="ledger-refresh" disabled={refreshing} onClick={()=>runForecast(null)}>Refresh prediction</button>
+      : !refreshing && <p role="status">Loading the kitchen forecast…</p>}
+  </>;
 }
