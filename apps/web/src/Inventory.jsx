@@ -1,4 +1,3 @@
-import {OrderReconciliation} from './OrderReconciliation.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownLeft,
@@ -30,7 +29,7 @@ const stateOf = (i) =>
   i.quantity === 0 ? 'empty' : i.threshold !== null && i.quantity <= i.threshold ? 'low' : 'ready';
 const stateName = { empty: 'Out of stock', low: 'Running low', ready: 'On hand' };
 const motionLabel = (entry) =>
-  entry.simulatedOpening ? 'Simulated opening stock' :
+  entry.simulatedOpening ? 'Opening stock' :
   entry.source === 'recipe-correction' ? 'Correction · Order #' + entry.orderNumber : entry.source === 'order' ? 'Order #' + entry.orderNumber : entry.source === 'bill'
     ? entry.vendor || 'Vendor bill'
     : { receive: 'Received', use: 'Used in kitchen', count: 'Shelf count' }[entry.mode];
@@ -142,7 +141,6 @@ export function Inventory({ revision, onSessionExpired }) {
           </button>
         </p>
       )}
-      {data && <OrderReconciliation version={data.version} onChanged={refresh}/>}
       {data && <InventoryDashboard items={items} activity={activity} stale={Boolean(error)} />}
       {data && (
         <div className="inv-register">
@@ -205,7 +203,7 @@ export function Inventory({ revision, onSessionExpired }) {
                       >
                         <span className="inv-ingredient">
                           <strong>{i.name}</strong>
-                          <small>{i.simulatedOpening ? 'Simulated opening stock' : stateName[state]}</small>
+                          <small>{stateName[state]}</small>
                         </span>
                         <span className="inv-leader" aria-hidden="true" />
                         <span className="inv-quantity">
