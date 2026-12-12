@@ -1,3 +1,4 @@
+import {workspaceHistory} from './services/workspace-assistant.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
 import { billTotals } from '../shared/bill-totals.mjs';
 import { receivedOn } from './payment.mjs';
@@ -63,7 +64,15 @@ export async function openStore(database, { wakeRecipes } = {}) {
     );
   return {
     ...recipes,
-    ...whatsappStore(db,transaction,(session,apply)=>actionSession.run(session,apply)),
+    workspaceHistory:workspaceHistory(db),
+    async consumeVoiceProposal(restaurant,owner,id){
+      const consumed=await db.collection('overview_questions').updateOne({_id:id,restaurant,owner,'answer.proposal':{$exists:true},consumed:{$exists:false},createdAt:{$gte:new Date(Date.now()-15*60000)}},{$set:{consumed:true}},options());
+      if(!consumed.modifiedCount)throw httpError(409,'This confirmation expired or was already used.');
+    },
+    async changeVoiceRecipient(restaurant,oldQr,qr,payee){
+      return (await restaurants.updateOne({_id:restaurant,qr:oldQr},{$set:{qr,payee}},options())).matchedCount===1;
+    },
+    ...whatsappStore(db,transaction,(session,apply)=>actionSession.run(session,apply),options),
     staffShop:restaurant=>restaurants.findOne({_id:restaurant},{projection:{gstBps:1}}),
     ...inventoryStore(db, transaction),
     ...houseBatchStore(db, transaction),
@@ -79,7 +88,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
       try {
         await db.collection('prep_plans').updateOne(
           { _id: id, outcome: { $exists: false } },
-          { $set: { kitchen, source, demo, savedAt: new Date() } }, { upsert: true },
+          { $set: { kitchen, source, demo, savedAt: new Date() } }, { upsert: true, ...options() },
         );
       } catch (error) {
         if (error.code === 11000) throw httpError(409, 'This service has a kitchen log. Its saved plan is locked.');
@@ -90,9 +99,9 @@ export async function openStore(database, { wakeRecipes } = {}) {
       .find({ '_id.restaurant': restaurant, '_id.mode': 'next', source: { $exists: true } })
       .sort({ '_id.date': -1, savedAt: -1 }).limit(12).toArray(),
     recordKitchenOutcome: (id, savedAt, outcome) => db.collection('prep_plans').findOneAndUpdate(
-      { _id: id, savedAt }, { $set: { outcome } }, { returnDocument: 'after' },
+      { _id: id, savedAt }, { $set: { outcome } }, { returnDocument: 'after', ...options() },
     ),
-    prepPlan: (id) => db.collection('prep_plans').findOne({ _id: id }),
+    prepPlan: (id) => db.collection('prep_plans').findOne({ _id: id },options()),
     async startPrepPlan(id, original, service) {
       try {
         await db.collection('prep_plans').insertOne({

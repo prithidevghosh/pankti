@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { httpError } from './errors.mjs';
 
-export function whatsappStore(db, transaction, inSession) {
+export function whatsappStore(db, transaction, inSession, options = () => ({})) {
   const members = db.collection('whatsapp_staff'),
     inbox = db.collection('whatsapp_inbox');
   return {
@@ -35,14 +35,14 @@ export function whatsappStore(db, transaction, inSession) {
             $set: { name },
             $setOnInsert: { restaurant, phone, memberId: randomUUID(), addedAt: new Date() },
           },
-          { upsert: true },
+          { upsert: true, ...options() },
         );
       } catch (e) {
         if (e.code === 11000) throw httpError(409, 'This number already belongs to a staff list.');
         throw e;
       }
     },
-    removeStaff: (restaurant, phone) => members.deleteOne({ _id: phone, restaurant }),
+    removeStaff: (restaurant, phone) => members.deleteOne({ _id: phone, restaurant },options()),
     async enqueueWhatsApp({ id, phone, media, timestamp, ...extra }) {
       const member = await members.findOne({ _id: phone });
       if (!member || Math.floor(+member.addedAt / 1000) > timestamp) return null;
@@ -96,7 +96,7 @@ export function whatsappStore(db, transaction, inSession) {
     dismissSaleReview: (restaurant, id) =>
       inbox.updateOne(
         { _id: id, restaurant, 'review.status': 'open' },
-        { $set: { 'review.status': 'dismissed', expiresAt: new Date(Date.now() + 30 * 86400000) } },
+        { $set: { 'review.status': 'dismissed', expiresAt: new Date(Date.now() + 30 * 86400000) } }, options(),
       ),
     whatsappMember: (row) =>
       members.findOne({ _id: row.phone, memberId: row.memberId, restaurant: row.restaurant }),
