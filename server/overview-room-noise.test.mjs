@@ -34,7 +34,7 @@ function microphone(rate, autoReady = true, guarded = false, useVad = guarded) {
     neural: voice => {processor.neural = {observe() {}, current:true, voice, streak:voice ? 4 : 0};},
     detector: (voiced)=>{processor.foreground={observe:()=>voiced};},
     send: () => processor.port.onmessage({ data: { finish: true } }),
-    feed(seconds, { fan = false, speech = false } = {}) {
+    feed(seconds, { fan = false, speech = false, gain = 1 } = {}) {
       const end = clock + Math.round(seconds * rate);
       while (clock < end) {
         const samples = new Float32Array(128);
@@ -46,7 +46,7 @@ function microphone(rate, autoReady = true, guarded = false, useVad = guarded) {
             ? (0.07 + 0.05 * Math.sin(2 * Math.PI * 4 * t)) *
               (Math.sin(t * 2 * Math.PI * 210) + 0.25 * Math.sin(t * 2 * Math.PI * 840))
             : 0;
-          samples[i] = room + voice;
+          samples[i] = gain * (room + voice);
         }
         processor.process([[samples], []]);
         if(autoReady && probeId){
@@ -229,4 +229,26 @@ test('persistent speech-like room noise cannot hold a twice-confirmed read or su
   assert.equal(mic.events.at(-1).type,'pause');
   mic.neural(false); mic.feed(.6); mic.decide(mic.id(),'ready',{transcript:'Set rice to two kilos'});
   assert.equal(mic.events.at(-1).type,'end');
+});
+
+test('a voice in a loud room is checked before it can pause playback; a close speaker can still interrupt', () => {
+  const mic = microphone(16000, false, true);
+  mic.neural(false);
+  mic.feed(2, {fan:true, gain:3});
+  mic.neural(true);
+  mic.feed(.9, {fan:true, speech:true});
+  assert.ok(mic.events.some(event => event.type === 'start'));
+  assert.ok(!mic.events.some(event => event.type === 'foregroundSpeech'));
+  mic.feed(.9, {speech:true, gain:7});
+  assert.ok(mic.events.some(event => event.type === 'foregroundSpeech'));
+});
+
+test('a background verdict can release playback while a longer recording continues', () => {
+  const mic = microphone(16000, false, true);
+  mic.neural(true);
+  mic.feed(3.7, {speech:true});
+  assert.ok(mic.events.some(event => event.type === 'foregroundSpeech'));
+  mic.decide(mic.id(), 'background');
+  assert.equal(mic.events.at(-1).type, 'backgroundDuringPlayback');
+  assert.ok(!mic.events.some(event => event.type === 'end' || event.type === 'discard'));
 });

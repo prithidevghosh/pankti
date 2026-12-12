@@ -245,8 +245,10 @@ try {
   const waitForHold=()=>page.waitForRequest(r=>r.url().endsWith('/playback') && r.postDataJSON().stage==='pausedForSpeech');
   let held=waitForHold();
   const resumed=page.waitForRequest(r=>r.url().endsWith('/playback') && r.postDataJSON().stage==='resumedAfterNoise');
+  void resumed.catch(()=>{}); // Preserve the timing assertion if the browser closes on failure.
   await say();await held;
   const firstHold=await page.evaluate(()=>({ms:performance.now()-window.questionOnset,stillSpeaking:performance.now()<window.questionEnd}));
+  if(process.env.PANKTI_QA_TRACE)console.log('First acoustic hold:',firstHold);
   assert.ok(firstHold.stillSpeaking && firstHold.ms<700,JSON.stringify(firstHold));
   await resumed;
   assert.equal(reports,5,'Unrelated speech submitted a new question');

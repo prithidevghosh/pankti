@@ -173,6 +173,9 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.guardInterruption = true;
     this.waitForRelease = false;
     this.sequence = 0;
+    this.quietRoomSamples = 0;
+    this.sinceQuietRoom = 0;
+    this.prominent = 0;
     this.burst = 0;
     this.probe = null;
     this.port.onmessage = ({ data }) => {
@@ -187,6 +190,10 @@ class OverviewMicrophone extends AudioWorkletProcessor {
           if(data.decision==='ready')this.acceptVerdict(data);
           else this.discard('Please ask again, or tap Send question when you finish.');
         }else if(this.probe.changed || this.probe.provisional){
+          // Chatter can keep the recording open after an unrelated fragment.
+          // Resume the held reply while the next fragment is still checked.
+          if(this.guardInterruption && this.announcedSpeech && data.decision==='background')
+            this.port.postMessage({type:'backgroundDuringPlayback'});
           const read = data.decision==='ready' && data.heard?.separableRead && data.heard.transcript;
           if(read && ((!this.probe.provisional && this.probe.settled) || read === this.previousReadyRead)){
             // A complete read can be answered while a later utterance is checked.
@@ -239,6 +246,8 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     for (const x of frame) sum += x * x;
     const level = Math.sqrt(sum / frame.length);
     this.room.observe(sum, frame.length);
+    this.quietRoomSamples = level < .005 ? this.quietRoomSamples + frame.length : 0;
+    this.sinceQuietRoom = this.quietRoomSamples >= sampleRate * .08 ? 0 : this.sinceQuietRoom + frame.length;
     const threshold = this.room.floor >= .004
       ? this.room.floor * 1.9
       : Math.max(.006, Math.min(.065, this.floor * 3.5));
@@ -282,12 +291,22 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         this.onset = sampleRate * 0.12;
         return true;
       }
+      // Use the room before this utterance. A close speaker arriving in a
+      // quiet room can otherwise raise the measured floor with their first word.
+      this.crowdedTurn = ambient > .025 && this.sinceQuietRoom >= sampleRate * .6;
       this.frames = this.pre;
       this.pre = [];
       this.quiet = 0;
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
-    if (this.guardInterruption && voiced && !this.announcedSpeech && (neural ? audible : level > threshold * .75) && !this.hearsPlayback()) {
+    // Chatter can be speech at exactly the level of the room. Keep recording it
+    // for the addressed-turn check, but only preempt playback acoustically for
+    // a sustained voice that stands out from that room.
+    const required = sampleRate * .15;
+    const distinctVoice = voiced && level > ambient * 3.5;
+    this.prominent = distinctVoice ? Math.min(required, this.prominent + frame.length) : Math.max(0, this.prominent - frame.length);
+    const foreground = neural ? (this.crowdedTurn ? this.prominent >= required : audible) : level > threshold * .75;
+    if (this.guardInterruption && voiced && foreground && !this.announcedSpeech && !this.hearsPlayback()) {
       this.announcedSpeech = true;
       this.port.postMessage({type:'foregroundSpeech'});
     }
@@ -343,6 +362,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.previousReadyRead=null;this.recheckAt=0;
     this.retried=false;
     this.announcedSpeech=false;
+    this.prominent=0;
     this.frames=[];
     this.onset=this.quiet=this.burst=0;
     this.probe=null;
