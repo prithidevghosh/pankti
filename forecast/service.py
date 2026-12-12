@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from engine import LEVELS, REVISION, data_panel, forecast as candidate_forecast, tier
+from menu_demand import kitchen_forecast
 from evaluate_service import origin_predictions
 from policy import select, apply_policy
 from count_policy import (
@@ -491,6 +492,7 @@ def snapshot(args):
     out = recommend_portions(
         args.restaurant, args.as_of, predictions=out, settings=settings
     )
+    out = kitchen_forecast(out, history, args.as_of, settings)
     date = (pd.Timestamp(args.as_of) + DAY).date().isoformat()
     dishes = []
     for row in out.loc[(out.horizon == 1) & out.q50.notna()].itertuples():
@@ -506,7 +508,9 @@ def snapshot(args):
                 method=row.method_used,
                 baseline=row.q50,
                 median=row.q50,
-                pointEstimate=row.point_estimate,
+                pointEstimate=row.typical_portions,
+                typicalMethod=row.typical_method,
+                expectedPortions=None if pd.isna(row.expected_portions) else row.expected_portions,
                 low=row.q10,
                 high=row.q90,
                 autoOrderAllowed=row.auto_order_allowed,

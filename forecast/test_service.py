@@ -52,6 +52,40 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(report["censored"], 1)
         self.assertTrue((panel.iloc[-1] == 0).all())
 
+    def test_menu_allocation_and_as_of_date(self):
+        from menu_demand import allocate, distribution, kitchen_forecast
+        from unittest.mock import patch
+
+        dates = pd.date_range("2025-01-01", periods=50)
+        history = pd.DataFrame({"daily": 4, "special": 0, "fixed": 2}, index=dates)
+        history.loc[dates[::4], "special"] = 6
+        origin = dates[-2]
+        frame = pd.DataFrame({
+            "item_id": ["daily", "special", "fixed"], "horizon": 1,
+            "point_estimate": [4., 0., 2.], "recommended_portions": [1., 3., 5.],
+            "method_used": "M1", "quantile_used": .85, "quantile_requested": .85,
+            "prep_policy": "configured quantile",
+        })
+        quantiles = np.full((1, 7, len(LEVELS)), 7.5)
+        with patch("engine.chronos", return_value=quantiles):
+            result = kitchen_forecast(frame, history, origin, {"items": {"fixed": {"quantile": .95}}})
+            altered = history.copy()
+            altered.loc[dates[-1]] = 100
+            pd.testing.assert_frame_equal(result, kitchen_forecast(frame, altered, origin, {"items": {"fixed": {"quantile": .95}}}))
+            actual = result.set_index("item_id")
+            self.assertEqual(actual.at["fixed", "recommended_portions"], 5.)
+            self.assertLessEqual(actual.recommended_portions.sum(), 9)
+            self.assertGreater(actual.at["daily", "recommended_portions"], 1.)
+            self.assertGreater(actual.at["special", "expected_portions"], 0.)
+            self.assertEqual(actual.at["special", "typical_portions"], 0.)
+            self.assertAlmostEqual(actual.expected_portions.sum(), 7.5)
+            for config in ({"quantile": .9}, {"rare_prep": "target"}):
+                self.assertTrue(kitchen_forecast(frame, history, origin, config).recommended_portions.equals(frame.recommended_portions))
+
+        fractional = pd.DataFrame({"half": .25, "full": 1.0}, index=dates)
+        means, blocks = distribution(fractional, dates[-1])
+        self.assertEqual(allocate(means, blocks, budget=1).to_dict(), {"half": 0., "full": 1.})
+
     def test_baselines(self):
         a = np.arange(1.0, 29.0)[None, :]
         out = strategies(a, self.dates[:28], self.dates[28:35])

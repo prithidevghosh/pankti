@@ -3,7 +3,7 @@ import { Sandbox } from '@vercel/sandbox';
 import { readFile } from 'node:fs/promises';
 
 const modules = ['service', 'engine', 'replay', 'local_calendar', 'datasets', 'evaluate_service',
-  'count_policy', 'policy', 'rare_demand', 'ingredients', 'intake'];
+  'menu_demand', 'count_policy', 'policy', 'rare_demand', 'ingredients', 'intake'];
 export async function hostedForecast({input, orders, settings, restaurant, asOf, source}) {
   const sandbox = await Sandbox.fork({sourceSandbox: 'pankti-chronos-cpu-v1', persistent: false,
     networkPolicy: 'deny-all', timeout: 280000});
