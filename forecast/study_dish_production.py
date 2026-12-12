@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from intake import availability_history
 from menu_demand import kitchen_forecast
 from release_backtest import DAY, configuration
 from service import forecast, recommend_portions
@@ -55,7 +56,9 @@ def run(root, jalgaon, output):
         )
         for date in dates:
             origin = date - DAY
-            hist = panel.loc[start:origin].dropna(axis=1, how="all")
+            recorded_sales = panel.loc[start:origin].dropna(axis=1, how="all")
+            # These historical exports have no attributable item-level availability logs.
+            hist = availability_history(recorded_sales, [], origin)
             raw = forecast(
                 outlet,
                 origin,
@@ -71,7 +74,9 @@ def run(root, jalgaon, output):
             issued = recommend_portions(
                 outlet, origin, predictions=raw.query("horizon == 1")
             )
-            sheet = kitchen_forecast(issued, hist, origin, {}).set_index("item_id")
+            sheet = kitchen_forecast(
+                issued, hist, origin, {}, recorded_sales=recorded_sales
+            ).set_index("item_id")
             valid = sheet.recommended_portions.notna() & sheet.typical_portions.notna()
             actual = panel.loc[date].reindex(sheet.index[valid]).dropna()
             ref = saved.loc[date]

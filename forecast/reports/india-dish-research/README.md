@@ -27,11 +27,25 @@ Giving previous holidays and festivals extra weight on upcoming listed special d
 | [Türkmen et al., PLOS ONE](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0259764) | The authors model how long it takes until a purchase and how much sells at that point. This is relevant to a dish that sells on two days per week and sells several portions when it does. Pankti already uses occurrence and positive quantities in its rare-dish models. The recommendation is to evaluate how that information becomes a kitchen decision. |
 | [Kim, restaurant menu sales and meteorological data](https://pmc.ncbi.nlm.nih.gov/articles/PMC12528577/) | The study modeled individual menus using date, weather and holiday inputs. It reports mean correlation of 0.7945 across 384 models. Correlation measures whether values tend to move together. It cannot be read as 79.45% of days landing between 85% and 105% of actual portions. Pankti needs a paired test using weather forecasts captured before service to establish local benefit. |
 
-## The first change to prioritize
+## How the live forecast uses dish availability
 
-Pankti’s menu already lets staff mark a dish sold out. The menu store sets or clears a current-day field. The live forecast publisher builds daily item quantities from bills and does not pass dated stockout intervals to the model. On a recorded service date after a dish’s first sale, a missing line can consequently become zero. A cancelled seasonal special, a dish that sold out at lunch, and a dish that was offered all evening with no buyers require different treatment. We cannot determine how often this occurred in the public files. [Menu availability update](../../../server/store.mjs) · [Live forecast publisher](../../publish-ledger.mjs) · [Daily sales panel](../../replay.py) · [Existing input support for censored stockouts](../../intake.py)
+In **Menu**, use the dish switch when a dish sells out or comes back. Open the dish editor to **Confirm offered today** or **Mark off menu today**. Pankti saves the dish ID, outlet, status and time with the menu change. The order-taking screen still resets at midnight in India. The forecaster splits recorded intervals at the outlet’s service-day cutoff and reads only changes known by the forecast issue time. [Menu actions](../../../apps/web/src/MenuPages.jsx) · [Status history](../../../server/store.mjs) · [Service-day conversion](../../availability.mjs)
 
-Record when an item was offered, removed, sold out or restored at each outlet, plus when each fact became known. Before prep, use the announced menu and any confirmed dish quantities. In training, preserve an offered zero, exclude confirmed off-menu services and flag stockout sales as a lower bound on demand. Keep unknown availability explicitly unknown. A service-day flag helps even before exact stockout times accumulate. This is a recommendation for the existing outlets. Its effect must be measured on future services with these records.
+If a dish sold eight portions before selling out, those eight still appear in billed sales. The forecaster omits that day when learning the dish’s usual demand because staff could have sold more. Restoring the dish later that day preserves the interruption. On a recorded service where staff confirmed the dish was offered, zero orders count as zero even before its first recorded sale. Days with no recorded availability follow the previous sales-only rule. Historical bills alone cannot establish when a chef ran out. [Live publisher](../../publish-ledger.mjs) · [Forecast input](../../intake.py)
+
+### Accuracy after connecting availability
+
+The Delhi export has one cancellation for “Items out of stock”. The order contained both Margherita Pizza and Peri Peri Fries and the export identifies neither as the specific unavailable item. The Kolkata workbook contains itemized bills and no dish availability log. Its only recorded dine-in cancellation reason is “void”. The Jalgaon file contains date, dish and reconstructed quantity. Across the three sources there were **zero verified dish-specific availability records** to apply. We kept the original sales and assigned no stockouts from guesses.
+
+The fresh next-day replay covered 84 outlet-services. Every row matched the previous production scores. A hit means the forecast or plan was within 85–105% of actual sales on an eligible day when that dish sold.
+
+| Dataset | Typical dish forecast | Kitchen prep plan |
+|---|---:|---:|
+| Delhi | 157/985 (15.9%) | 288/985 (29.2%) |
+| Kolkata | 0/69 (0.0%) | 21/69 (30.4%) |
+| Jalgaon | 8/44 (18.2%) | 6/44 (13.6%) |
+
+In a separate controlled check of the dashboard output, one example dish had five ordinary services selling four portions each, five services with restricted availability, and two offered services with zero sales. Adding the five availability records changed its typical estimate from zero to four. This verifies that a recorded menu restriction can change the prediction. Only future independently recorded services can measure its accuracy benefit at an outlet. [Per-service backtest output](production.csv)
 
 With the current data, compare regular sellers and rare sellers separately on future dates. For a regular dish, check error in portions against its same-weekday history. For a rare dish, first check whether it sells at all, then check how many sell when it does. For a seasonal special, use the announced service dates when available. Keep the live and trial predictions for the same dates, evaluate each outlet on all three kitchen measures, and check whether any gains persist across weeks.
 
