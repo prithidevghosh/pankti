@@ -127,7 +127,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
         <span>{record.demo ? 'Jalgaon sample plan' : 'Dine-in forecast'}</span></div>
       {refreshing ? <p className="forecast-feedback" role="status">Updating tomorrow’s portions from your latest dine-in bills and local conditions…</p> :
         refreshError ? <p className="forecast-feedback" role="alert">{refreshError}</p> :
-        record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST · {dishes.some(d => d.method === 'Chronos-2') ? 'Chronos-2 forecast' : 'Weekday estimates'} · {nextService.context?.weather?.status === 'available' ? 'Weather included' : 'Weather unavailable for this run'}</small>}
+        record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST · Daily item forecast</small>}
     </header>
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
     <form onSubmit={save} onInvalid={event => {
@@ -225,7 +225,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
     <details className="prep-drawer"><summary><ChartNoAxesColumn size={17} aria-hidden="true"/>How we estimated sales<ChevronDown size={16} aria-hidden="true"/></summary>
       <p>{source}. Dine-in sales through {formatDate(asOf)}.</p>
       {record.demo && <a href="https://github.com/dnyaneshwarimahajan/BDM-project" target="_blank" rel="noreferrer">Jalgaon case study</a>}
-      <ForecastInputs context={nextService.context}/>
+      {nextService.context && <ForecastInputs context={nextService.context}/>}
       <Scorecard scores={scorecard}/>
     </details>
   </div>;
