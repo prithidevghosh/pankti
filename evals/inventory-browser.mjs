@@ -60,6 +60,10 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   assert.ok(signup.ok(), await signup.text());
   await page.goto(origin);
   await page.getByRole('link', { name: 'Inventory', exact: true }).click();
+  await page.getByRole('heading', { name: 'No ingredients recorded yet' }).waitFor();
+  await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
+  await page.getByText('Your first stock change will appear here.').waitFor();
+  await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
   await page.getByRole('button', { name: 'Update stock', exact: true }).click();
   let dialog = page.getByRole('dialog');
   await dialog.getByLabel('Ingredient', { exact: true }).fill('Rice');
@@ -118,14 +122,22 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
     .filter({ hasText: 'Rice' })
     .getByText('1 kg', { exact: true })
     .waitFor({ timeout: 22000 });
+  await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
+  await page.getByText('Used in kitchen', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
+  assert.equal(await page.locator('.inv-item-head').count(), 1);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await rice.getByText('1 kg', { exact: true }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const print = await page.locator('.inv-plate img').boundingBox();
+  const billsButton = await page.getByRole('button', { name: 'Vendor bills' }).boundingBox();
+  assert.ok(print.y + print.height <= billsButton.y, 'Mobile artwork clears the stock actions');
   await page.getByLabel('Find an ingredient').fill('Milk');
   assert.equal(await page.locator('.inv-item-head').count(), 1);
   if (process.env.PANKTI_INVENTORY_PREVIEW_DIR) {
     await page.getByLabel('Find an ingredient').fill('');
+    await page.getByLabel('Find an ingredient').blur();
     await page.screenshot({
       path: process.env.PANKTI_INVENTORY_PREVIEW_DIR + '/inventory-mobile.png',
       fullPage: true,

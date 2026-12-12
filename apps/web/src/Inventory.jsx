@@ -1,21 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Archive,
   ArrowDownLeft,
   ArrowUpRight,
-  Boxes,
   Check,
   ChevronDown,
-  CircleDashed,
   ClipboardList,
-  Droplets,
   FilePlus2,
-  History,
-  Package,
   Plus,
-  Scale,
   Search,
-  TriangleAlert,
   X,
 } from 'lucide-react';
 import { request } from './api.js';
@@ -47,6 +39,7 @@ export function Inventory({ revision, onSessionExpired }) {
   const [editor, setEditor] = useState(null),
     [search, setSearch] = useState(''),
     [filter, setFilter] = useState('all'),
+    [view, setView] = useState('ingredients'),
     [expanded, setExpanded] = useState(null);
   const sequence = useRef(0),
     controller = useRef(null);
@@ -89,50 +82,47 @@ export function Inventory({ revision, onSessionExpired }) {
       (filter === 'all' || stateOf(i) === filter) &&
       i.name.toLowerCase().includes(search.trim().toLowerCase()),
   );
+  const lowCount = items.filter((i) => stateOf(i) === 'low').length;
+  const emptyCount = items.filter((i) => stateOf(i) === 'empty').length;
+  const restockCount = lowCount + emptyCount;
   const filters = [
-    ['all', 'All ingredients', Boxes, items.length],
-    ['low', 'Running low', TriangleAlert, items.filter((i) => stateOf(i) === 'low').length],
-    ['empty', 'Out of stock', CircleDashed, items.filter((i) => !i.quantity).length],
+    ['all', 'All ingredients', items.length],
+    ['low', 'Running low', lowCount],
+    ['empty', 'Out of stock', emptyCount],
   ];
   return (
     <div className="inventory">
       <section className="inv-hero">
-        <div>
-          <h2>The kitchen pantry</h2>
-          <p>
-            {items.length
-              ? items.length +
-                ' ingredient' +
-                (items.length === 1 ? '' : 's') +
-                ' tracked · ' +
-                items.filter((i) => stateOf(i) !== 'ready').length +
-                ' to restock'
-              : 'Speak or type a stock count, or scan the bills from your last delivery.'}
+        <div className="inv-intro">
+          <h2>Kitchen stock</h2>
+          <p aria-live={data ? undefined : 'polite'}>
+            {!data
+              ? 'Opening the stock register…'
+              : !items.length
+                ? 'Count what’s on your shelves or add a delivery bill.'
+                : `${items.length} ingredient${items.length === 1 ? '' : 's'} on the shelves. ${restockCount ? restockCount + ' to restock.' : 'No low-stock alerts.'}`}
           </p>
-          <div className="inv-actions">
-            <button
-              className="inv-primary"
-              disabled={!data}
-              onClick={() => setEditor({ kind: 'entry' })}
-            >
-              <Plus size={18} /> Update stock
-            </button>
-            <button
-              className="inv-secondary"
-              disabled={!data}
-              onClick={() => setEditor({ kind: 'bills' })}
-            >
-              <FilePlus2 size={18} /> Vendor bills{' '}
-              {data?.pending.length > 0 && <b>{data.pending.length}</b>}
-            </button>
-          </div>
         </div>
-        <img
-          src="/inventory-pantry.webp"
-          alt="A woodcut of rice, vegetables, spices and oil on a kitchen shelf"
-          width="1000"
-          height="668"
-        />
+        <div className="inv-actions">
+          <button
+            className="inv-primary"
+            disabled={!data}
+            onClick={() => setEditor({ kind: 'entry' })}
+          >
+            <Plus size={18} /> Update stock
+          </button>
+          <button
+            className="inv-secondary"
+            disabled={!data}
+            onClick={() => setEditor({ kind: 'bills' })}
+          >
+            <FilePlus2 size={18} /> Vendor bills{' '}
+            {data?.pending.length > 0 && <b>{data.pending.length}</b>}
+          </button>
+        </div>
+        <div className="inv-plate">
+          <img src="/pantry-measure.webp" alt="" width="1024" height="683" />
+        </div>
       </section>
       {error && (
         <p className="inv-error" role="alert">
@@ -148,12 +138,26 @@ export function Inventory({ revision, onSessionExpired }) {
           </button>
         </p>
       )}
-      {!data && !error && <p role="status">Opening the pantry…</p>}
       {data && (
-        <div className="inv-spread">
-          <section className="inv-shelf">
-            <div className="inv-section-head">
-              <h2>On the shelves</h2>
+        <div className="inv-register">
+          <div className="inv-register-head">
+            <div className="inv-views" role="group" aria-label="Stock register view">
+              <button
+                type="button"
+                aria-pressed={view === 'ingredients'}
+                onClick={() => setView('ingredients')}
+              >
+                Ingredients
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'diary'}
+                onClick={() => setView('diary')}
+              >
+                Stock diary
+              </button>
+            </div>
+            {view === 'ingredients' && items.length > 0 && (
               <label className="inv-search">
                 <Search size={16} />
                 <input
@@ -164,146 +168,153 @@ export function Inventory({ revision, onSessionExpired }) {
                   onChange={(e) => setSearch(e.target.value)}
                 />
               </label>
-            </div>
-            <div className="inv-filters">
-              {filters.map(([id, label, Icon, total]) => (
-                <button key={id} onClick={() => setFilter(id)} aria-pressed={filter === id}>
-                  <Icon size={15} />
-                  {label}
-                  <b>{total}</b>
-                </button>
-              ))}
-            </div>
-            <div className="inv-stock">
-              {selected.map((i) => {
-                const open = expanded === i._id,
-                  state = stateOf(i),
-                  Icon = i.unit === 'kg' ? Scale : i.unit === 'L' ? Droplets : Package;
-                const history = activity.flatMap((a) =>
-                  a.changes.filter((c) => c.itemId === i._id).map((c) => ({ a, c })),
-                );
-                return (
-                  <article key={i._id} className={'inv-item ' + state}>
-                    <button
-                      type="button"
-                      className="inv-item-head"
-                      aria-expanded={open}
-                      onClick={() => setExpanded(open ? null : i._id)}
-                    >
-                      <span className="inv-vessel">
-                        <Icon size={23} />
-                      </span>
-                      <span className="inv-ingredient">
-                        <strong>{i.name}</strong>
-                        <small>{stateName[state]}</small>
-                      </span>
-                      <span className="inv-quantity">
-                        {amount.format(i.quantity)} <small>{i.unit}</small>
-                      </span>
-                      <ChevronDown size={16} />
-                    </button>
-                    {open && (
-                      <div className="inv-item-detail">
-                        <p>
-                          {i.threshold === null
-                            ? 'No low-stock alert set'
-                            : 'Low-stock alert at ' +
-                              amount.format(i.threshold) +
-                              ' ' +
-                              i.unit}{' '}
-                          · Updated {date(i.updated)}
-                        </p>
-                        <button
-                          className="inv-secondary"
-                          onClick={() => setEditor({ kind: 'entry', item: i })}
-                        >
-                          Adjust {i.name}
-                        </button>
-                        {history.length > 0 && (
-                          <ul>
-                            {history.slice(0, 4).map(({ a, c }, idx) => (
-                              <li key={idx}>
-                                {motionLabel(a)}{' '}
-                                <span>
-                                  {changeAmount(c)} · {date(a.created)}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-            {!selected.length && (
-              <div className="inv-empty">
-                <Archive size={32} />
-                <h3>{items.length ? 'No matching ingredients' : 'Your first shelf is ready'}</h3>
-                <p>
-                  {items.length
-                    ? 'Try another filter or ingredient name.'
-                    : 'Count what you have, or bring in a vendor bill.'}
-                </p>
-                {!items.length && (
-                  <button className="inv-text-btn" onClick={() => setEditor({ kind: 'entry' })}>
-                    <Plus size={16} /> Add first ingredient
-                  </button>
-                )}
-              </div>
             )}
-          </section>
-          <aside className="inv-activity">
-            <h2>
-              <History size={20} /> Stock diary
-            </h2>
-            {!activity.length ? (
-              <p>Your first stock change will appear here.</p>
-            ) : (
-              <ol>
-                {activity.slice(0, 8).map((a) => {
-                  const Icon =
-                    a.mode === 'use'
-                      ? ArrowUpRight
-                      : a.mode === 'count'
-                        ? ClipboardList
-                        : ArrowDownLeft;
+          </div>
+          {view === 'ingredients' ? (
+            <section className="inv-shelf" aria-label="Ingredient balances">
+              {items.length > 0 && (
+                <div className="inv-filters" role="group" aria-label="Stock level">
+                  {filters.map(([id, label, total]) => (
+                    <button key={id} onClick={() => setFilter(id)} aria-pressed={filter === id}>
+                      {label}
+                      <b>{total}</b>
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="inv-stock">
+                {selected.map((i) => {
+                  const open = expanded === i._id,
+                    state = stateOf(i);
+                  const history = activity.flatMap((a) =>
+                    a.changes.filter((c) => c.itemId === i._id).map((c) => ({ a, c })),
+                  );
                   return (
-                    <li key={a._id}>
-                      <Icon size={17} />
-                      <div>
-                        <strong>{motionLabel(a)}</strong>
-                        <small>
-                          {date(a.created)} ·{' '}
-                          {a.source === 'bill'
-                            ? 'Bill ' + (a.billNumber || '')
-                            : a.source === 'voice'
-                              ? 'Voice entry'
-                              : 'Manual entry'}
-                        </small>
-                        {a.changes.slice(0, 2).map((c, index) => (
-                          <span key={index}>
-                            {c.name} <b>{changeAmount(c)}</b>
-                          </span>
-                        ))}
-                        {a.changes.length > 2 && (
-                          <details>
-                            <summary>{a.changes.length - 2} more</summary>
-                            {a.changes.slice(2).map((c, index) => (
-                              <span key={index}>
-                                {c.name} <b>{changeAmount(c)}</b>
-                              </span>
-                            ))}
-                          </details>
-                        )}
-                      </div>
-                    </li>
+                    <article key={i._id} className={'inv-item ' + state}>
+                      <button
+                        type="button"
+                        className="inv-item-head"
+                        aria-expanded={open}
+                        onClick={() => setExpanded(open ? null : i._id)}
+                      >
+                        <span className="inv-ingredient">
+                          <strong>{i.name}</strong>
+                          <small>{stateName[state]}</small>
+                        </span>
+                        <span className="inv-leader" aria-hidden="true" />
+                        <span className="inv-quantity">
+                          {amount.format(i.quantity)} <small>{i.unit}</small>
+                        </span>
+                        <ChevronDown size={16} />
+                      </button>
+                      {open && (
+                        <div className="inv-item-detail">
+                          <p>
+                            {i.threshold === null
+                              ? 'No low-stock alert set'
+                              : 'Low-stock alert at ' +
+                                amount.format(i.threshold) +
+                                ' ' +
+                                i.unit}{' '}
+                            · Updated {date(i.updated)}
+                          </p>
+                          <button
+                            className="inv-secondary"
+                            onClick={() => setEditor({ kind: 'entry', item: i })}
+                          >
+                            Adjust {i.name}
+                          </button>
+                          {history.length > 0 && (
+                            <ul>
+                              {history.slice(0, 4).map(({ a, c }, idx) => (
+                                <li key={idx}>
+                                  {motionLabel(a)}{' '}
+                                  <span>
+                                    {changeAmount(c)} · {date(a.created)}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                    </article>
                   );
                 })}
-              </ol>
-            )}
-          </aside>
+              </div>
+              {!selected.length && (
+                <div className="inv-empty">
+                  <h3>
+                    {items.length ? 'No matching ingredients' : 'No ingredients recorded yet'}
+                  </h3>
+                  <p>
+                    {items.length
+                      ? 'Try another stock level or ingredient name.'
+                      : 'Start with one ingredient and the amount you have.'}
+                  </p>
+                  {items.length > 0 && (
+                    <button
+                      className="inv-text-btn"
+                      onClick={() => {
+                        setSearch('');
+                        setFilter('all');
+                      }}
+                    >
+                      Show all ingredients
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="inv-activity" aria-label="Stock diary">
+              {!activity.length ? (
+                <p>Your first stock change will appear here.</p>
+              ) : (
+                <ol>
+                  {activity.slice(0, 8).map((a) => {
+                    const Icon =
+                      a.mode === 'use'
+                        ? ArrowUpRight
+                        : a.mode === 'count'
+                          ? ClipboardList
+                          : ArrowDownLeft;
+                    return (
+                      <li key={a._id}>
+                        <Icon size={17} />
+                        <div>
+                          <strong>{motionLabel(a)}</strong>
+                          <small>
+                            {date(a.created)} ·{' '}
+                            {a.source === 'bill'
+                              ? 'Bill ' + (a.billNumber || '')
+                              : a.source === 'voice'
+                                ? 'Voice entry'
+                                : 'Manual entry'}
+                          </small>
+                          {a.changes.slice(0, 2).map((c, index) => (
+                            <span key={index}>
+                              {c.name} <b>{changeAmount(c)}</b>
+                            </span>
+                          ))}
+                          {a.changes.length > 2 && (
+                            <details>
+                              <summary>{a.changes.length - 2} more</summary>
+                              {a.changes.slice(2).map((c, index) => (
+                                <span key={index}>
+                                  {c.name} <b>{changeAmount(c)}</b>
+                                </span>
+                              ))}
+                            </details>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+            </section>
+          )}
         </div>
       )}
       {editor && data && (
