@@ -357,22 +357,21 @@
 .menu-recipe-card { color:var(--ink); width:min(420px,94vw); box-sizing:border-box; max-height:85dvh; overflow:auto; padding:0; border:0; background:transparent; filter:drop-shadow(0 12px 20px #191b2440); }
 .menu-recipe-card::backdrop { background:#151f32a6; }
 .recipe-ticket { background:#fffaf0; padding:20px clamp(18px,4vw,30px) 30px; border-top:5px solid var(--ink); overflow-wrap:anywhere; mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) bottom/14px 8px repeat-x; }
-.recipe-ticket header,.slip-columns,.recipe-ticket dl div { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+.recipe-ticket header,.slip-columns { display:flex; justify-content:space-between; align-items:center; gap:14px; }
 .recipe-ticket header span,.slip-columns { font:600 .7rem/1.5 ui-monospace,monospace; text-transform:uppercase;letter-spacing:.1em; }
 .recipe-ticket h4 { font:400 2.5rem/1.1 'Pankti Wordmark',Georgia,serif; margin:12px 0 4px; }
 .recipe-ticket p { margin:4px 0; line-height:1.45; }
-.recipe-yield,.recipe-ticket footer { font-size:.82rem;color:var(--soft); }
+.recipe-yield { font-size:.82rem;color:var(--soft); }
 .recipe-portion-toggle {display:inline-flex;margin:16px 0 4px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;}
 .recipe-portion-toggle button,.slip-editor button,.edit-measure { border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:36px;padding:5px 12px;font:600 .81rem var(--display); }
 .recipe-portion-toggle button[aria-pressed=true],.slip-editor button[type=submit] {background:var(--ink);color:white;}
-.slip-columns,.recipe-ticket footer {border-top:1px dashed #9e957e;padding-top:12px;margin-top:15px;}
+.slip-columns {border-top:1px dashed #9e957e;padding-top:12px;margin-top:15px;}
 .recipe-ticket dl {margin:4px 0;}
-.recipe-ticket dl div {align-items:baseline;padding:7px 0;border-bottom:1px dotted #cdc2a8;}
-.recipe-ticket dd {margin:0;text-align:right;font:600 .84rem/1.4 ui-monospace,monospace;}
+.recipe-ticket dl div {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;column-gap:14px;padding:7px 0;border-bottom:1px dotted #cdc2a8;}
+.recipe-ticket dd {margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font:600 .84rem/1.4 ui-monospace,monospace;}
 .recipe-ticket dt {font-size:.92rem;}
 .recipe-ticket small {display:block;}
-.recipe-ticket footer a,.edit-measure {color:var(--ink);}
-.edit-measure {padding-left:0;}
+.edit-measure {color:var(--ink);padding-left:0;}
 .slip-editor fieldset {margin:15px 0 0;padding:10px;border:1px solid #c8b99b;}
 .slip-editor label {display:grid;gap:4px;margin:8px 0;min-width:0;font-size:.8rem;}
 .slip-editor fieldset>div {display:grid;grid-template-columns:2fr 1fr;gap:8px;}
@@ -403,5 +402,5 @@
 .batch-row summary::before {content:'▸';font-size:.8em}
 .batch-row[open] summary::before {content:'▾'}
 .batch-row summary span {flex:1;font-weight:600}
-.batch-row summary strong {font:500 .8rem ui-monospace,monospace;text-align:right}
+.batch-row summary strong {white-space:nowrap;font:500 .8rem ui-monospace,monospace;text-align:right}
 .batch-counts {font-size:.8rem;color:var(--soft)}

@@ -1,6 +1,6 @@
 import { KitchenBatch } from './KitchenBatch.jsx';
 import React, { useEffect, useRef, useState } from 'react';
-import { ReceiptText, ExternalLink, X } from 'lucide-react';
+import { ReceiptText, X } from 'lucide-react';
 import { request } from './api.js';
 
 const statusText = {
@@ -91,7 +91,7 @@ export function MenuRecipe({ item, onConfirmed, label }) {
   function measure(i) {
     if (i.mode === 'omit') return 'Skipped';
     if (i.quantity == null || i.mode === 'pending')
-      return lookingUp ? 'Looking up…' : 'Kitchen measure needed';
+      return lookingUp ? 'Looking up…' : 'Needs measure';
     const d = single ? r.portions : 1;
     return (
       amount.format(i.quantity / d) +
@@ -184,79 +184,16 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                   <span>{single ? 'Per portion' : 'Batch qty'}</span>
                 </div>
                 <dl>
-                  {r.ingredients.map((i, k) => (
+                  {data.draft.lines.map((line, k) => (
                     <div key={k}>
-                      <dt>
-                        {i.name}
-                        {!house &&
-                          (i.quantity == null ||
-                            (i.estimate?.unit === 'g' && ['ml', 'L'].includes(i.unit))) &&
-                          i.sourceMeasure && <small>{i.sourceMeasure}</small>}
-                        {!house &&
-                        i.estimate &&
-                        i.estimate.kind !== 'published' &&
-                        !i.kitchen &&
-                        data.draft.lines[k].mode === 'track' ? (
-                          <small>
-                            {i.estimate.kind === 'planning'
-                              ? 'Kitchen planning estimate'
-                              : 'Reference estimate'}{' '}
-                            · {i.estimate.basis}
-                            {i.estimate.source && (
-                              <a href={i.estimate.source.url} target="_blank" rel="noreferrer">
-                                {i.estimate.source.title}
-                              </a>
-                            )}
-                          </small>
-                        ) : (
-                          !house &&
-                          i.maxQuantity > i.quantity && (
-                            <small>
-                              Suggested midpoint of {amount.format(i.quantity)}–
-                              {amount.format(i.maxQuantity)} {i.unit} for {r.portions} portions
-                            </small>
-                          )
-                        )}
-                        {!house &&
-                          !i.estimate &&
-                          data.targets?.some(
-                            (t) =>
-                              t.index === k && t.preferred === 'g' && ['ml', 'L'].includes(i.unit),
-                          ) && (
-                            <small>
-                              Enter a batch weight or use Pankti’s gram estimate once available.
-                            </small>
-                          )}
-                        {i.kitchen && <small>Kitchen measure</small>}
-                      </dt>
-                      <dd>{measure(house ? i : data.draft.lines[k])}</dd>
+                      <dt>{line.name}</dt>
+                      <dd>{measure(line)}</dd>
                     </div>
                   ))}
                 </dl>
                 <button className="edit-measure" type="button" onClick={() => setEditing(true)}>
                   {house ? 'Edit kitchen batch' : 'Review kitchen batch'}
                 </button>
-                <footer>
-                  <small>
-                    {house
-                      ? 'Confirmed kitchen batch'
-                      : r.ingredients.some((i) => i.estimate && i.estimate.kind !== 'published')
-                        ? 'Pankti working estimate'
-                        : 'Published recipe estimate'}
-                  </small>
-
-                  {r.source && (
-                    <a href={r.source.url} target="_blank" rel="noreferrer">
-                      {r.source.title} <ExternalLink size={12} />
-                    </a>
-                  )}
-                  {r.ingredients.some((i) => i.convertedVolume) && (
-                    <p>
-                      Kitchen equivalents use 240 ml per cup, 15 ml per tablespoon and 5 ml per
-                      teaspoon. Adjust to your batch above.
-                    </p>
-                  )}
-                </footer>
               </>
             ) : (
               <>
