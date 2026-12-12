@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../apps/web/public/overview-microphone.js', import.meta.url), 'utf8');
-function microphone(rate, autoReady = true) {
+function microphone(rate, autoReady = true, guarded = false) {
   const events = [];
   let processor, probeId, Processor,
     clock = 0,
@@ -24,8 +24,9 @@ function microphone(rate, autoReady = true) {
       Processor = type;
     },
   });
-  processor = new Processor();
-  processor.port.onmessage({ data: { guardInterruption: false } });
+  const module = guarded && new WebAssembly.Module(readFileSync(new URL(import.meta.resolve('@ozymandiasthegreat/vad/dist/libfvad.wasm'))));
+  processor = new Processor({processorOptions:{vadModule:module}});
+  processor.port.onmessage({ data: { guardInterruption: guarded } });
   return {
     events,
     id:()=>probeId,
@@ -128,4 +129,16 @@ test('short kitchen clatters cannot block the pause or repeatedly cancel the sam
   assert.deepEqual(mic.events.map(e=>e.type),['start','pause']);
   mic.decide(mic.id(),'ready');
   assert.equal(mic.events.at(-1).type,'end');
+});
+
+test('the playback speech detector ignores a steady kitchen fan and brief knocks at device sample rates',()=>{
+  for(const rate of [16000,44100,48000]){
+    const mic=microphone(rate,true,true);
+    mic.feed(1.5,{fan:true});
+    for(let n=0;n<9;n++){
+      mic.feed(.18,{fan:true});mic.feed(.015,{fan:true,speech:true});
+    }
+    mic.feed(.5,{fan:true});
+    assert.ok(!mic.events.some(e=>e.type==='foregroundSpeech'),JSON.stringify(mic.events));
+  }
 });

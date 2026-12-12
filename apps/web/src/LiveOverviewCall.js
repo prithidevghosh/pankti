@@ -1,6 +1,16 @@
+import vadUrl from '@ozymandiasthegreat/vad/dist/libfvad.wasm?url';
 import { v4 as randomUUID } from 'uuid';
 import {StreamedReply} from './StreamedReply.js';
 import {request} from './api.js';
+
+let compiledVad;
+function loadVad(){
+  compiledVad ??= fetch(vadUrl).then(response=>{
+    if(!response.ok)throw Error('Unable to load speech detection.');
+    return response.arrayBuffer();
+  }).then(bytes=>WebAssembly.compile(bytes)).catch(()=>{compiledVad=null;return null;});
+  return compiledVad;
+}
 
 function wave(pcm,rate){
   const header=new DataView(new ArrayBuffer(44));
@@ -25,7 +35,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js?v=6');
+    const [vadModule]=await Promise.all([loadVad(),this.context.audioWorklet.addModule('/overview-microphone.js?v=7')]);
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -55,7 +65,7 @@ export class LiveOverviewCall {
       this.listen();
     };
     this.frequencies=new Uint8Array(this.input.frequencyBinCount);
-    this.processor=new AudioWorkletNode(this.context,'overview-microphone',{numberOfInputs:2});
+    this.processor=new AudioWorkletNode(this.context,'overview-microphone',{numberOfInputs:2,processorOptions:{vadModule}});
     this.source.connect(this.processor,0,0);
     // Input 1 is only a reference for echo rejection. Only input 0 is recorded.
     this.output.connect(this.processor,0,1);
@@ -111,6 +121,20 @@ export class LiveOverviewCall {
     this.protectReply=false;
     this.playbackTailUntil=0;
   }
+  holdPlayback(){
+    if(!this.playing || this.playing.paused)return;
+    this.playing.pause();
+    if(this.playingReplyId)this.mark(this.playingReplyId,'pausedForSpeech');
+    this.phase('Listening to you');
+  }
+  releasePlayback(){
+    if(!this.capture?.foreground)return;
+    this.capture.foreground=false;
+    if(!this.playing?.paused)return;
+    if(this.playingReplyId)this.mark(this.playingReplyId,'resumedAfterNoise');
+    this.phase('Speaking');
+    this.playing.resume();
+  }
   activity(stage){
     void request('/overview/live/activity',{body:{attempt:this.captureId,stage}}).catch(()=>{});
   }
@@ -139,6 +163,7 @@ export class LiveOverviewCall {
       }
     }catch{
       if(!controller.signal.aborted && !this.abort.signal.aborted){
+        this.releasePlayback();
         this.processor.port.postMessage({id:event.id,decision:'waiting'});
         if(!capture)this.message('Couldn’t check the pause. Keep speaking or tap Send question.');
       }
@@ -147,11 +172,15 @@ export class LiveOverviewCall {
   async handle(event) {
     if(this.abort.signal.aborted) return;
     if(event.type==='pause')return this.checkPause(event);
+    if(event.type==='foregroundSpeech' && this.capture){
+      this.capture.foreground=true;this.holdPlayback();return;
+    }
     if(event.type==='resumed'){
       this.pauseRequest?.abort();
       return;
     }
     if(event.type==='discard'){
+      this.releasePlayback();
       if(event.hint)this.activity('captureExpired');
       this.pauseRequest?.abort();const wasProtected=Boolean(this.capture);this.capture=null;
       if(!this.opening && !this.protectReply){
@@ -177,7 +206,6 @@ export class LiveOverviewCall {
     const clip=event.pcm && wave(event.pcm,event.rate);
     const capture=this.capture;
     const attempt=this.captureId;
-    this.capture=null;
     let heard=event.heard;
     if(capture && !heard){
       // A shop edit may still be committing. Bind the follow-up to its saved result.
@@ -193,15 +221,18 @@ export class LiveOverviewCall {
         heard=await request('/overview/live/'+endpoint,{body:audio,signal:this.abort.signal});
       }catch{
         // An unverified sound must leave the current reply playing.
+        if(this.capture===capture){this.releasePlayback();this.capture=null;}
         if(this.current(capture.turn) && !this.opening && !this.protectReply)this.phase('Listening');
         return;
       }
       if(!this.current(capture.turn))return;
       if(!heard.addressed){
+        if(this.capture===capture){this.releasePlayback();this.capture=null;}
         if(!this.opening && !this.protectReply)this.phase('Listening');
         return;
       }
     }
+    if(this.capture===capture)this.capture=null;
     if(capture){this.opening=false;this.silence();}
     const fields={turnId:attempt,...this.period(),...(this.previousId && {previousId:this.previousId})};
     let body;
@@ -282,12 +313,10 @@ export class LiveOverviewCall {
   async play(audio,turn,id){
     const buffer=audio instanceof AudioBuffer ? audio : await this.context.decodeAudioData(Uint8Array.from(atob(audio),c=>c.charCodeAt(0)).buffer);
     if(!this.current(turn))return;
-    const source=this.context.createBufferSource();
-    source.buffer=buffer;
-    source.connect(this.output);
-    if(this.context.state!=='running'){source.disconnect();throw Error('Audio playback paused.');}
-    source.start();
-    this.trackPlayback(source,id);
+    if(this.context.state!=='running')throw Error('Audio playback paused.');
+    const player=new StreamedReply(this.context,this.output);
+    player.complete=true;player.enqueue(buffer);
+    this.trackPlayback(player,id);
   }
   trackPlayback(source,id){
     source.onended=()=>{
@@ -301,6 +330,7 @@ export class LiveOverviewCall {
     this.playing=source;this.playingReplyId=id;
     if(id)this.mark(id,'started');
     this.guardInterruption(true);this.phase('Speaking');
+    if(this.capture?.foreground)this.holdPlayback();
   }
   recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.message(e.message);this.listen();}}
   fail(text){this.close();this.message(text);this.phase('Idle');}

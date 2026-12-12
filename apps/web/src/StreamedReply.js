@@ -4,7 +4,7 @@ export class StreamedReply {
   constructor(context,output){
     this.context=context;
     this.output=output;
-    this.sources=new Set();
+    this.segments=new Set();
     this.blocks=[];
     this.until=0;
     this.oddByte=null;
@@ -22,15 +22,48 @@ export class StreamedReply {
     const samples=block.getChannelData(0);
     for(let i=0;i<count;i++)samples[i]=view.getInt16(i*2,true)/32768;
     this.blocks.push(samples);
-    const source=this.context.createBufferSource();
-    source.buffer=block;source.connect(this.output);this.sources.add(source);
-    source.onended=()=>{
-      source.disconnect();this.sources.delete(source);
-      if(this.complete && !this.sources.size)this.onended?.();
-    };
-    const at=Math.max(this.context.currentTime+.012,this.until);
-    source.start(at);this.until=at+block.duration;
+    this.enqueue(block);
     return true;
+  }
+  enqueue(buffer){
+    const part={buffer,offset:0};
+    this.segments.add(part);
+    if(!this.paused)this.schedule(part);
+  }
+  schedule(part){
+    const source=this.context.createBufferSource();
+    source.buffer=part.buffer;
+    source.connect(this.output);
+    part.source=source;
+    part.at=Math.max(this.context.currentTime+.012,this.until);
+    source.onended=()=>{
+      source.disconnect();
+      this.segments.delete(part);
+      if(this.complete && !this.segments.size)this.onended?.();
+    };
+    source.start(part.at,part.offset);
+    this.until=part.at+part.buffer.duration-part.offset;
+  }
+  pause(){
+    if(this.paused)return;
+    this.paused=true;
+    const now=this.context.currentTime;
+    for(const part of this.segments){
+      part.offset+=Math.max(0,now-part.at);
+      this.release(part);
+      if(part.offset>=part.buffer.duration)this.segments.delete(part);
+    }
+  }
+  resume(){
+    if(!this.paused)return;
+    this.paused=false;
+    this.until=0;
+    for(const part of this.segments)this.schedule(part);
+    if(this.complete && !this.segments.size)this.onended?.();
+  }
+  release(part){
+    if(!part.source)return;
+    part.source.onended=null;part.source.stop();part.source.disconnect();part.source=null;
   }
   finish(){
     if(!this.blocks.length || this.oddByte!==null)throw Error('Incomplete voice stream.');
@@ -39,14 +72,14 @@ export class StreamedReply {
     let offset=0;
     for(const block of this.blocks){buffer.copyToChannel(block,0,offset);offset+=block.length;}
     this.blocks=[];this.complete=true;
-    if(!this.sources.size)this.onended?.();
+    if(!this.paused && !this.segments.size)this.onended?.();
     return buffer;
   }
   stop(){
-    for(const source of this.sources){source.onended=null;source.stop();}
+    for(const part of this.segments)this.release(part);
+    this.segments.clear();
   }
   disconnect(){
-    for(const source of this.sources)source.disconnect();
-    this.sources.clear();
+    for(const part of this.segments)part.source?.disconnect();
   }
 }

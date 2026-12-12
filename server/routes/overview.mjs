@@ -155,7 +155,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
   });
   app.post('/api/overview/:id/playback',async(req,res)=>{
     const shop=requireRestaurant(req);
-    const stage=z.enum(['started','finished','interrupted','failed']).parse(req.body.stage);
+    const stage=z.enum(['started','finished','interrupted','failed','pausedForSpeech','resumedAfterNoise']).parse(req.body.stage);
     const exists=await store.markPlayback(shop.id,z.uuid().parse(req.params.id),stage);
     if(!exists)throw httpError(404,'Answer not found.');
     res.json({ok:true});

@@ -8,6 +8,7 @@ import { createApp } from '../server/app.mjs';
 import { testDatabase } from '../server/test-database.mjs';
 
 const fixture = await readFile(process.argv[2]);
+const spokenQuestion = await readFile(process.argv[3] || process.argv[2]);
 const cleanup = [];
 const { name } = await testDatabase({ after: (f) => cleanup.push(f) });
 const { app, close } = await createApp({ database: name, localPhoneOnly: true });
@@ -52,6 +53,16 @@ try {
       }
       return start.apply(this, args);
     };
+    window.sayQuestion = async bytes => {
+      const samples=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0));
+      const source=mic.createBufferSource();
+      source.buffer=await mic.decodeAudioData(samples.buffer);
+      const pcm=source.buffer.getChannelData(0);
+      const first=pcm.findIndex(v=>Math.abs(v)>.012);
+      window.questionOnset=performance.now()+1000*Math.max(0,first)/source.buffer.sampleRate;
+      window.questionEnd=performance.now()+source.buffer.duration*1000;
+      source.connect(sink);source.start();
+    };
     window.roomSound = (duration) => {
       const osc = mic.createOscillator(),
         gain = mic.createGain();
@@ -88,6 +99,15 @@ try {
   await page.route('**/overview/live/turn-input', route=>route.fulfill({
     json:{decision:'ready',transcript:'How much rice is left?',inputLanguage:'en-IN'},
   }));
+  let streamSpeech=false;
+  const pcmFixture=await page.evaluate(async bytes=>{
+    const ctx=new AudioContext(), buffer=await ctx.decodeAudioData(Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)).buffer);
+    const off=new OfflineAudioContext(1,Math.ceil(buffer.duration*24000),24000);
+    const src=off.createBufferSource();src.buffer=buffer;src.connect(off.destination);src.start();
+    const pcm=(await off.startRendering()).getChannelData(0);await ctx.close();
+    const bytesOut=new Uint8Array(Int16Array.from(pcm,x=>Math.round(x*32767)).buffer);let b64='';
+    for(let i=0;i<bytesOut.length;i+=8192)b64+=String.fromCharCode(...bytesOut.subarray(i,i+8192));return btoa(b64);
+  },fixture.toString('base64'));
   let directed=false, replyChecks=0, holdReport, holdSpeech, failSpeech=false, syntheses=0;
   const playback=[];
   await page.route('**/overview/*/playback',async route=>{
@@ -112,6 +132,7 @@ try {
     syntheses++;
     if(holdSpeech)await holdSpeech;
     if(failSpeech)return route.fulfill({status:502,json:{error:'Speech unavailable'}});
+    if(streamSpeech)return route.fulfill({contentType:'audio/pcm',body:Buffer.from(pcmFixture,'base64')});
     await route.fulfill({json:{audio:fixture.toString('base64')}});
   });
   await page.goto(origin);
@@ -201,6 +222,26 @@ try {
   await state('Speaking').waitFor();
   await state('Listening').waitFor();
   assert.equal(reports,4,'Retrying speech must not submit a second question or edit');
+  // Exercise actual streamed playback. A recorded human utterance must pause it
+  // while the microphone is still receiving words, before any server verdict.
+  streamSpeech=true;directed=false;
+  await page.waitForTimeout(400);
+  await page.evaluate(()=>window.roomSound(.45));
+  await page.getByText('Heard 5',{exact:true}).waitFor();
+  await state('Speaking').waitFor();
+  const say=()=>page.evaluate(bytes=>window.sayQuestion(bytes),spokenQuestion.toString('base64'));
+  const waitForHold=()=>page.waitForRequest(r=>r.url().endsWith('/playback') && r.postDataJSON().stage==='pausedForSpeech');
+  let held=waitForHold();
+  const resumed=page.waitForRequest(r=>r.url().endsWith('/playback') && r.postDataJSON().stage==='resumedAfterNoise');
+  await say();await held;
+  const firstHold=await page.evaluate(()=>({ms:performance.now()-window.questionOnset,stillSpeaking:performance.now()<window.questionEnd}));
+  assert.ok(firstHold.stillSpeaking && firstHold.ms<700,JSON.stringify(firstHold));
+  await resumed;
+  assert.equal(reports,5,'Unrelated speech submitted a new question');
+  directed=true;held=waitForHold();
+  await say();await held;
+  await page.getByText('Heard 6',{exact:true}).waitFor();
+  console.log('Streamed speech paused in',Math.round(firstHold.ms),'ms, resumed after unrelated speech, and yielded to a directed question.');
   await end();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
   assert.ok(['started','finished','interrupted','failed'].every(stage=>playback.includes(stage)));

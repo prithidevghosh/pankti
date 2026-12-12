@@ -87,9 +87,41 @@ class RoomLevel {
   }
 }
 
+// Classify 20 ms of 16 kHz mic audio at a time. Keep this path independent of
+// turn endpointing so a likely speaker can take the floor before finishing a sentence.
+class ForegroundSpeech {
+  constructor(module) {
+    this.vad = new WebAssembly.Instance(module).exports;
+    this.handle = this.vad.fvad_new();
+    this.vad.fvad_set_sample_rate(this.handle, 16000);
+    this.vad.fvad_set_mode(this.handle, 3);
+    this.ptr = this.vad.malloc(640);
+    this.pcm = new Int16Array(this.vad.memory.buffer, this.ptr, 320);
+    this.index = this.phase = this.sum = this.count = this.voiced = 0;
+  }
+  observe(frame) {
+    for (const sample of frame) {
+      this.sum += sample;
+      this.count++;
+      this.phase += 16000;
+      if (this.phase < sampleRate) continue;
+      this.phase -= sampleRate;
+      this.pcm[this.index++] = Math.max(-1,Math.min(1,this.sum/this.count))*32767;
+      this.sum = this.count = 0;
+      if (this.index < this.pcm.length) continue;
+      this.index = 0;
+      const speech = this.vad.fvad_process(this.handle, this.ptr, this.pcm.length) === 1;
+      this.voiced = speech ? Math.min(10,this.voiced+1) : Math.max(0,this.voiced-2);
+    }
+    return this.voiced >= 8;
+  }
+}
+
 class OverviewMicrophone extends AudioWorkletProcessor {
-  constructor() {
+  constructor(options) {
     super();
+    const module = options?.processorOptions?.vadModule;
+    this.foreground = module ? new ForegroundSpeech(module) : null;
     this.pre = [];
     this.frames = [];
     this.quiet = 0;
@@ -139,6 +171,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       if (this.quiet >= sampleRate * .12) this.waitForRelease = false;
       return true;
     }
+    const voiced = this.foreground?.observe(frame);
     if (!this.frames.length) {
       this.pre.push(frame);
       if (this.pre.length > Math.ceil((sampleRate * 0.32) / frame.length)) this.pre.shift();
@@ -146,7 +179,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.onset =
         level > threshold ? this.onset + frame.length : guarded ? Math.max(0, this.onset - 2 * frame.length) : 0;
       if (!this.onset) this.floor += (level - this.floor) * 0.005;
-      if (this.onset < sampleRate * (guarded ? 0.16 : 0.055)) return true;
+      if (this.onset < sampleRate * (guarded ? 0.16 : 0.055) && !(guarded && voiced && level > threshold * .75)) return true;
       if (this.playback.matchesMic()) {
         // Recheck shortly: a real speaker can begin talking over an echo.
         this.onset = sampleRate * 0.12;
@@ -157,6 +190,10 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.quiet = 0;
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
+    if (this.guardInterruption && voiced && !this.announcedSpeech && level > threshold * .75 && !this.playback.matchesMic()) {
+      this.announcedSpeech = true;
+      this.port.postMessage({type:'foregroundSpeech'});
+    }
     const aboveFloor = level > threshold * .75;
     this.burst = aboveFloor ? this.burst + frame.length : 0;
     // A click or a plate knock must not erase a pause already heard.
@@ -187,6 +224,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.resetTurn();
   }
   resetTurn() {
+    this.announcedSpeech=false;
     this.frames=[];
     this.onset=this.quiet=this.burst=0;
     this.probe=null;
