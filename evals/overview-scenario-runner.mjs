@@ -49,6 +49,11 @@ async function seed(api,group) {
   };
   await db.collection('bills').insertMany([bill(1,0,'Tea',2,[[0,40,'cash']]),bill(2,0,'Dosa',1,[[0,30,'upi']]),
     bill(3,1,'Dosa',4,[[1,150,'cash'],[0,250,'upi']]),bill(4,6,'Tea',1,[]),bill(5,8,'Tea',5,[[8,100,'cash']])]);
+  if (group === 'dated-forecast') {
+    const observations = [[6,4],[13,8]].flatMap(([offset,count]) => Array.from({length:count}, (_,i) =>
+      ({ ...bill(100 + 10*offset + i, offset, 'Dosa', 2, []), serviceChannel:'dine-in' })));
+    await db.collection('bills').insertMany(observations);
+  }
   await api('/inventory/entries',{request:randomUUID(),version:0,mode:'count',source:'manual',lines:[
     {name:'Rice',unit:'kg',quantity:12.5},{name:'Oil',unit:'L',quantity:2},...(group==='measures'?[{name:'Baking powder',unit:'g',quantity:35.346},{name:'Vanilla extract',unit:'ml',quantity:87.654}]:[])]});
   await api('/vendors',{request:randomUUID(),entries:[{kind:'purchase',vendor:'Sonu',amount:20000,note:'Rice'},

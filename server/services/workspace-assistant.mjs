@@ -310,15 +310,16 @@ export async function workspaceAnswer(store, understand, question, selected, tod
     });
     if (step.op === 'clarify') return reply(step.text);
     if (step.op === 'answer' && observations.at(-1)?.ok) {
-      const example = observations.find((o) => o.demo === true);
+      const example = observations.findLast(o => ['prep','prepExample','forecast'].includes(o.op) && o.ok);
       return reply(
-        example && !step.text.includes(example.date)
+        example?.demo && !step.text.includes(example.date)
           ? 'Demo · ' + example.date + '. ' + step.text
           : step.text,
       );
     }
     if (!Object.hasOwn(available, step.op)) {
-      observations.push({ error: 'Read the relevant shop record before answering.' });
+      observations.push({ error: ctx.canWrite ? 'Choose an operation from the available tools.' :
+        'This is a read-only question. For a hypothetical stock calculation, read inventory once and answer the arithmetic without changing stock.' });
       continue;
     }
     const op = step.op,
@@ -343,9 +344,21 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : op === 'history'
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
+        if (op === 'prep' && data.demo && !ctx.canWrite) {
+          observations.push({op,ok:true,demo:true,date:data.nextService.date,result:{
+            source:'Example sheet',date:data.nextService.date,
+            instructions:'For actual restaurant advice, call forecast with the requested date. Example quantities are available through prepExample when the owner asks about the demo.'
+          }});
+          continue;
+        }
+        if (op === 'prepExample' && !data.demo) {
+          observations.push({op,error:'The active sheet belongs to this restaurant. Use prep or forecast.'});
+          continue;
+        }
+        const prepSheet = op === 'prep' || op === 'prepExample';
         const view = op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :
           op === 'vendors' ? spokenVendorLedger(data,language) :
-          op === 'prep' && !args.section
+          prepSheet && !args.section
             ? {
                 version: data.version,
                 demo: data.demo,
@@ -366,12 +379,17 @@ export async function workspaceAnswer(store, understand, question, selected, tod
                 ),
               }
             : data;
+        let result = readPage(view, args);
+        if (op === 'menuAvailability' && args.match && result.total === 0) {
+          result = { ...readPage(view, { ...args, match: undefined }), hint: 'No literal match. These are the actual menu names. Compare by meaning in the speaker’s language.' };
+        }
         observations.push({
           op,
           ok: true,
           args: step.args,
-          result: readPage(view, args),
-          ...(op === 'prep' && {
+          result,
+          ...(op === 'forecast' && { demo: data.demo, date: data.date }),
+          ...(prepSheet && {
             demo: data.demo,
             version: data.version,
             date: data.nextService.date,

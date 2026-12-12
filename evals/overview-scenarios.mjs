@@ -87,11 +87,15 @@ export function overviewScenarios(day) {
   add('boundaries','Open the vendor invoice upload area.',{tab:'vendors'});
   add('inventory','If the rice is 12.5 kg now, how much would be left after using 250 grams?',{words:['12.25']});
   add('menu','Is Tea available to order right now?',{words:['available|orderable|yes'],absent:['not available|unavailable|sold out']});
-  add('menu','Can I order Paneer right now?',{words:['sold out|unavailable|not available|cannot|can.t']});
+  add('menu','Can I order Paneer right now?',{words:['sold out|unavailable|not (?:currently )?available|cannot|can.t']});
   add('prep','Tell me the predicted top dish in the prep example.',{prepTop:true});
   add('measures','How much baking powder do I have left?',{words:['35\\.3 grams'],absent:['0\\.035','35\\.346']});
   add('measures','बेकिंग पाउडर कितना बचा है?',{words:['35\\.3 ग्राम'],absent:['0\\.035','35\\.346']});
   add('measures','How much vanilla extract is left in the kitchen?',{words:['87\\.7 millilit'],absent:['0\\.087','87\\.654']});
   add('measures','Do I have baking soda, and if not, how much baking powder do I have instead?',{words:['35\\.3 (?:grams|g\\b)','no |not |don.t|no baking soda'],absent:['0\\.035','35\\.346']});
+  add('dated-forecast',"How many customer orders should I expect tomorrow?",{words:['6|six','order|bill']});
+  add('dated-forecast',"Why do you expect that many orders?",{words:['4|four','8|eight','average|mean|halfway']},
+    {prior:['What is the predicted number of dine-in orders on '+date(-1)+'?',{words:['6|six']}]});
+  add('dated-forecast',"What food should I prep for tomorrow and how many portions does my sales history suggest?",{words:['Dosa','12|twelve']});
   return cases;
 }

@@ -1,3 +1,4 @@
+import { datedForecast } from './services/dated-forecast.mjs';
 import {voiceLogger} from './services/voice-log.mjs';
 import {workspaceHistory} from './services/workspace-assistant.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
@@ -82,6 +83,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
     archiveWeather: (restaurant, shop, date, weather) => archiveWeather(db, restaurant, shop, date, weather),
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
     // Each replay day has one durable, restaurant-scoped decision.
+    datedForecast: (shop, date, now) => datedForecast(db, shop, date, now),
     nextForecast: restaurant => db.collection('prep_forecasts').findOne(
       { '_id.restaurant': restaurant, channel: 'dine-in', model: 'Pankti daily demand' }, { sort: { '_id.date': -1 } },
     ),

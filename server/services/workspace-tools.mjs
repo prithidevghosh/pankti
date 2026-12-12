@@ -43,9 +43,21 @@ export const toolsForShop = {
     'Ingredient quantities, portions and active kitchen batch for a menu item ID. params {id}.',
   ],
   phrases: ['GET /api/phrases', 'Saved order shorthand and the linked menu items.'],
+  forecast: [
+    'GET /api/prep/forecast',
+    'Real restaurant forecast for a service date. query {date:YYYY-MM-DD}, default tomorrow. Use for predicted order counts, dish demand, dated prep advice and why follow-ups. orderCount is dine-in tickets; dishes contain portions. comparableDays show the exact bill counts behind the average. Report insufficient data when null. Use section dishes and match for a particular dish.',
+  ],
+  dailyUsage: [
+    'GET /api/inventory/usage',
+    'Ingredient deductions by sale date, other kitchen usage, and bills with incomplete recipe or stock deductions. query {date:YYYY-MM-DD}.',
+  ],
   prep: [
     'GET /api/prep/next',
-    'Same next-service forecast, suggested dish portions, saved decisions and lock as Tomorrow’s Prep. Always label demo forecasts as examples, and report the forecast date.',
+    'Inspect the active prep sheet, its source, saved decisions and lock before editing. For the owner’s own demand or prep advice, use forecast. If the sheet is an example, use prepExample only when asked about the example.',
+  ],
+  prepExample: [
+    'GET /api/prep/next',
+    'Inspect dish quantities and rankings from the bundled demo when the user asks specifically about the example. Never use example quantities to answer what the owner should prepare.',
   ],
   weather: ['GET /api/prep/weather', 'Shop weather and regional calendar for tomorrow.'],
   kitchenLogs: ['GET /api/prep/log', 'Saved prep plans and recorded kitchen outcomes.'],

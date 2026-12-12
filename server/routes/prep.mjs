@@ -62,6 +62,10 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
   const now = forecastOptions.now ?? Date.now;
   const weatherCache = new Map();
   const refreshes = new Map();
+  app.get('/api/prep/forecast', async (req, res) => {
+    const date = z.iso.date().parse(req.query.date ?? indiaDay(now() + 86400000));
+    res.json(await store.datedForecast(requireRestaurant(req), date, now()));
+  });
   app.get('/api/prep/weather', async (req, res) => {
     const { id, location, city, serviceHours } = requireRestaurant(req);
     const date = indiaDay(now() + 86400000);
