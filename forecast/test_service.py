@@ -81,6 +81,31 @@ class ForecastTests(unittest.TestCase):
         )
         self.assertEqual(len(result.target_date.unique()), 7)
 
+    def test_rare_distribution_preserves_zero_mass_and_cutoff(self):
+        from rare_demand import features, quantities
+
+        origin = self.dates[29]
+        history = pd.DataFrame(
+            {"special": np.tile([0.0, 0.0, 0.0, 3.0], 10)}, index=self.dates
+        )
+        f = features(history, origin, [1, 7])
+        changed = history.copy()
+        changed.loc[changed.index > origin] = 999
+        pd.testing.assert_frame_equal(f, features(changed, origin, [1, 7]))
+        self.assertTrue(f.intermittent.all())
+        actual = quantities(f, np.array([0.1, 0.1]), [0.85, 0.90, 0.95])
+        np.testing.assert_equal(actual, np.array([[0, 0, 3], [0, 0, 3]]))
+
+    def test_prep_rank_uses_recorded_portions(self):
+        from rare_demand import PREP_RANKS, operating_rank
+
+        first = 60
+        filled = np.zeros(len(PREP_RANKS))
+        filled[first:] = 83
+        self.assertEqual(operating_rank([(100, filled)]), PREP_RANKS[first])
+        self.assertIsNone(operating_rank([]))
+        self.assertIsNone(operating_rank([(0, filled * 0)]))
+
     def test_count_distribution_keeps_zero_and_excludes_future(self):
         from count_policy import distribution, COLUMNS
 
