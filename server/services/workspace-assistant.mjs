@@ -344,17 +344,6 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : op === 'history'
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
-        if (op === 'prep' && data.demo && !ctx.canWrite) {
-          observations.push({op,ok:true,demo:true,date:data.nextService.date,result:{
-            source:'Example sheet',date:data.nextService.date,
-            instructions:'For actual restaurant advice, call forecast with the requested date. Example quantities are available through prepExample when the owner asks about the demo.'
-          }});
-          continue;
-        }
-        if (op === 'prepExample' && !data.demo) {
-          observations.push({op,error:'The active sheet belongs to this restaurant. Use prep or forecast.'});
-          continue;
-        }
         const prepSheet = op === 'prep' || op === 'prepExample';
         const view = op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :
           op === 'vendors' ? spokenVendorLedger(data,language) :
@@ -504,6 +493,10 @@ export async function workspaceAnswer(store, understand, question, selected, tod
         (err.status >= 400 && err.status < 500)
       ))
         throw err;
+      if ((op === 'prep' || op === 'forecast') && err.status === 409) {
+        observations.push({op,ok:true,result:{available:false,message:err.message}});
+        continue;
+      }
       observations.push({
         op,
         error:
