@@ -140,9 +140,10 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
   await slip.getByText('Measure needed').waitFor();
   if (process.env.PANKTI_MENU_PREVIEW)
     await slip.screenshot({ path: process.env.PANKTI_MENU_PREVIEW + '-slip.png' });
-  await slip.getByRole('button', { name: 'Edit kitchen measures' }).click();
-  await slip.getByLabel('Batch quantity').fill('120');
-  await slip.getByRole('button', { name: 'Save measure' }).click();
+  await slip.getByRole('button', { name: 'Review kitchen batch' }).click();
+  await slip.locator('.batch-row summary').filter({hasText:'Rice'}).click();
+  await slip.getByLabel('Batch quantity for Rice').fill('120');
+  await slip.getByRole('button', { name: 'Confirm kitchen batch' }).click();
   await slip.getByText('120 g', { exact: true }).waitFor();
   await slip.getByRole('button', { name: 'One portion' }).click();
   await slip.getByText('60 g', { exact: true }).waitFor();
@@ -169,6 +170,6 @@ test('page through the menu, edit a recipe slip and see a replayed bill use stoc
   assert.equal(await diary.getByText('Order #1', { exact: true }).count(), 1);
   await diary.getByText('-180 g', { exact: true }).waitFor();
   await diary.getByText('Needs attention (1)').click();
-  await diary.getByText(/Onion · set a batch measure/).waitFor();
+  await diary.getByText(/set a batch measure for Onion/).waitFor();
   assert.deepEqual(errors, []);
 });
