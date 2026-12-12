@@ -1,0 +1,34 @@
+# Staff voice notes on WhatsApp
+
+In **Profile → WhatsApp staff**, the owner adds each worker’s name and Indian WhatsApp number. Workers message the restaurant service on Pankti’s WhatsApp Business number. Each worker number belongs to one shop at a time. Removing access also prevents pending recordings from posting.
+
+| Example voice note | Result |
+| --- | --- |
+| “Order two regular thalis.” | Creates an unpaid dine-in bill using the shop menu. |
+| “Sold two regular thalis for ₹180 in cash.” | Creates a paid bill when the items, quantities, shop prices, tax and stated total agree. |
+| “Paid Shree Dairy ₹700.” | Records a supplier payment in Vendors. |
+| “Received five kilograms of rice.” | Adds stock in Inventory. Staff can also report usage or a physical count. |
+
+Pankti sends a text receipt for a successful entry. A sale with only an amount stays in **Sales awaiting dish details** in Profile. The worker can reply to their original voice note with the dishes, quantities and payment method. The owner can dismiss the review. Unresolved sales do not contribute to revenue or dish rankings. For another unclear entry, Pankti asks the worker to send a complete voice note.
+
+## Connect a Pankti number
+
+1. In Meta for Developers, open the Pankti app and add WhatsApp. Under WhatsApp API Setup select the intended business phone number and copy its **phone number ID**. Configure a server access token authorized to send messages and download media for that number.
+2. Set the server environment variables listed below. Use the Pankti app’s own secret from App Settings and choose a random webhook verification token. Pankti uses the existing Sarvam and OpenAI server credentials for speech and interpretation.
+3. Deploy with verified owner sign-in and MongoDB transactions. Under WhatsApp Configuration set the callback to `https://YOUR-PANKTI-HOST/api/whatsapp/webhook`, enter the matching verification token and subscribe to the `messages` field on the intended WhatsApp Business Account. For a local test, expose only this callback through HTTPS. The public phone-only demo cannot run a live team channel.
+4. Add a test worker in Profile. From that number, send one clearly itemized request. Check the receipt, the appropriate dashboard and the worker name in Profile. A configured status indicates that server settings are present. An actual receipt verifies provider access.
+
+| Server variable | Value |
+| --- | --- |
+| WHATSAPP_PHONE_NUMBER_ID | Meta business phone number ID |
+| WHATSAPP_ACCESS_TOKEN | Business access token with whatsapp_business_messaging permission |
+| WHATSAPP_APP_SECRET | Meta app secret for checking signed inbound events |
+| WHATSAPP_VERIFY_TOKEN | Private string matching the callback configuration |
+| WHATSAPP_DISPLAY_NUMBER | Optional customer-facing Pankti business number shown in Profile |
+| WHATSAPP_API_VERSION | Graph version enabled for this app |
+
+## Delivery and storage
+
+The signed callback stores an authorized voice message in MongoDB before acknowledging it. Local servers poll for work when the channel is configured. Vercel uses the staff-whatsapp queue and a separate worker. The worker downloads the private audio, checks staff membership again and commits the entry and its receipt together. A Meta redelivery or a retry sending the receipt cannot create a second ledger entry. Receipt delivery itself can repeat if Meta accepted a request but its response was lost. Audio is processed in memory. Completed inbox records expire after 30 days, while unresolved sale reviews remain available until closed. Domain records follow their existing retention.
+
+[Meta WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/)

@@ -1,0 +1,75 @@
+.wa-staff {
+  margin: 24px 0;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--rule);
+  background: #fffcf5;
+  border-radius: 12px;
+  color: var(--ink);
+}
+.wa-staff header,
+.wa-staff form,
+.wa-staff li,
+.wa-staff button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wa-staff header svg {
+  color: #315c50;
+}
+.wa-staff h2 {
+  font:
+    400 2rem 'Pankti Wordmark',
+    Georgia,
+    serif;
+}
+.wa-staff p {
+  margin: 10px 0;
+  line-height: 1.45;
+}
+.wa-staff .wa-status {
+  color: #315c50;
+  font-size: 0.85rem;
+}
+.wa-staff form {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.wa-staff label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+.wa-staff input,
+.wa-staff button {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+.wa-staff form button {
+  background: #285448;
+  color: #fff;
+}
+.wa-staff ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wa-staff li {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.wa-staff small {
+  display: block;
+  color: var(--soft);
+  margin-top: 3px;
+}
+.wa-staff li button {
+  background: transparent;
+  font-size: 0.8rem;
+}
+.wa-staff p[role='alert'] {
+  color: #8b3a29;
+}

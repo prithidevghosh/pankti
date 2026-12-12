@@ -1,6 +1,7 @@
 import { ShopLocation } from './ShopLocation.jsx';
 import { openPhoneVerification } from './phone-email.js';
 import { OverviewVoice } from './OverviewVoice.jsx';
+import { WhatsAppStaff } from './WhatsAppStaff.jsx';
 import { Inventory } from './Inventory.jsx';
 import { TomorrowPrep } from './TomorrowPrep.jsx';
 import { ReportingPeriod } from './ReportingPeriod.jsx';
@@ -458,6 +459,7 @@ function Ledger({ onSignOut, onSessionExpired }) {
             setRevision(value => value + 1);
           }} />
         )}
+        {view === 'profile' && restaurant && <WhatsAppStaff key={restaurant.id}/>}
         {!loading && view !== 'profile' && !restaurant && !error && (
           <div className="notice">
             <Utensils size={22} />
