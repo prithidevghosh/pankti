@@ -22,7 +22,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js');
+    await this.context.audioWorklet.addModule('/overview-microphone.js?v=2');
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -36,8 +36,10 @@ export class LiveOverviewCall {
     this.output.fftSize=this.input.fftSize;
     this.output.connect(this.context.destination);
     this.frequencies=new Uint8Array(this.input.frequencyBinCount);
-    this.processor=new AudioWorkletNode(this.context,'overview-microphone');
-    this.source.connect(this.processor);
+    this.processor=new AudioWorkletNode(this.context,'overview-microphone',{numberOfInputs:2});
+    this.source.connect(this.processor,0,0);
+    // Input 1 is only a reference for echo rejection. Only input 0 is recorded.
+    this.output.connect(this.processor,0,1);
     this.processor.connect(this.context.destination); // The processor outputs silence.
     this.processor.port.onmessage=({data})=>this.handle(data).catch(e=>this.recover(e));
     let language=navigator.language;
@@ -53,6 +55,8 @@ export class LiveOverviewCall {
       else this.phase('Listening');
     }catch{
       if(this.turn===turn && !this.abort.signal.aborted) this.phase('Listening');
+    }finally{
+      if(!this.playing)this.guardInterruption(false);
     }
   }
   readVoiceBands(input,output) {
@@ -70,9 +74,13 @@ export class LiveOverviewCall {
       }
     }
   }
+  guardInterruption(enabled){
+    if(!this.abort.signal.aborted)this.processor?.port.postMessage({guardInterruption:enabled});
+  }
   silence(){
     this.turn++;
     this.pending?.abort();
+    this.guardInterruption(false);
     if(this.playing){this.playing.onended=null;this.playing.stop();this.playing.disconnect();this.playing=null;}
   }
   async handle(event) {
@@ -108,7 +116,8 @@ export class LiveOverviewCall {
     this.playing=this.context.createBufferSource();
     this.playing.buffer=buffer;
     this.playing.connect(this.output);
-    this.playing.onended=()=>{this.playing?.disconnect();this.playing=null;this.phase('Listening');};
+    this.playing.onended=()=>{this.playing?.disconnect();this.playing=null;this.guardInterruption(false);this.phase('Listening');};
+    this.guardInterruption(true);
     this.phase('Speaking');this.playing.start();
   }
   recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.message(e.message);this.phase('Listening');}}
