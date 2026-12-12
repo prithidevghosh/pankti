@@ -117,6 +117,47 @@ class ForegroundSpeech {
   }
 }
 
+// Supply 32 ms, 16 kHz frames to the model off the real-time audio thread.
+// At most one inference is in flight. Discard stale scores on a stalled device.
+class LocalSpeech {
+  constructor(port) {
+    this.port = port;
+    this.samples = new Float32Array(512);
+    this.index = this.phase = this.total = this.count = this.sequence = this.streak = 0;
+    this.last = -Infinity;
+    port.onmessage = ({data}) => {
+      if (data.ready) { this.ready = true; return; }
+      if (data.unavailable) { this.ready = false; return; }
+      this.busy = false;
+      if (this.sequence - data.sequence > 4) { this.streak = 0; return; }
+      this.streak = data.score >= .75 ? (this.last + 2 >= data.sequence ? this.streak + 1 : 1) : 0;
+      this.last = data.sequence;
+      this.voice = data.score >= .5;
+    };
+  }
+  observe(frame) {
+    if (!this.ready) return;
+    for (const sample of frame) {
+      this.total += sample;
+      this.count++;
+      this.phase += 16000;
+      if (this.phase < sampleRate) continue;
+      this.phase -= sampleRate;
+      this.samples[this.index++] = this.total / this.count;
+      this.total = this.count = 0;
+      if (this.index < 512) continue;
+      this.index = 0;
+      this.sequence++;
+      if (this.busy) continue;
+      this.busy = true;
+      const samples = this.samples;
+      this.samples = new Float32Array(512);
+      this.port.postMessage({samples, sequence:this.sequence}, [samples.buffer]);
+    }
+  }
+  get current() { return this.ready && this.sequence - this.last <= 4; }
+}
+
 class OverviewMicrophone extends AudioWorkletProcessor {
   constructor(options) {
     super();
@@ -135,6 +176,8 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.burst = 0;
     this.probe = null;
     this.port.onmessage = ({ data }) => {
+      if (data.speechPort) this.neural = new LocalSpeech(data.speechPort);
+      if (data.speechUnavailable && this.neural) this.neural.ready = false;
       if (data.finish && this.frames.length) {
         this.finish();
         this.waitForRelease = true;
@@ -146,7 +189,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         }else if(this.probe.changed){
           // Check the complete utterance next. At most one server check is in flight.
           this.probe=null;
-        }else if(this.burst)this.probe.verdict=data;
+        }else if(this.burst || this.quiet < this.probe.minQuiet)this.probe.verdict=data;
         else this.acceptVerdict(data);
       }
       if (typeof data.guardInterruption === 'boolean') this.guardInterruption = data.guardInterruption;
@@ -156,6 +199,12 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     if (data.decision === 'ready') {
       this.port.postMessage({type:'end', heard:data.heard});
       this.resetTurn();
+    } else if (data.decision === 'unavailable') {
+      if (this.retried) this.discard('Couldn’t check your question. Please ask again.');
+      else {
+        this.retried = true;
+        this.probe = null;
+      }
     } else if (data.decision === 'background') this.discard();
     else this.probe.waiting = true;
   }
@@ -178,13 +227,19 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     const threshold = this.room.floor >= .004
       ? this.room.floor * 1.9
       : Math.max(.006, Math.min(.065, this.floor * 3.5));
+    this.neural?.observe(frame);
+    const detected = this.foreground?.observe(frame);
+    const neural = this.neural?.current;
+    const voiced = neural ? this.neural.streak >= 4 : detected;
+    const audible = level > Math.max(.001, this.room.floor * 1.15);
+    const speaking = neural ? this.neural.voice :
+      level > threshold * .75 && (!this.foreground || voiced || this.foreground.recentVoice);
     if (this.waitForRelease) {
-      if (level <= threshold * .75) this.quiet += frame.length;
+      if (!speaking) this.quiet += frame.length;
       else this.quiet = 0;
-      if (this.quiet >= sampleRate * .12) this.waitForRelease = false;
+      if (this.quiet >= sampleRate * (neural ? .45 : .12)) this.waitForRelease = false;
       return true;
     }
-    const voiced = this.foreground?.observe(frame);
     if (!this.frames.length) {
       this.pre.push(frame);
       if (this.pre.length > Math.ceil((sampleRate * 0.32) / frame.length)) this.pre.shift();
@@ -192,7 +247,14 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.onset =
         level > threshold ? this.onset + frame.length : guarded ? Math.max(0, this.onset - 2 * frame.length) : 0;
       if (!this.onset) this.floor += (level - this.floor) * 0.005;
-      if (this.onset < sampleRate * (guarded ? 0.16 : 0.055) && !(guarded && voiced && level > threshold * .75)) return true;
+      // A loud clink cannot open an utterance while a speech classifier is available.
+      if (neural) {
+        if (!audible || (guarded ? !voiced : !this.neural.voice)) return true;
+      } else if (this.foreground && !(guarded ? voiced : this.foreground.recentVoice || voiced)) {
+        return true;
+      }
+      const rapidOnset = voiced && (neural || (guarded && level > threshold * .75));
+      if (!rapidOnset && this.onset < sampleRate * (guarded ? .16 : .055)) return true;
       if (this.hearsPlayback()) {
         // Recheck shortly: a real speaker can begin talking over an echo.
         this.onset = sampleRate * 0.12;
@@ -203,21 +265,20 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.quiet = 0;
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
-    if (this.guardInterruption && voiced && !this.announcedSpeech && level > threshold * .75 && !this.hearsPlayback()) {
+    if (this.guardInterruption && voiced && !this.announcedSpeech && (neural ? audible : level > threshold * .75) && !this.hearsPlayback()) {
       this.announcedSpeech = true;
       this.port.postMessage({type:'foregroundSpeech'});
     }
     // Loud non-speech can persist for seconds in a kitchen. Use the local speech
     // detector on the captured turn as well as during playback. Its history
     // bridges short gaps within a word. Energy alone is the compatibility fallback.
-    const speaking = level > threshold * .75 && (!this.foreground || voiced || this.foreground.recentVoice);
     this.burst = speaking ? this.burst + frame.length : 0;
     this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
-    if (this.probe && !this.probe.changed && this.burst >= sampleRate * .12) {
+    if (this.probe && !this.probe.changed && this.burst >= sampleRate * (neural ? .064 : .12)) {
       if(this.probe.waiting || this.probe.verdict)this.probe=null;
       else this.probe.changed=true;
     }
-    if (this.probe?.verdict && !speaking) {
+    if (this.probe?.verdict && !speaking && this.quiet >= this.probe.minQuiet) {
       const verdict=this.probe.verdict;
       this.probe.verdict=null;
       this.acceptVerdict(verdict);
@@ -227,15 +288,21 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       // Give the whole bounded recording one final semantic decision, even when
       // the room never settles. Never post a partial edit on a timeout.
       this.checkTurn(true);
-    }else if (!this.probe && !speaking && this.quiet >= sampleRate * .30) {
-      this.checkTurn(false);
+    }else if (!this.probe && !speaking && this.quiet >= sampleRate * (neural ? .20 : .30)) {
+      // Overlap recognition with the hesitation window. Only a complete,
+      // still-current verdict can reach the shop after the full quiet window.
+      this.checkTurn(false, neural ? sampleRate * .45 : 0);
+    }else if(this.probe?.waiting && !this.probe.prompted && this.quiet >= sampleRate * 2) {
+      this.probe.prompted = true;
+      this.announcedSpeech = false;
+      this.port.postMessage({type:'continuation'});
     }else if(this.probe?.waiting && this.quiet >= sampleRate * 8) {
       this.discard('Please ask again, or tap Send question when you finish.');
     }
     return true;
   }
-  checkTurn(final) {
-    this.probe={id:++this.sequence,final};
+  checkTurn(final, minQuiet = 0) {
+    this.probe={id:++this.sequence,final,minQuiet};
     const pcm=this.samples();
     this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
   }
@@ -244,6 +311,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.resetTurn();
   }
   resetTurn() {
+    this.retried=false;
     this.announcedSpeech=false;
     this.frames=[];
     this.onset=this.quiet=this.burst=0;

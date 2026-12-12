@@ -32,10 +32,18 @@ export class LiveOverviewCall {
   }
   async start() {
     this.context=new AudioContext();
+    // Warm the local classifier while the call and microphone are opening.
+    try {
+      const channel = new MessageChannel();
+      this.speechWorker = new Worker(new URL('./voice/speech-worker.js', import.meta.url), {type:'module'});
+      this.speechWorker.onerror = () => this.processor?.port.postMessage({speechUnavailable:true});
+      this.speechWorker.postMessage(channel.port1, [channel.port1]);
+      this.speechPort = channel.port2;
+    } catch { this.speechWorker?.terminate(); }
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    const [vadModule]=await Promise.all([loadVad(),this.context.audioWorklet.addModule('/overview-microphone.js?v=10')]);
+    const [vadModule]=await Promise.all([loadVad(),this.context.audioWorklet.addModule('/overview-microphone.js?v=11')]);
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -66,6 +74,10 @@ export class LiveOverviewCall {
     };
     this.frequencies=new Uint8Array(this.input.frequencyBinCount);
     this.processor=new AudioWorkletNode(this.context,'overview-microphone',{numberOfInputs:2,processorOptions:{vadModule}});
+    if (this.speechPort) {
+      this.processor.port.postMessage({speechPort:this.speechPort}, [this.speechPort]);
+      this.speechPort = null;
+    }
     this.source.connect(this.processor,0,0);
     // Input 1 is only a reference for echo rejection. Only input 0 is recorded.
     this.output.connect(this.processor,0,1);
@@ -157,14 +169,15 @@ export class LiveOverviewCall {
       if(this.previousId)body.append('replyId',this.previousId);
       if(capture?.opening)body.append('language',this.openingLanguage);
       const endpoint=capture ? (capture.opening?'opening-input':'reply-input') : 'turn-input';
-      const heard=await request('/overview/live/'+endpoint,{body,signal:controller.signal});
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
+      const heard=await request('/overview/live/'+endpoint,{body,signal});
       if(!controller.signal.aborted){
         this.processor.port.postMessage({id:event.id,decision:heard.decision,heard});
       }
     }catch{
       if(!controller.signal.aborted && !this.abort.signal.aborted){
         this.releasePlayback();
-        this.processor.port.postMessage({id:event.id,decision:'waiting'});
+        this.processor.port.postMessage({id:event.id,decision:'unavailable'});
         if(!capture)this.message('Couldn’t check the pause. Keep speaking or tap Send question.');
       }
     }finally{if(this.pauseRequest===controller)this.pauseRequest=null;}
@@ -172,6 +185,11 @@ export class LiveOverviewCall {
   async handle(event) {
     if(this.abort.signal.aborted) return;
     if(event.type==='pause')return this.checkPause(event);
+    if(event.type==='continuation'){
+      this.releasePlayback();
+      if(!this.playing)this.message('Finish your question, or tap Send question.');
+      return;
+    }
     if(event.type==='foregroundSpeech' && this.capture){
       this.capture.foreground=true;this.holdPlayback();return;
     }
@@ -332,6 +350,7 @@ export class LiveOverviewCall {
   fail(text){this.close();this.message(text);this.phase('Idle');}
   close(){
     this.pauseRequest?.abort();this.abort.abort();this.silence();
+    this.speechWorker?.terminate();this.speechPort?.close();
     this.processor?.port.close();this.processor?.disconnect();this.source?.disconnect();this.mic?.getTracks().forEach(t=>t.stop());
     if(this.context && this.context.state!=='closed') void this.context.close();
   }

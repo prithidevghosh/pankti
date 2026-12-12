@@ -31,6 +31,7 @@ function microphone(rate, autoReady = true, guarded = false, useVad = guarded) {
     events,
     id:()=>probeId,
     decide:(id,decision)=>processor.port.onmessage({data:{id,decision}}),
+    neural: voice => {processor.neural = {observe() {}, current:true, voice, streak:voice ? 4 : 0};},
     detector: (voiced)=>{processor.foreground={observe:()=>voiced};},
     send: () => processor.port.onmessage({ data: { finish: true } }),
     feed(seconds, { fan = false, speech = false } = {}) {
@@ -109,7 +110,7 @@ test('a thinking pause keeps the first phrase and rejects a stale completion aft
   mic.feed(.8);
   assert.notEqual(mic.id(),first);
   mic.decide(mic.id(),'ready');
-  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','pause','end']);
+  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','continuation','pause','end']);
 });
 
 test('background conversation produces no shop turn and a manual send supersedes a pending check',()=>{
@@ -173,4 +174,32 @@ test('an uninterrupted long recording gets a final decision instead of silently 
   mic.feed(43,{speech:true});
   mic.decide(mic.id(),'ready');
   assert.deepEqual(mic.events.map(e=>e.type),['start','pause','end']);
+});
+
+test('a failed recognition checks the recorded turn once more and releases the mic on failure', () => {
+  const mic = microphone(16000, false);
+  mic.feed(.65, {speech:true}); mic.feed(.5);
+  const first = mic.id();
+  mic.decide(first, 'unavailable'); mic.feed(.03);
+  assert.notEqual(mic.id(), first);
+  mic.decide(mic.id(), 'unavailable');
+  assert.deepEqual(mic.events.map(e => e.type), ['start', 'pause', 'pause', 'discard']);
+  mic.feed(.65, {speech:true}); mic.feed(.5); mic.decide(mic.id(), 'ready');
+  assert.equal(mic.events.at(-1).type, 'end');
+});
+
+test('early recognition cannot commit an edit if the user resumes during the hesitation window', () => {
+  const mic = microphone(16000, false);
+  mic.neural(true); mic.feed(.6, {speech:true});
+  mic.neural(false); mic.feed(.23);
+  const provisional = mic.id();
+  mic.decide(provisional, 'ready');
+  assert.deepEqual(mic.events.map(e => e.type), ['start', 'pause']);
+  mic.neural(true); mic.feed(.32, {speech:true});
+  mic.neural(false); mic.feed(.23);
+  assert.notEqual(mic.id(), provisional);
+  mic.decide(mic.id(), 'ready');
+  assert.equal(mic.events.at(-1).type, 'pause');
+  mic.feed(.25);
+  assert.deepEqual(mic.events.map(e => e.type), ['start', 'pause', 'pause', 'end']);
 });
