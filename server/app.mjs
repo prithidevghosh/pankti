@@ -80,6 +80,12 @@ export async function createApp({
     next();
   });
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+  app.post('/api/jobs/forecast-check', async (req, res) => {
+    if (!process.env.CRON_SECRET || req.get('authorization') !== 'Bearer ' + process.env.CRON_SECRET)
+      throw httpError(401, 'Job authentication required.');
+    const { productionCheck } = await import('../forecast/production-check.mjs');
+    res.json(await productionCheck());
+  });
   app.get('/api/jobs/outlet-weather', async (req, res) => {
     const secret = process.env.CRON_SECRET;
     if (!secret || req.get('authorization') !== 'Bearer ' + secret) throw httpError(401, 'Job authentication required.');

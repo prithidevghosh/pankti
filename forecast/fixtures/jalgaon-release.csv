@@ -1,0 +1,205 @@
+date,dish,quantity
+2024-03-01,Bhakri,6
+2024-03-01,Bharit,2
+2024-03-01,Fanas,1
+2024-03-01,Matar Paneer,1
+2024-03-01,Nagali Papad,2
+2024-03-01,Thecha,2
+2024-03-02,Jira Rice,2
+2024-03-02,Matki,1
+2024-03-02,Nagali Papad,2
+2024-03-02,Shev Bhaji,2
+2024-03-03,Bhakri,60
+2024-03-03,Bharit,1
+2024-03-03,Bibdi Papad,39
+2024-03-03,Chapati,60
+2024-03-03,Jira Rice,32
+2024-03-03,Matar Paneer,1
+2024-03-03,Shev Bhaji,22
+2024-03-04,Fanas,2
+2024-03-04,Jira Rice,2
+2024-03-04,Paneer,1
+2024-03-04,Shev Bhaji,1
+2024-03-05,Bhakri,3
+2024-03-05,Chapati,16
+2024-03-05,Jira Rice,1
+2024-03-05,Kaju Masala,2
+2024-03-05,Nagali Papad,4
+2024-03-05,Pithala,1
+2024-03-05,Shev Bhaji,4
+2024-03-06,Bhakri,14
+2024-03-06,Bibdi Papad,1
+2024-03-06,Chapati,3
+2024-03-06,Dal Tadka,1
+2024-03-06,Jira Rice,2
+2024-03-06,Pithala,3
+2024-03-06,Shev Bhaji,2
+2024-03-07,Bhakri,11
+2024-03-07,Bharit,1
+2024-03-07,Chapati,16
+2024-03-07,Chole Masala,1
+2024-03-07,Dal Tadka,1
+2024-03-07,Jira Rice,1
+2024-03-07,Kaju Masala,1
+2024-03-07,Shev Bhaji,2
+2024-03-08,Bhakri,16
+2024-03-08,Bharit,2
+2024-03-08,Chapati,6
+2024-03-08,Jira Rice,2
+2024-03-08,Paneer,1
+2024-03-08,Shev Bhaji,2
+2024-03-09,Bhakri,11
+2024-03-09,Bharit,2
+2024-03-09,Chapati,5
+2024-03-09,Jira Rice,2
+2024-03-09,Kaju Masala,1
+2024-03-09,Nagali Papad,4
+2024-03-09,Shev Bhaji,3
+2024-03-10,Bhakri,8
+2024-03-10,Bharit,2
+2024-03-10,Bibdi Papad,6
+2024-03-10,Dal Tadka,1
+2024-03-10,Jira Rice,2
+2024-03-10,Nagali Papad,2
+2024-03-10,Paneer,1
+2024-03-11,Bhakri,1
+2024-03-11,Chapati,6
+2024-03-11,Paneer Masala,1
+2024-03-11,Pithala,1
+2024-03-12,Bhakri,3
+2024-03-12,Bharit,1
+2024-03-12,Bibdi Papad,2
+2024-03-12,Chapati,15
+2024-03-12,Dal Tadka,1
+2024-03-12,Jira Rice,1
+2024-03-12,Pithala,1
+2024-03-12,Shev Bhaji,1
+2024-03-13,Bharit,1
+2024-03-13,Bibdi Papad,1
+2024-03-13,Chapati,5
+2024-03-13,Jira Rice,2
+2024-03-13,Kaju Masala,1
+2024-03-13,Nagali Papad,3
+2024-03-13,Shev Bhaji,3
+2024-03-14,Dal Tadka,1
+2024-03-14,Fanas,1
+2024-03-14,Jira Rice,1
+2024-03-14,Pithala,1
+2024-03-15,Bhakri,1
+2024-03-15,Bharit,2
+2024-03-15,Bibdi Papad,1
+2024-03-15,Jira Rice,1
+2024-03-15,Kaju Masala,1
+2024-03-15,Matar Paneer,2
+2024-03-15,Nagali Papad,2
+2024-03-15,Paneer,1
+2024-03-15,Thecha,2
+2024-03-16,Bharit,1
+2024-03-16,Thecha,1
+2024-03-17,Bhakri,18
+2024-03-17,Jira Rice,1
+2024-03-17,Paneer,1
+2024-03-17,Shev Bhaji,7
+2024-03-17,Thecha,1
+2024-03-18,Bhakri,38
+2024-03-18,Bharit,4
+2024-03-18,Bibdi Papad,1
+2024-03-18,Chapati,14
+2024-03-18,Chole Masala,2
+2024-03-18,Fanas,2
+2024-03-18,Jira Rice,2
+2024-03-18,Matar Paneer,1
+2024-03-18,Paneer,1
+2024-03-18,Shev Bhaji,9
+2024-03-18,Thecha,1
+2024-03-19,Bibdi Papad,3
+2024-03-19,Dal Tadka,11
+2024-03-19,Jira Rice,2
+2024-03-19,Kaju Masala,1
+2024-03-19,Matar Paneer,1
+2024-03-19,Matki,1
+2024-03-19,Pithala,1
+2024-03-19,Shev Bhaji,1
+2024-03-20,Bhakri,9
+2024-03-20,Bibdi Papad,1
+2024-03-20,Dal Tadka,1
+2024-03-20,Jira Rice,1
+2024-03-20,Matar Paneer,1
+2024-03-20,Paneer Masala,1
+2024-03-21,Bhakri,12
+2024-03-21,Bharit,1
+2024-03-21,Bibdi Papad,1
+2024-03-21,Chapati,5
+2024-03-21,Dal Tadka,1
+2024-03-21,Fanas,1
+2024-03-21,Jira Rice,2
+2024-03-21,Kaju Masala,1
+2024-03-21,Nagali Papad,1
+2024-03-21,Paneer Masala,1
+2024-03-21,Shev Bhaji,4
+2024-03-22,Bibdi Papad,2
+2024-03-22,Chapati,10
+2024-03-22,Dal Tadka,1
+2024-03-22,Fanas,1
+2024-03-22,Jira Rice,1
+2024-03-22,Kaju Masala,1
+2024-03-22,Nagali Papad,4
+2024-03-22,Paneer Masala,2
+2024-03-22,Thecha,1
+2024-03-23,Bibdi Papad,2
+2024-03-23,Dal Tadka,1
+2024-03-23,Jira Rice,2
+2024-03-23,Shev Bhaji,5
+2024-03-24,Bhakri,1
+2024-03-24,Bibdi Papad,1
+2024-03-24,Chapati,4
+2024-03-24,Jira Rice,1
+2024-03-24,Kaju Masala,1
+2024-03-24,Matar Paneer,2
+2024-03-24,Nagali Papad,2
+2024-03-24,Pithala,2
+2024-03-24,Shev Bhaji,2
+2024-03-25,Bhakri,2
+2024-03-25,Bharit,2
+2024-03-25,Bibdi Papad,2
+2024-03-25,Dal Tadka,1
+2024-03-25,Kaju Masala,1
+2024-03-25,Nagali Papad,1
+2024-03-25,Shev Bhaji,2
+2024-03-26,Bharit,1
+2024-03-26,Bibdi Papad,1
+2024-03-26,Chapati,11
+2024-03-26,Fanas,2
+2024-03-26,Shev Bhaji,1
+2024-03-27,Bhakri,4
+2024-03-27,Bibdi Papad,2
+2024-03-27,Chapati,5
+2024-03-27,Fanas,1
+2024-03-27,Pithala,1
+2024-03-27,Shev Bhaji,1
+2024-03-28,Bhakri,8
+2024-03-28,Chapati,8
+2024-03-28,Chole Masala,2
+2024-03-28,Dal Tadka,1
+2024-03-28,Fanas,2
+2024-03-28,Shev Bhaji,5
+2024-03-28,Thecha,1
+2024-03-29,Bhakri,4
+2024-03-29,Chapati,7
+2024-03-29,Jira Rice,1
+2024-03-29,Kaju Masala,1
+2024-03-29,Shev Bhaji,3
+2024-03-30,Chapati,1
+2024-03-30,Dal Tadka,1
+2024-03-30,Shev Bhaji,1
+2024-04-01,Bhakri,8
+2024-04-01,Bibdi Papad,1
+2024-04-01,Chapati,4
+2024-04-01,Chole Masala,1
+2024-04-01,Dal Tadka,1
+2024-04-01,Jira Rice,4
+2024-04-01,Matki,2
+2024-04-01,Paneer Masala,3
+2024-04-01,Pithala,1
+2024-04-01,Shev Bhaji,5
+2024-04-01,Thecha,2

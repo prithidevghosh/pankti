@@ -82,17 +82,25 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     }, { sort: { '_id.date': -1 }, projection: { forecastPolicy: 1 } });
     const {settings: contextSettings, context} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather);
     await writeFile(settings, JSON.stringify({ ...contextSettings, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
+    const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
+    let bytes;
     try {
-      await run(python, [script, '--settings', settings, '--restaurant', restaurant, '--orders', orderPath, '--input', input, '--output', output, '--as-of', asOf,
-      '--source', [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ')],
+      if (process.env.VERCEL === '1') {
+        const { hostedForecast } = await import('./hosted-runtime.mjs');
+        bytes = await hostedForecast({restaurant, asOf, source,
+          input: await readFile(input), orders: await readFile(orderPath), settings: await readFile(settings)});
+      } else {
+        await run(python, [script, '--settings', settings, '--restaurant', restaurant, '--orders', orderPath, '--input', input, '--output', output, '--as-of', asOf,
+      '--source', source],
         { timeout: 10 * 60000 });
+        bytes = await readFile(output);
+      }
     } catch (error) {
       if (error.killed) throw httpError(504, 'The forecast timed out. Try again.');
       if (error.code === 'ENOENT' || error.stderr?.includes('ModuleNotFoundError'))
         throw httpError(503, 'The forecasting runtime needs Python and the Chronos-2 dependencies. Check PANKTI_FORECAST_PYTHON on the server.');
       throw httpError(503, 'Chronos-2 could not finish the forecast. Check that the server can load the model, then try again.');
     }
-    const bytes = await readFile(output);
     const result = JSON.parse(bytes);
     if (context.calendar.status !== 'available') context.calendar = result.nextService.context.calendar;
     result.nextService.context = context;

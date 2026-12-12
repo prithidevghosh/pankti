@@ -45,7 +45,7 @@ The built-in example forecasts 2 April 2024 using the restaurant’s records thr
 
 **Refresh prediction** in Tomorrow’s Prep runs the shop’s forecast on demand. It forecasts each eligible menu item for the next seven business days using issued dine-in bills through the last completed service. The kitchen sheet opens the first day. A live run compares point estimates and calibrated portion ranges where sufficient historical orders are available.
 
-For a local Node server, install the [forecast dependencies](forecast/README.md) and set `PANKTI_FORECAST_PYTHON` to the environment’s Python executable in `.env`. Docker Compose includes the CPU runtime and persists downloaded model weights. A Node-only serverless deployment needs a Python-capable forecast worker to support live inference. To publish from the command line, supply the workspace ID and local service date:
+For a local Node server, install the [forecast dependencies](forecast/README.md) and set `PANKTI_FORECAST_PYTHON` to the environment’s Python executable in `.env`. Docker Compose includes the CPU runtime and persists downloaded model weights. On Vercel, the publisher forks the prepared CPU runtime for each forecast and stops it after reading the result. To publish from the command line, supply the workspace ID and local service date:
 
 ```sh
 npm run prep:publish -- --restaurant <workspace-id> --as-of YYYY-MM-DD --python /tmp/pankti-forecast-env/bin/python
@@ -53,7 +53,7 @@ npm run prep:publish -- --restaurant <workspace-id> --as-of YYYY-MM-DD --python 
 
 At signup or in **Profile**, use the device location or enter the shop coordinates manually. Pankti looks up the state or union territory from the pin for the owner to confirm. Profile also accepts local opening and closing hours; the full local day is used if these are unspecified. In Orders, confirm **Dine-in** when issuing the bill. Takeaway, delivery and older unclassified bills are excluded from forecasting.
 
-Set `OPENWEATHER_API_KEY` in the server environment for the free OpenWeather 5-day / 3-hour endpoint. The kitchen weather card is separate from forecast model selection. The job groups bills by shop and stable item ID with a configurable 04:00 business-day cutoff. It returns a cold-start status for young items and saves the forecast, the owner's final plan and the service outcome separately. The full study and input formats are in the [forecast guide](forecast/README.md).
+Set `OPENWEATHER_API_KEY` in the server environment for the free OpenWeather 5-day / 3-hour endpoint. The kitchen card and the outlet capture job save the same as-issued OpenWeather forecast for use in method selection. The job groups bills by shop and stable item ID with a configurable 04:00 business-day cutoff. It returns a cold-start status for young items and saves the forecast, the owner's final plan and the service outcome separately. The full study and input formats are in the [forecast guide](forecast/README.md).
 
 The precomputed demo starts without model downloads or provider keys. To repeat browser verification against a test MongoDB replica set, build the web app and run `PANKTI_BROWSER_CHANNEL=chrome npm run qa:prep-browser`. The live-ledger check runs real CPU inference on bills issued through the API with `PANKTI_FORECAST_PYTHON=/tmp/pankti-forecast-env/bin/python PANKTI_BROWSER_CHANNEL=chrome node --test evals/prep-ledger.mjs`.
 
