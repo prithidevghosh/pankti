@@ -1,0 +1,9 @@
+comparison,metric,lower,upper
+Previous production,dish WAPE,-0.04023818313121884,-0.008213643701419589
+Previous production,daily volume WAPE,-0.3408770458633852,-0.1002090037873435
+Previous production,fill rate,0.006207422240807576,0.031664452157630946
+Previous production,extra portions per recorded portion,-0.03166445215763096,-0.006207422240807697
+seven-day,dish WAPE,-0.2959817657466597,-0.0991330427241855
+seven-day,daily volume WAPE,-0.19585398740719126,-0.024018729732307478
+seven-day,fill rate,-0.007213708631298252,0.05643744020116889
+seven-day,extra portions per recorded portion,-0.16147978710117944,0.4170927670091084
