@@ -39,6 +39,23 @@ class ForecastTests(unittest.TestCase):
             outputs.append(out.set_index("item_id").loc["paneer", "q50"])
         self.assertGreater(outputs[1], outputs[0])
 
+    def test_trial_dish_forecast_uses_asof_calendar_and_eligible_items(self):
+        from unittest.mock import patch
+        from menu_demand import trial_dish_estimates
+
+        history = self.panel.iloc[:9].copy()
+        history["new"] = [np.nan] * 8 + [10]
+        origin = history.index[-1] + pd.Timedelta(days=2)
+        def quantiles(values, dates, future):
+            if len(dates) == 11:
+                self.assertTrue(np.isnan(values[:, -2:]).all())
+            self.assertEqual(future[0], origin + pd.Timedelta(days=1))
+            return np.full((len(values), 1, len(LEVELS)), 2.0)
+
+        with patch("engine.chronos", side_effect=quantiles):
+            actual = trial_dish_estimates(history, origin)
+        self.assertEqual(actual.to_dict(), {"tea": 2, "rice": 2})
+
     def test_cutoff_panel_and_censoring(self):
         stamps = pd.Series(
             pd.to_datetime(["2024-01-03 01:30"]).tz_localize("Asia/Kolkata")

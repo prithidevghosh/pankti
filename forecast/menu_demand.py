@@ -6,6 +6,38 @@ import pandas as pd
 DAY = pd.Timedelta(days=1)
 
 
+def positive_sale_sizes(history, future):
+    """Estimate the size of the next positive sale occasion for each dish."""
+    from engine import LEVELS, chronos
+
+    positives = [row[row > 0] for row in history.to_numpy(dtype=float).T]
+    sizes = np.array([np.median(row) if len(row) else 0.0 for row in positives])
+    modelled = [i for i, row in enumerate(positives) if len(row) >= 3]
+    if modelled:
+        length = max(len(positives[i]) for i in modelled)
+        packed = np.full((len(modelled), length), np.nan)
+        for j, i in enumerate(modelled):
+            packed[j, -len(positives[i]):] = positives[i]
+        sizes[modelled] = chronos(packed, history.index[-length:], future)[:, 0, list(LEVELS).index(0.5)]
+    return sizes
+
+
+def trial_dish_estimates(history, origin):
+    """Next-day point estimates for the locally selected sale-size/p95 trial."""
+    from engine import LEVELS, chronos
+
+    past = history.loc[:origin]
+    past = past.loc[:, past.count() >= 7]
+    if past.empty:
+        return pd.Series(dtype=float)
+    past = past.reindex(pd.date_range(past.index.min(), origin))
+    future = pd.DatetimeIndex([pd.Timestamp(origin) + DAY])
+    q = chronos(past.to_numpy(dtype=float).T, past.index, future)
+    gate = q[:, 0, list(LEVELS).index(0.95)] >= 0.5
+    sizes = positive_sale_sizes(past, future)
+    return pd.Series(np.where(gate, np.floor(sizes + 0.5), 0), index=past.columns)
+
+
 def distribution(history, date, expected_traffic=None, recorded_volume=None):
     """Probability-weighted mean and expected marginal sales for each whole portion."""
     past = history.loc[history.index < date].dropna(how="all")

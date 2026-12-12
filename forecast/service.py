@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from engine import LEVELS, REVISION, data_panel, forecast as candidate_forecast, tier
 from intake import availability_history
-from menu_demand import kitchen_forecast
+from menu_demand import kitchen_forecast, trial_dish_estimates
 from evaluate_service import origin_predictions
 from policy import select, apply_policy
 from count_policy import (
@@ -501,6 +501,13 @@ def snapshot(args):
         args.restaurant, args.as_of, predictions=out, settings=settings
     )
     out = kitchen_forecast(out, history, args.as_of, settings, recorded_sales=recorded_sales)
+    if getattr(args, "trial_dish_forecast", False):
+        trial = trial_dish_estimates(history, args.as_of)
+        selected = (out.horizon.eq(1) & out.typical_portions.notna()
+                    & out.item_id.isin(trial.index)
+                    & ~out.method_used.eq("owner analogue, category share"))
+        out.loc[selected, "typical_portions"] = out.loc[selected, "item_id"].map(trial)
+        out.loc[selected, "typical_method"] = "Chronos sale-size trial (p95 gate)"
     date = (pd.Timestamp(args.as_of) + DAY).date().isoformat()
     dishes = []
     for row in out.loc[(out.horizon == 1) & out.q50.notna()].itertuples():
@@ -567,7 +574,7 @@ def snapshot(args):
     )
 
 
-if __name__ == "__main__":
+def main(argv=None):
     p = argparse.ArgumentParser()
     for opt in ["input", "orders", "output", "settings"]:
         p.add_argument("--" + opt, type=Path, required=opt in ("input", "output"))
@@ -576,5 +583,11 @@ if __name__ == "__main__":
     p.add_argument("--raw-lines", action="store_true")
     p.add_argument("--cutoff", type=int, default=4)
     p.add_argument("--horizon", type=int, default=7)
-    args = p.parse_args()
+    p.add_argument("--trial-dish-forecast", action="store_true",
+                   help="Use the experimental Chronos sale-size rule for next-day dish estimates.")
+    args = p.parse_args(argv)
     args.output.write_text(json.dumps(snapshot(args), allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
