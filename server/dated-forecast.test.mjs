@@ -22,7 +22,7 @@ test('dated predictions distinguish order tickets, historical portions and publi
   await assert.rejects(datedForecast(db,shop,'2027-01-13',now),{status:422});
   await db.collection('prep_forecasts').insertOne({
     _id:{restaurant:'kitchen',date:'2026-12-13'}, version:'test',nextService:{engine:'Chronos-2',orderForecasts:{[date]:2.3},date:'2026-12-13',asOf:'2026-12-12',dishes:[{itemId:'rice',name:'Rice bowl'}],
-      forecasts:[{item_id:'rice',target_date:date+'T00:00:00.000',expected_portions:9,q50:8,q90:14,typical_portions:8,recommended_portions:12,method_used:'Chronos-2',typical_method:'Chronos-2'}]}});
+      forecasts:[{item_id:'rice',target_date:date+'T00:00:00.000',expected_portions:9,q10:1,q50:8,q90:14,typical_portions:8,recommended_portions:12,method_used:'Chronos-2',typical_method:'Chronos-2'}]}});
   const published = await estimate();
   assert.equal(published.orderCount,2.3);
   assert.equal(published.dishes[0].expectedPortions,8);

@@ -56,7 +56,7 @@ export const toolsForShop = {
     'Inspect the active prep sheet, its source, saved decisions and lock before editing. For the owner’s own demand or prep advice, use forecast. If the sheet is an example, use prepExample only when asked about the example.',
   ],
   prepExample: [
-    'GET /api/prep/next',
+    'GET /api/prep/example',
     'Inspect dish quantities and rankings from the bundled demo when the user asks specifically about the example. Never use example quantities to answer what the owner should prepare.',
   ],
   weather: ['GET /api/prep/weather', 'Shop weather and regional calendar for tomorrow.'],

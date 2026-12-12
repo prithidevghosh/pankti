@@ -8,13 +8,12 @@ export function dishArt(name) {
   const key = name.trim().toLowerCase().replace(/\s+/g, '-');
   return '/prep-dishes/' + (art.has(key) ? key : 'casserole') + '.webp';
 }
-export const typicalDemand = dish => dish.pointEstimate ?? dish.median ?? dish.baseline;
+export const typicalDemand = dish => dish.pointEstimate;
 function demandLabel(dish) {
   const amount = typicalDemand(dish);
   if (!Number.isFinite(amount)) return 'Estimate unavailable';
-  if (amount > 0 && amount < 1) return 'Usually under 1 portion';
-  const n = Math.round(amount);
-  return 'About ' + n + (n === 1 ? ' portion' : ' portions') + ' on a typical day';
+  if (amount > 0 && amount < 0.01) return 'Under 0.01 portions on a typical day';
+  return formatUnits(amount) + (amount === 1 ? ' portion' : ' portions') + ' on a typical day';
 }
 
 export function ForecastHighlights({ offered, inspect }) {
@@ -125,7 +124,7 @@ export function DishRow({ dish, off, expanded, onInspect, register, value, onCha
     <div hidden={!expanded} id={htmlId} className="cook-history">
       {expanded && <><DishHistory dish={dish}/>{Number.isFinite(dish.expectedPortions) && <small>Estimated average demand · {formatUnits(dish.expectedPortions)} portions per service</small>}<small>{Number.isFinite(dish.high) && Number.isFinite(dish.low)
         ? (rangeQualified ? 'Forecast range' : 'Early estimate') + ' · ' + Math.floor(dish.low) + '–' + Math.ceil(dish.high) + ' portions'
-        : 'Estimate based on recent weekdays'}</small></>}
+        : 'Forecast range unavailable'}</small></>}
     </div>
   </li>;
 }

@@ -90,10 +90,11 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast, calendar: calendarFor(location?.region, date, new Date(now()).toISOString()) });
   });
 
-  async function nextContext(req) {
+  async function nextContext(req, example = false) {
     const restaurant = requireRestaurant(req);
-    const published = await store.nextForecast(restaurant.id);
-    const forecast = published ?? await loadReplay('prep-example.json');
+    const published = example ? null : await store.nextForecast(restaurant.id);
+    if (!example && !published) throw httpError(409, 'Refresh to generate a forecast from your outlet’s dine-in sales.');
+    const forecast = example ? await loadReplay('prep-example.json') : published;
     if (!forecast.nextService?.dishes?.length)
       throw httpError(503, 'Generate a next-service forecast before planning this service.');
     const { version, source } = forecast;
@@ -116,19 +117,20 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
       view: { version, source, firstDate, earliestDate:published && tomorrow > firstDate ? tomorrow : firstDate, lastDate:lastForecastDate(firstDate), savings, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
     };
   }
-  async function nextPlan(req) {
-    const { id, view } = await nextContext(req);
+  async function nextPlan(req, example = false) {
+    const { id, view } = await nextContext(req, example);
     const stored = await store.prepPlan(id);
     return { ...view, saved: stored?.kitchen ?? null, locked: Boolean(stored?.outcome) };
   }
   app.get('/api/prep/next', async (req, res) => res.json(await nextPlan(req)));
+  app.get('/api/prep/example', async (req, res) => res.json(await nextPlan(req,true)));
   app.post('/api/prep/refresh', async (req, res) => {
     const { id, forecastCutoffHour = 4 } = requireRestaurant(req);
     const asOf = indiaDay((forecastOptions.now ?? Date.now)() - (24 + forecastCutoffHour) * 3600000);
     const firstService = indiaDay(now() + 86400000);
     if (req.query.date !== undefined) assertForecastDate(z.string().date().parse(req.query.date), firstService);
     const key = JSON.stringify([id, asOf, firstService]);
-    const streaming = req.headers.accept === 'application/x-ndjson';
+    const streaming = req.headers?.accept === 'application/x-ndjson';
     const send = event => {
       if (!res.destroyed && !res.writableEnded) res.write(JSON.stringify(event) + '\n');
     };
@@ -165,8 +167,8 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
       res.end();
     } finally { run.listeners.delete(send); }
   });
-  app.put('/api/prep/next', async (req, res) => {
-    const { id, view } = await nextContext(req);
+  async function savePlan(req, res, example = false) {
+    const { id, view } = await nextContext(req, example);
     const { date, version, policy, portions, costs, service } = kitchenPlan.parse(req.body);
     if (date !== id.date || version !== id.version)
       throw httpError(409, 'A new forecast is available. Refresh before saving.');
@@ -179,11 +181,13 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     settings.excluded = [...new Set(settings.excluded)].sort();
     if (settings.excluded.some(name => !names.includes(name) || portions[name] !== 0))
       throw httpError(400, 'Off-menu dishes must have zero planned portions.');
-    const recommended = Object.fromEntries(view.nextService.dishes.map(dish => [dish.name, dish.plans?.[policy] ?? Math.round(dish.baseline)]));
+    const recommended = Object.fromEntries(view.nextService.dishes.map(dish => [dish.name, dish.plans[policy]]));
     const saved = { policy, portions, costs, service: settings, recommended };
     await store.saveKitchenPlan(id, saved, view.source, view.demo);
     res.json({ ...view, saved });
-  });
+  }
+  app.put('/api/prep/next', (req,res)=>savePlan(req,res));
+  app.put('/api/prep/example', (req,res)=>savePlan(req,res,true));
   function logEntry(stored) {
     const { _id, kitchen, source, demo, savedAt, outcome } = stored;
     return { date: _id.date, version: _id.version, kitchen, source, demo, savedAt, outcome: outcome ?? null };

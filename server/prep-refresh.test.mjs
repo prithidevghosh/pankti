@@ -16,7 +16,7 @@ test('live refresh streams actual worker events while running and shares concurr
       await gate;
       onProgress('Chronos-2 returned predictions for 1 dishes');
     },
-    nextForecast:async()=>({version:'v',nextService:{engine:'Chronos-2',date:'2026-12-14',asOf:'2026-12-12',dishes:[dish]}}),
+    nextForecast:async()=>({version:'v',nextService:{engine:'Chronos-2',date:'2026-12-14',asOf:'2026-12-12',dishes:[dish],forecasts:[{item_id:'rice',target_date:'2026-12-14',method_used:'Chronos-2',q10:1,q50:2,q90:3,recommended_portions:3}]}}),
     menuFor:async()=>[], prepPlan:async()=>null,
   };
   registerPrep(app,{store,requireRestaurant:()=>({id:'one'}),forecastOptions:{now:()=>Date.parse('2026-12-13T11:00:00+05:30')}});

@@ -138,9 +138,9 @@ async function run(c) {
     const fixtures={};
     if(expected.vendorDue!==undefined)fixtures.vendorBalance=(await api('/vendors')).balances.find(b=>b.vendor==='Sonu').due;
     if(expected.prepTop){
-      const prep=await api('/prep/next');
-      const dishes=prep.nextService.dishes, max=Math.max(...dishes.map(d=>d.expectedPortions));
-      fixtures.topDish=dishes.filter(d=>d.expectedPortions===max).map(d=>d.name);
+      const prep=await api('/prep/example');
+      const dishes=prep.nextService.dishes, max=Math.max(...dishes.map(d=>d.pointEstimate));
+      fixtures.topDish=dishes.filter(d=>d.pointEstimate===max).map(d=>d.name);
     }
     const allowed=expected.staff?['whatsapp_staff']:expected.upi?['restaurants']:expected.vendorDue!==undefined?['vendor_events']:expected.stockKg!==undefined?['inventory_items','inventory_entries']:expected.received?['bills']:expected.off?['menu']:[];
     for(const key of domains.filter(k=>!allowed.includes(k)))assert.deepEqual(after[key],before[key],'Unexpected write to '+key);

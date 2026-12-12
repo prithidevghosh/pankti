@@ -6,7 +6,7 @@ import { createApp } from '../server/app.mjs';
 import { testDatabase } from '../server/test-database.mjs';
 
 async function verifyKitchenPlan(page, origin) {
-  const endpoint = origin + '/api/prep/next';
+  const endpoint = origin + '/api/prep/example';
   const initial = await (await page.request.get(endpoint)).json();
   // Each viewport signs in to a different restaurant in the same database.
   assert.equal(initial.saved, null);
@@ -65,6 +65,7 @@ async function verifyKitchenPlan(page, origin) {
   assert.ok(await page.locator('.prep-next .prep-actions').isHidden());
   await page.emulateMedia({ media: 'screen' });
   await page.reload();
+  await page.getByRole('button',{name:'Open Jalgaon sample plan'}).click();
   await batch.waitFor();
   assert.equal(await batch.inputValue(), '11');
   await page.getByText('Ingredient costs', { exact: true }).click();
@@ -110,6 +111,7 @@ async function verifyKitchenPlan(page, origin) {
   assert.equal(invalidLog.status(), 400);
   assert.equal((await page.request.put(endpoint, { data })).status(), 409);
   await page.getByRole('button', { name: 'Prep plan', exact: true }).click();
+  await page.getByRole('button',{name:'Open Jalgaon sample plan'}).click();
   await batch.waitFor();
   assert.ok(await batch.isDisabled());
 }
@@ -138,14 +140,16 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     await page.goto(origin);
     const link = page.locator('a[href="#prep"]:visible').last();
     await link.click();
+    assert.equal((await page.request.get(origin+'/api/prep/next')).status(),409);
+    await page.getByRole('button',{name:'Open Jalgaon sample plan'}).click();
     await verifyKitchenPlan(page, origin);
     await page.getByRole('button', { name:'Prep plan',exact:true }).click();
     const beyond = '2027-03-01';
     const datePicker = page.getByLabel('Forecast date', {exact:true});
     const future = await datePicker.getAttribute('max');
-    assert.equal((await page.request.get(origin+'/api/prep/next?date='+beyond)).status(),422);
-    await Promise.all([page.waitForResponse(r=>r.url().includes('/prep/next?date='+future)),datePicker.fill(future)]);
-    const futureURL = origin + '/api/prep/next?date=' + future;
+    assert.equal((await page.request.get(origin+'/api/prep/example?date='+beyond)).status(),422);
+    await Promise.all([page.waitForResponse(r=>r.url().includes('/prep/example?date='+future)),datePicker.fill(future)]);
+    const futureURL = origin + '/api/prep/example?date=' + future;
     const planning = await (await page.request.get(futureURL)).json();
     assert.equal(planning.saved,null);
     assert.equal(planning.nextService.date,future);
@@ -157,7 +161,7 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     await page.getByRole('button',{name:'Save kitchen plan'}).click();
     await page.getByText('Kitchen plan saved',{exact:true}).first().waitFor();
     assert.equal((await (await page.request.get(futureURL)).json()).saved.policy,'balanced');
-    assert.ok((await (await page.request.get(origin+'/api/prep/next')).json()).locked);
+    assert.ok((await (await page.request.get(origin+'/api/prep/example')).json()).locked);
 
     await page.getByRole('button', { name: 'Past example', exact: true }).click();
     const form = page.locator('.prep-page');
@@ -207,6 +211,7 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
     await form.getByText(money.format(saving), { exact: true }).waitFor();
     await page.reload();
+    await page.getByRole('button',{name:'Open Jalgaon sample plan'}).click();
     await page.getByRole('button', { name: 'Past example', exact: true }).click();
     await form.getByRole('heading', { name: 'Recorded sales' }).waitFor();
     await form.getByText(/Forecast accuracy across/).click();

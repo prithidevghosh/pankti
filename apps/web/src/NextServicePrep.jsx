@@ -18,7 +18,7 @@ const policies = [
 ];
 
 function batchFor(dish, policy) {
-  return dish.plans?.[policy] ?? Math.max(0, Math.round(dish.baseline));
+  return dish.plans[policy];
 }
 
 function suggested(dishes, policy) {
@@ -104,7 +104,7 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
         costs: Object.fromEntries(dishes.filter(({ name }) => enteredCost(name)).map(({ name }) => [name, Math.round(Number(costs[name]) * 100)])),
         service: { event: service.event.trim(), excluded: service.excluded },
       };
-      await request('/prep/next' + (date === record.firstDate ? '' : '?date=' + date), { method: 'PUT', body });
+      await request((record.demo ? '/prep/example' : '/prep/next') + (date === record.firstDate ? '' : '?date=' + date), { method: 'PUT', body });
       setLastAdjustment(null);
       setStatus('Kitchen plan saved');
     } catch (err) {
@@ -274,14 +274,14 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
       if (running.current===controller) { running.current=null; setRefreshing(false); }
     }
   }
-  async function load(date) {
+  async function load(date, example = false) {
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
     setChangingDate(true);
     setError('');
     try {
-      const result=await request('/prep/next?' + (date ? 'date=' + encodeURIComponent(date) : 'upcoming=1'), {signal:controller.signal});
+      const result=await request((example ? '/prep/example?' : '/prep/next?') + (date ? 'date=' + encodeURIComponent(date) : 'upcoming=1'), {signal:controller.signal});
       if (!controller.signal.aborted) setRecord(result);
     } catch(err) {
       if (controller.signal.aborted) return;
@@ -295,9 +295,9 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
   }, [restaurantId, revision, onSessionExpired]);
   return <><ForecastRun events={events} running={refreshing}/>
     {error && <p className="notice" role="alert">{error}</p>}
-    {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={load} changingDate={changingDate} toolbar={toolbar}
+    {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={date=>load(date,record.demo)} changingDate={changingDate} toolbar={toolbar}
       refreshing={refreshing} runForecast={runForecast} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>
-      : error ? <button type="button" className="ledger-refresh" disabled={refreshing} onClick={()=>runForecast(null)}>Refresh prediction</button>
+      : error ? <><button type="button" className="ledger-refresh" disabled={refreshing} onClick={()=>runForecast(null)}>Refresh prediction</button> <button type="button" disabled={refreshing || changingDate} onClick={()=>load(null,true)}>Open Jalgaon sample plan</button></>
       : !refreshing && <p role="status">Loading the kitchen forecast…</p>}
   </>;
 }

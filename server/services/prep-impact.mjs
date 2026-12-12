@@ -30,7 +30,7 @@ export function serviceImpact(sheet, prices) {
   const dates=[...new Set(sheet.dishes.flatMap(d=>(d.history||[]).filter(v=>Number.isFinite(v.portions)).map(v=>v.date)))].sort();
   const calibrationDates=new Set(dates.slice(-28));
   for (const dish of sheet.dishes) {
-    const price=prices.get(dish.itemId), forecast=dish.pointEstimate ?? dish.median ?? dish.baseline;
+    const price=prices.get(dish.itemId), forecast=dish.pointEstimate;
     if (!Number.isFinite(forecast)) continue;
     const samples=(dish.history||[]).filter(v=>Number.isFinite(v.portions)&&v.date<=sheet.asOf).sort((a,b)=>a.date.localeCompare(b.date));
     const past=[];

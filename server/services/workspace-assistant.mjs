@@ -243,8 +243,8 @@ function prepRanking(state) {
   const policy = state.saved?.policy ?? 'balanced';
   const rows = state.nextService.dishes.map((d) => ({
     name: d.name,
-    planned: state.saved?.portions?.[d.name] ?? d.plans?.[policy] ?? Math.round(d.baseline),
-    expected: d.expectedPortions ?? d.median ?? d.baseline,
+    planned: state.saved?.portions?.[d.name] ?? d.plans[policy],
+    expected: d.pointEstimate,
   }));
   const ends = (key) => {
     const sorted = rows.filter((r) => Number.isFinite(r[key])).sort((a, b) => b[key] - a[key]);
@@ -263,7 +263,7 @@ async function prepPatch(invoke, req) {
     { saved, nextService } = state;
   const policy = body.policy ?? saved?.policy ?? 'balanced';
   const baseline = Object.fromEntries(
-    nextService.dishes.map((d) => [d.name, d.plans?.[policy] ?? Math.round(d.baseline)]),
+    nextService.dishes.map((d) => [d.name, d.plans[policy]]),
   );
   const portions = {
     ...baseline,

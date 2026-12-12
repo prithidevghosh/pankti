@@ -416,12 +416,12 @@ test('Overview looks up cross-area records and applies a grounded stock count on
     if(!ctx.observations.length)return step('inventory');
     if(text==='count')return step('changeStock',{body:{version:ctx.observations[0].result.version,mode:'count',lines:[{name:'Rice',unit:'kg',quantity:4}]}},'Recorded 4 kg of rice.');
     if(!ctx.observations[1])return step('vendors');
-    if(!ctx.observations[2])return step('prep');
+    if(!ctx.observations[2])return step('prepExample');
     assert.equal(ctx.observations[0].result.items.rows[0].quantity,4);
     assert.equal(ctx.observations[1].result.balances.rows[0].due,'₹500');
     assert.equal(ctx.observations[1].result.events.rows[0].amount,'₹500');
     assert.equal(ctx.observations[2].demo,true);
-    return step('answer',{},'4 kg rice, ₹500 due. The prep board shows an example.');
+    return step('answer',{},'4 kg rice, ₹500 due. The prep example is available.');
   }});
   await call('/workspace',{method:'POST',body:restaurant});
   await call('/vendors',{method:'POST',body:{request:randomUUID(),entries:[{vendor:'Mohan',kind:'purchase',amount:50000,note:'Rice'}]}});
@@ -430,7 +430,7 @@ test('Overview looks up cross-area records and applies a grounded stock count on
   const [first,again]=await Promise.all([ask('count',id),ask('count',id)]);
   assert.deepEqual(first,again);
   assert.equal((await call('/inventory')).activity.length,1);
-  assert.match((await ask('compare')).text,/₹500/);
+  assert.match((await ask('compare with the prep example')).text,/₹500/);
 });
 
 test('Overview confirms exact UPI and staff changes, scopes confirmations to their owner and consumes them once',async t=>{
@@ -461,7 +461,8 @@ test('Overview confirms exact UPI and staff changes, scopes confirmations to the
 
 test('Overview receives the verified quantities on a supplier bill once and preserves other dish prep amounts', async t => {
   let invoiceId, next, dish;
-  const call = await start(t, {
+  const {db,name:database} = await testDatabase(t);
+  const call = await start(t, {database,
     readInvoice: async () => ({vendor:'Dairy',number:'D12',lines:[{name:'Paneer',unit:'kg',quantity:10,ratePaise:32000}]}),
     speech: async () => 'Nine kilos arrived.',
     understand: async (task,text,ctx) => {
@@ -474,7 +475,10 @@ test('Overview receives the verified quantities on a supplier bill once and pres
       return {op:'savePrep',args:JSON.stringify({body:{portions:{[dish]:8}}}),text:'Saved eight portions.'};
     }
   });
-  await call('/workspace',{method:'POST',body:restaurant});
+  const {restaurant:shop}=await call('/workspace',{method:'POST',body:restaurant});
+  const fixture=(await import('./prep-example.json',{with:{type:'json'}})).default;
+  await db.collection('prep_forecasts').insertOne({...fixture,_id:{restaurant:shop.id,date:fixture.nextService.date},
+    channel:'dine-in',version:'1'.repeat(64)});
   const ask=question=>call('/overview/live/report',{method:'POST',body:{question,turnId:randomUUID(),date:'2026-12-12',days:'1'}});
   const photo=new FormData();photo.append('bill',new Blob(['sample'],{type:'image/png'}),'invoice.png');
   invoiceId=(await call('/vendor-invoices',{method:'POST',body:photo}))._id;
