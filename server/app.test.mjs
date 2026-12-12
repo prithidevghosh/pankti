@@ -227,7 +227,10 @@ test('supplier invoice check compares a scoped upload and spoken delivery withou
 
 test('overview speaks only server-rendered answers saved for the signed-in shop', async t => {
   const spoken = [];
+  const {name:database,db}=await testDatabase(t);
   const call = await start(t, {
+    database,
+    speech:async()=>spoken[0],
     understand: async () => ({
       period:'selected', days:1, start:null, end:null, language:'en-IN', metrics:[],
       empty:'New Delhi', clarification:'The capital is New Delhi.',
@@ -247,6 +250,12 @@ test('overview speaks only server-rendered answers saved for the signed-in shop'
   await call(path,{token:'other',method:'POST',status:404});
   await call(path,{method:'POST',body:{text:'four'}});
   assert.deepEqual(spoken,[answer.text]);
+  const audio=new FormData();
+  audio.append('audio',new Blob(['echo'],{type:'audio/wav'}),'input.wav');
+  audio.append('replyId',answer.id);
+  await call('/overview/live/reply-input',{method:'POST',token:'other',body:audio,status:404});
+  assert.deepEqual(await call('/overview/live/reply-input',{method:'POST',body:audio}),{addressed:false});
+  assert.equal(await db.collection('overview_questions').countDocuments(),1);
 });
 
 test('a text-only voice language keeps its reply and follow-up context', async t=>{

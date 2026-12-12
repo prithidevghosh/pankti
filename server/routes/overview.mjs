@@ -11,15 +11,22 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     requireRestaurant(req);
     res.json(await greet(z.string().max(40).optional().parse(req.body.language)));
   });
-  app.post('/api/overview/live/opening-input',upload.single('audio'),async(req,res)=>{
-    requireRestaurant(req);
+  app.post(['/api/overview/live/opening-input','/api/overview/live/reply-input'],upload.single('audio'),async(req,res)=>{
+    const shop=requireRestaurant(req);
     if(!req.file?.size || !req.file.mimetype.startsWith('audio/'))throw httpError(422,'Record your question first.');
-    const {text:greeting}=openingWords(z.string().max(40).optional().parse(req.body.language));
+    const opening=req.path.endsWith('/opening-input');
+    let spokenText='';
+    if(opening) spokenText=openingWords(z.string().max(40).optional().parse(req.body.language)).text;
+    else if(req.body.replyId){
+      const reply=await store.overviewReply(shop.id,z.uuid().parse(req.body.replyId));
+      if(!reply)throw httpError(404,'Answer not found.');
+      spokenText=reply.answer.text;
+    }
     let heard;
     try{heard=await voiceInput(speech,req.file,[],'transcribe');}
     catch(error){if(error.status===422)return res.json({addressed:false});throw error;}
-    if(repeatsOpening(heard.transcript,greeting))return res.json({addressed:false});
-    const {addressed}=await understand('openingInterruption',heard.transcript,{greeting,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+    if(repeatsOpening(heard.transcript,spokenText))return res.json({addressed:false});
+    const {addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
     res.json(addressed===true ? {addressed:true,...heard} : {addressed:false});
   });
   app.post('/api/overview/live',async(req,res)=>{
