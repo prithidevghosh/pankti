@@ -1,0 +1,799 @@
+dataset,outlet,date,mode,point,n,actual,predicted,absolute,outlet_absolute
+Balaji,Balaji,2023-03-23,"independent, release window",median,7,36.0,2.84075665473938,36.43271803855896,33.15924334526062
+Balaji,Balaji,2023-03-23,"independent, release window",quantile average,7,36.0,29.599323210120204,43.76661174595356,6.400676789879796
+Balaji,Balaji,2023-03-23,"independent, up to one year",median,7,36.0,1.3080644607543945,36.174492835998535,34.691935539245605
+Balaji,Balaji,2023-03-23,"independent, up to one year",quantile average,7,36.0,25.75404962897301,40.143830770254134,10.24595037102699
+Balaji,Balaji,2023-03-23,"joint, release window",median,7,36.0,2.3441661596298218,36.2370845079422,33.65583384037018
+Balaji,Balaji,2023-03-23,"joint, release window",quantile average,7,36.0,28.62717780172825,42.995004770159724,7.372822198271749
+Balaji,Balaji,2023-03-24,"independent, release window",median,7,2.0,4.156189680099487,3.5073482990264893,2.1561896800994873
+Balaji,Balaji,2023-03-24,"independent, release window",quantile average,7,2.0,31.658353763818738,29.658353763818738,29.658353763818738
+Balaji,Balaji,2023-03-24,"independent, up to one year",median,7,2.0,1.407130479812622,2.684190034866333,0.5928695201873779
+Balaji,Balaji,2023-03-24,"independent, up to one year",quantile average,7,2.0,26.763463002443316,24.763463002443316,24.763463002443316
+Balaji,Balaji,2023-03-24,"joint, release window",median,7,2.0,3.2616586685180664,3.730083465576172,1.2616586685180664
+Balaji,Balaji,2023-03-24,"joint, release window",quantile average,7,2.0,31.08744913041592,29.08744913041592,29.08744913041592
+Balaji,Balaji,2023-03-25,"independent, release window",median,7,29.0,1.9347736835479736,28.707701444625854,27.065226316452026
+Balaji,Balaji,2023-03-25,"independent, release window",quantile average,7,29.0,27.77889855504036,37.49364401698112,1.2211014449596398
+Balaji,Balaji,2023-03-25,"independent, up to one year",median,7,29.0,1.1207623481750488,28.99081039428711,27.87923765182495
+Balaji,Balaji,2023-03-25,"independent, up to one year",quantile average,7,29.0,24.79143797159195,35.55596514940262,4.20856202840805
+Balaji,Balaji,2023-03-25,"joint, release window",median,7,29.0,2.1717770099639893,28.902045488357544,26.82822299003601
+Balaji,Balaji,2023-03-25,"joint, release window",quantile average,7,29.0,26.736108356714247,37.131519860029215,2.2638916432857528
+Balaji,Balaji,2023-03-26,"independent, release window",median,7,12.0,2.1337695121765137,13.661373138427734,9.866230487823486
+Balaji,Balaji,2023-03-26,"independent, release window",quantile average,7,12.0,25.314013868570328,30.55370809435844,13.314013868570328
+Balaji,Balaji,2023-03-26,"independent, up to one year",median,7,12.0,1.119990587234497,12.803954362869263,10.880009412765503
+Balaji,Balaji,2023-03-26,"independent, up to one year",quantile average,7,12.0,25.044468182325364,30.103434878587723,13.044468182325364
+Balaji,Balaji,2023-03-26,"joint, release window",median,7,12.0,2.145855188369751,13.397737741470337,9.854144811630249
+Balaji,Balaji,2023-03-26,"joint, release window",quantile average,7,12.0,25.57811271250248,30.1584781140089,13.578112712502481
+Balaji,Balaji,2023-03-27,"independent, release window",median,7,40.0,1.2799856662750244,40.79493165016174,38.720014333724976
+Balaji,Balaji,2023-03-27,"independent, release window",quantile average,7,40.0,25.490144348144533,51.18493604660035,14.509855651855467
+Balaji,Balaji,2023-03-27,"independent, up to one year",median,7,40.0,1.0147747993469238,40.606528759002686,38.985225200653076
+Balaji,Balaji,2023-03-27,"independent, up to one year",quantile average,7,40.0,24.085085892677306,51.383735024929045,15.914914107322694
+Balaji,Balaji,2023-03-27,"joint, release window",median,7,40.0,1.9982686042785645,41.265666007995605,38.001731395721436
+Balaji,Balaji,2023-03-27,"joint, release window",quantile average,7,40.0,25.53807021081448,52.15996042191982,14.461929789185518
+Balaji,Balaji,2023-03-29,"independent, release window",median,7,27.0,1.5423476696014404,28.116101026535034,25.45765233039856
+Balaji,Balaji,2023-03-29,"independent, release window",quantile average,7,27.0,28.035272055864333,47.66308906674385,1.0352720558643327
+Balaji,Balaji,2023-03-29,"independent, up to one year",median,7,27.0,0.8789310455322266,27.739556312561035,26.121068954467773
+Balaji,Balaji,2023-03-29,"independent, up to one year",quantile average,7,27.0,25.669020217657092,44.66452845931053,1.330979782342908
+Balaji,Balaji,2023-03-29,"joint, release window",median,7,27.0,2.2448692321777344,28.07724666595459,24.755130767822266
+Balaji,Balaji,2023-03-29,"joint, release window",quantile average,7,27.0,28.573102134466172,46.81695103049279,1.573102134466172
+Balaji,Balaji,2023-03-30,"independent, release window",median,7,14.0,2.272043228149414,15.910179615020752,11.727956771850586
+Balaji,Balaji,2023-03-30,"independent, release window",quantile average,7,14.0,25.77620269060135,32.1723513007164,11.776202690601352
+Balaji,Balaji,2023-03-30,"independent, up to one year",median,7,14.0,0.9347231388092041,14.842056035995483,13.065276861190796
+Balaji,Balaji,2023-03-30,"independent, up to one year",quantile average,7,14.0,24.519347423315047,32.16881191134453,10.519347423315047
+Balaji,Balaji,2023-03-30,"joint, release window",median,7,14.0,2.5031580924987793,16.049823760986328,11.49684190750122
+Balaji,Balaji,2023-03-30,"joint, release window",quantile average,7,14.0,26.403752592206004,33.812800326943396,12.403752592206004
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"independent, release window",median,67,23.0,12.245784692466259,18.11501105874777,12.754215307533741
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"independent, release window",quantile average,67,23.0,30.58597685802356,25.62728730324284,5.58597685802356
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"independent, up to one year",median,67,23.0,12.267684346064925,16.49951625429094,12.732315653935075
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"independent, up to one year",quantile average,67,23.0,30.442583448719233,24.88608329845593,5.442583448719233
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"joint, release window",median,67,23.0,10.30196644179523,17.596908940002322,14.69803355820477
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,"joint, release window",quantile average,67,23.0,29.177308400313784,24.430325426499774,4.177308400313784
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"independent, release window",median,67,97.0,13.131637051701546,84.31038297712803,88.86836294829845
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"independent, release window",quantile average,67,97.0,31.36549139216075,73.53784629914443,70.63450860783925
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"independent, up to one year",median,67,97.0,13.266075668856502,83.93841394595802,88.7339243311435
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"independent, up to one year",quantile average,67,97.0,31.586402085144073,71.89324681023136,70.41359791485593
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"joint, release window",median,67,97.0,11.20718982256949,86.23808007128537,90.79281017743051
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,"joint, release window",quantile average,67,97.0,29.666181195864723,74.87622621111785,72.33381880413528
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"independent, release window",median,67,44.0,16.803425373509526,36.078562488779426,28.196574626490474
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"independent, release window",quantile average,67,44.0,39.853678337006386,36.66032600485396,5.146321662993614
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"independent, up to one year",median,67,44.0,12.090424478054047,38.522476598620415,32.90957552194595
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"independent, up to one year",quantile average,67,44.0,33.9029169369489,37.28064395394176,11.097083063051102
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"joint, release window",median,67,44.0,13.903411157429218,38.09443277865648,31.09658884257078
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,"joint, release window",quantile average,67,44.0,38.053313812578715,37.34204646419982,6.946686187421285
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"independent, release window",median,67,15.0,17.3708141669631,18.64844696968794,1.3708141669631004
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"independent, release window",quantile average,67,15.0,37.87121672897664,31.212874199888375,21.87121672897664
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"independent, up to one year",median,67,15.0,10.699927374720573,14.431836485862732,5.300072625279427
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"independent, up to one year",quantile average,67,15.0,30.229748959233984,26.21622493728064,14.229748959233984
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"joint, release window",median,67,15.0,14.395685706287622,16.504400733858347,1.6043142937123775
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,"joint, release window",quantile average,67,15.0,36.48255300219844,30.47311959039162,20.482553002198443
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"independent, release window",median,67,37.0,14.453593069687486,29.09062954224646,22.546406930312514
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"independent, release window",quantile average,67,37.0,33.20779512898864,30.264206144976043,3.792204871011357
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"independent, up to one year",median,67,37.0,11.43659370392561,31.367689110338688,25.56340629607439
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"independent, up to one year",quantile average,67,37.0,30.735092488117512,30.267383509688077,6.2649075118824875
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"joint, release window",median,67,37.0,12.50888373143971,30.253510968759656,24.49111626856029
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,"joint, release window",quantile average,67,37.0,32.96669796631619,30.608657444184118,4.03330203368381
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"independent, release window",median,67,26.0,14.968861572444439,20.540692441165447,11.031138427555561
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"independent, release window",quantile average,67,26.0,33.86217839231506,26.98755928834691,7.862178392315059
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"independent, up to one year",median,67,26.0,13.47959483973682,21.178718281909823,12.52040516026318
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"independent, up to one year",quantile average,67,26.0,33.45973898693919,26.879585562646394,7.459738986939193
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"joint, release window",median,67,26.0,13.70507743023336,21.442599734291434,12.29492256976664
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,"joint, release window",quantile average,67,26.0,34.06846595063508,28.052455886003372,8.06846595063508
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"independent, release window",median,67,20.0,13.680999167263508,19.042219527065754,6.319000832736492
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"independent, release window",quantile average,67,20.0,30.931139390304526,29.678963552549323,10.931139390304526
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"independent, up to one year",median,67,20.0,13.424514334648848,19.818251233547926,6.575485665351152
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"independent, up to one year",quantile average,67,20.0,31.77563824891113,29.98430013745092,11.775638248911129
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"joint, release window",median,67,20.0,12.023435212671757,18.819551445543766,7.976564787328243
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,"joint, release window",quantile average,67,20.0,31.233011084968936,30.18325113969554,11.233011084968936
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"independent, release window",median,69,52.0,31.89191477683683,35.873799420272306,20.10808522316317
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"independent, release window",quantile average,69,52.0,56.22978502348089,40.02129645239585,4.229785023480893
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"independent, up to one year",median,69,52.0,31.795360387613375,35.31717525546749,20.204639612386625
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"independent, up to one year",quantile average,69,52.0,58.4179291474012,42.33481943051641,6.417929147401203
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"joint, release window",median,69,52.0,29.705252391596634,36.69235421468814,22.294747608403366
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,"joint, release window",quantile average,69,52.0,55.792383618349156,40.18075620427165,3.792383618349156
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"independent, release window",median,69,199.0,31.57402080891642,171.45288303840272,167.42597919108357
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"independent, release window",quantile average,69,199.0,56.40950035745386,155.66765711221333,142.59049964254615
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"independent, up to one year",median,69,199.0,35.445768540104226,167.53758248190084,163.5542314598958
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"independent, up to one year",quantile average,69,199.0,62.92124678761078,151.39395336175025,136.07875321238922
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"joint, release window",median,69,199.0,29.85877684674404,174.16004902791718,169.14122315325596
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,"joint, release window",quantile average,69,199.0,56.354862267489096,157.82676422195127,142.6451377325109
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"independent, release window",median,69,59.0,42.585718013892574,48.875892006407184,16.414281986107426
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"independent, release window",quantile average,69,59.0,76.5206497509868,57.07709392429303,17.520649750986806
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"independent, up to one year",median,69,59.0,38.57692607057591,48.76350730968018,20.423073929424092
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"independent, up to one year",quantile average,69,59.0,72.32359254954694,53.991414447858304,13.323592549546944
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"joint, release window",median,69,59.0,34.526405584158,48.04477890962511,24.473594415842
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,"joint, release window",quantile average,69,59.0,72.3239102107757,54.77741213546183,13.323910210775693
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"independent, release window",median,69,30.0,32.4557031587109,32.708679993484914,2.4557031587108966
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"independent, release window",quantile average,69,30.0,61.55758613681222,46.91127052938367,31.55758613681222
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"independent, up to one year",median,69,30.0,28.04655262765785,30.101058750723798,1.9534473723421506
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"independent, up to one year",quantile average,69,30.0,58.29638779618156,44.8829375372113,28.296387796181563
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"joint, release window",median,69,30.0,31.151530107561012,33.22990911275472,1.1515301075610118
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,"joint, release window",quantile average,69,30.0,62.22912401047919,47.25189320606564,32.22912401047919
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"independent, release window",median,69,43.0,35.618772398151336,41.595152150310454,7.381227601848664
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"independent, release window",quantile average,69,43.0,61.81461519477428,52.6651513586706,18.814615194774277
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"independent, up to one year",median,69,43.0,31.758949692671496,41.359759445612625,11.241050307328504
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"independent, up to one year",quantile average,69,43.0,60.49260550333032,53.35003491272994,17.492605503330317
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"joint, release window",median,69,43.0,31.962013689180214,41.09329792608817,11.037986310819786
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,"joint, release window",quantile average,69,43.0,61.66779951012472,53.99030672839622,18.667799510124723
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"independent, release window",median,69,35.0,28.612680838012423,28.18491660108539,6.387319161987577
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"independent, release window",quantile average,69,35.0,56.62552971124203,41.01966281264574,21.62552971124203
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"independent, up to one year",median,69,35.0,27.553210547193885,27.15778630040586,7.446789452806115
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"independent, up to one year",quantile average,69,35.0,57.792313409643256,40.21868500788697,22.792313409643256
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"joint, release window",median,69,35.0,29.189190117642283,29.044775335118175,5.810809882357717
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,"joint, release window",quantile average,69,35.0,59.75756882957385,42.10507716021703,24.75756882957385
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"independent, release window",median,69,29.0,29.55467853660572,26.934393860053902,0.5546785366057208
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"independent, release window",quantile average,69,29.0,56.0032272215236,39.48006552264579,27.003227221523602
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"independent, up to one year",median,69,29.0,28.38589346036315,26.608950968831778,0.6141065396368504
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"independent, up to one year",quantile average,69,29.0,56.42258413415402,40.06910574715584,27.42258413415402
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"joint, release window",median,69,29.0,28.622709268697008,26.547597551711306,0.37729073130299184
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,"joint, release window",quantile average,69,29.0,58.18380114646655,41.40347342552643,29.18380114646655
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"independent, release window",median,67,25.0,9.115859627723694,22.742712251842022,15.884140372276306
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"independent, release window",quantile average,67,25.0,23.106856664966397,25.163309081594996,1.8931433350336029
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"independent, up to one year",median,67,25.0,8.161604346707463,21.365777464583516,16.838395653292537
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"independent, up to one year",quantile average,67,25.0,23.114178531547076,24.527092466992325,1.8858214684529244
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"joint, release window",median,67,25.0,6.845590561628342,23.482497863471508,18.15440943837166
+Delhi,Aura Pizzas - Sector 135,2025-01-24,"joint, release window",quantile average,67,25.0,21.94520675930867,25.29797822031865,3.0547932406913283
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"independent, release window",median,67,50.0,8.364489756524563,45.16450374573469,41.63551024347544
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"independent, release window",quantile average,67,50.0,23.95792981576844,45.1810547465898,26.04207018423156
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"independent, up to one year",median,67,50.0,10.219882731791586,43.61290848767385,39.780117268208414
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"independent, up to one year",quantile average,67,50.0,25.592767035227737,42.7730483476189,24.407232964772263
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"joint, release window",median,67,50.0,5.738455018028617,46.58196788094938,44.26154498197138
+Delhi,Aura Pizzas - Sector 135,2025-01-25,"joint, release window",quantile average,67,50.0,21.851260040419998,46.25555687928468,28.148739959580002
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"independent, release window",median,67,16.0,9.814837811514735,13.108085064217448,6.185162188485265
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"independent, release window",quantile average,67,16.0,27.32270551485577,21.432440866656687,11.32270551485577
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"independent, up to one year",median,67,16.0,9.053856855258346,14.211726075038314,6.946143144741654
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"independent, up to one year",quantile average,67,16.0,24.508059855212924,19.389312925597192,8.508059855212924
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"joint, release window",median,67,16.0,7.62547723390162,14.215559491887689,8.37452276609838
+Delhi,Aura Pizzas - Sector 135,2025-01-26,"joint, release window",quantile average,67,16.0,25.516285221531025,20.238283273084992,9.516285221531025
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"independent, release window",median,67,11.0,8.701278857886791,17.06970801204443,2.2987211421132088
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"independent, release window",quantile average,67,11.0,23.419748113135586,27.250255320052396,12.419748113135586
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"independent, up to one year",median,67,11.0,6.639170513488352,15.369030580855906,4.360829486511648
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"independent, up to one year",quantile average,67,11.0,20.331350590253717,24.820426948333626,9.331350590253717
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"joint, release window",median,67,11.0,7.5727933049201965,16.770428866147995,3.4272066950798035
+Delhi,Aura Pizzas - Sector 135,2025-01-27,"joint, release window",quantile average,67,11.0,22.77572971442133,26.802935303089914,11.775729714421331
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"independent, release window",median,68,24.0,8.106212513521314,24.407882468774915,15.893787486478686
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"independent, release window",quantile average,68,24.0,22.92823171564809,27.4813316254454,1.0717682843519114
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"independent, up to one year",median,68,24.0,8.767117106355727,24.128628962673247,15.232882893644273
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"independent, up to one year",quantile average,68,24.0,23.554090819344857,28.413165640668016,0.44590918065514273
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"joint, release window",median,68,24.0,7.285156827419996,24.730123829096556,16.714843172580004
+Delhi,Aura Pizzas - Sector 135,2025-01-28,"joint, release window",quantile average,68,24.0,23.025874585517684,27.627029374101202,0.9741254144823159
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"independent, release window",median,68,15.0,7.020545398816466,13.92836201749742,7.979454601183534
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"independent, release window",quantile average,68,15.0,21.945623118444427,21.572113353028044,6.945623118444427
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"independent, up to one year",median,68,15.0,7.697353550232947,15.493133016861975,7.302646449767053
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"independent, up to one year",quantile average,68,15.0,22.30373564786278,22.831512797391042,7.30373564786278
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"joint, release window",median,68,15.0,6.084063488990068,14.559131670743227,8.915936511009932
+Delhi,Aura Pizzas - Sector 135,2025-01-29,"joint, release window",quantile average,68,15.0,21.906657018391677,21.332368066041063,6.906657018391677
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"independent, release window",median,68,10.0,8.284323478117585,13.171378741040826,1.7156765218824148
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"independent, release window",quantile average,68,10.0,22.12646215131143,22.358559117388072,12.12646215131143
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"independent, up to one year",median,68,10.0,8.139167806133628,13.762465422973037,1.860832193866372
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"independent, up to one year",quantile average,68,10.0,22.820099003298672,24.57286354458192,12.820099003298672
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"joint, release window",median,68,10.0,6.832715347409248,14.189089104533195,3.1672846525907516
+Delhi,Aura Pizzas - Sector 135,2025-01-30,"joint, release window",quantile average,68,10.0,21.83872611092526,23.06666255889583,11.838726110925261
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"independent, release window",median,68,71.0,31.10014259815216,52.62281119823456,39.89985740184784
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"independent, release window",quantile average,68,71.0,57.286229426654174,55.52253532582719,13.713770573345826
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"independent, up to one year",median,68,71.0,34.45503491628915,53.21392629016191,36.54496508371085
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"independent, up to one year",quantile average,68,71.0,59.83783439791296,56.781634688586934,11.162165602087043
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"joint, release window",median,68,71.0,27.871653512120247,52.86879679560661,43.12834648787975
+Delhi,Aura Pizzas - Sector 4,2025-01-24,"joint, release window",quantile average,68,71.0,56.80919429115156,54.81684695664,14.190805708848437
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"independent, release window",median,68,159.0,33.25774393416941,133.41759900189936,127.74225606583059
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"independent, release window",quantile average,68,159.0,60.428446227935545,123.86106376412272,100.57155377206445
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"independent, up to one year",median,68,159.0,36.72786366008222,130.30520910583436,124.27213633991778
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"independent, up to one year",quantile average,68,159.0,63.13103669781704,120.1304143292131,97.86896330218296
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"joint, release window",median,68,159.0,29.3674525488168,136.02061210758984,131.6325474511832
+Delhi,Aura Pizzas - Sector 4,2025-01-25,"joint, release window",quantile average,68,159.0,60.01086583932863,123.33060510916637,100.98913416067137
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"independent, release window",median,68,66.0,43.301711617037654,42.53851347975433,24.698288382962346
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"independent, release window",quantile average,68,66.0,73.93447119612168,52.51678922641942,5.934471196121677
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"independent, up to one year",median,68,66.0,38.2221435457468,43.06691800057888,29.777856454253197
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"independent, up to one year",quantile average,68,66.0,64.81370454914868,47.932948439940816,3.1862954508513184
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"joint, release window",median,68,66.0,37.278117002919316,44.96749231405556,30.721882997080684
+Delhi,Aura Pizzas - Sector 4,2025-01-26,"joint, release window",quantile average,68,66.0,70.90818918032386,51.1572852714155,2.908189180323859
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"independent, release window",median,68,36.0,36.67545329593122,32.838707914575934,0.67545329593122
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"independent, release window",quantile average,68,36.0,63.8446282627491,45.50426719658652,27.844628262749097
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"independent, up to one year",median,68,36.0,29.18672029580921,29.594307108782232,6.813279704190791
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"independent, up to one year",quantile average,68,36.0,53.78837291074451,40.43995185417589,17.788372910744513
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"joint, release window",median,68,36.0,32.95130118355155,31.25643005594611,3.04869881644845
+Delhi,Aura Pizzas - Sector 4,2025-01-27,"joint, release window",quantile average,68,36.0,63.64222082141875,45.851448408701415,27.642220821418753
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"independent, release window",median,68,40.0,32.5729646794498,30.95950872823596,7.427035320550203
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"independent, release window",quantile average,68,40.0,59.09270241330105,42.70508273611505,19.092702413301048
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"independent, up to one year",median,68,40.0,30.08575953077525,31.664973388426006,9.914240469224751
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"independent, up to one year",quantile average,68,40.0,55.104645461356256,43.1923488741275,15.104645461356256
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"joint, release window",median,68,40.0,29.976133223623037,29.667700584977865,10.023866776376963
+Delhi,Aura Pizzas - Sector 4,2025-01-28,"joint, release window",quantile average,68,40.0,60.1289645031207,41.752764363598146,20.1289645031207
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"independent, release window",median,68,40.0,31.456413481384516,22.836918238550425,8.543586518615484
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"independent, release window",quantile average,68,40.0,57.90066788678492,37.018667165538915,17.900667886784923
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"independent, up to one year",median,68,40.0,29.75917125120759,23.286547038704157,10.24082874879241
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"independent, up to one year",quantile average,68,40.0,55.025574169401075,35.801566906366496,15.025574169401075
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"joint, release window",median,68,40.0,29.152275370433927,24.67946388013661,10.847724629566073
+Delhi,Aura Pizzas - Sector 4,2025-01-29,"joint, release window",quantile average,68,40.0,59.10039789873668,38.73487966183135,19.10039789873668
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"independent, release window",median,68,50.0,32.50902723148465,38.161590207368135,18.49097276851535
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"independent, release window",quantile average,68,50.0,58.70700866281476,46.84895914568987,7.707008662814758
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"independent, up to one year",median,68,50.0,31.59563941601664,38.65137151721865,19.40436058398336
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"independent, up to one year",quantile average,68,50.0,56.810541882854885,47.23325356964488,5.810541882854885
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"joint, release window",median,68,50.0,30.521813571453094,38.28009694814682,20.478186428546906
+Delhi,Aura Pizzas - Sector 4,2025-01-30,"joint, release window",quantile average,68,50.0,60.26117615050928,47.74021395019547,9.261176150509279
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"independent, release window",median,58,8.0,3.506991581991315,7.070432202890515,4.493008418008685
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"independent, release window",quantile average,58,8.0,14.821748205642942,16.233535968880897,6.821748205642942
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"independent, up to one year",median,58,8.0,3.233341629616916,7.301653529517353,4.766658370383084
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"independent, up to one year",quantile average,58,8.0,15.201905676722529,16.262340015918017,7.201905676722529
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"joint, release window",median,58,8.0,3.3455569222569466,7.455095656216145,4.654443077743053
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,"joint, release window",quantile average,58,8.0,15.22356718319802,16.439557047070544,7.2235671831980195
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"independent, release window",median,58,33.0,3.5834020264446735,30.80427562072873,30.416597973555326
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"independent, release window",quantile average,58,33.0,14.80631241666722,29.818813553625816,19.193687583332782
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"independent, up to one year",median,58,33.0,3.1459997184574604,30.930867929011583,30.85400028154254
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"independent, up to one year",quantile average,58,33.0,15.01531924547162,28.82655625545885,18.98468075452838
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"joint, release window",median,58,33.0,3.2164357863366604,31.302060898393393,30.78356421366334
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,"joint, release window",quantile average,58,33.0,14.779463983317513,29.145539927845494,19.220536016682487
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"independent, release window",median,59,35.0,4.636871848876277,34.20777330982189,30.363128151123725
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"independent, release window",quantile average,59,35.0,17.602172389455557,31.853497295190063,17.397827610544443
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"independent, up to one year",median,59,35.0,3.7707820922757187,34.260371924998864,31.22921790772428
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"independent, up to one year",quantile average,59,35.0,16.79056604319873,31.704434051100783,18.20943395680127
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"joint, release window",median,59,35.0,3.814556303123633,34.39154664675395,31.185443696876366
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,"joint, release window",quantile average,59,35.0,17.352140726423485,32.12392864776275,17.647859273576515
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"independent, release window",median,59,9.0,5.571621639033159,9.595258814593157,3.428378360966841
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"independent, release window",quantile average,59,9.0,22.13215190894657,21.334545178485453,13.132151908946572
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"independent, up to one year",median,59,9.0,3.686928851840397,8.430490417716404,5.313071148159603
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"independent, up to one year",quantile average,59,9.0,19.19897706916866,19.449135095983124,10.19897706916866
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"joint, release window",median,59,9.0,3.8245976263036328,8.82061818179985,5.175402373696367
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,"joint, release window",quantile average,59,9.0,20.28468847906542,19.703815722077607,11.28468847906542
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"independent, release window",median,59,18.0,4.866426510115465,18.433803303788107,13.133573489884535
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"independent, release window",quantile average,59,18.0,17.18980527806687,22.305734928147572,0.8101947219331294
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"independent, up to one year",median,59,18.0,3.5370372499649725,17.961781376662355,14.462962750035027
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"independent, up to one year",quantile average,59,18.0,16.695649617138166,22.25279046604798,1.3043503828618341
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"joint, release window",median,59,18.0,3.703633901973565,17.563369559744995,14.296366098026436
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,"joint, release window",quantile average,59,18.0,17.160887340989195,22.32873598151429,0.8391126590108051
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"independent, release window",median,60,11.0,6.915177158390482,10.877815804754693,4.084822841609518
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"independent, release window",quantile average,60,11.0,22.18265132795973,20.521927635781,11.182651327959729
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"independent, up to one year",median,60,11.0,4.162693751355012,10.269724202652773,6.837306248644988
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"independent, up to one year",quantile average,60,11.0,19.082917783719797,18.360655627710127,8.082917783719797
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"joint, release window",median,60,11.0,5.908381049831708,11.223248158891995,5.091618950168292
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,"joint, release window",quantile average,60,11.0,20.68048864688003,19.501141239807247,9.680488646880029
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"independent, release window",median,60,6.0,3.9007201365505653,9.011329667953152,2.0992798634494347
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"independent, release window",quantile average,60,6.0,15.880879901169768,15.951473371504774,9.880879901169768
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"independent, up to one year",median,60,6.0,3.1499724475045996,8.569016644110281,2.8500275524954004
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"independent, up to one year",quantile average,60,6.0,16.030154710945986,15.945804499027632,10.030154710945986
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"joint, release window",median,60,6.0,3.8322579202552634,8.775973433007795,2.1677420797447366
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,"joint, release window",quantile average,60,6.0,16.528160438592028,16.335712189877817,10.528160438592028
+Delhi,Swaad - DLF Phase 1,2025-01-24,"independent, release window",median,86,10.0,3.69429595083488,9.759394083773026,6.30570404916512
+Delhi,Swaad - DLF Phase 1,2025-01-24,"independent, release window",quantile average,86,10.0,13.15520013792034,12.796593720350073,3.1552001379203407
+Delhi,Swaad - DLF Phase 1,2025-01-24,"independent, up to one year",median,86,10.0,3.1499309508750835,9.322963771099845,6.850069049124917
+Delhi,Swaad - DLF Phase 1,2025-01-24,"independent, up to one year",quantile average,86,10.0,12.966757481979826,12.668548979113497,2.966757481979826
+Delhi,Swaad - DLF Phase 1,2025-01-24,"joint, release window",median,86,10.0,3.4773622459421554,9.588739127541581,6.522637754057845
+Delhi,Swaad - DLF Phase 1,2025-01-24,"joint, release window",quantile average,86,10.0,12.831190101542724,12.591480480526787,2.831190101542724
+Delhi,Swaad - DLF Phase 1,2025-01-25,"independent, release window",median,86,11.0,2.8342332353338913,10.002880792830913,8.16576676466611
+Delhi,Swaad - DLF Phase 1,2025-01-25,"independent, release window",quantile average,86,11.0,12.65510957215393,16.210193823766353,1.6551095721539308
+Delhi,Swaad - DLF Phase 1,2025-01-25,"independent, up to one year",median,86,11.0,2.7319673507784805,10.04358925515165,8.268032649221519
+Delhi,Swaad - DLF Phase 1,2025-01-25,"independent, up to one year",quantile average,86,11.0,13.183235674941294,16.80773676953589,2.183235674941294
+Delhi,Swaad - DLF Phase 1,2025-01-25,"joint, release window",median,86,11.0,2.9144828182955584,10.296386436869701,8.085517181704441
+Delhi,Swaad - DLF Phase 1,2025-01-25,"joint, release window",quantile average,86,11.0,12.473897319349334,16.060708285371643,1.4738973193493337
+Delhi,Swaad - DLF Phase 1,2025-01-26,"independent, release window",median,86,9.0,2.742074418875761,9.421835195335932,6.257925581124239
+Delhi,Swaad - DLF Phase 1,2025-01-26,"independent, release window",quantile average,86,9.0,12.520016710227626,14.664685222832759,3.520016710227626
+Delhi,Swaad - DLF Phase 1,2025-01-26,"independent, up to one year",median,86,9.0,2.5564647403856116,9.246898108472426,6.443535259614388
+Delhi,Swaad - DLF Phase 1,2025-01-26,"independent, up to one year",quantile average,86,9.0,12.755870431599517,15.013320766699808,3.755870431599517
+Delhi,Swaad - DLF Phase 1,2025-01-26,"joint, release window",median,86,9.0,2.9617156845827894,9.463501260926325,6.038284315417211
+Delhi,Swaad - DLF Phase 1,2025-01-26,"joint, release window",quantile average,86,9.0,12.41643884968166,14.767672127524063,3.4164388496816596
+Delhi,Swaad - DLF Phase 1,2025-01-27,"independent, release window",median,86,7.0,2.340472754222489,9.12204254804287,4.659527245777511
+Delhi,Swaad - DLF Phase 1,2025-01-27,"independent, release window",quantile average,86,7.0,12.370364895014287,17.283030668569925,5.370364895014287
+Delhi,Swaad - DLF Phase 1,2025-01-27,"independent, up to one year",median,86,7.0,2.1249171728268266,9.034769826568663,4.875082827173173
+Delhi,Swaad - DLF Phase 1,2025-01-27,"independent, up to one year",quantile average,86,7.0,12.758110239636155,17.758151349890973,5.758110239636155
+Delhi,Swaad - DLF Phase 1,2025-01-27,"joint, release window",median,86,7.0,2.4673463087528944,9.218330500647426,4.532653691247106
+Delhi,Swaad - DLF Phase 1,2025-01-27,"joint, release window",quantile average,86,7.0,12.418744498743136,17.277214230476346,5.418744498743136
+Delhi,Swaad - DLF Phase 1,2025-01-28,"independent, release window",median,86,6.0,2.8804231442237374,8.778955862643766,3.1195768557762626
+Delhi,Swaad - DLF Phase 1,2025-01-28,"independent, release window",quantile average,86,6.0,12.297397333278228,15.207194803177286,6.297397333278228
+Delhi,Swaad - DLF Phase 1,2025-01-28,"independent, up to one year",median,86,6.0,2.9786229813471437,8.847431504167616,3.0213770186528563
+Delhi,Swaad - DLF Phase 1,2025-01-28,"independent, up to one year",quantile average,86,6.0,12.989981261640787,15.804562103748323,6.9899812616407875
+Delhi,Swaad - DLF Phase 1,2025-01-28,"joint, release window",median,86,6.0,3.0907312852298587,8.860909931079085,2.9092687147701413
+Delhi,Swaad - DLF Phase 1,2025-01-28,"joint, release window",quantile average,86,6.0,12.668209456738003,15.54417849787689,6.668209456738003
+Delhi,Swaad - DLF Phase 1,2025-01-29,"independent, release window",median,86,7.0,1.4397791117732748,8.184366048902772,5.560220888226725
+Delhi,Swaad - DLF Phase 1,2025-01-29,"independent, release window",quantile average,86,7.0,11.117562578753743,14.413116224431608,4.117562578753743
+Delhi,Swaad - DLF Phase 1,2025-01-29,"independent, up to one year",median,86,7.0,1.5320750335231423,8.329300896264613,5.467924966476858
+Delhi,Swaad - DLF Phase 1,2025-01-29,"independent, up to one year",quantile average,86,7.0,11.880610100238119,14.585675188025924,4.880610100238119
+Delhi,Swaad - DLF Phase 1,2025-01-29,"joint, release window",median,86,7.0,1.878535251249683,8.474902252783192,5.121464748750317
+Delhi,Swaad - DLF Phase 1,2025-01-29,"joint, release window",quantile average,86,7.0,11.589506728131198,14.820366066530221,4.589506728131198
+Delhi,Swaad - DLF Phase 1,2025-01-30,"independent, release window",median,86,8.0,1.1507465818873306,7.667528210019196,6.849253418112669
+Delhi,Swaad - DLF Phase 1,2025-01-30,"independent, release window",quantile average,86,8.0,11.000286900472297,14.578640198182715,3.0002869004722967
+Delhi,Swaad - DLF Phase 1,2025-01-30,"independent, up to one year",median,86,8.0,1.526781634427607,7.430292502976954,6.473218365572393
+Delhi,Swaad - DLF Phase 1,2025-01-30,"independent, up to one year",quantile average,86,8.0,11.76064018779434,14.263690741593017,3.7606401877943405
+Delhi,Swaad - DLF Phase 1,2025-01-30,"joint, release window",median,86,8.0,1.654856779874041,7.6901118841774,6.3451432201259585
+Delhi,Swaad - DLF Phase 1,2025-01-30,"joint, release window",quantile average,86,8.0,11.263040709874291,14.143652167549986,3.263040709874291
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"independent, release window",median,90,28.0,15.136286025866866,26.130452355369925,12.863713974133134
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"independent, release window",quantile average,90,28.0,30.997253369999157,30.879845713165626,2.9972533699991573
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"independent, up to one year",median,90,28.0,15.23430523648858,25.482142586261034,12.76569476351142
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"independent, up to one year",quantile average,90,28.0,33.60724912716541,30.42579562349711,5.60724912716541
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"joint, release window",median,90,28.0,13.986883997917175,25.17559902369976,14.013116002082825
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,"joint, release window",quantile average,90,28.0,29.594371053377532,28.415104589039828,1.5943710533775324
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"independent, release window",median,90,27.0,14.210883401334286,19.55449778586626,12.789116598665714
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"independent, release window",quantile average,90,27.0,30.374927179445464,26.7242165337549,3.3749271794454643
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"independent, up to one year",median,90,27.0,14.571884256787598,19.745103132911026,12.428115743212402
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"independent, up to one year",quantile average,90,27.0,32.99124651062302,26.897349907783795,5.9912465106230215
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"joint, release window",median,90,27.0,13.601231016218662,19.957877181470394,13.398768983781338
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,"joint, release window",quantile average,90,27.0,29.810788404496424,26.257698917502573,2.8107884044964244
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"independent, release window",median,90,29.0,15.257201917469501,21.115746058523655,13.742798082530499
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"independent, release window",quantile average,90,29.0,30.15282536052127,26.27156855627854,1.1528253605212697
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"independent, up to one year",median,90,29.0,15.097488458268344,20.370061228983104,13.902511541731656
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"independent, up to one year",quantile average,90,29.0,33.24265552436701,27.498618369305042,4.242655524367009
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"joint, release window",median,90,29.0,14.006484581157565,20.892383022233844,14.993515418842435
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,"joint, release window",quantile average,90,29.0,29.521115500728193,26.322899705419847,0.5211155007281931
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"independent, release window",median,90,10.0,15.954809023067355,12.339131338521838,5.954809023067355
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"independent, release window",quantile average,90,10.0,30.872799727983818,25.6112853205875,20.872799727983818
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"independent, up to one year",median,90,10.0,15.19049490056932,11.439110225066543,5.19049490056932
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"independent, up to one year",quantile average,90,10.0,33.151842714753,26.867060568835583,23.151842714753002
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"joint, release window",median,90,10.0,14.003318849951029,11.259073290973902,4.003318849951029
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,"joint, release window",quantile average,90,10.0,29.555997133960663,24.87414835799271,19.555997133960663
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"independent, release window",median,90,31.0,14.636949375271797,28.255602970719337,16.363050624728203
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"independent, release window",quantile average,90,31.0,29.785530399746033,30.787446402600747,1.2144696002539668
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"independent, up to one year",median,90,31.0,13.939917098730803,27.20820353552699,17.060082901269197
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"independent, up to one year",quantile average,90,31.0,31.15141635354376,29.51420229006326,0.15141635354375893
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"joint, release window",median,90,31.0,12.95137537829578,26.90387168340385,18.04862462170422
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,"joint, release window",quantile average,90,31.0,28.53350516802305,29.29499958569789,2.4664948319769486
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"independent, release window",median,91,26.0,14.908914968371391,20.51090581715107,11.091085031628609
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"independent, release window",quantile average,91,26.0,31.083324381181274,25.696749646806396,5.083324381181274
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"independent, up to one year",median,91,26.0,14.795111403800547,20.63724731002003,11.204888596199453
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"independent, up to one year",quantile average,91,26.0,32.28090856953058,25.318497619614934,6.280908569530581
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"joint, release window",median,91,26.0,13.243911346420646,20.572948774322867,12.756088653579354
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,"joint, release window",quantile average,91,26.0,29.50428663829269,25.36901134589614,3.5042866382926903
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"independent, release window",median,91,22.0,16.10352095030248,19.7021991815418,5.896479049697518
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"independent, release window",quantile average,91,22.0,31.091473522066615,27.076071814476986,9.091473522066615
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"independent, up to one year",median,91,22.0,14.604381482116878,19.38809851836413,7.395618517883122
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"independent, up to one year",quantile average,91,22.0,32.09524908955209,27.958467217488213,10.095249089552091
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"joint, release window",median,91,22.0,14.25509713217616,19.774540852755308,7.744902867823839
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,"joint, release window",quantile average,91,22.0,29.852982694765068,27.10682557012651,7.852982694765068
+Delhi,Swaad - Sector 135,2025-01-23,"independent, release window",median,64,6.0,4.075297452521955,4.717692965067332,1.924702547478045
+Delhi,Swaad - Sector 135,2025-01-23,"independent, release window",quantile average,64,6.0,13.542008590760584,13.202564965020203,7.5420085907605845
+Delhi,Swaad - Sector 135,2025-01-23,"independent, up to one year",median,64,6.0,2.3820747788995504,3.830747937783599,3.6179252211004496
+Delhi,Swaad - Sector 135,2025-01-23,"independent, up to one year",quantile average,64,6.0,8.926854523736983,8.579460908938199,2.926854523736983
+Delhi,Swaad - Sector 135,2025-01-23,"joint, release window",median,64,6.0,3.396398952929438,4.3881742690624534,2.603601047070562
+Delhi,Swaad - Sector 135,2025-01-23,"joint, release window",quantile average,64,6.0,14.73181810480985,14.366877629553029,8.73181810480985
+Delhi,Swaad - Sector 135,2025-01-24,"independent, release window",median,64,6.0,3.825859459851478,5.101585390780662,2.174140540148522
+Delhi,Swaad - Sector 135,2025-01-24,"independent, release window",quantile average,64,6.0,12.427141354323467,11.666133937330084,6.427141354323467
+Delhi,Swaad - Sector 135,2025-01-24,"independent, up to one year",median,64,6.0,2.3331240378320217,4.624788399785757,3.6668759621679783
+Delhi,Swaad - Sector 135,2025-01-24,"independent, up to one year",quantile average,64,6.0,8.319397021830083,8.813674522936346,2.319397021830083
+Delhi,Swaad - Sector 135,2025-01-24,"joint, release window",median,64,6.0,3.225176360235796,5.339101325498209,2.774823639764204
+Delhi,Swaad - Sector 135,2025-01-24,"joint, release window",quantile average,64,6.0,12.928000424381894,12.230263239842458,6.928000424381894
+Delhi,Swaad - Sector 135,2025-01-25,"independent, release window",median,65,6.0,4.672955209368856,8.808724959389915,1.3270447906311436
+Delhi,Swaad - Sector 135,2025-01-25,"independent, release window",quantile average,65,6.0,10.243230918866578,12.476380310517676,4.243230918866578
+Delhi,Swaad - Sector 135,2025-01-25,"independent, up to one year",median,65,6.0,2.507961316034198,6.486294252797961,3.492038683965802
+Delhi,Swaad - Sector 135,2025-01-25,"independent, up to one year",quantile average,65,6.0,9.069416813738643,11.457880234904586,3.069416813738643
+Delhi,Swaad - Sector 135,2025-01-25,"joint, release window",median,65,6.0,4.417745607248834,8.680213536027365,1.5822543927511656
+Delhi,Swaad - Sector 135,2025-01-25,"joint, release window",quantile average,65,6.0,10.086703191874296,12.273413963273889,4.086703191874296
+Delhi,Swaad - Sector 135,2025-01-26,"independent, release window",median,66,13.0,2.248471614708194,12.195136441095151,12.751528385291806
+Delhi,Swaad - Sector 135,2025-01-26,"independent, release window",quantile average,66,13.0,10.516255789621207,16.60166847152741,4.483744210378793
+Delhi,Swaad - Sector 135,2025-01-26,"independent, up to one year",median,66,13.0,2.5072140973061323,11.14713497273624,12.492785902693868
+Delhi,Swaad - Sector 135,2025-01-26,"independent, up to one year",quantile average,66,13.0,9.309858534135856,13.902489726175554,5.690141465864144
+Delhi,Swaad - Sector 135,2025-01-26,"joint, release window",median,66,13.0,2.0200701519781887,12.095668611483546,12.979929848021811
+Delhi,Swaad - Sector 135,2025-01-26,"joint, release window",quantile average,66,13.0,10.065493251661312,16.107087072717206,4.934506748338688
+Delhi,Swaad - Sector 135,2025-01-28,"independent, release window",median,66,2.0,3.305084808780383,3.4587884983555783,1.305084808780383
+Delhi,Swaad - Sector 135,2025-01-28,"independent, release window",quantile average,66,2.0,11.53100259244529,10.845576226116096,9.53100259244529
+Delhi,Swaad - Sector 135,2025-01-28,"independent, up to one year",median,66,2.0,3.2171219860514,3.2052246009310084,1.2171219860514002
+Delhi,Swaad - Sector 135,2025-01-28,"independent, up to one year",quantile average,66,2.0,10.888132674697166,10.3787530925901,8.888132674697166
+Delhi,Swaad - Sector 135,2025-01-28,"joint, release window",median,66,2.0,2.996072828842135,3.2930706740150173,0.9960728288421352
+Delhi,Swaad - Sector 135,2025-01-28,"joint, release window",quantile average,66,2.0,11.288521455671779,10.521440138366216,9.288521455671779
+Delhi,Swaad - Sector 135,2025-01-29,"independent, release window",median,66,13.0,2.0761950148362347,12.581947166047339,10.923804985163766
+Delhi,Swaad - Sector 135,2025-01-29,"independent, release window",quantile average,66,13.0,7.335706211718367,15.443370857119504,5.664293788281633
+Delhi,Swaad - Sector 135,2025-01-29,"independent, up to one year",median,66,13.0,2.7343312048663693,12.927850995833676,10.265668795133632
+Delhi,Swaad - Sector 135,2025-01-29,"independent, up to one year",quantile average,66,13.0,8.801332379186835,16.279471722423718,4.198667620813165
+Delhi,Swaad - Sector 135,2025-01-29,"joint, release window",median,66,13.0,2.1055800924338515,12.76297021504617,10.89441990756615
+Delhi,Swaad - Sector 135,2025-01-29,"joint, release window",quantile average,66,13.0,7.638386618109226,15.58905480418273,5.361613381890774
+Delhi,Swaad - Sector 135,2025-01-30,"independent, release window",median,66,2.0,3.4206738287272884,5.380460929280801,1.4206738287272884
+Delhi,Swaad - Sector 135,2025-01-30,"independent, release window",quantile average,66,2.0,11.577574236840489,12.19373672992039,9.577574236840489
+Delhi,Swaad - Sector 135,2025-01-30,"independent, up to one year",median,66,2.0,3.1950836777687073,5.134966135025024,1.1950836777687073
+Delhi,Swaad - Sector 135,2025-01-30,"independent, up to one year",quantile average,66,2.0,10.239075760589913,11.020195121737196,8.239075760589913
+Delhi,Swaad - Sector 135,2025-01-30,"joint, release window",median,66,2.0,3.4667355955706363,5.362679773675037,1.4667355955706363
+Delhi,Swaad - Sector 135,2025-01-30,"joint, release window",quantile average,66,2.0,11.5567067195291,12.102145734112927,9.5567067195291
+Delhi,Swaad - Sector 4,2025-01-24,"independent, release window",median,85,16.0,9.706298435106874,12.821305030956864,7.2937015648931265
+Delhi,Swaad - Sector 4,2025-01-24,"independent, release window",quantile average,85,16.0,20.645212542024375,17.081332307257828,3.6452125420243746
+Delhi,Swaad - Sector 4,2025-01-24,"independent, up to one year",median,85,16.0,7.775394468102604,12.249509117100388,9.224605531897396
+Delhi,Swaad - Sector 4,2025-01-24,"independent, up to one year",quantile average,85,16.0,20.327306672337002,16.133850202301986,3.327306672337002
+Delhi,Swaad - Sector 4,2025-01-24,"joint, release window",median,85,16.0,8.414013816043735,12.999518809840083,8.585986183956265
+Delhi,Swaad - Sector 4,2025-01-24,"joint, release window",quantile average,85,16.0,19.940739659190776,16.365221480658832,2.9407396591907755
+Delhi,Swaad - Sector 4,2025-01-25,"independent, release window",median,85,17.0,8.292677218094468,16.518264824524522,8.707322781905532
+Delhi,Swaad - Sector 4,2025-01-25,"independent, release window",quantile average,85,17.0,22.285427989461407,24.242435280945,5.285427989461407
+Delhi,Swaad - Sector 4,2025-01-25,"independent, up to one year",median,85,17.0,7.17504051560536,16.143996173981577,9.82495948439464
+Delhi,Swaad - Sector 4,2025-01-25,"independent, up to one year",quantile average,85,17.0,19.45005329212872,20.35249582388205,2.4500532921287217
+Delhi,Swaad - Sector 4,2025-01-25,"joint, release window",median,85,17.0,7.478882138000917,16.548254680180065,9.521117861999084
+Delhi,Swaad - Sector 4,2025-01-25,"joint, release window",quantile average,85,17.0,21.121519078903223,22.7192211683877,4.121519078903223
+Delhi,Swaad - Sector 4,2025-01-26,"independent, release window",median,85,30.0,9.072109511122108,25.45547596924007,20.927890488877892
+Delhi,Swaad - Sector 4,2025-01-26,"independent, release window",quantile average,85,30.0,26.53911202396003,32.38378919472209,3.4608879760399702
+Delhi,Swaad - Sector 4,2025-01-26,"independent, up to one year",median,85,30.0,7.3378491485491395,25.194538795389235,22.66215085145086
+Delhi,Swaad - Sector 4,2025-01-26,"independent, up to one year",quantile average,85,30.0,20.622055870678743,25.36791961706476,9.377944129321257
+Delhi,Swaad - Sector 4,2025-01-26,"joint, release window",median,85,30.0,7.913999801501632,25.311778975650668,22.08600019849837
+Delhi,Swaad - Sector 4,2025-01-26,"joint, release window",quantile average,85,30.0,23.714716392363076,29.78109104386843,6.285283607636924
+Delhi,Swaad - Sector 4,2025-01-27,"independent, release window",median,85,13.0,9.679984332993627,9.879728497937322,3.3200156670063734
+Delhi,Swaad - Sector 4,2025-01-27,"independent, release window",quantile average,85,13.0,25.54622791527119,21.37003683341947,12.546227915271189
+Delhi,Swaad - Sector 4,2025-01-27,"independent, up to one year",median,85,13.0,8.370881233364344,10.182041797786951,4.629118766635656
+Delhi,Swaad - Sector 4,2025-01-27,"independent, up to one year",quantile average,85,13.0,21.07414419794223,16.745376941503494,8.074144197942228
+Delhi,Swaad - Sector 4,2025-01-27,"joint, release window",median,85,13.0,8.252788662910461,9.612755626440048,4.747211337089539
+Delhi,Swaad - Sector 4,2025-01-27,"joint, release window",quantile average,85,13.0,23.9783530908423,20.132810892422736,10.978353090842301
+Delhi,Swaad - Sector 4,2025-01-28,"independent, release window",median,85,17.0,9.389266094192863,16.601349418982863,7.6107339058071375
+Delhi,Swaad - Sector 4,2025-01-28,"independent, release window",quantile average,85,17.0,20.85781785474414,21.370076775988302,3.857817854744141
+Delhi,Swaad - Sector 4,2025-01-28,"independent, up to one year",median,85,17.0,8.103802711237222,16.60860799299553,8.896197288762778
+Delhi,Swaad - Sector 4,2025-01-28,"independent, up to one year",quantile average,85,17.0,20.248581595486034,20.758934496319856,3.2485815954860335
+Delhi,Swaad - Sector 4,2025-01-28,"joint, release window",median,85,17.0,7.988892782479525,16.686351094394922,9.011107217520475
+Delhi,Swaad - Sector 4,2025-01-28,"joint, release window",quantile average,85,17.0,20.06912361999243,20.879267495935018,3.0691236199924283
+Delhi,Swaad - Sector 4,2025-01-29,"independent, release window",median,85,12.0,10.040300047025084,14.59539976529777,1.9596999529749155
+Delhi,Swaad - Sector 4,2025-01-29,"independent, release window",quantile average,85,12.0,23.872230022795506,21.62865248604119,11.872230022795506
+Delhi,Swaad - Sector 4,2025-01-29,"independent, up to one year",median,85,12.0,9.24308093637228,15.402045734226704,2.75691906362772
+Delhi,Swaad - Sector 4,2025-01-29,"independent, up to one year",quantile average,85,12.0,23.43156642243266,20.504063274897636,11.43156642243266
+Delhi,Swaad - Sector 4,2025-01-29,"joint, release window",median,85,12.0,8.453227202408016,15.162710118107498,3.5467727975919843
+Delhi,Swaad - Sector 4,2025-01-29,"joint, release window",quantile average,85,12.0,22.46557715309707,20.938137710447585,10.465577153097069
+Delhi,Swaad - Sector 4,2025-01-30,"independent, release window",median,85,15.0,9.361542209982872,12.392365634441376,5.638457790017128
+Delhi,Swaad - Sector 4,2025-01-30,"independent, release window",quantile average,85,15.0,19.756451082656685,16.97177259908855,4.756451082656685
+Delhi,Swaad - Sector 4,2025-01-30,"independent, up to one year",median,85,15.0,7.999590846709907,12.032119709067047,7.000409153290093
+Delhi,Swaad - Sector 4,2025-01-30,"independent, up to one year",quantile average,85,15.0,19.663907930534332,16.31715532904491,4.663907930534332
+Delhi,Swaad - Sector 4,2025-01-30,"joint, release window",median,85,15.0,7.613044518977404,12.437557268887758,7.386955481022596
+Delhi,Swaad - Sector 4,2025-01-30,"joint, release window",quantile average,85,15.0,19.096600452583658,16.555981076468154,4.096600452583658
+Delhi,Swaad - Shahdara,2025-01-02,"independent, release window",median,67,11.0,2.8649020306766033,11.321469213813543,8.135097969323397
+Delhi,Swaad - Shahdara,2025-01-02,"independent, release window",quantile average,67,11.0,10.661347627849024,16.04085998742346,0.33865237215097643
+Delhi,Swaad - Shahdara,2025-01-02,"independent, up to one year",median,67,11.0,2.8425050992518663,11.4034662861377,8.157494900748134
+Delhi,Swaad - Shahdara,2025-01-02,"independent, up to one year",quantile average,67,11.0,10.732125759101475,16.179124588868582,0.2678742408985251
+Delhi,Swaad - Shahdara,2025-01-02,"joint, release window",median,67,11.0,2.266217600554228,11.339151795953512,8.733782399445772
+Delhi,Swaad - Shahdara,2025-01-02,"joint, release window",quantile average,67,11.0,10.080855915459287,15.852187793838276,0.9191440845407133
+Delhi,Swaad - Shahdara,2025-01-03,"independent, release window",median,67,4.0,1.5656295381486416,2.8188064210116863,2.4343704618513584
+Delhi,Swaad - Shahdara,2025-01-03,"independent, release window",quantile average,67,4.0,9.854380510762931,10.068240654670301,5.854380510762931
+Delhi,Swaad - Shahdara,2025-01-03,"independent, up to one year",median,67,4.0,1.6384047521278262,2.8890094747766852,2.361595247872174
+Delhi,Swaad - Shahdara,2025-01-03,"independent, up to one year",quantile average,67,4.0,10.150726957712322,10.205982291605324,6.1507269577123225
+Delhi,Swaad - Shahdara,2025-01-03,"joint, release window",median,67,4.0,1.3925501443445683,3.477254841476679,2.6074498556554317
+Delhi,Swaad - Shahdara,2025-01-03,"joint, release window",quantile average,67,4.0,9.775181562992625,10.180866839903288,5.775181562992625
+Delhi,Swaad - Shahdara,2025-01-04,"independent, release window",median,67,17.0,2.0417246352881193,15.664989395067096,15.95827536471188
+Delhi,Swaad - Shahdara,2025-01-04,"independent, release window",quantile average,67,17.0,10.111741614829466,17.39117081963802,7.888258385170534
+Delhi,Swaad - Shahdara,2025-01-04,"independent, up to one year",median,67,17.0,2.1687793657183647,15.797143265604973,15.831220634281635
+Delhi,Swaad - Shahdara,2025-01-04,"independent, up to one year",quantile average,67,17.0,10.570639245584609,17.760647216439242,7.4293607544153915
+Delhi,Swaad - Shahdara,2025-01-04,"joint, release window",median,67,17.0,1.6101290043443441,16.048566004261374,16.389870995655656
+Delhi,Swaad - Shahdara,2025-01-04,"joint, release window",quantile average,67,17.0,9.742878920680676,17.35004146043474,8.257121079319324
+Delhi,Swaad - Shahdara,2025-01-05,"independent, release window",median,67,5.0,3.699261235073209,5.3586511593312025,1.3007387649267912
+Delhi,Swaad - Shahdara,2025-01-05,"independent, release window",quantile average,67,5.0,12.523221000045764,13.0736773099231,7.523221000045764
+Delhi,Swaad - Shahdara,2025-01-05,"independent, up to one year",median,67,5.0,3.7118725888431072,5.365779813379049,1.2881274111568928
+Delhi,Swaad - Shahdara,2025-01-05,"independent, up to one year",quantile average,67,5.0,12.320279607712292,12.783704995713197,7.320279607712292
+Delhi,Swaad - Shahdara,2025-01-05,"joint, release window",median,67,5.0,2.9742700681090355,5.341119967401028,2.0257299318909645
+Delhi,Swaad - Shahdara,2025-01-05,"joint, release window",quantile average,67,5.0,11.83537783480337,12.599309378276523,6.835377834803371
+Delhi,Swaad - Shahdara,2025-01-06,"independent, release window",median,67,3.0,1.8727763555943966,4.828999068588018,1.1272236444056034
+Delhi,Swaad - Shahdara,2025-01-06,"independent, release window",quantile average,67,3.0,9.118121059758698,10.283822856618203,6.118121059758698
+Delhi,Swaad - Shahdara,2025-01-06,"independent, up to one year",median,67,3.0,1.9206848703324795,4.860718872398138,1.0793151296675205
+Delhi,Swaad - Shahdara,2025-01-06,"independent, up to one year",quantile average,67,3.0,9.674156479001978,10.636358965397813,6.674156479001978
+Delhi,Swaad - Shahdara,2025-01-06,"joint, release window",median,67,3.0,1.6385527029633522,4.533581532537937,1.3614472970366478
+Delhi,Swaad - Shahdara,2025-01-06,"joint, release window",quantile average,67,3.0,8.844492053173663,10.102126025341631,5.8444920531736635
+Delhi,Swaad - Shahdara,2025-01-07,"independent, release window",median,67,6.0,1.5181144382804632,6.034509649500251,4.481885561719537
+Delhi,Swaad - Shahdara,2025-01-07,"independent, release window",quantile average,67,6.0,8.77755959787127,10.236404931626288,2.777559597871271
+Delhi,Swaad - Shahdara,2025-01-07,"independent, up to one year",median,67,6.0,1.5691482974216342,6.024563307873905,4.430851702578366
+Delhi,Swaad - Shahdara,2025-01-07,"independent, up to one year",quantile average,67,6.0,9.067149419477207,10.452947067609056,3.0671494194772073
+Delhi,Swaad - Shahdara,2025-01-07,"joint, release window",median,67,6.0,1.4292579796165228,6.011638572439551,4.570742020383477
+Delhi,Swaad - Shahdara,2025-01-07,"joint, release window",quantile average,67,6.0,8.593844846864991,10.2287482673729,2.5938448468649913
+Delhi,Swaad - Shahdara,2025-01-08,"independent, release window",median,67,3.0,2.4105109069496393,5.352604204788804,0.5894890930503607
+Delhi,Swaad - Shahdara,2025-01-08,"independent, release window",quantile average,67,3.0,9.57908708664289,11.068746879013982,6.57908708664289
+Delhi,Swaad - Shahdara,2025-01-08,"independent, up to one year",median,67,3.0,1.9199364185333252,4.864137381315231,1.0800635814666748
+Delhi,Swaad - Shahdara,2025-01-08,"independent, up to one year",quantile average,67,3.0,9.471020625764506,10.886145285563543,6.471020625764506
+Delhi,Swaad - Shahdara,2025-01-08,"joint, release window",median,67,3.0,1.5259649753570557,4.419226564466953,1.4740350246429443
+Delhi,Swaad - Shahdara,2025-01-08,"joint, release window",quantile average,67,3.0,9.141501283510731,10.57725833119373,6.141501283510731
+Indonesia,SHOP001,2025-09-24,"independent, release window",median,94,125.0,80.57876548171043,102.14437708258629,44.421234518289566
+Indonesia,SHOP001,2025-09-24,"independent, release window",quantile average,94,125.0,105.02994964644314,98.19439248517155,19.970050353556857
+Indonesia,SHOP001,2025-09-24,"independent, up to one year",median,94,125.0,88.95735740661621,96.49786186218262,36.04264259338379
+Indonesia,SHOP001,2025-09-24,"independent, up to one year",quantile average,94,125.0,106.02247620671987,96.02546028643847,18.977523793280128
+Indonesia,SHOP001,2025-09-24,"joint, release window",median,94,125.0,89.41263961791992,99.38702893257141,35.58736038208008
+Indonesia,SHOP001,2025-09-24,"joint, release window",quantile average,94,125.0,107.20727208107711,96.74637340456248,17.792727918922893
+Indonesia,SHOP001,2025-09-25,"independent, release window",median,94,119.0,83.52679517865181,77.9034711420536,35.47320482134819
+Indonesia,SHOP001,2025-09-25,"independent, release window",quantile average,94,119.0,108.30499621033671,73.20637282431125,10.69500378966329
+Indonesia,SHOP001,2025-09-25,"independent, up to one year",median,94,119.0,88.98945671319962,70.12254351377487,30.010543286800385
+Indonesia,SHOP001,2025-09-25,"independent, up to one year",quantile average,94,119.0,106.52492183446884,69.59270682930946,12.475078165531158
+Indonesia,SHOP001,2025-09-25,"joint, release window",median,94,119.0,93.33550399541855,72.93717986345291,25.66449600458145
+Indonesia,SHOP001,2025-09-25,"joint, release window",quantile average,94,119.0,109.91873564124107,72.22149699926378,9.08126435875893
+Indonesia,SHOP001,2025-09-26,"independent, release window",median,94,104.0,85.59076663851738,81.76332131028175,18.40923336148262
+Indonesia,SHOP001,2025-09-26,"independent, release window",quantile average,94,104.0,109.10380146354436,82.97360079437493,5.103801463544357
+Indonesia,SHOP001,2025-09-26,"independent, up to one year",median,94,104.0,90.1101810336113,80.21404260396957,13.889818966388702
+Indonesia,SHOP001,2025-09-26,"independent, up to one year",quantile average,94,104.0,107.02332154959443,81.61347528845073,3.023321549594428
+Indonesia,SHOP001,2025-09-26,"joint, release window",median,94,104.0,93.21766129136086,77.80295106768608,10.782338708639145
+Indonesia,SHOP001,2025-09-26,"joint, release window",quantile average,94,104.0,109.3147924885154,81.09998839646578,5.314792488515394
+Indonesia,SHOP001,2025-09-27,"independent, release window",median,94,129.0,84.05603310465813,93.32571104168892,44.94396689534187
+Indonesia,SHOP001,2025-09-27,"independent, release window",quantile average,94,129.0,108.85140239447354,87.45251944810154,20.14859760552646
+Indonesia,SHOP001,2025-09-27,"independent, up to one year",median,94,129.0,90.07681185007095,85.79631870985031,38.92318814992905
+Indonesia,SHOP001,2025-09-27,"independent, up to one year",quantile average,94,129.0,107.04280836582186,85.33670122027398,21.957191634178145
+Indonesia,SHOP001,2025-09-27,"joint, release window",median,94,129.0,95.54745638370514,88.18166983127594,33.45254361629486
+Indonesia,SHOP001,2025-09-27,"joint, release window",quantile average,94,129.0,110.80373831838371,86.3045929953456,18.196261681616292
+Indonesia,SHOP001,2025-09-28,"independent, release window",median,94,96.0,85.32882878184319,70.01366773247719,10.671171218156815
+Indonesia,SHOP001,2025-09-28,"independent, release window",quantile average,94,96.0,109.43601801395417,71.71058257818223,13.436018013954168
+Indonesia,SHOP001,2025-09-28,"independent, up to one year",median,94,96.0,91.20664232969284,66.66178387403488,4.793357670307159
+Indonesia,SHOP001,2025-09-28,"independent, up to one year",quantile average,94,96.0,108.49767630696296,69.79371460080147,12.497676306962958
+Indonesia,SHOP001,2025-09-28,"joint, release window",median,94,96.0,95.19766092300415,66.60766589641571,0.8023390769958496
+Indonesia,SHOP001,2025-09-28,"joint, release window",quantile average,94,96.0,110.17694710791112,70.60782947838307,14.176947107911118
+Indonesia,SHOP001,2025-09-29,"independent, release window",median,94,106.0,81.40252512693405,83.78125667572021,24.59747487306595
+Indonesia,SHOP001,2025-09-29,"independent, release window",quantile average,94,106.0,105.50244531780484,85.16198477298023,0.4975546821951582
+Indonesia,SHOP001,2025-09-29,"independent, up to one year",median,94,106.0,90.39504581689835,84.66868156194687,15.604954183101654
+Indonesia,SHOP001,2025-09-29,"independent, up to one year",quantile average,94,106.0,107.81086344569924,86.97525557428598,1.8108634456992405
+Indonesia,SHOP001,2025-09-29,"joint, release window",median,94,106.0,93.92323246598244,82.4101931154728,12.076767534017563
+Indonesia,SHOP001,2025-09-29,"joint, release window",quantile average,94,106.0,109.9376582443714,86.8637791067362,3.9376582443714057
+Indonesia,SHOP001,2025-09-30,"independent, release window",median,94,105.0,83.75383803248405,83.89795395731926,21.246161967515945
+Indonesia,SHOP001,2025-09-30,"independent, release window",quantile average,94,105.0,108.06297866553068,82.48445639759304,3.0629786655306788
+Indonesia,SHOP001,2025-09-30,"independent, up to one year",median,94,105.0,89.21904861927032,75.94567143917084,15.780951380729675
+Indonesia,SHOP001,2025-09-30,"independent, up to one year",quantile average,94,105.0,106.935648073256,77.40110880881547,1.9356480732560044
+Indonesia,SHOP001,2025-09-30,"joint, release window",median,94,105.0,93.05013954639435,77.05137133598328,11.949860453605652
+Indonesia,SHOP001,2025-09-30,"joint, release window",quantile average,94,105.0,109.66462172269823,78.58156957030297,4.664621722698229
+Indonesia,SHOP002,2025-09-24,"independent, release window",median,94,46.0,7.067850157618523,46.511238887906075,38.93214984238148
+Indonesia,SHOP002,2025-09-24,"independent, release window",quantile average,94,46.0,46.5707127224654,54.69163738675417,0.5707127224654016
+Indonesia,SHOP002,2025-09-24,"independent, up to one year",median,94,46.0,4.624536782503128,45.73495587706566,41.37546321749687
+Indonesia,SHOP002,2025-09-24,"independent, up to one year",quantile average,94,46.0,45.34804713428021,52.846770060062404,0.6519528657197924
+Indonesia,SHOP002,2025-09-24,"joint, release window",median,94,46.0,5.023059248924255,46.28043073415756,40.976940751075745
+Indonesia,SHOP002,2025-09-24,"joint, release window",quantile average,94,46.0,45.12018493451179,53.51513857282698,0.8798150654882093
+Indonesia,SHOP002,2025-09-25,"independent, release window",median,94,37.0,7.565594851970673,42.252260982990265,29.434405148029327
+Indonesia,SHOP002,2025-09-25,"independent, release window",quantile average,94,37.0,46.89982721880079,59.076757334917794,9.899827218800787
+Indonesia,SHOP002,2025-09-25,"independent, up to one year",median,94,37.0,4.31046536564827,38.847473472356796,32.68953463435173
+Indonesia,SHOP002,2025-09-25,"independent, up to one year",quantile average,94,37.0,44.73215982466936,56.32273181527853,7.73215982466936
+Indonesia,SHOP002,2025-09-25,"joint, release window",median,94,37.0,5.214123323559761,39.75758571922779,31.78587667644024
+Indonesia,SHOP002,2025-09-25,"joint, release window",quantile average,94,37.0,44.74610084276647,57.022905172221364,7.746100842766467
+Indonesia,SHOP002,2025-09-26,"independent, release window",median,94,32.0,6.423805624246597,34.34289076924324,25.576194375753403
+Indonesia,SHOP002,2025-09-26,"independent, release window",quantile average,94,32.0,46.638218462094656,50.99578520320355,14.638218462094656
+Indonesia,SHOP002,2025-09-26,"independent, up to one year",median,94,32.0,3.753061890602112,34.14811211824417,28.246938109397888
+Indonesia,SHOP002,2025-09-26,"independent, up to one year",quantile average,94,32.0,44.35605413913727,51.12211754024029,12.356054139137271
+Indonesia,SHOP002,2025-09-26,"joint, release window",median,94,32.0,5.115338936448097,34.178180888295174,26.884661063551903
+Indonesia,SHOP002,2025-09-26,"joint, release window",quantile average,94,32.0,45.49748839698733,51.47613096721471,13.497488396987329
+Indonesia,SHOP002,2025-09-27,"independent, release window",median,94,39.0,6.054960787296295,40.85539245605469,32.945039212703705
+Indonesia,SHOP002,2025-09-27,"independent, release window",quantile average,94,39.0,45.46761984713375,55.179700303450225,6.467619847133747
+Indonesia,SHOP002,2025-09-27,"independent, up to one year",median,94,39.0,2.9561515152454376,39.74357160925865,36.04384848475456
+Indonesia,SHOP002,2025-09-27,"independent, up to one year",quantile average,94,39.0,43.278712961822755,54.06242996081709,4.278712961822755
+Indonesia,SHOP002,2025-09-27,"joint, release window",median,94,39.0,4.720014229416847,40.12019146978855,34.27998577058315
+Indonesia,SHOP002,2025-09-27,"joint, release window",quantile average,94,39.0,44.77089288085699,54.29522205889225,5.770892880856991
+Indonesia,SHOP002,2025-09-28,"independent, release window",median,94,50.0,5.72821232676506,51.781029880046844,44.27178767323494
+Indonesia,SHOP002,2025-09-28,"independent, release window",quantile average,94,50.0,45.60201192274689,59.22140775471926,4.39798807725311
+Indonesia,SHOP002,2025-09-28,"independent, up to one year",median,94,50.0,3.4670470654964447,51.19762232899666,46.532952934503555
+Indonesia,SHOP002,2025-09-28,"independent, up to one year",quantile average,94,50.0,44.378240320086476,59.688385660946366,5.621759679913524
+Indonesia,SHOP002,2025-09-28,"joint, release window",median,94,50.0,4.646735697984695,51.45678874850273,45.353264302015305
+Indonesia,SHOP002,2025-09-28,"joint, release window",quantile average,94,50.0,45.01883757673204,59.356683349236846,4.9811624232679605
+Indonesia,SHOP002,2025-09-29,"independent, release window",median,94,41.0,6.678331404924393,41.92024391889572,34.32166859507561
+Indonesia,SHOP002,2025-09-29,"independent, release window",quantile average,94,41.0,46.615765680000194,56.97420511879028,5.6157656800001945
+Indonesia,SHOP002,2025-09-29,"independent, up to one year",median,94,41.0,3.929657071828842,41.65921238064766,37.07034292817116
+Indonesia,SHOP002,2025-09-29,"independent, up to one year",quantile average,94,41.0,45.104776619374746,55.92799534201622,4.104776619374746
+Indonesia,SHOP002,2025-09-29,"joint, release window",median,94,41.0,4.99271334707737,42.04392097890377,36.00728665292263
+Indonesia,SHOP002,2025-09-29,"joint, release window",quantile average,94,41.0,45.672862083092326,56.543458305671805,4.672862083092326
+Indonesia,SHOP002,2025-09-30,"independent, release window",median,94,38.0,7.197485864162445,41.031998336315155,30.802514135837555
+Indonesia,SHOP002,2025-09-30,"independent, release window",quantile average,94,38.0,46.56891365237534,56.67366452477874,8.568913652375343
+Indonesia,SHOP002,2025-09-30,"independent, up to one year",median,94,38.0,3.8716570138931274,39.51564294099808,34.12834298610687
+Indonesia,SHOP002,2025-09-30,"independent, up to one year",quantile average,94,38.0,45.43079173415899,56.32831688374281,7.430791734158987
+Indonesia,SHOP002,2025-09-30,"joint, release window",median,94,38.0,4.977342128753662,39.76025354862213,33.02265787124634
+Indonesia,SHOP002,2025-09-30,"joint, release window",quantile average,94,38.0,45.278286450356255,56.204865659773354,7.278286450356255
+Indonesia,SHOP003,2025-09-24,"independent, release window",median,94,60.0,36.179772078990936,57.074043929576874,23.820227921009064
+Indonesia,SHOP003,2025-09-24,"independent, release window",quantile average,94,60.0,69.44009073749184,57.35984425619245,9.440090737491843
+Indonesia,SHOP003,2025-09-24,"independent, up to one year",median,94,60.0,32.537679582834244,55.70915666222572,27.462320417165756
+Indonesia,SHOP003,2025-09-24,"independent, up to one year",quantile average,94,60.0,66.36885650902987,56.37755984514951,6.368856509029868
+Indonesia,SHOP003,2025-09-24,"joint, release window",median,94,60.0,43.00198182463646,57.368488758802414,16.99801817536354
+Indonesia,SHOP003,2025-09-24,"joint, release window",quantile average,94,60.0,72.44960542917252,57.478357914090154,12.449605429172522
+Indonesia,SHOP003,2025-09-25,"independent, release window",median,94,66.0,37.54091069102287,61.97813954949379,28.459089308977127
+Indonesia,SHOP003,2025-09-25,"independent, release window",quantile average,94,66.0,70.28762313872575,59.67915458679198,4.287623138725749
+Indonesia,SHOP003,2025-09-25,"independent, up to one year",median,94,66.0,32.689425617456436,61.61887362599373,33.310574382543564
+Indonesia,SHOP003,2025-09-25,"independent, up to one year",quantile average,94,66.0,66.22908256053924,59.09339511692524,0.22908256053923992
+Indonesia,SHOP003,2025-09-25,"joint, release window",median,94,66.0,44.61664831638336,61.65152132511139,21.383351683616638
+Indonesia,SHOP003,2025-09-25,"joint, release window",quantile average,94,66.0,72.53932531774045,58.777681729197504,6.539325317740449
+Indonesia,SHOP003,2025-09-26,"independent, release window",median,94,69.0,37.941343396902084,68.7534867823124,31.058656603097916
+Indonesia,SHOP003,2025-09-26,"independent, release window",quantile average,94,69.0,70.44345706328751,72.77192729935052,1.4434570632875108
+Indonesia,SHOP003,2025-09-26,"independent, up to one year",median,94,69.0,32.42335468530655,71.86304157972336,36.57664531469345
+Indonesia,SHOP003,2025-09-26,"independent, up to one year",quantile average,94,69.0,66.00674664825202,72.59921048730611,2.993253351747981
+Indonesia,SHOP003,2025-09-26,"joint, release window",median,94,69.0,45.36779427528381,69.85039985179901,23.632205724716187
+Indonesia,SHOP003,2025-09-26,"joint, release window",quantile average,94,69.0,72.60279641300441,71.83941541463138,3.6027964130044126
+Indonesia,SHOP003,2025-09-27,"independent, release window",median,94,55.0,37.01898181438446,55.94411200284958,17.98101818561554
+Indonesia,SHOP003,2025-09-27,"independent, release window",quantile average,94,55.0,69.92048105150461,61.94891861975193,14.92048105150461
+Indonesia,SHOP003,2025-09-27,"independent, up to one year",median,94,55.0,31.994472563266754,56.48748594522476,23.005527436733246
+Indonesia,SHOP003,2025-09-27,"independent, up to one year",quantile average,94,55.0,66.2300682619214,61.10701411515473,11.230068261921403
+Indonesia,SHOP003,2025-09-27,"joint, release window",median,94,55.0,42.86109611392021,58.626083582639694,12.138903886079788
+Indonesia,SHOP003,2025-09-27,"joint, release window",quantile average,94,55.0,72.74058108925819,62.81480935513973,17.740581089258185
+Indonesia,SHOP003,2025-09-28,"independent, release window",median,94,77.0,37.90247568488121,69.06528249382973,39.09752431511879
+Indonesia,SHOP003,2025-09-28,"independent, release window",quantile average,94,77.0,70.64814264774321,64.04658069461584,6.351857352256786
+Indonesia,SHOP003,2025-09-28,"independent, up to one year",median,94,77.0,31.165596812963486,70.69742724299431,45.834403187036514
+Indonesia,SHOP003,2025-09-28,"independent, up to one year",quantile average,94,77.0,65.72511952519416,65.10698817670345,11.27488047480584
+Indonesia,SHOP003,2025-09-28,"joint, release window",median,94,77.0,44.42715272307396,69.39395263791084,32.57284727692604
+Indonesia,SHOP003,2025-09-28,"joint, release window",quantile average,94,77.0,73.17331810295583,63.98491327762604,3.8266818970441676
+Indonesia,SHOP003,2025-09-29,"independent, release window",median,94,57.0,37.22978153824806,56.12123081088066,19.770218461751938
+Indonesia,SHOP003,2025-09-29,"independent, release window",quantile average,94,57.0,70.24014959633352,56.99808554053306,13.240149596333524
+Indonesia,SHOP003,2025-09-29,"independent, up to one year",median,94,57.0,31.773857325315475,55.48851588368416,25.226142674684525
+Indonesia,SHOP003,2025-09-29,"independent, up to one year",quantile average,94,57.0,66.15929172486067,57.19917027503252,9.159291724860665
+Indonesia,SHOP003,2025-09-29,"joint, release window",median,94,57.0,43.82155799865723,55.760886788368225,13.178442001342773
+Indonesia,SHOP003,2025-09-29,"joint, release window",quantile average,94,57.0,72.43103091120719,56.92063230276108,15.431030911207188
+Indonesia,SHOP003,2025-09-30,"independent, release window",median,94,70.0,36.96411556005478,69.95806419849396,33.03588443994522
+Indonesia,SHOP003,2025-09-30,"independent, release window",quantile average,94,70.0,69.66792791336775,67.97024092227221,0.33207208663225174
+Indonesia,SHOP003,2025-09-30,"independent, up to one year",median,94,70.0,31.69045376777649,69.16562950611115,38.30954623222351
+Indonesia,SHOP003,2025-09-30,"independent, up to one year",quantile average,94,70.0,65.98930773288012,68.37139118462802,4.010692267119879
+Indonesia,SHOP003,2025-09-30,"joint, release window",median,94,70.0,45.22132736444473,70.22906517982483,24.778672635555267
+Indonesia,SHOP003,2025-09-30,"joint, release window",quantile average,94,70.0,73.21556362062695,67.95762499123812,3.215563620626952
+London,London 1,2019-07-28,"independent, release window",median,248,133.0,81.16735205613077,89.01764506660402,51.83264794386923
+London,London 1,2019-07-28,"independent, release window",quantile average,248,133.0,136.6067014170428,106.78983726087856,3.6067014170428138
+London,London 1,2019-07-28,"independent, up to one year",median,248,133.0,63.56116893078806,88.39442961599352,69.43883106921194
+London,London 1,2019-07-28,"independent, up to one year",quantile average,248,133.0,106.27421001963712,92.57734708846012,26.725789980362876
+London,London 1,2019-07-28,"joint, release window",median,248,133.0,67.62050324678421,89.09033421427011,65.37949675321579
+London,London 1,2019-07-28,"joint, release window",quantile average,248,133.0,122.78890082778386,103.35810758078448,10.211099172216137
+London,London 1,2019-07-29,"independent, release window",median,248,57.0,39.90303470753133,41.46441939659417,17.096965292468667
+London,London 1,2019-07-29,"independent, release window",quantile average,248,57.0,86.63299891104779,67.57929434550681,29.632998911047792
+London,London 1,2019-07-29,"independent, up to one year",median,248,57.0,28.461430389819203,41.28189832010632,28.538569610180797
+London,London 1,2019-07-29,"independent, up to one year",quantile average,248,57.0,64.71453197714644,57.66088713020789,7.714531977146436
+London,London 1,2019-07-29,"joint, release window",median,248,57.0,32.35335752181709,41.34897085092962,24.646642478182912
+London,London 1,2019-07-29,"joint, release window",quantile average,248,57.0,73.49652994372116,64.31130223775656,16.496529943721157
+London,London 1,2019-07-30,"independent, release window",median,248,83.0,37.287318117916584,73.50245802849531,45.712681882083416
+London,London 1,2019-07-30,"independent, release window",quantile average,248,83.0,86.05603203742805,91.23554525959347,3.0560320374280536
+London,London 1,2019-07-30,"independent, up to one year",median,248,83.0,29.939755519906054,67.93040071992016,53.06024448009394
+London,London 1,2019-07-30,"independent, up to one year",quantile average,248,83.0,64.68058496452524,77.17245362484482,18.319415035474762
+London,London 1,2019-07-30,"joint, release window",median,248,83.0,32.77480566315353,71.36650068871677,50.22519433684647
+London,London 1,2019-07-30,"joint, release window",quantile average,248,83.0,75.98398450792416,86.06388290256842,7.016015492075837
+London,London 1,2019-07-31,"independent, release window",median,248,87.0,42.216578394174576,61.860748294740915,44.783421605825424
+London,London 1,2019-07-31,"independent, release window",quantile average,248,87.0,89.84623077570473,80.14244083150389,2.8462307757047256
+London,London 1,2019-07-31,"independent, up to one year",median,248,87.0,29.265819676124487,65.67737726112547,57.73418032387551
+London,London 1,2019-07-31,"independent, up to one year",quantile average,248,87.0,65.31436182940482,72.92626542085885,21.685638170595183
+London,London 1,2019-07-31,"joint, release window",median,248,87.0,35.7752346098423,65.29628819227219,51.2247653901577
+London,London 1,2019-07-31,"joint, release window",quantile average,248,87.0,80.67133451719522,79.93115877561546,6.32866548280478
+London,London 1,2019-08-01,"independent, release window",median,248,65.0,58.78654315136373,60.97700998745859,6.21345684863627
+London,London 1,2019-08-01,"independent, release window",quantile average,248,65.0,106.38893736105723,87.21811731340384,41.38893736105723
+London,London 1,2019-08-01,"independent, up to one year",median,248,65.0,39.772804671422584,53.38033051182423,25.227195328577416
+London,London 1,2019-08-01,"independent, up to one year",quantile average,248,65.0,77.60572395022052,70.90373084512564,12.605723950220522
+London,London 1,2019-08-01,"joint, release window",median,248,65.0,49.61701238527894,55.97640484198928,15.38298761472106
+London,London 1,2019-08-01,"joint, release window",quantile average,248,65.0,96.02809723628614,80.38547836336967,31.028097236286143
+London,London 1,2019-08-02,"independent, release window",median,248,132.0,90.53256966825575,68.65216997917742,41.467430331744254
+London,London 1,2019-08-02,"independent, release window",quantile average,248,132.0,140.8311959563742,89.33471383573365,8.831195956374188
+London,London 1,2019-08-02,"independent, up to one year",median,248,132.0,111.89405237864516,77.58352324347757,20.105947621354844
+London,London 1,2019-08-02,"independent, up to one year",quantile average,248,132.0,151.33685097192082,95.86186933350419,19.336850971920825
+London,London 1,2019-08-02,"joint, release window",median,248,132.0,90.35002772882581,69.65878013148904,41.64997227117419
+London,London 1,2019-08-02,"joint, release window",quantile average,248,132.0,143.39111421433475,90.98727059102814,11.391114214334749
+London,London 1,2019-08-03,"independent, release window",median,248,162.0,107.76658000797033,101.81012519821525,54.23341999202967
+London,London 1,2019-08-03,"independent, release window",quantile average,248,162.0,157.3093025025427,112.76944185262609,4.6906974974573075
+London,London 1,2019-08-03,"independent, up to one year",median,248,162.0,128.07025100571383,100.68845634256769,33.92974899428617
+London,London 1,2019-08-03,"independent, up to one year",quantile average,248,162.0,168.84696927031817,111.2503015848653,6.846969270318169
+London,London 1,2019-08-03,"joint, release window",median,248,162.0,101.21045036055148,104.51979092694819,60.78954963944852
+London,London 1,2019-08-03,"joint, release window",quantile average,248,162.0,154.61593895781513,114.25058588379144,7.384061042184868
+London,London 2,2019-07-28,"independent, release window",median,302,182.0,114.35888630151749,107.5471691340208,67.64111369848251
+London,London 2,2019-07-28,"independent, release window",quantile average,302,182.0,169.806684093113,121.96427553420045,12.193315906886994
+London,London 2,2019-07-28,"independent, up to one year",median,302,182.0,91.13050648049236,114.1556914247644,90.86949351950764
+London,London 2,2019-07-28,"independent, up to one year",quantile average,302,182.0,141.9321536418127,119.81475216691214,40.067846358187296
+London,London 2,2019-07-28,"joint, release window",median,302,182.0,107.01660674251616,106.20859851874411,74.98339325748384
+London,London 2,2019-07-28,"joint, release window",quantile average,302,182.0,158.9372899734666,117.51818243714695,23.06271002653341
+London,London 2,2019-07-29,"independent, release window",median,302,67.0,48.305318454280496,54.36435677297413,18.694681545719504
+London,London 2,2019-07-29,"independent, release window",quantile average,302,67.0,100.0479279939105,84.47445123912964,33.047927993910506
+London,London 2,2019-07-29,"independent, up to one year",median,302,67.0,42.32421511101901,55.52733739900768,24.675784888980992
+London,London 2,2019-07-29,"independent, up to one year",quantile average,302,67.0,80.88891662328078,75.27260977361854,13.888916623280778
+London,London 2,2019-07-29,"joint, release window",median,302,67.0,45.817983662709594,54.70063706301153,21.182016337290406
+London,London 2,2019-07-29,"joint, release window",quantile average,302,67.0,84.47456977005368,75.77932920745825,17.474569770053677
+London,London 2,2019-07-30,"independent, release window",median,302,85.0,43.566261287778616,63.61538543924689,41.433738712221384
+London,London 2,2019-07-30,"independent, release window",quantile average,302,85.0,92.01773783684952,81.31335275721979,7.01773783684952
+London,London 2,2019-07-30,"independent, up to one year",median,302,85.0,36.52205696020401,63.72428799484052,48.47794303979599
+London,London 2,2019-07-30,"independent, up to one year",quantile average,302,85.0,72.1220809192568,74.18370049979389,12.877919080743197
+London,London 2,2019-07-30,"joint, release window",median,302,85.0,43.77089272066951,63.9896084330976,41.22910727933049
+London,London 2,2019-07-30,"joint, release window",quantile average,302,85.0,81.92386629035038,77.76184505180728,3.076133709649625
+London,London 2,2019-07-31,"independent, release window",median,302,29.0,59.86201563850045,70.26177624240518,30.862015638500452
+London,London 2,2019-07-31,"independent, release window",quantile average,302,29.0,106.38532180173118,103.43616021039782,77.38532180173118
+London,London 2,2019-07-31,"independent, up to one year",median,302,29.0,41.08077275941357,53.14248041857242,12.08077275941357
+London,London 2,2019-07-31,"independent, up to one year",quantile average,302,29.0,79.49649137752958,81.40241187947933,50.49649137752958
+London,London 2,2019-07-31,"joint, release window",median,302,29.0,55.186221312731504,65.19395616278052,26.186221312731504
+London,London 2,2019-07-31,"joint, release window",quantile average,302,29.0,95.99036051506545,95.1781350116803,66.99036051506545
+London,London 2,2019-08-01,"independent, release window",median,302,99.0,71.27072079479694,65.83289286494255,27.729279205203056
+London,London 2,2019-08-01,"independent, release window",quantile average,302,99.0,123.34043069346197,86.94127216738971,24.34043069346197
+London,London 2,2019-08-01,"independent, up to one year",median,302,99.0,61.19648321819386,65.5714715356835,37.80351678180614
+London,London 2,2019-08-01,"independent, up to one year",quantile average,302,99.0,104.57254919707356,76.60161804891703,5.572549197073556
+London,London 2,2019-08-01,"joint, release window",median,302,99.0,70.94773187674582,66.86844808794558,28.05226812325418
+London,London 2,2019-08-01,"joint, release window",quantile average,302,99.0,119.9467765999293,85.27576650728341,20.946776599929294
+London,London 2,2019-08-02,"independent, release window",median,302,168.0,150.55776031687856,120.52074438333511,17.442239683121443
+London,London 2,2019-08-02,"independent, release window",quantile average,302,168.0,201.61022963522203,132.4888072230687,33.610229635222026
+London,London 2,2019-08-02,"independent, up to one year",median,302,168.0,163.11317401731588,115.75562769526817,4.886825982684115
+London,London 2,2019-08-02,"independent, up to one year",quantile average,302,168.0,211.8706777192353,134.33495430440445,43.87067771923529
+London,London 2,2019-08-02,"joint, release window",median,302,168.0,158.13242842257023,123.56013587117195,9.867571577429771
+London,London 2,2019-08-02,"joint, release window",quantile average,302,168.0,213.4312059928802,136.63227946880733,45.431205992880194
+London,London 2,2019-08-03,"independent, release window",median,302,302.0,170.35663765855134,164.64777752757072,131.64336234144866
+London,London 2,2019-08-03,"independent, release window",quantile average,302,302.0,222.34478086517632,160.00162468460022,79.65521913482368
+London,London 2,2019-08-03,"independent, up to one year",median,302,302.0,252.1978071826929,133.4458227615291,49.80219281730709
+London,London 2,2019-08-03,"independent, up to one year",quantile average,302,302.0,303.42701042892156,142.02034114838327,1.4270104289215624
+London,London 2,2019-08-03,"joint, release window",median,302,302.0,185.19378994219005,152.5900651793927,116.80621005780995
+London,London 2,2019-08-03,"joint, release window",quantile average,302,302.0,242.00490899931094,149.01759051674546,59.99509100068906
+Jalgaon,Jalgaon,2024-03-25,"independent, release window",median,17,11.0,10.612077929079533,11.197660066187382,0.3879220709204674
+Jalgaon,Jalgaon,2024-03-25,"independent, release window",quantile average,17,11.0,29.309397192671895,22.26743335612118,18.309397192671895
+Jalgaon,Jalgaon,2024-03-25,"independent, up to one year",median,17,11.0,10.612077929079533,11.197660066187382,0.3879220709204674
+Jalgaon,Jalgaon,2024-03-25,"independent, up to one year",quantile average,17,11.0,29.309397192671895,22.26743335612118,18.309397192671895
+Jalgaon,Jalgaon,2024-03-25,"joint, release window",median,17,11.0,8.571484617888927,9.412169329822063,2.4285153821110725
+Jalgaon,Jalgaon,2024-03-25,"joint, release window",quantile average,17,11.0,28.426171004679055,21.145613649394363,17.426171004679055
+Jalgaon,Jalgaon,2024-03-26,"independent, release window",median,17,16.0,10.171718433499336,17.810657873749733,5.828281566500664
+Jalgaon,Jalgaon,2024-03-26,"independent, release window",quantile average,17,16.0,28.455517714098097,23.835488349571825,12.455517714098097
+Jalgaon,Jalgaon,2024-03-26,"independent, up to one year",median,17,16.0,10.171718433499336,17.810657873749733,5.828281566500664
+Jalgaon,Jalgaon,2024-03-26,"independent, up to one year",quantile average,17,16.0,28.455517714098097,23.835488349571825,12.455517714098097
+Jalgaon,Jalgaon,2024-03-26,"joint, release window",median,17,16.0,8.169199734926224,17.36088338494301,7.830800265073776
+Jalgaon,Jalgaon,2024-03-26,"joint, release window",quantile average,17,16.0,27.149973081145436,24.638619740400465,11.149973081145436
+Jalgaon,Jalgaon,2024-03-27,"independent, release window",median,17,14.0,10.288251459598541,9.606574773788452,3.7117485404014587
+Jalgaon,Jalgaon,2024-03-27,"independent, release window",quantile average,17,14.0,27.542306550778452,15.111687278188766,13.542306550778452
+Jalgaon,Jalgaon,2024-03-27,"independent, up to one year",median,17,14.0,10.288251459598541,9.606574773788452,3.7117485404014587
+Jalgaon,Jalgaon,2024-03-27,"independent, up to one year",quantile average,17,14.0,27.542306550778452,15.111687278188766,13.542306550778452
+Jalgaon,Jalgaon,2024-03-27,"joint, release window",median,17,14.0,8.966734163463116,10.346728436648846,5.033265836536884
+Jalgaon,Jalgaon,2024-03-27,"joint, release window",quantile average,17,14.0,26.745457536913456,14.486986076273025,12.745457536913456
+Jalgaon,Jalgaon,2024-03-28,"independent, release window",median,17,27.0,11.520039141178131,20.4279927611351,15.479960858821869
+Jalgaon,Jalgaon,2024-03-28,"independent, release window",quantile average,17,27.0,26.11238705255091,14.408499674126507,0.8876129474490888
+Jalgaon,Jalgaon,2024-03-28,"independent, up to one year",median,17,27.0,11.520039141178131,20.4279927611351,15.479960858821869
+Jalgaon,Jalgaon,2024-03-28,"independent, up to one year",quantile average,17,27.0,26.11238705255091,14.408499674126507,0.8876129474490888
+Jalgaon,Jalgaon,2024-03-28,"joint, release window",median,17,27.0,9.004901722073555,22.723239377141,17.995098277926445
+Jalgaon,Jalgaon,2024-03-28,"joint, release window",quantile average,17,27.0,23.22412540204823,16.75790826268494,3.77587459795177
+Jalgaon,Jalgaon,2024-03-29,"independent, release window",median,17,16.0,16.56162791699171,8.387449018657207,0.5616279169917107
+Jalgaon,Jalgaon,2024-03-29,"independent, release window",quantile average,17,16.0,31.235447284020484,17.127193730510772,15.235447284020484
+Jalgaon,Jalgaon,2024-03-29,"independent, up to one year",median,17,16.0,16.56162791699171,8.387449018657207,0.5616279169917107
+Jalgaon,Jalgaon,2024-03-29,"independent, up to one year",quantile average,17,16.0,31.235447284020484,17.127193730510772,15.235447284020484
+Jalgaon,Jalgaon,2024-03-29,"joint, release window",median,17,16.0,14.007623545825481,7.943346671760082,1.9923764541745186
+Jalgaon,Jalgaon,2024-03-29,"joint, release window",quantile average,17,16.0,29.98097656145692,15.667490483075378,13.98097656145692
+Jalgaon,Jalgaon,2024-03-30,"independent, release window",median,17,3.0,16.716558068990707,15.037149757146835,13.716558068990707
+Jalgaon,Jalgaon,2024-03-30,"independent, release window",quantile average,17,3.0,28.970177265815437,26.49443683307618,25.970177265815437
+Jalgaon,Jalgaon,2024-03-30,"independent, up to one year",median,17,3.0,16.716558068990707,15.037149757146835,13.716558068990707
+Jalgaon,Jalgaon,2024-03-30,"independent, up to one year",quantile average,17,3.0,28.970177265815437,26.49443683307618,25.970177265815437
+Jalgaon,Jalgaon,2024-03-30,"joint, release window",median,17,3.0,14.129834726452827,12.580962017178535,11.129834726452827
+Jalgaon,Jalgaon,2024-03-30,"joint, release window",quantile average,17,3.0,27.416660716384648,24.927001582831146,24.416660716384648
+Jalgaon,Jalgaon,2024-04-01,"independent, release window",median,17,32.0,10.619780138134956,21.765568748116493,21.380219861865044
+Jalgaon,Jalgaon,2024-04-01,"independent, release window",quantile average,17,32.0,24.68731970172375,19.06461345423013,7.312680298276248
+Jalgaon,Jalgaon,2024-04-01,"independent, up to one year",median,17,32.0,10.619780138134956,21.765568748116493,21.380219861865044
+Jalgaon,Jalgaon,2024-04-01,"independent, up to one year",quantile average,17,32.0,24.68731970172375,19.06461345423013,7.312680298276248
+Jalgaon,Jalgaon,2024-04-01,"joint, release window",median,17,32.0,9.964244857430458,22.652032122015953,22.035755142569542
+Jalgaon,Jalgaon,2024-04-01,"joint, release window",quantile average,17,32.0,24.812801203131677,18.849943078309295,7.187198796868323
+Kolkata,Royale Place,2025-03-25,"independent, release window",median,153,23.0,0.637461930513382,23.313544988632202,24.362538069486618
+Kolkata,Royale Place,2025-03-25,"independent, release window",quantile average,153,23.0,17.19530279820755,29.280684130247383,7.80469720179245
+Kolkata,Royale Place,2025-03-25,"independent, up to one year",median,153,23.0,0.8146377597004175,23.294323632493615,24.185362240299582
+Kolkata,Royale Place,2025-03-25,"independent, up to one year",quantile average,153,23.0,17.628485995158552,29.08693863525987,7.371514004841448
+Kolkata,Royale Place,2025-03-25,"joint, release window",median,153,23.0,1.1808428578078747,23.487781446427107,23.819157142192125
+Kolkata,Royale Place,2025-03-25,"joint, release window",quantile average,153,23.0,16.80683390243856,30.09826985026655,8.193166097561441
+Kolkata,Royale Place,2025-03-26,"independent, release window",median,153,1.0,1.312208954244852,2.2868078388273716,0.6877910457551479
+Kolkata,Royale Place,2025-03-26,"independent, release window",quantile average,153,1.0,20.11381316890434,20.085134174278533,18.11381316890434
+Kolkata,Royale Place,2025-03-26,"independent, up to one year",median,153,1.0,1.023808492347598,2.006001664325595,0.9761915076524019
+Kolkata,Royale Place,2025-03-26,"independent, up to one year",quantile average,153,1.0,20.401261062023693,20.714679141936358,18.401261062023693
+Kolkata,Royale Place,2025-03-26,"joint, release window",median,153,1.0,1.4795829728245735,2.417938359081745,0.5204170271754265
+Kolkata,Royale Place,2025-03-26,"joint, release window",quantile average,153,1.0,20.26062308224268,20.161565790794565,18.26062308224268
+Kolkata,Royale Place,2025-03-27,"independent, release window",median,154,2.0,0.4958213232457638,2.478243935853243,1.5041786767542362
+Kolkata,Royale Place,2025-03-27,"independent, release window",quantile average,154,2.0,13.403073247622332,14.771494076128683,11.403073247622332
+Kolkata,Royale Place,2025-03-27,"independent, up to one year",median,154,2.0,0.6962837902829051,2.678706402890384,1.303716209717095
+Kolkata,Royale Place,2025-03-27,"independent, up to one year",quantile average,154,2.0,15.003199536819011,16.371620586607605,13.003199536819011
+Kolkata,Royale Place,2025-03-27,"joint, release window",median,154,2.0,1.0330891087651253,3.008720315992832,0.9669108912348747
+Kolkata,Royale Place,2025-03-27,"joint, release window",quantile average,154,2.0,14.341834622908987,15.793712812949575,12.341834622908987
+Kolkata,Royale Place,2025-03-28,"independent, release window",median,154,9.0,0.6518289260566235,9.600892674177885,8.348171073943377
+Kolkata,Royale Place,2025-03-28,"independent, release window",quantile average,154,9.0,12.604478532638119,20.357678080262232,3.604478532638119
+Kolkata,Royale Place,2025-03-28,"independent, up to one year",median,154,9.0,0.8525718245655298,9.747108742594719,8.14742817543447
+Kolkata,Royale Place,2025-03-28,"independent, up to one year",quantile average,154,9.0,14.159393388242462,21.739609526260754,5.159393388242462
+Kolkata,Royale Place,2025-03-28,"joint, release window",median,154,9.0,1.2178794033825397,10.075511921197176,7.78212059661746
+Kolkata,Royale Place,2025-03-28,"joint, release window",quantile average,154,9.0,14.067332495978219,21.38878219316178,5.067332495978219
+Kolkata,Royale Place,2025-03-29,"independent, release window",median,154,32.0,0.8082306180149317,32.19533568061888,34.19176938198507
+Kolkata,Royale Place,2025-03-29,"independent, release window",quantile average,154,32.0,20.09330002078917,40.202609605064055,14.906699979210831
+Kolkata,Royale Place,2025-03-29,"independent, up to one year",median,154,32.0,0.943914326839149,32.214421722106636,34.05608567316085
+Kolkata,Royale Place,2025-03-29,"independent, up to one year",quantile average,154,32.0,17.251713245152498,37.09160042272414,17.748286754847502
+Kolkata,Royale Place,2025-03-29,"joint, release window",median,154,32.0,1.5435710810124874,32.32589318975806,33.45642891898751
+Kolkata,Royale Place,2025-03-29,"joint, release window",quantile average,154,32.0,19.492410797338845,38.65315370866275,15.507589202661155
+Kolkata,Royale Place,2025-03-30,"independent, release window",median,156,51.0,0.7679281327873468,51.32233385182917,50.23207186721265
+Kolkata,Royale Place,2025-03-30,"independent, release window",quantile average,156,51.0,17.335690150510466,56.35711973817827,33.664309849489534
+Kolkata,Royale Place,2025-03-30,"independent, up to one year",median,156,51.0,1.4480070127174258,50.883738222531974,49.551992987282574
+Kolkata,Royale Place,2025-03-30,"independent, up to one year",quantile average,156,51.0,19.36394283158006,56.81192752664211,31.63605716841994
+Kolkata,Royale Place,2025-03-30,"joint, release window",median,156,51.0,1.4122199453413486,51.46932256966829,49.58778005465865
+Kolkata,Royale Place,2025-03-30,"joint, release window",quantile average,156,51.0,18.023691342716575,56.65546372224718,32.976308657283425
+Kolkata,Royale Place,2025-03-31,"independent, release window",median,156,20.0,1.311647929251194,20.55631148070097,18.688352070748806
+Kolkata,Royale Place,2025-03-31,"independent, release window",quantile average,156,20.0,25.921457759403562,30.379010336958743,5.9214577594035624
+Kolkata,Royale Place,2025-03-31,"independent, up to one year",median,156,20.0,1.2840531980618834,20.46415927167982,18.715946801938117
+Kolkata,Royale Place,2025-03-31,"independent, up to one year",quantile average,156,20.0,23.60235703729559,29.92782190956641,3.60235703729559
+Kolkata,Royale Place,2025-03-31,"joint, release window",median,156,20.0,1.8670858042314649,20.63254034984857,18.132914195768535
+Kolkata,Royale Place,2025-03-31,"joint, release window",quantile average,156,20.0,24.911482747834256,28.948902977634308,4.911482747834256
+Bistro,Bistro,2024-12-25,"independent, release window",median,687,319.0,60.379533091560006,276.2526634912938,260.62046690844
+Bistro,Bistro,2024-12-25,"independent, release window",quantile average,687,319.0,160.193339447504,262.20333051310695,160.806660552496
+Bistro,Bistro,2024-12-25,"independent, up to one year",median,687,319.0,48.68058710534706,281.5653798206581,272.31941289465294
+Bistro,Bistro,2024-12-25,"independent, up to one year",quantile average,687,319.0,124.5320208085055,263.4945773519861,196.46797919149452
+Bistro,Bistro,2024-12-25,"joint, release window",median,687,319.0,54.434385972097516,279.4659788366407,266.5656140279025
+Bistro,Bistro,2024-12-25,"joint, release window",quantile average,687,319.0,153.67998888358477,261.37030832172127,167.32001111641523
+Bistro,Bistro,2024-12-26,"independent, release window",median,687,203.0,75.46791127510369,184.40252840705216,127.53208872489631
+Bistro,Bistro,2024-12-26,"independent, release window",quantile average,687,203.0,191.23623655699168,218.45303402909883,11.763763443008315
+Bistro,Bistro,2024-12-26,"independent, up to one year",median,687,203.0,60.90618953726835,180.57753293089218,142.09381046273165
+Bistro,Bistro,2024-12-26,"independent, up to one year",quantile average,687,203.0,149.05533502910927,196.5588609815453,53.94466497089073
+Bistro,Bistro,2024-12-26,"joint, release window",median,687,203.0,61.873318234458566,182.9647217411548,141.12668176554143
+Bistro,Bistro,2024-12-26,"joint, release window",quantile average,687,203.0,177.14181174293373,210.50112062857323,25.858188257066274
+Bistro,Bistro,2024-12-27,"independent, release window",median,687,266.0,87.50121420249343,205.67933819815516,178.49878579750657
+Bistro,Bistro,2024-12-27,"independent, release window",quantile average,687,266.0,201.39696774055835,219.28940548632923,64.60303225944165
+Bistro,Bistro,2024-12-27,"independent, up to one year",median,687,266.0,94.15477421100832,202.09020794521666,171.84522578899168
+Bistro,Bistro,2024-12-27,"independent, up to one year",quantile average,687,266.0,189.0640599835833,207.72060652772723,76.93594001641671
+Bistro,Bistro,2024-12-27,"joint, release window",median,687,266.0,71.15556375309825,213.71881436929107,194.84443624690175
+Bistro,Bistro,2024-12-27,"joint, release window",quantile average,687,266.0,186.81604477397957,218.25283305589596,79.18395522602043
+Bistro,Bistro,2024-12-28,"independent, release window",median,687,338.0,106.51971104741096,260.6919739693403,231.48028895258904
+Bistro,Bistro,2024-12-28,"independent, release window",quantile average,687,338.0,226.82966267799884,270.0876365640938,111.17033732200116
+Bistro,Bistro,2024-12-28,"independent, up to one year",median,687,338.0,164.97276749190127,253.55575649541055,173.02723250809873
+Bistro,Bistro,2024-12-28,"independent, up to one year",quantile average,687,338.0,261.7951859458492,255.03321148633518,76.2048140541508
+Bistro,Bistro,2024-12-28,"joint, release window",median,687,338.0,88.09246502630413,267.5895697604865,249.90753497369587
+Bistro,Bistro,2024-12-28,"joint, release window",quantile average,687,338.0,211.24069828920233,263.1901132660283,126.75930171079767
+Bistro,Bistro,2024-12-29,"independent, release window",median,687,424.0,107.27504294738173,339.771929923445,316.72495705261827
+Bistro,Bistro,2024-12-29,"independent, release window",quantile average,687,424.0,220.70316502946486,325.0051077886583,203.29683497053514
+Bistro,Bistro,2024-12-29,"independent, up to one year",median,687,424.0,145.9270972074773,313.3893340365793,278.0729027925227
+Bistro,Bistro,2024-12-29,"independent, up to one year",quantile average,687,424.0,246.90059260438693,302.48541587052426,177.09940739561307
+Bistro,Bistro,2024-12-29,"joint, release window",median,687,424.0,84.26133390143514,355.01511773839593,339.73866609856486
+Bistro,Bistro,2024-12-29,"joint, release window",quantile average,687,424.0,204.0054943364022,334.0060619416555,219.9945056635978
+Bistro,Bistro,2024-12-30,"independent, release window",median,687,225.0,100.46685448195785,174.5823575882241,130.53314551804215
+Bistro,Bistro,2024-12-30,"independent, release window",quantile average,687,225.0,222.4160958239364,210.95342662767143,8.583904176063612
+Bistro,Bistro,2024-12-30,"independent, up to one year",median,687,225.0,44.37736699088938,190.25984161823516,186.62263300911061
+Bistro,Bistro,2024-12-30,"independent, up to one year",quantile average,687,225.0,121.64283205576727,193.41672655780354,109.35716794423273
+Bistro,Bistro,2024-12-30,"joint, release window",median,687,225.0,78.56880473159254,184.01532187871635,152.43119526840746
+Bistro,Bistro,2024-12-30,"joint, release window",quantile average,687,225.0,203.54660983787807,205.79331276334517,27.453390162121934
+Bistro,Bistro,2024-12-31,"independent, release window",median,687,438.0,85.64701968617737,367.70894353464246,352.3529803138226
+Bistro,Bistro,2024-12-31,"independent, release window",quantile average,687,438.0,207.52645110866754,359.60365228859473,230.47354889133246
+Bistro,Bistro,2024-12-31,"independent, up to one year",median,687,438.0,46.15731987381022,396.58994539478465,391.84268012618975
+Bistro,Bistro,2024-12-31,"independent, up to one year",quantile average,687,438.0,116.67487752256407,374.9746642119294,321.3251224774359
+Bistro,Bistro,2024-12-31,"joint, release window",median,687,438.0,78.770991967991,373.1241414118558,359.229008032009
+Bistro,Bistro,2024-12-31,"joint, release window",quantile average,687,438.0,202.33954019345666,354.29478938853686,235.66045980654334
