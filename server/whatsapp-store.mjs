@@ -43,7 +43,7 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
       }
     },
     removeStaff: (restaurant, phone) => members.deleteOne({ _id: phone, restaurant },options()),
-    async enqueueWhatsApp({ id, phone, media, timestamp, ...extra }) {
+    async enqueueWhatsApp({ id, phone, kind, timestamp, ...extra }) {
       const member = await members.findOne({ _id: phone });
       if (!member || Math.floor(+member.addedAt / 1000) > timestamp) return null;
       await inbox
@@ -55,11 +55,13 @@ export function whatsappStore(db, transaction, inSession, options = () => ({})) 
               memberId: member.memberId,
               name: member.name,
               phone,
-              media,
+              kind,
               ...extra,
               timestamp,
               request: randomUUID(),
-              stage: 'queued',
+              ...(kind === 'text'
+                ? { stage: 'reply', summary: "Hi, this is Pankti. Send me a voice note with your order, vendor payment, or stock update." }
+                : { stage: 'queued' }),
               attempts: 0,
               availableAt: new Date(),
               expiresAt: new Date(timestamp * 1000 + 30 * 86400000),

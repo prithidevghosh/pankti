@@ -50,17 +50,22 @@ export function registerMetaWebhook(app, { store, channel, dispatch }) {
                 m.id.length > 512 ||
                 !Number.isSafeInteger(timestamp) ||
                 age < -120 ||
-                age >= 86400 ||
-                m.type !== 'audio' ||
-                typeof m.audio?.id !== 'string' ||
-                !/^\d{1,64}$/.test(m.audio?.id ?? '')
+                age >= 86400
               )
                 continue;
+              let content;
+              if (m.type === 'text' && typeof m.text?.body === 'string' && m.text.body.trim()) {
+                content = { kind: 'text' };
+              } else if (m.type === 'audio' && typeof m.audio?.id === 'string' && /^\d{1,64}$/.test(m.audio.id)) {
+                content = { kind: 'audio', media: m.audio.id };
+              } else {
+                continue;
+              }
               const id = await store.enqueueWhatsApp({
                 id: m.id,
                 phone,
                 timestamp,
-                media: m.audio.id,
+                ...content,
                 ...(typeof m.context?.id === 'string' &&
                   m.context.id.length <= 512 && { replyTo: m.context.id }),
               });

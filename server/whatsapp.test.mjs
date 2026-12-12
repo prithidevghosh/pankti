@@ -135,7 +135,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   );
   async function hook(
     media,
-    { sender = phone, id = 'wamid.' + media, number = '1234', signed = true, replyTo } = {},
+    { sender = phone, id = 'wamid.' + media, number = '1234', signed = true, replyTo, text } = {},
   ) {
     const b = JSON.stringify({
       object: 'whatsapp_business_account',
@@ -150,8 +150,9 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
                   {
                     id,
                     context: { id: replyTo },
-                    type: 'audio',
-                    audio: { id: media },
+                    ...(text === undefined
+                      ? { type: 'audio', audio: { id: media } }
+                      : { type: 'text', text: { body: text } }),
                     from: sender.slice(1),
                     timestamp: String(Math.floor(Date.now() / 1000)),
                   },
@@ -244,6 +245,20 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   await hook('6', { sender: second, id: 'after-removal' });
   assert.equal(await store.whatsappPending('after-removal'), null);
   assert.ok(repliesTo.every((p) => p === phone));
+  const greeting = 'greeting';
+  await hook(greeting, { text: 'hello', signed: false });
+  await hook(greeting, { text: 'hello', sender: second });
+  assert.equal(await work(greeting), false);
+  const before = replies.length;
+  const audioCount = audio.length;
+  await Promise.all([hook(greeting, { text: 'heelo' }), hook(greeting, { text: 'heelo' })]);
+  await Promise.all([work(greeting), work(greeting)]);
+  await hook(greeting, { text: 'heelo' });
+  assert.equal(await work(greeting), false);
+  assert.equal(replies.length, before + 1);
+  assert.match(replies.at(-1), /send me a voice note/i);
+  assert.equal(repliesTo.at(-1), phone);
+  assert.equal(audio.length, audioCount);
   assert.ok(shop);
 });
 
