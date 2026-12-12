@@ -1,5 +1,7 @@
 # Indian restaurant sales data for Tomorrow’s Prep
 
+The [12 December follow-up search](../indian-dine-in-dataset-search.md) adds operator leads, two downloadable secondary datasets and a provenance check on the anonymized bistro.
+
 Search completed 9 December 2026. The screening criteria were a real Indian establishment, a known location, dates, dish quantities, and a reliable way to isolate fulfilled dine-in orders. A recent publication date can refer to a much older sales period. Rows, orders, and units are different measures. Vendor listings, generated orders and delivery transactions cannot verify dine-in dish rankings.
 
 | Source | Records or period found | Use for Pankti |
