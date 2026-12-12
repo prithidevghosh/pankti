@@ -1,0 +1,13 @@
+{
+  "outlet": "Swaad - Sector 135",
+  "context": 8192,
+  "first": "2024-09-01",
+  "last": "2025-01-30",
+  "open_days": 76,
+  "validation": "2024-09-29",
+  "test": "2024-10-20",
+  "items": 68,
+  "zero_share": 0.8513022410660206,
+  "censored_days": null,
+  "device": "mps"
+}

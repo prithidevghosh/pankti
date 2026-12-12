@@ -1,0 +1,15 @@
+h,intermittent,method,baseline
+1,False,ets_or_arima,ets_or_arima
+1,True,ets_or_arima,ets_or_arima
+2,False,ets_or_arima,ets_or_arima
+2,True,ets_or_arima,ets_or_arima
+3,False,ets_or_arima,ets_or_arima
+3,True,rolling_mean_3,rolling_mean_3
+4,False,ets_or_arima,ets_or_arima
+4,True,ets_or_arima,ets_or_arima
+5,False,ets_or_arima,ets_or_arima
+5,True,weekday_mean_4,weekday_mean_4
+6,False,rolling_mean_7,rolling_mean_7
+6,True,ets_or_arima,ets_or_arima
+7,False,ets_or_arima,ets_or_arima
+7,True,weekday_mean_4,weekday_mean_4

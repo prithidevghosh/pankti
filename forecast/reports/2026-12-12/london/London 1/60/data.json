@@ -1,0 +1,12 @@
+{
+  "outlet": "London 1",
+  "context": 60,
+  "first": "2015-09-01",
+  "last": "2019-08-03",
+  "open_days": 1210,
+  "validation": "2019-06-02",
+  "test": "2019-07-07",
+  "items": 248,
+  "zero_share": 0.8178993847621611,
+  "censored_days": null
+}

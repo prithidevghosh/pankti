@@ -1,0 +1,61 @@
+{
+  "downloaded": {
+    "delhi.csv": "2026-12-12",
+    "london.zip": "2026-12-12",
+    "balaji.zip": "2026-12-12",
+    "indonesia-all.zip": "2026-12-12",
+    "dhaka.zip": "2026-12-12",
+    "genpact.zip": "2026-12-12"
+  },
+  "sources": {
+    "delhi.csv": [
+      "https://raw.githubusercontent.com/anushka123416-cell/food-delivery-order-analysis/main/order_history_kaggle_data.csv",
+      "ca13b4cb8ce6cd57c5be6af7b0c1d19fc983008ffcb48321739d22d5e20100d6"
+    ],
+    "london.zip": [
+      "https://www.kaggle.com/api/v1/datasets/download/henslersoftware/19560-indian-takeaway-orders",
+      "70bc84c302ecedae25fbc5c680ffaa6e327dd3e79ecf55f3fa2f2adaa204cdb4"
+    ],
+    "balaji.zip": [
+      "https://www.kaggle.com/api/v1/datasets/download/rajatsurana979/fast-food-sales-report",
+      "3b1a3fa2ecf503a2174b4e350c11fa4997aeb9db453b87bd80bcaeda9a00f32e"
+    ],
+    "indonesia-all.zip": [
+      "https://data.mendeley.com/public-api/zip/kcgf45y24m/download/1",
+      "213b5a58ebf36058ea0512663c661d21143001c940645a926c7ed14eeca72844"
+    ],
+    "dhaka.zip": [
+      "https://www.kaggle.com/api/v1/datasets/download/shakhawath07/sugar-and-spice-restaurant-data",
+      "0b709416db281c4ebf6c665bbc91d968775be073b24af1be93740eafeeceeefe"
+    ],
+    "genpact.zip": [
+      "https://datahack-prod.s3.amazonaws.com/train_file/train_GzS76OK.zip",
+      "f0d2a8d27fde4bac7a725e7eaf45fbaace854f71ae8b809eea357dd877201fb1"
+    ]
+  },
+  "model_revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "seed": 0,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "torch": "2.15.0",
+    "scipy": "1.17.1",
+    "holidays": "0.110",
+    "chronos-forecasting": "3.0.0",
+    "transformers": "5.27.1"
+  },
+  "balaji": {
+    "items": 7,
+    "recorded_days": 348,
+    "transactions": 1000
+  },
+  "genpact": {
+    "weeks": 145,
+    "centres": 77,
+    "rows": 456548
+  },
+  "dhaka": {
+    "workbook_dimensions": "A1:O32",
+    "granularity": "Monthly covariate workbook; no order-line timestamps"
+  }
+}
