@@ -39,27 +39,29 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
   const userTurn=phase==='Listening'||phase==='Listening to you';
   const StatusIcon=userTurn?Mic:phase==='Speaking'?Volume2:LoaderCircle;
   return <section data-active={active} data-phase={phase} className={'conversation-panel'+(!visible?' conversation-compact':'')} aria-label="Business conversation">
-    <div className="conversation-visual">
-      <ConversationOrb phase={phase} call={call}/>
-      <div className="conversation-legend" aria-hidden="true"><span>You</span><span>Pankti</span></div>
-    </div>
     <div className="conversation-copy">
       <div className="conversation-state" role="status" aria-atomic="true">
         {active && <StatusIcon aria-hidden="true" size={19}/>}
         <h2>{title}</h2>
         <p>{hint}</p>
       </div>
-      {reply && <p className="conversation-reply" aria-live="polite">{reply}</p>}
-      {sections.filter(s=>s.rows.length>3 || s.clipped).map(s=><details key={s.key} className="conversation-results">
-        <summary>{s.title} ({s.rows.length})</summary>
-        <ul>{s.rows.map((row,i)=><li key={i}>{row}</li>)}</ul>
-      </details>)}
-      {active && textOnly && <p>For a spoken reply, ask Pankti to answer in Hindi or English.</p>}
       {error && <p role="alert" className="conversation-error">{error}</p>}
       <button type="button" className={'conversation-control'+(active?'':' conversation-start')} onClick={active?end:start}>
         {active?<PhoneOff size={16}/>:<AudioLines size={19}/>}
         {active?'End conversation':'Start conversation'}
       </button>
     </div>
+    <div className="conversation-visual">
+      <ConversationOrb phase={phase} call={call}/>
+      <div className="conversation-legend" aria-hidden="true"><span>You</span><span>Pankti</span></div>
+    </div>
+    {(reply || sections.length>0) && <div className="conversation-transcript">
+      {reply && <p className="conversation-reply" aria-live="polite">{reply}</p>}
+      {sections.filter(s=>s.rows.length>3 || s.clipped).map(s=><details key={s.key} className="conversation-results">
+        <summary>{s.title} ({s.rows.length})</summary>
+        <ul>{s.rows.map((row,i)=><li key={i}>{row}</li>)}</ul>
+      </details>)}
+      {active && textOnly && <p>For a spoken reply, ask Pankti to answer in Hindi or English.</p>}
+    </div>}
   </section>;
 }
