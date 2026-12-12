@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { indiaDay } from '../../shared/menu-availability.mjs';
+import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
 import { httpError } from '../errors.mjs';
 
@@ -56,28 +57,31 @@ function response(replay, day, stored) {
 }
 
 export function registerPrep(app, { store, requireRestaurant, readServiceWeather = serviceWeather, forecastOptions = {} }) {
+  const now = forecastOptions.now ?? Date.now;
   const weatherCache = new Map();
   const refreshes = new Map();
   app.get('/api/prep/weather', async (req, res) => {
     const { id, location, city, serviceHours } = requireRestaurant(req);
-    const date = indiaDay(Date.now() + 86400000);
+    const date = indiaDay(now() + 86400000);
     const hours = serviceHours ?? { start: 0, end: 24 };
     const key = JSON.stringify([date, location?.latitude, location?.longitude, hours.start, hours.end]);
     const prev = weatherCache.get(id);
     let forecast = prev?.forecast;
-    if (prev?.key !== key || prev.expires <= Date.now()) {
-      forecast = readServiceWeather({ location, date, serviceHours: hours });
-      const entry = { key, forecast, expires: Date.now() + 15 * 60000 };
+    if (prev?.key !== key || prev.expires <= now()) {
+      forecast = readServiceWeather({ location, date, serviceHours: hours, now, asOfMs: now() });
+      const entry = { key, forecast, expires: now() + 15 * 60000 };
       weatherCache.set(id, entry);
       if (weatherCache.size > 500) weatherCache.delete(weatherCache.keys().next().value);
       try {
-        if ((await forecast).status !== 'available') entry.expires = Date.now() + 15000;
+        const weather = await forecast;
+        if (weather.status === 'available') await store.archiveWeather?.(id, {location, serviceHours}, date, weather);
+        if (weather.status !== 'available') entry.expires = now() + 15000;
       } catch (err) {
         if (weatherCache.get(id) === entry) weatherCache.delete(id);
         throw err;
       }
     }
-    res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast });
+    res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast, calendar: calendarFor(location?.region, date, new Date(now()).toISOString()) });
   });
 
   async function nextContext(req) {
@@ -104,7 +108,7 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const key = JSON.stringify([id, asOf]);
     let task = refreshes.get(key);
     if (!task) {
-      task = store.refreshForecast(id, asOf, forecastOptions).finally(() => refreshes.delete(key));
+      task = store.refreshForecast(id, asOf, {readServiceWeather, ...forecastOptions}).finally(() => refreshes.delete(key));
       refreshes.set(key, task);
     }
     await task;

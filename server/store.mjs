@@ -10,6 +10,7 @@ import { recipeJobs, queuedRecipe, sameRecipe } from './recipe-jobs.mjs';
 import { whatsappStore } from './whatsapp-store.mjs';
 import { inventoryStore } from './inventory-store.mjs';
 import { openPhoneStore } from './phone-store.mjs';
+import { archiveWeather, captureOutletForecasts } from '../forecast/outlet-context.mjs';
 import { publishLedger } from '../forecast/publish-ledger.mjs';
 import { httpError } from './errors.mjs';
 
@@ -65,6 +66,8 @@ export async function openStore(database, { wakeRecipes } = {}) {
     staffShop:restaurant=>restaurants.findOne({_id:restaurant},{projection:{gstBps:1}}),
     ...inventoryStore(db, transaction),
     ...openPhoneStore(db, transaction, options),
+    captureOutletForecasts: options => captureOutletForecasts(db, options),
+    archiveWeather: (restaurant, shop, date, weather) => archiveWeather(db, restaurant, shop, date, weather),
     refreshForecast: (restaurant, asOf, options) => publishLedger({ ...options, db, restaurant, asOf }),
     // Each replay day has one durable, restaurant-scoped decision.
     nextForecast: restaurant => db.collection('prep_forecasts').findOne(

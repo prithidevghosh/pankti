@@ -14,6 +14,7 @@
       "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "menu-recipes" }]
     }
   },
+  "crons": [{ "path": "/api/jobs/outlet-weather", "schedule": "30 13 * * *" }],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/handler" }
   ]

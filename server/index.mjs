@@ -8,6 +8,7 @@ const localPhoneOnly = process.env.APP_AUTH_MODE === 'phone-only';
 const { app, close } = await createApp({
   localPhoneOnly,
   recipeWorker: true,
+  weatherWorker: true,
   staffWorker: true,
   networkDemo: localPhoneOnly && process.env.PANKTI_NETWORK_DEMO === 'true',
   otp: twilioVerify(),

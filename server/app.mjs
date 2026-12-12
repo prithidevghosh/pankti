@@ -1,3 +1,4 @@
+import { startWeatherCapture } from '../forecast/outlet-context.mjs';
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
 import { startRecipeWorker } from './recipe-jobs.mjs';
 import { registerPrep } from './routes/prep.mjs';
@@ -56,6 +57,7 @@ export async function createApp({
   understand = interpret,
   scan = scanMenu,
   recipeWorker = false,
+  weatherWorker = false,
   whatsapp=metaChannel(),
   staffWorker=false,
   dispatchWhatsApp,
@@ -63,6 +65,7 @@ export async function createApp({
   readInvoice = scanVendorInvoice,
 }) {
   const store = await openStore(database,{wakeRecipes});
+  const stopWeather = weatherWorker ? startWeatherCapture(store) : null;
   const stopWorker = recipeWorker ? startRecipeWorker(store) : null;
   const app = express();
   app.disable('x-powered-by');
@@ -75,6 +78,12 @@ export async function createApp({
     next();
   });
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+  app.get('/api/jobs/outlet-weather', async (req, res) => {
+    const secret = process.env.CRON_SECRET;
+    if (!secret || req.get('authorization') !== 'Bearer ' + secret) throw httpError(401, 'Job authentication required.');
+    if (!process.env.OPENWEATHER_API_KEY) throw httpError(503, 'Weather provider is not configured.');
+    res.json(await store.captureOutletForecasts());
+  });
   if (localPhoneOnly) {
     app.use('/api', (req, _res, next) => {
       const localHost = ['127.0.0.1', 'localhost', '[::1]', '10.0.2.2'].includes(req.hostname);
@@ -250,5 +259,5 @@ export async function createApp({
     if (status === 500) console.error(error.name, error.message);
     res.status(status).json({ error: status === 500 ? 'Something went wrong. Try again.' : error.message });
   });
-  return { app, close: async () => { await Promise.all([stopWorker?.(),stopStaff?.()]); await store.close(); } };
+  return { app, close: async () => { await Promise.all([stopWorker?.(),stopStaff?.(),stopWeather?.()]); await store.close(); } };
 }
