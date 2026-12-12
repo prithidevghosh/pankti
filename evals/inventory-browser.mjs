@@ -61,6 +61,16 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await page.goto(origin);
   await page.getByRole('link', { name: 'Inventory', exact: true }).click();
   await page.getByRole('heading', { name: 'No ingredients recorded yet' }).waitFor();
+  const dashboard = page.getByRole('region', { name: 'Stock dashboard' });
+  await dashboard.getByText('Example pantry', { exact: true }).waitFor();
+  await dashboard.getByRole('button', { name: 'Rice, 18 kg, on hand' }).click();
+  const sampleSlider = dashboard.getByRole('slider', { name: 'Explore Rice stock changes' });
+  await sampleSlider.press('Home');
+  await dashboard.getByText('Example entry 1 · Balance 10 kg').waitFor();
+  await dashboard.getByLabel('Shelf unit').selectOption('L');
+  await dashboard.getByRole('button', { name: 'Oil, 4 L, on hand' }).waitFor();
+  assert.equal(await page.locator('.inv-item-head').count(), 0);
+  await dashboard.getByLabel('Shelf unit').selectOption('kg');
   await page.getByRole('button', { name: 'Stock diary', exact: true }).click();
   await page.getByText('Your first stock change will appear here.').waitFor();
   await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
@@ -74,6 +84,9 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await dialog.getByRole('button', { name: 'Save stock change' }).click();
   const rice = page.locator('.inv-item-head').filter({ hasText: 'Rice' });
   await rice.getByText('5 kg', { exact: true }).waitFor();
+  await dashboard.getByText('Live inventory', { exact: true }).waitFor();
+  await dashboard.getByRole('button', { name: 'Rice, 5 kg, on hand' }).waitFor();
+  assert.equal(await dashboard.getByText('Example pantry', { exact: true }).count(), 0);
   const second = await context.newPage();
   await second.goto(origin + '/#inventory');
   await second.locator('.inv-item-head').getByText('5 kg', { exact: true }).waitFor();
@@ -126,6 +139,21 @@ test('pantry receives manual stock, recorded speech and two reviewed bills, pers
   await page.getByText('Used in kitchen', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Ingredients', exact: true }).click();
   assert.equal(await page.locator('.inv-item-head').count(), 1);
+  const liveRice = second.getByRole('button', { name: 'Rice, 1 kg, running low' });
+  await liveRice.waitFor({ timeout: 22000 });
+  await liveRice.click();
+  await second.locator('.stock-reading').getByText('Used 5 kg').waitFor();
+  const riceSlider = second.getByRole('slider', { name: 'Explore Rice stock changes' });
+  await riceSlider.press('Home');
+  await second
+    .locator('.stock-reading')
+    .getByText(/Balance 5 kg/)
+    .waitFor();
+  await riceSlider.press('End');
+  await second
+    .locator('.stock-reading')
+    .getByText(/Balance 1 kg/)
+    .waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await rice.getByText('1 kg', { exact: true }).waitFor();

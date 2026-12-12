@@ -13,6 +13,7 @@ import {
 import { request } from './api.js';
 import { InventoryEntry } from './InventoryEntry.jsx';
 import './inventory.css';
+import { InventoryDashboard } from './InventoryDashboard.jsx';
 
 const amount = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
 const date = (value) =>
@@ -138,6 +139,7 @@ export function Inventory({ revision, onSessionExpired }) {
           </button>
         </p>
       )}
+      {data && <InventoryDashboard items={items} activity={activity} stale={Boolean(error)} />}
       {data && (
         <div className="inv-register">
           <div className="inv-register-head">

@@ -1,0 +1,333 @@
+.stock-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(225px, 1fr);
+  border: 1px solid var(--inv-fine);
+  margin-top: 18px;
+  background: var(--inv-sheet);
+  color: var(--ink);
+}
+.stock-shelf-panel,
+.stock-trend {
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 30px);
+}
+.stock-trend {
+  background: #edf0f4;
+  border-left: 1px solid #c4ccd6;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.stock-dash-heading,
+.stock-trend-title,
+.stock-shelf-footer,
+.stock-shelf-footer > div,
+.stock-axis,
+.stock-source,
+.stock-threshold,
+.stock-unit {
+  display: flex;
+  align-items: center;
+}
+.stock-dash-heading,
+.stock-shelf-footer,
+.stock-axis,
+.stock-trend-title {
+  justify-content: space-between;
+  gap: 12px;
+}
+.stock-source,
+.stock-threshold,
+.stock-unit {
+  gap: 6px;
+  font-size: 0.78rem;
+}
+.stock-source {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.stock-dash-heading h2 {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+}
+.stock-unit {
+  color: var(--soft);
+}
+.stock-unit select {
+  max-width: 90px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 4px;
+  color: var(--ink);
+  font: 600 0.88rem system-ui;
+  padding: 5px;
+}
+.stock-hint,
+.stock-reading span,
+.stock-shelf-footer,
+.stock-axis {
+  color: var(--soft);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.stock-hint {
+  margin: 6px 0 15px;
+}
+.stock-jars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(2px, 0.6vw, 10px);
+  border-bottom: 4px double var(--ink);
+  padding: 2px 0 7px;
+}
+.stock-jar {
+  display: grid;
+  grid-template-rows: auto 100px auto auto;
+  align-content: start;
+  justify-items: center;
+  min-width: 0;
+  padding: 8px 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink);
+  --jar-fill: #7893ae;
+  --seed: #405b7a;
+}
+.stock-jar.low {
+  --jar-fill: #d9ac62;
+  --seed: #865c26;
+}
+.stock-jar.empty {
+  --jar-fill: #b57960;
+}
+.stock-jar:hover,
+.stock-jar[aria-pressed='true'] {
+  background: #f5f0e5;
+}
+.stock-jar[aria-pressed='true'] {
+  border-color: #a9a18e;
+}
+.stock-jar-value {
+  font:
+    400 clamp(1.15rem, 2.1vw, 1.7rem) / 1 'Pankti Wordmark',
+    Georgia,
+    serif;
+  margin-bottom: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.stock-jar-value small {
+  font: 500 0.73rem system-ui;
+}
+.stock-canister {
+  width: min(88%, 64px);
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(1px 2px 0 #293d6412);
+}
+.stock-lid {
+  width: 89%;
+  height: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px 3px 1px 1px;
+  background: repeating-linear-gradient(90deg, #a2b3c7 0 2px, var(--nav-paper) 2px 5px);
+}
+.stock-glass {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  flex: 1;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px 8px 10px 10px;
+  background: #fffdf7;
+}
+.stock-fill {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background-color: var(--jar-fill);
+  background-image: radial-gradient(ellipse at center, var(--seed) 0 0.7px, transparent 1px);
+  background-size: 6px 5px;
+  transition: height 0.5s ease-out;
+}
+.stock-ticks {
+  position: absolute;
+  top: 14%;
+  bottom: 10%;
+  right: 0;
+  width: 7px;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 13px);
+}
+.stock-jar strong,
+.stock-jar .stock-state {
+  font: 600 0.83rem/1.25 system-ui;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.stock-jar .stock-state {
+  font-size: 0.69rem;
+  font-weight: 450;
+  color: var(--soft);
+  margin-top: 3px;
+}
+.stock-jar.low .stock-state {
+  color: #795115;
+}
+.stock-jar.empty .stock-state {
+  color: #883f2f;
+}
+.stock-shelf-footer {
+  min-height: 28px;
+  padding-top: 7px;
+}
+.stock-shelf-footer > div {
+  gap: 8px;
+}
+.stock-shelf-footer button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+.stock-trend-title {
+  align-items: baseline;
+}
+.stock-trend-title h3 {
+  font-size: 1.75rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.stock-trend-title span {
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.stock-now {
+  font:
+    400 clamp(2.6rem, 4vw, 3.5rem) / 1 'Pankti Wordmark',
+    Georgia,
+    serif;
+  margin: 3px 0 10px;
+  overflow-wrap: anywhere;
+}
+.stock-now small {
+  font: 500 1rem system-ui;
+}
+.stock-plot-title {
+  font-size: 0.75rem;
+  color: var(--soft);
+}
+.stock-plot svg {
+  width: 100%;
+  height: 80px;
+  display: block;
+  overflow: visible;
+}
+.stock-plot-line,
+.stock-grid-line,
+.stock-alert-line,
+.stock-plot-point {
+  vector-effect: non-scaling-stroke;
+}
+.stock-grid-line {
+  stroke: #ccd4df;
+  stroke-width: 1;
+}
+.stock-plot-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.stock-plot-area {
+  fill: #aabbcf;
+  opacity: 0.5;
+}
+.stock-alert-line {
+  stroke: #896328;
+  stroke-dasharray: 4 4;
+}
+.stock-plot-point {
+  fill: var(--ink);
+  stroke: white;
+  stroke-width: 1.5;
+}
+.stock-axis {
+  font-size: 0.68rem;
+}
+.stock-scrub {
+  width: 100%;
+  height: 18px;
+  margin: 6px 0 0;
+  accent-color: var(--ink);
+  cursor: ew-resize;
+}
+.stock-reading {
+  font-size: 0.9rem;
+  margin: 10px 0 0;
+}
+.stock-reading span {
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+.stock-threshold {
+  color: #775422;
+  font-size: 0.72rem;
+  margin-top: 8px;
+}
+.stock-threshold i {
+  width: 14px;
+  border-top: 1px dashed;
+}
+@media (min-width: 681px) {
+  .inventory .inv-hero {
+    min-height: 144px;
+  }
+  .inventory .inv-intro {
+    padding-top: 18px;
+  }
+  .inventory .inv-intro h2 {
+    font-size: 2.65rem;
+  }
+  .inventory .inv-actions {
+    padding-top: 10px;
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 960px) {
+  .stock-dashboard {
+    grid-template-columns: minmax(0, 1.6fr) minmax(195px, 1fr);
+  }
+  .stock-shelf-panel,
+  .stock-trend {
+    padding: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .stock-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stock-trend {
+    border-left: 0;
+    border-top: 1px solid #c4ccd6;
+  }
+  .stock-jar {
+    grid-template-rows: auto 83px auto auto;
+  }
+  .stock-canister {
+    height: 76px;
+  }
+  .stock-trend .stock-plot svg {
+    height: 75px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stock-fill {
+    transition: none;
+  }
+}
