@@ -9,6 +9,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   const { name } = await testDatabase(t);
   let weatherCalls = 0;
   const { app, close } = await createApp({ database: name, localPhoneOnly: true,
+    forecastOptions: { now: () => Date.parse('2026-12-12T12:00:00+05:30') },
     readServiceWeather: async ({ location, serviceHours }) => {
       assert.deepEqual(location, { latitude: 22.57, longitude: 88.36, region: 'West Bengal' });
       assert.deepEqual(serviceHours, { start: 12, end: 21 });
@@ -87,7 +88,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   await weatherPanel.getByText('27°C', { exact: true }).waitFor();
   await weatherPanel.getByText(/75% peak rain chance/).waitFor();
   await weatherPanel.getByText('Fewer walk-ins possible').waitFor();
-  assert.equal(await weatherPanel.getByRole('link').count(), 0);
+  assert.ok(await weatherPanel.getByRole('link', { name: 'Outlet holiday calendar' }).isVisible());
   assert.equal(await weatherCredits.count(), 0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await weatherPanel.scrollIntoViewIfNeeded();
@@ -104,7 +105,7 @@ test('owner confirms a device location, corrects it in Profile and changes a kit
   const failed = page.waitForResponse(r => r.url().endsWith('/api/prep/refresh'));
   await refresh.click();
   assert.equal((await failed).status(), 422);
-  await page.getByRole('alert').filter({hasText: /14/}).waitFor();
+  await page.getByRole('alert').filter({hasText: /at least seven recorded service days/}).waitFor();
   assert.deepEqual(await getRecord(), committed);
   assert.equal(weatherCalls, 1);
   const rows = panel.getByRole('button', { name: /Inspect forecast for/ });

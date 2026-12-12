@@ -16,17 +16,13 @@ async function verifyKitchenPlan(page, origin) {
   assert.ok(dishes.every(d => Number.isFinite(d.median) && !Object.hasOwn(d, 'actual')));
 
   await page.getByText('Customize service', { exact: true }).click();
-  await page.getByText('Compare with past sales', { exact: true }).click();
+  assert.equal(initial.scorecard, null);
+  assert.equal(await page.getByText('Compare with past sales', { exact: true }).count(), 0);
   for (const [policy, label] of [['lean', 'Smaller'], ['buffered', 'Extra'], ['balanced', 'Usual']]) {
     const option = page.getByRole('button', { name: new RegExp('^' + label + ' ') });
     assert.equal(Number(await option.locator('strong').innerText()), dishes.reduce((total, d) => total + d.plans[policy], 0));
     await option.click();
     assert.equal(await option.getAttribute('aria-pressed'), 'true');
-    const { excess, shortfall } = initial.scorecard.prepPolicies[policy];
-    assert.ok(Number.isFinite(excess) && Number.isFinite(shortfall));
-    const tradeoff = page.locator('.prep-policy-evidence');
-    await tradeoff.getByText(excess + ' extra portions', { exact: true }).waitFor();
-    await tradeoff.getByText(shortfall + ' portions short', { exact: true }).waitFor();
     for (const dish of dishes) {
       const input = page.getByRole('spinbutton', { name: 'Batch portions for ' + dish.name, exact: true });
       assert.equal(Number(await input.inputValue()), dish.plans[policy]);
