@@ -100,6 +100,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.guardInterruption = true;
     this.waitForRelease = false;
     this.sequence = 0;
+    this.burst = 0;
     this.probe = null;
     this.port.onmessage = ({ data }) => {
       if (data.finish && this.frames.length) {
@@ -107,14 +108,18 @@ class OverviewMicrophone extends AudioWorkletProcessor {
         this.waitForRelease = true;
       }
       if (this.probe && data.id === this.probe.id && data.decision) {
-        if (data.decision === 'ready') {
-          this.port.postMessage({type:'end', heard:data.heard});
-          this.resetTurn();
-        } else if (data.decision === 'background') this.discard();
-        else this.probe.waiting = true;
+        if(this.burst)this.probe.verdict=data;
+        else this.acceptVerdict(data);
       }
       if (typeof data.guardInterruption === 'boolean') this.guardInterruption = data.guardInterruption;
     };
+  }
+  acceptVerdict(data) {
+    if (data.decision === 'ready') {
+      this.port.postMessage({type:'end', heard:data.heard});
+      this.resetTurn();
+    } else if (data.decision === 'background') this.discard();
+    else this.probe.waiting = true;
   }
   process(inputs) {
     const samples = inputs[0]?.[0];
@@ -152,13 +157,22 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.quiet = 0;
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
-    this.quiet = level > threshold * 0.75 ? 0 : this.quiet + frame.length;
+    const aboveFloor = level > threshold * .75;
+    this.burst = aboveFloor ? this.burst + frame.length : 0;
+    // A click or a plate knock must not erase a pause already heard.
+    this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
+    if (this.probe?.verdict && !aboveFloor) {
+      const verdict=this.probe.verdict;
+      this.probe.verdict=null;
+      this.acceptVerdict(verdict);
+      if (!this.frames.length) return true;
+    }
     if (this.probe && !this.quiet) {
       // More speech invalidates any verdict about the earlier prefix.
       this.port.postMessage({type:'resumed',id:this.probe.id});
       this.probe=null;
     }
-    if (!this.probe && this.quiet >= sampleRate * .55) {
+    if (!this.probe && !aboveFloor && this.quiet >= sampleRate * .30) {
       this.probe={id:++this.sequence,waiting:false};
       const pcm=this.samples();
       this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
@@ -174,7 +188,7 @@ class OverviewMicrophone extends AudioWorkletProcessor {
   }
   resetTurn() {
     this.frames=[];
-    this.onset=this.quiet=0;
+    this.onset=this.quiet=this.burst=0;
     this.probe=null;
   }
   samples() {

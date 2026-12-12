@@ -117,3 +117,15 @@ test('background conversation produces no shop turn and a manual send supersedes
   const check=mic.id();mic.send();mic.decide(check,'ready');
   assert.deepEqual(mic.events.map(x=>x.type),['start','pause','discard','start','pause','end']);
 });
+
+test('short kitchen clatters cannot block the pause or repeatedly cancel the same question',()=>{
+  const mic=microphone(48000,false);
+  mic.feed(.6,{speech:true});
+  for(let n=0;n<9;n++){
+    mic.feed(.17);mic.feed(.018,{speech:true});
+  }
+  mic.feed(.025);
+  assert.deepEqual(mic.events.map(e=>e.type),['start','pause']);
+  mic.decide(mic.id(),'ready');
+  assert.equal(mic.events.at(-1).type,'end');
+});

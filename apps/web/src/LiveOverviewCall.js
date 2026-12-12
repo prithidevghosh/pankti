@@ -24,7 +24,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js?v=5');
+    await this.context.audioWorklet.addModule('/overview-microphone.js?v=6');
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -135,9 +135,9 @@ export class LiveOverviewCall {
       return;
     }
     if(event.type==='discard'){
-      this.pauseRequest?.abort();this.capture=null;
+      this.pauseRequest?.abort();const wasProtected=Boolean(this.capture);this.capture=null;
       if(!this.opening && !this.protectReply){
-        this.message(event.hint || '');this.phase('Listening');
+        this.message(event.hint || (wasProtected ? '' : 'I couldn’t make out a question. Please ask again.'));this.phase('Listening');
       }
       return;
     }
