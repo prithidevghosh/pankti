@@ -9,6 +9,10 @@ export const toolsForShop = {
     'GET /api/menu/availability',
     'Live availability switches for every dish/variant on today’s menu. Includes total, availableCount, soldOutCount, available and soldOut lists. For a named dish choose section available or soldOut and match its name.',
   ],
+  setMenuAvailability: [
+    'PUT /api/menu/availability',
+    'Change whether an identified prepared dish and portion is available to order today. Read menuAvailability for the exact dish ID. body {item,available}. A raw ingredient running out belongs in changeStock.',
+  ],
   paymentSetup: [
     'local',
     'Actual saved UPI ID and payee. Bank balance, IFSC and account number are unavailable unless a bank integration supplies them.',

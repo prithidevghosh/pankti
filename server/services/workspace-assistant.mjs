@@ -390,6 +390,22 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : { ...reply(step.text), changed: true };
         });
       }
+      if (op === 'setMenuAvailability') {
+        const item = z.string().uuid().parse(args.body.item);
+        const available = z.boolean().parse(args.body.available);
+        const pages = observations.filter(o => o.op === 'menuAvailability' && o.ok);
+        const seen = pages.some(({ result }) =>
+          [result.rows, result.available?.rows, result.soldOut?.rows].some(rows =>
+            Array.isArray(rows) && rows.some(row => row.id === item)));
+        if (!seen) {
+          observations.push({ op, error: 'Read menuAvailability and choose an exact dish and portion from the returned rows.' });
+          continue;
+        }
+        return await ctx.commit(async () => {
+          await invoke(route, { ...req, body: [{ item, available }] });
+          return { ...reply(step.text), changed: true, menuChanged: true, menuRefs: [item] };
+        });
+      }
       if (op === 'changeStock') {
         const entry = movement.parse({
           ...args.body,

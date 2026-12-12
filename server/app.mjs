@@ -227,7 +227,7 @@ export async function createApp({
   dashboard.get('/api/menu/availability', async (req,res) => {
     res.json(menuStatus(await store.menuFor(requireRestaurant(req).id)));
   });
-  app.put('/api/menu/availability', async (req, res) => {
+  dashboard.put('/api/menu/availability', async (req, res) => {
     const restaurant = requireRestaurant(req);
     res.json({ menu: await store.setAvailability(restaurant.id, availabilityChanges.parse(req.body)) });
   });

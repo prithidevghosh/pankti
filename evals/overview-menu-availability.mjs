@@ -43,7 +43,19 @@ try {
   assert.match(specific.text,/Aloo Gobi Dry/i);
   assert.match(specific.text,/available/i);
   assert.doesNotMatch(specific.text,/unavailable|not (?:marked )?available|cauliflower/i);
-  console.log(all.text,corrected.text,specific.text);
+  const unavailable = async () => (await call('/menu/availability','GET')).soldOut.map(row=>row.id).sort();
+  const inventory = () => call('/inventory','GET');
+  const ambiguous=await ask('इन्वेंटरी अपडेट कर दो।',specific.id);
+  assert.ok(!ambiguous.changed && !ambiguous.menuChanged);
+  assert.doesNotMatch(ambiguous.text,/मेनू|पोर्शन|menu|portion/i);
+  const finished=await ask('कॉलीफ्लॉवर खत्म हो गया है किचन में, अपडेट कर दो।',ambiguous.id);
+  assert.equal(finished.changed,true,finished.text);
+  assert.equal((await inventory()).items.find(i=>i.name==='Cauliflower').quantity,0);
+  assert.deepEqual(await unavailable(),[dosa.id]);
+  const menuEdit=await ask('आज के लिए मेनू पर Aloo Gobi Dry को sold out मार्क कर दो।',finished.id);
+  assert.equal(menuEdit.menuChanged,true,menuEdit.text);
+  assert.deepEqual(await unavailable(),menu.map(i=>i.id).sort());
+  console.log('Verified live inventory count, missing-detail clarification and independent menu availability.',finished.text,menuEdit.text);
 } finally {
   await new Promise(resolve=>server.close(resolve));
   await close();

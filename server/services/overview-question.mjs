@@ -1,7 +1,7 @@
 import {workspaceAnswer,confirmWorkspace} from './workspace-assistant.mjs';
 import {toolNames} from './shop-tool-catalog.mjs';
 import {performShopAction} from './shop-actions.mjs';
-import {detailKeys,menuAction,operationalDetails} from './overview-operations.mjs';
+import {detailKeys,operationalDetails} from './overview-operations.mjs';
 import {locale,voiceLanguages} from '../../shared/overview-languages.mjs';
 import {scopeReply,speakFacts} from './overview-speech.mjs';
 import labels from '../locales/overview.json' with { type: 'json' };
@@ -43,8 +43,6 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   if(plan.scope==='shop' && plan.action){
     if(['workspaceRead','workspaceEdit'].includes(plan.action.kind))
       return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:plan.action.kind==='workspaceEdit'});
-    if(['enable','disable'].includes(plan.action.kind))
-      return menuAction(store,understand,restaurant,transcript,plan.action,context.previousMenuRefs || [],language,context.commit);
     if(!context.commit) throw httpError(422,'Start a conversation to record this change.');
     return performShopAction(store,understand,restaurant,transcript,plan.action,language,{...context,explicitBillNumber:plan.explicitBillNumber});
   }
