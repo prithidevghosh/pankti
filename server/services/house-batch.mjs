@@ -1,3 +1,4 @@
+import { householdMeasure } from './household-measure.mjs';
 import { z } from 'zod';
 import {
   metricUnits,
@@ -56,7 +57,13 @@ export function batchDraft(recipe, pantry = []) {
   return {
     portions: recipe?.portions || 1,
     lines: (metricRecipe(recipe)?.ingredients || []).map((i) => {
-      const estimate = i.kitchen ? null : i.estimate;
+      const prior = i.estimate;
+      const stock = matchingPantryItem(i.name, pantry);
+      const estimate = i.kitchen
+        ? null
+        : prior?.form || prior?.unit === 'g'
+          ? prior
+          : (householdMeasure(i, stock?.unit) ?? prior);
       const uncheckedVolume =
         !i.kitchen &&
         !estimate?.form &&

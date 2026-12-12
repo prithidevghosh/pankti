@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 
 const measures = new Map();
 for (const [unit, factor, aliases] of [
+  ['g', 0.001, 'mg milligram milligrams'],
   ['g', 1, 'g gm gms gram grams'],
   ['kg', 1, 'kg kgs kilogram kilograms'],
   ['ml', 1, 'ml milliliter milliliters millilitre millilitres'],
@@ -114,7 +115,16 @@ function metricLine(line) {
   };
 }
 export function metricRecipe(recipe) {
-  if (!recipe || recipe.metricVersion === metricVersion) return recipe;
+  if (!recipe) return recipe;
+  if (recipe.metricVersion === metricVersion) {
+    // Revisit only unresolved legacy source text; preserve already-scaled quantities.
+    const ingredients = recipe.ingredients.map((i) =>
+      i.quantity == null && i.sourceMeasure ? metricLine(i) : i,
+    );
+    return ingredients.some((i, k) => i.quantity != null && recipe.ingredients[k].quantity == null)
+      ? { ...recipe, ingredients }
+      : recipe;
+  }
   return {
     ...recipe,
     metricVersion,

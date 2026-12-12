@@ -43,9 +43,9 @@ test('draft recovers real publisher formats and preserves a previously measured 
   assert.deepEqual(
     draft.lines.map((i) => [i.name, i.quantity, i.unit]),
     [
-      ['paste', null, null],
+      ['paste', 5, 'ml'],
       ['flour', 250, 'g'],
-      ['cream', null, null],
+      ['cream', 22.5, 'ml'],
       ['capsicum', null, null],
       ['cloves', null, null],
       ['salt', null, null],

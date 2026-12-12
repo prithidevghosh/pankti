@@ -21,11 +21,11 @@ const fractions = {
 };
 const numberPart = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d*\\.?\\d+)';
 const head = new RegExp(
-  '^(' + numberPart + ')(?:\\s*(?:[-–—]|to)\\s*(' + numberPart + '))?\\s*(.*)$',
+  '^(' + numberPart + ')(?:\\s*(?:[-–—]|to|or)\\s*(' + numberPart + '))?\\s*(.*)$',
   'i',
 );
 const unitPattern =
-  /^(kilograms?|kgs?|grams?|gms?|g|millilit(?:er|re)s?|ml|lit(?:er|re)s?|ltr?s?|tablespoons?|tbsps?|teaspoons?|tsps?|cups?|pinch(?:es)?|cloves?|pieces?|pcs?|ounces?|oz|pounds?|lbs?|sticks?|slices?|handfuls?|sprigs?|bunch(?:es)?|inch(?:es)?|cm|packs?|cans?|tins?|leaves|leaf)\b\.?/i;
+  /^(milligrams?|mg|kilograms?|kgs?|grams?|gms?|g|millilit(?:er|re)s?|ml|lit(?:er|re)s?|ltr?s?|tablespoons?|tbsps?|teaspoons?|tsps?|cups?|pinch(?:es)?|cloves?|pieces?|pcs?|ounces?|oz|pounds?|lbs?|sticks?|slices?|handfuls?|sprigs?|bunch(?:es)?|inch(?:es)?|cm|packs?|cans?|tins?|leaves|leaf)\b\.?/i;
 function number(s) {
   return s.split(/\s+/).reduce((n, part) => {
     const [a, b = '1'] = part.split('/');
