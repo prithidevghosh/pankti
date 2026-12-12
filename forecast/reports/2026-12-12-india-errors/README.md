@@ -45,3 +45,27 @@ HF_HUB_OFFLINE=1 PANKTI_FORECAST_DEVICE=mps \
 ```
 
 Use the CPU runtime on systems without Apple acceleration. [Evaluation code](../../study_india_errors.py) · [Release reference forecasts](../2026-12-12-menu-demand/production)
+
+## Could 80% of service days fall between 85% and 105% of actual sales?
+
+We scored the same outlet-days at the wider band and tried two rules that optimize hits directly. A hit uses the unrounded next-service outlet total. Four Kolkata dates with zero retained food portions are excluded from the percentage and included in MAE.
+
+| Dataset | Production hits | Recent-sales target hits | Calibrated production hits | Minimum hits for 80% |
+|---|---:|---:|---:|---:|
+| Delhi delivery | 96 / 553 (17.4%) | 118 / 553 (21.3%) | 97 / 553 (17.5%) | 443 / 553 |
+| Kolkata dine-in | 3 / 52 (5.8%) | 4 / 52 (7.7%) | 4 / 52 (7.7%) | 42 / 52 |
+| Jalgaon reconstructed dine-in | 1 / 14 (7.1%) | 3 / 14 (21.4%) | 0 / 14 (0%) | 12 / 14 |
+
+The recent-sales rule chooses the portion count that would have hit the band on the most heavily weighted earlier days. It uses the preceding 56 calendar days, halves the weight every 28 days, and doubles the weight for the matching weekday. An exact search over interval boundaries and their midpoints allows fractional portions. Ties favor the estimate closest to the production forecast. The second rule scales the production estimate by 60–150%, in five-percentage-point steps. It uses up to 28 earlier scored positive services in the preceding 56 days, needs at least seven, and breaks ties in favor of the scale nearest one. Both produce their forecasts before looking at the target-day outcome. This comparison reuses previously examined historical dates.
+
+The recent-sales rule raised hit counts on all three sources but also increased average absolute misses on all three. Kolkata's MAE rose from 14.54 to 16.34 portions. Improving the hit count alone can make misses on other days more costly.
+
+As a separate hindsight diagnostic, we supplied the actual target-day bill count and multiplied it by the median food portions per bill from up to 28 earlier matched service days within the 56-day history. This estimates what that particular rule would do with perfect knowledge of bill volume. It hit 201/553 Delhi days (36.3%) and 4/52 Kolkata days (7.7%). Jalgaon's daily input has no bill counts. Actual future bill counts are unavailable to the live model. These results neither establish a maximum accuracy nor measure a forecast that could be deployed.
+
+An 80% commitment would need evidence on future service dates. At forecast time, known group bookings, preordered dish quantities and planned menu availability could distinguish otherwise similar days. Their effects have not been measured here. [All rule scores, including MAE](hit-rates.csv) · [Reproduction script](../../study_india_hit_rate.py)
+
+```sh
+.data/forecast-env/bin/python forecast/study_india_hit_rate.py \
+  --root .data/rebuild --jalgaon forecast/daily.csv \
+  --output forecast/reports/2026-12-12-india-errors/hit-rates.csv
+```

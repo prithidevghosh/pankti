@@ -1,0 +1,12 @@
+dataset,method,service_days,positive_days,hits,mae,hit_rate_pct
+Delhi,actual bills diagnostic,553,553,201,4.335074,36.347197
+Delhi,calibrated production,553,553,97,11.852198,17.540687
+Delhi,production,553,553,96,11.584609,17.359855
+Delhi,recent sales target,553,553,118,11.799592,21.338156
+Jalgaon,calibrated production,14,14,0,11.151636,0.000000
+Jalgaon,production,14,14,1,11.358300,7.142857
+Jalgaon,recent sales target,14,14,3,11.592857,21.428571
+Kolkata,actual bills diagnostic,56,52,4,11.628374,7.692308
+Kolkata,calibrated production,56,52,4,15.327484,7.692308
+Kolkata,production,56,52,3,14.543612,5.769231
+Kolkata,recent sales target,56,52,4,16.343750,7.692308
