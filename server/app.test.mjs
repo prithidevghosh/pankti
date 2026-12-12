@@ -418,7 +418,8 @@ test('Overview looks up cross-area records and applies a grounded stock count on
     if(!ctx.observations[1])return step('vendors');
     if(!ctx.observations[2])return step('prep');
     assert.equal(ctx.observations[0].result.items.rows[0].quantity,4);
-    assert.equal(ctx.observations[1].result.balances.rows[0].due,50000);
+    assert.equal(ctx.observations[1].result.balances.rows[0].due,'₹500');
+    assert.equal(ctx.observations[1].result.events.rows[0].amount,'₹500');
     assert.equal(ctx.observations[2].demo,true);
     return step('answer',{},'4 kg rice, ₹500 due. The prep board shows an example.');
   }});

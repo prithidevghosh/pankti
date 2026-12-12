@@ -227,6 +227,17 @@ export async function confirmWorkspace(store, understand, question, ctx) {
   });
 }
 
+// Only the assistant's read tool uses display currency. Store and API writes use paise.
+function spokenVendorLedger(data,language){
+  const currency = new Intl.NumberFormat(language,{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2});
+  const money = paise => currency.format(paise/100);
+  return {
+    ...data,
+    balances:data.balances.map(row=>({...row,due:money(row.due)})),
+    events:data.events.map(row=>({...row,amount:money(row.amount),paid:money(row.paid)})),
+  };
+}
+
 function prepRanking(state) {
   const policy = state.saved?.policy ?? 'balanced';
   const rows = state.nextService.dishes.map((d) => ({
@@ -331,7 +342,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : op === 'history'
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
-        const view =
+        const view = op === 'vendors' ? spokenVendorLedger(data,language) :
           op === 'prep' && !args.section
             ? {
                 version: data.version,

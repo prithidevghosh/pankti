@@ -27,7 +27,7 @@ export const toolsForShop = {
   ],
   vendors: [
     'GET /api/vendors',
-    'Vendor balances, purchases, payments, corrections and running ledger. All money is in paise.',
+    'Vendor balances, purchases, payments, corrections and running ledger. Money fields in this read tool are already formatted in rupees.',
   ],
   invoices: [
     'GET /api/vendor-invoices',
