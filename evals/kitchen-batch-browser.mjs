@@ -148,7 +148,7 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   await slip.getByText('0.8 g', { exact: true }).waitFor({ timeout: 15000 });
   await slip.getByText('22.5 ml', { exact: true }).waitFor();
   await slip.getByText('0.4 g', { exact: true }).waitFor({ timeout: 15000 });
-  await slip.getByText(/Kitchen planning estimate · Test planning allowance/).waitFor();
+  assert.doesNotMatch(await slip.innerText(), /Reference estimate|planning allowance|Fixture mass/);
   await slip.getByRole('button', { name: 'Review kitchen batch' }).click();
   assert.equal(await slip.getByLabel('Batch quantity for Button mushrooms').inputValue(), '225');
   await slip.getByRole('button', { name: 'Describe your batch' }).click();

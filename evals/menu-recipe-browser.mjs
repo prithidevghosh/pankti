@@ -78,7 +78,10 @@ test('menu photo to published recipe, including refresh and saved portion mappin
         return {
           portions: 2,
           portion: 'Bowl',
-          ingredients: [{ name: 'Rice', quantity: 100, unit: 'g', note: null }],
+          ingredients: [
+            { name: 'Rice', quantity: 100, unit: 'g', note: null },
+            { name: 'Finely chopped red onions for the masala and garnish', quantity: 137.5, unit: 'g' },
+          ],
           source: { title: 'Test source', url: 'https://example.org/recipe' },
         };
       },
@@ -103,17 +106,27 @@ test('menu photo to published recipe, including refresh and saved portion mappin
   }
   await toggle.click();
   await page
-    .getByText('Published recipe estimate', { exact: true })
+    .getByRole('button', { name: 'Review kitchen batch' })
     .waitFor({ timeout: live ? 420000 : 15000 });
   const final = await jobs.recipeFor(stored.restaurant, stored._id);
   assert.equal(final.recipeWork.status, 'ready');
   assert.ok(final.recipe.portions > 0);
   assert.ok(final.recipe.ingredients.length);
-  assert.equal(
-    await page.locator('.menu-recipe-card a').getAttribute('href'),
-    final.recipe.source.url,
-  );
+  const slip = page.getByRole('dialog');
+  assert.equal(await slip.locator('a').count(), 0);
   if (!live) {
+    const qty = slip.getByText('137.5 g', { exact: true });
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert.ok(await qty.evaluate((cell) => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        const rects = range.getClientRects();
+        const ticket = cell.closest('dialog').getBoundingClientRect();
+        return rects.length === 1 && rects[0].right <= ticket.right &&
+          rects[0].left >= cell.previousElementSibling.getBoundingClientRect().right;
+      }), 'Quantity should fit on one line beside the ingredient at ' + width + 'px');
+    }
     await page.getByRole('button', { name: 'One portion', exact: true }).click();
     await page.getByText('50 g', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Full batch', exact: true }).click();
@@ -126,7 +139,7 @@ test('menu photo to published recipe, including refresh and saved portion mappin
   await page.reload();
   await refreshed;
   await toggle.click();
-  await page.getByText('Published recipe estimate').waitFor();
+  await page.getByRole('button', { name: 'Review kitchen batch' }).waitFor();
   assert.equal(await jobs.nextRecipeDue(stored.restaurant), null);
   await page.close();
 });
