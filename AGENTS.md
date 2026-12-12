@@ -11,3 +11,7 @@
 ## Forecast evaluation
 
 Use Delhi NCR delivery and Jalgaon reconstructed dine-in sales for current forecast training comparisons, backtests and reports. Kolkata is retired from the active evaluation.
+
+## Overview voice regression checks
+
+For changes to Overview speech, interpretation, or shop actions, run the interaction suite against the disposable shops (`npm run eval:overview`). Use `npm run eval:overview:audio` for speech recognition and reply audio, and `npm run eval:overview:turns` for pause and interruption decisions. Add a regression for any new failure. Report text, synthesized audio, and browser playback results separately. Each hosted run uses the configured provider credentials.
