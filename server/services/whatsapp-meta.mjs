@@ -42,24 +42,50 @@ export function metaChannel(env = process.env, fetcher = fetch) {
       signal: AbortSignal.timeout(20000),
       headers: { Authorization: 'Bearer ' + token, ...options.headers },
     });
-    if (!response.ok) throw Error('WhatsApp provider HTTP ' + response.status);
+    if (!response.ok) {
+      const code = (await response.json().catch(() => null))?.error?.code;
+      throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '')), { providerStatus: response.status });
+    }
     return response;
   }
   async function send(phone, id, message) {
     const response = await graph(base + '/' + phoneId + '/messages', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messaging_product: 'whatsapp', to: phone.slice(1), context: { message_id: id }, ...message }),
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: phone.slice(1), ...(id && { context: { message_id: id } }), ...message }),
     });
     const sent = (await response.json()).messages?.[0]?.id;
     if (!sent) throw Error('WhatsApp did not accept the reply');
     return sent;
   }
+  async function pdfMedia(filename, pdf) {
+    const form = new FormData();
+    form.append('messaging_product', 'whatsapp');
+    form.append('file', new Blob([pdf], { type: 'application/pdf' }), filename);
+    const upload = await graph(base + '/' + phoneId + '/media', { method: 'POST', body: form });
+    const media = (await upload.json()).id;
+    if (!media) throw Error('WhatsApp did not accept the document');
+    return { id: media, filename };
+  }
+  const templates = { owner: env.WHATSAPP_RESTOCK_OWNER_TEMPLATE, vendor: env.WHATSAPP_RESTOCK_VENDOR_TEMPLATE };
   return {
     ready,
     phoneId,
     secret,
     verifyToken,
     number: env.WHATSAPP_DISPLAY_NUMBER || '',
+    stockReady: ready && Boolean(templates.owner && templates.vendor),
+    async stockDocument(role, phone, report, pdf) {
+      const document = await pdfMedia('Pankti-' + (role === 'owner' ? 'Stock-' : 'PO-') + report.day + '.pdf', pdf)
+        .catch(error => { error.beforeDispatch = true; throw error; });
+      const components = [{ type: 'header', parameters: [{ type: 'document', document }] }];
+      if (role === 'owner') {
+        for (const [index, decision] of ['approve', 'decline'].entries())
+          components.push({ type: 'button', sub_type: 'quick_reply', index: String(index),
+            parameters: [{ type: 'payload', payload: 'restock:' + report.token + ':' + decision }] });
+      }
+      return send(phone, null, { type: 'template', biz_opaque_callback_data: 'restock:' + report.token + ':' + role + ':' + report.attempt,
+        template: { name: templates[role], language: { code: env.WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE || 'en_US' }, components } });
+    },
     async audio(id) {
       if (!/^\d+$/.test(id)) throw httpError(422, 'Please send a fresh WhatsApp voice note.');
       const meta = await (await graph(base + '/' + id + '?phone_number_id=' + phoneId)).json();
@@ -92,13 +118,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     },
     async receipt(phone, id, bill, pdf, caption) {
       const filename = 'Pankti-Bill-' + String(bill.number).padStart(4, '0') + '.pdf';
-      const form = new FormData();
-      form.append('messaging_product', 'whatsapp');
-      form.append('file', new Blob([pdf], { type: 'application/pdf' }), filename);
-      const upload = await graph(base + '/' + phoneId + '/media', { method: 'POST', body: form });
-      const media = (await upload.json()).id;
-      if (!media) throw Error('WhatsApp did not accept the receipt');
-      const document = { id: media, filename };
+      const document = await pdfMedia(filename, pdf);
       if (bill.paid) return send(phone, id, { type: 'document', document: { ...document, caption } });
       return send(phone, id, { type: 'interactive', interactive: {
         type: 'button', header: { type: 'document', document },

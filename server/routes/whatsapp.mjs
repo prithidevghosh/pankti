@@ -5,7 +5,7 @@ import { indiaPhone } from '../phone-auth.mjs';
 import { httpError } from '../errors.mjs';
 
 const callback = '/api/whatsapp/webhook';
-export function registerMetaWebhook(app, { store, channel, dispatch }) {
+export function registerMetaWebhook(app, { store, channel, dispatch, restock }) {
   app.get(callback, (req, res) => {
     if (
       !channel.ready ||
@@ -39,6 +39,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch }) {
             const value = change.value;
             if (change.field !== 'messages' || value?.metadata?.phone_number_id !== channel.phoneId)
               continue;
+            for (const status of value.statuses ?? []) await restock?.delivery(status);
             for (const m of value.messages ?? []) {
               const phone = '+' + m.from,
                 timestamp = Number(m.timestamp),
@@ -53,6 +54,14 @@ export function registerMetaWebhook(app, { store, channel, dispatch }) {
                 age >= 86400
               )
                 continue;
+              const button = m.type === 'button' ? m.button?.payload :
+                m.type === 'interactive' ? m.interactive?.button_reply?.id : null;
+              const decision = /^restock:([a-f0-9-]{36}):(approve|decline)$/.exec(button || '');
+              if (decision) {
+                const reply = await restock?.decide(decision[1], phone, decision[2]);
+                if (reply) await channel.reply(phone,m.id,reply);
+                continue;
+              }
               let content;
               if (m.type === 'text' && typeof m.text?.body === 'string' && m.text.body.trim()) {
                 content = { kind: 'text', text: m.text.body.slice(0, 4096) };

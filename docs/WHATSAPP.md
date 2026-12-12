@@ -32,3 +32,20 @@ Pankti sends a text receipt for a successful entry. A sale with only an amount s
 The signed callback stores an authorized voice message in MongoDB before acknowledging it. Local servers poll for work when the channel is configured. Vercel uses the staff-whatsapp queue and a separate worker. The worker downloads the private audio, checks staff membership again and commits the entry and its receipt together. A Meta redelivery or a retry sending the receipt cannot create a second ledger entry. Receipt delivery itself can repeat if Meta accepted a request but its response was lost. Audio is processed in memory. Completed inbox records expire after 30 days, while unresolved sale reviews remain available until closed. Domain records follow their existing retention.
 
 [Meta WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/)
+
+## Nightly inventory review
+
+In **Profile → Restock supplier**, save the supplier's name and +91 WhatsApp number, confirm that the supplier accepts WhatsApp orders and enable the nightly review. Reviews go to the active phone account registered to the restaurant owner. Public phone-only demos cannot enable messaging.
+
+Under **Inventory → Nightly restock**, set refill targets in each ingredient's ledger unit and see dispatch status. At 22:00 Asia/Kolkata the service snapshots empty ingredients, dishes affected by their recipe links and dishes manually marked sold out for that day. A healthy kitchen sends no alert. The proposed quantity comes from the saved refill target, otherwise the positive low-stock threshold, otherwise one confirmed kitchen batch of each affected dish. Missing quantities are flagged for review. Updating a target and sending an updated review invalidates the previous buttons.
+
+Create **two utility templates** in WhatsApp Manager, both with a **document header**, fixed body text (no variables) and the same approved locale. Supply a sample PDF when requested. Suggested definitions:
+
+| Variable | Example name | Body | Buttons in order |
+| --- | --- | --- | --- |
+| WHATSAPP_RESTOCK_OWNER_TEMPLATE | pankti_stock_review | Your nightly stock review is attached. Review the quantities before approving a supplier order. | Quick reply **Approve**, quick reply **Decline** |
+| WHATSAPP_RESTOCK_VENDOR_TEMPLATE | pankti_purchase_order | Your customer's approved purchase order is attached. Please refer to its order reference when supplying the items. | None |
+
+Set the two variables to the **approved names**, set WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE to the approved locale (default en_US), and restart or redeploy the configured sender. These business-initiated messages require approved templates even when the recipient has never messaged the sender. Meta determines category, approval, delivery and applicable fees. [Meta template reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-hsm)
+
+The standalone server checks every minute after 22:00 through midnight IST. Vercel calls GET /api/jobs/nightly-restock at 16:30 UTC with its CRON_SECRET bearer credential (set CRON_SECRET in the deployment). The HTTP job requires the secret in all environments. Keep the signed WhatsApp webhook subscribed to messages, including status notifications. Each restaurant and evening has one report. The registered owner has until the next evening's review to act. A decline creates no order. Approval sends a supplier PDF for the reviewed quantities and leaves stock, bills and vendor balances unchanged until a real delivery is recorded. A changed stock list requires another review. An unconfirmed provider outcome must be checked with the supplier before manual reordering.

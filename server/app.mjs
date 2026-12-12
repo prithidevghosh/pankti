@@ -12,6 +12,8 @@ import { registerStaff,registerMetaWebhook } from './routes/whatsapp.mjs';
 import { metaChannel } from './services/whatsapp-meta.mjs';
 import { startStaffWorker } from './services/staff-voice.mjs';
 import {drawStockPrint} from './services/stock-print.mjs';
+import { registerRestock } from './routes/restock.mjs';
+import { startRestockClock } from './services/nightly-restock.mjs';
 import { registerInventory } from './routes/inventory.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
 import { registerVendorsRoutes } from './routes/vendors.mjs';
@@ -68,6 +70,7 @@ export async function createApp({
   weatherWorker = false,
   whatsapp=metaChannel(),
   staffWorker=false,
+  restockWorker=false,
   dispatchWhatsApp,
   wakeRecipes,
   readInvoice = scanVendorInvoice,
@@ -80,7 +83,9 @@ export async function createApp({
   app.disable('x-powered-by');
   const publicDemo = localPhoneOnly && !phoneEmailClientId && (allowHostedPhoneOnly || networkDemo);
   if (publicDemo && whatsapp.ready) whatsapp = {...whatsapp, ready:false, blocked:true};
-  registerMetaWebhook(app,{store,channel:whatsapp,dispatch:dispatchWhatsApp});
+  const restock = store.restockService(whatsapp);
+  const stopRestock = restockWorker && restock.connected ? startRestockClock(restock) : null;
+  registerMetaWebhook(app,{store,channel:whatsapp,dispatch:dispatchWhatsApp,restock});
   const stopStaff=staffWorker && whatsapp.ready ? startStaffWorker({store,channel:whatsapp,speech,understand}) : null;
   app.use('/api', express.json({ limit: '256kb' }), (_req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -92,6 +97,11 @@ export async function createApp({
       throw httpError(401, 'Job authentication required.');
     const { productionCheck } = await import('../forecast/production-check.mjs');
     res.json(await productionCheck());
+  });
+  app.get('/api/jobs/nightly-restock', async(req,res) => {
+    if (!process.env.CRON_SECRET || req.get('authorization') !== 'Bearer ' + process.env.CRON_SECRET)
+      throw httpError(401,'Job authentication required.');
+    res.json(await restock.run());
   });
   app.get('/api/jobs/outlet-weather', async (req, res) => {
     const secret = process.env.CRON_SECRET;
@@ -256,6 +266,7 @@ export async function createApp({
   if(whatsapp.blocked)
     app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
   registerStaff(dashboard,{store,requireRestaurant,channel:whatsapp});
+  registerRestock(app,restock,requireRestaurant,publicDemo);
   registerInventory(dashboard, { store, requireRestaurant, upload, speech, understand,drawIngredient });
   registerVendorInvoices(dashboard, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(dashboard, { store, requireRestaurant });
@@ -311,5 +322,5 @@ export async function createApp({
     if (status === 500) console.error(error.name, error.message);
     res.status(status).json({ error: status === 500 ? 'Something went wrong. Try again.' : error.message });
   });
-  return { app, close: async () => { await Promise.all([stopWorker?.(),stopStaff?.(),stopWeather?.()]); await store.close(); } };
+  return { app, close: async () => { await Promise.all([stopRestock?.(),stopWorker?.(),stopStaff?.(),stopWeather?.()]); await store.close(); } };
 }

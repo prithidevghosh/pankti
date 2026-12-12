@@ -1,0 +1,75 @@
+.restock-panel {
+  color: var(--ink);
+  background: #fffcf5;
+  padding: clamp(18px, 3vw, 40px);
+  min-width: 0;
+}
+.profile-supplier {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+}
+.restock-panel header,
+.restock-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.restock-panel h2,
+.restock-panel h3 {
+  font:
+    400 clamp(1.65rem, 3vw, 2.35rem) / 1.15 'Pankti Wordmark',
+    Georgia,
+    serif;
+  margin: 0;
+}
+.restock-panel h3 {
+  font-size: 1.5rem;
+}
+.restock-panel p {
+  max-width: 68ch;
+  line-height: 1.55;
+}
+.restock-panel form,
+.restock-receipt {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.restock-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0;
+}
+.restock-fields label {
+  flex: 1 1 180px;
+  max-width: 340px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.restock-fields input,
+.restock-fields select {
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf9;
+  border: 1px solid var(--rule);
+  padding: 9px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.stock-check {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  margin: 14px 0;
+  cursor: pointer;
+}
+.stock-check input {
+  accent-color: var(--ink);
+}
+.inv-register .inv-views {
+  flex-wrap: wrap;
+}

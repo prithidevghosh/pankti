@@ -1,0 +1,191 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { testDatabase } from './test-database.mjs';
+import { createApp } from './app.mjs';
+import { nightlyRestock, stockSnapshot } from './services/nightly-restock.mjs';
+import { metaChannel } from './services/whatsapp-meta.mjs';
+import { indiaDay } from '../shared/menu-availability.mjs';
+
+const owner = '+919000000001',
+  vendor = '+919000000002',
+  item = 'a'.repeat(64);
+const batch = {
+  house: {
+    portions: 5,
+    lines: [{ mode: 'track', stockItem: item, unit: 'g', quantity: 800, name: 'Paneer' }],
+  },
+};
+const menu = [{ name: 'Paneer fry', variant: '', soldOutDay: '2026-12-12', recipe: batch }];
+test('refill target, threshold and one measured batch are distinct; unknown amounts block procurement', () => {
+  const base = { _id: item, name: 'Paneer', quantity: 0, unit: 'kg' };
+  const snap = (row) => stockSnapshot({ _id: 'shop' }, [row], menu, '2026-12-12');
+  assert.equal(snap(base).lines[0].qty, 0.8);
+  assert.equal(snap({ ...base, threshold: 1 }).lines[0].qty, 1);
+  assert.equal(snap({ ...base, threshold: 1, refillTarget: 3 }).lines[0].qty, 3);
+  assert.deepEqual(snap(base).affected, ['Paneer fry']);
+  assert.deepEqual(snap({ ...base, quantity: 3 }).soldOut, ['Paneer fry']);
+  assert.equal(snap({ ...base, quantity: 3 }).lines.length, 0);
+  assert.equal(snap({ ...base, _id: 'unknown' }).orderable, false);
+});
+
+test('nightly job, signed owner approval, supplier document, redeliveries and decline', async (t) => {
+  const { name, db } = await testDatabase(t),
+    messages = [],
+    files = [];
+  const channel = metaChannel(
+    {
+      WHATSAPP_PHONE_NUMBER_ID: '123',
+      WHATSAPP_APP_SECRET: 'secret',
+      WHATSAPP_VERIFY_TOKEN: 'verify',
+      WHATSAPP_ACCESS_TOKEN: 'test',
+      WHATSAPP_RESTOCK_OWNER_TEMPLATE: 'review',
+      WHATSAPP_RESTOCK_VENDOR_TEMPLATE: 'purchase',
+    },
+    async (url, options) => {
+      if (url.endsWith('/media')) {
+        const pdf = options.body.get('file');
+        files.push(pdf.name);
+        assert.equal(
+          Buffer.from(await pdf.arrayBuffer())
+            .subarray(0, 5)
+            .toString(),
+          '%PDF-',
+        );
+        return Response.json({ id: 'media.' + files.length });
+      }
+      messages.push(JSON.parse(options.body));
+      return Response.json({ messages: [{ id: 'wamid.' + messages.length }] });
+    },
+  );
+  const service = nightlyRestock(db, channel);
+  const { app, close } = await createApp({ database: name, verify: async (s) => s, whatsapp: channel });
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((r) => server.once('listening', r));
+  t.after(async () => {
+    await new Promise((r) => server.close(r));
+    await close();
+  });
+  const root = 'http://127.0.0.1:' + server.address().port + '/api';
+  async function api(path, method = 'GET', body) {
+    const r = await fetch(root + path, {
+      method,
+      headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+    });
+    assert.ok(r.ok, await r.clone().text());
+    return r.json();
+  }
+  const webhook = async (value, signed = true) => {
+    const body = JSON.stringify({
+      object: 'whatsapp_business_account',
+      entry: [
+        { changes: [{ field: 'messages', value: { metadata: { phone_number_id: '123' }, ...value } }] },
+      ],
+    });
+    return fetch(root + '/whatsapp/webhook', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-hub-signature-256': signed
+          ? 'sha256=' + createHmac('sha256', 'secret').update(body).digest('hex')
+          : 'invalid',
+      },
+      body,
+    });
+  };
+  await db
+    .collection('restaurants')
+    .insertOne({
+      _id: 'shop',
+      owner: 'owner',
+      name: 'Test Kitchen',
+      city: 'Delhi',
+      qr: null,
+      payee: null,
+    });
+  await db.collection('phone_accounts').insertOne({ _id: owner, uid: 'owner', disabled: false });
+  await db
+    .collection('inventory_items')
+    .insertOne({ _id: item, restaurant: 'shop', unit: 'kg', name: 'Paneer', quantity: 0 });
+  await db
+    .collection('menu')
+    .insertOne({
+      ...menu[0],
+      _id: 'dish',
+      restaurant: 'shop',
+      label_key: 'paneer',
+      category: 'Main',
+      price: 18000,
+    });
+  await api('/profile/restock', 'PUT', {
+    enabled: true,
+    vendorConsent: true,
+    vendor: { name: 'Market', phone: vendor },
+  });
+  await api('/inventory/restock/targets/' + item, 'PUT', { quantity: 4 });
+  const now = new Date(),
+    day = indiaDay(+now),
+    at = new Date(day + 'T22:00:00+05:30');
+  assert.equal((await service.run(new Date(+at - 1))).due, false);
+  assert.equal(messages.length, 0);
+  await Promise.all([service.run(at), service.run(at)]);
+  assert.equal(messages.length, 1);
+  const [review] = messages;
+  assert.equal(review.to, owner.slice(1));
+  assert.equal(review.template.name, 'review');
+  assert.equal(review.template.components[0].parameters[0].document.id, 'media.1');
+  const buttons = review.template.components.slice(1).map((c) => c.parameters[0].payload);
+  const click = (payload, phone = owner, signed = true) =>
+    webhook(
+      {
+        messages: [
+          {
+            from: phone.slice(1),
+            timestamp: String(Math.floor(Date.now() / 1000)),
+            id: 'click',
+            type: 'button',
+            button: { payload },
+          },
+        ],
+      },
+      signed,
+    );
+  assert.equal((await click(buttons[0], owner, false)).status, 403);
+  await click(buttons[0], vendor);
+  assert.equal(messages.length, 1);
+  await Promise.all([click(buttons[0]), click(buttons[0])]);
+  const orders = messages.filter((m) => m.template?.name === 'purchase');
+  assert.equal(orders.length, 1);
+  assert.equal(orders[0].to, vendor.slice(1));
+  assert.deepEqual(files, ['Pankti-Stock-' + day + '.pdf', 'Pankti-PO-' + day + '.pdf']);
+  assert.equal((await api('/inventory/restock')).last.state, 'ordered');
+  await webhook({
+    statuses: [
+      {
+        id: 'wamid.2',
+        status: 'delivered',
+        biz_opaque_callback_data: orders[0].biz_opaque_callback_data,
+        recipient_id: vendor.slice(1),
+      },
+    ],
+  });
+  assert.equal((await api('/inventory/restock')).last.vendorDelivery, 'delivered');
+  const next = new Date(+at + 86400000);
+  await service.run(next);
+  const decline = messages.at(-1).template.components[2].parameters[0].payload;
+  await click(decline);
+  await click(decline.replace('decline', 'approve'));
+  assert.equal((await api('/inventory/restock')).last.state, 'declined');
+  assert.equal(messages.filter((m) => m.template?.name === 'purchase').length, 1);
+  await service.run(new Date(+next + 86400000));
+  const approve = messages.at(-1).template.components[1].parameters[0].payload;
+  await db.collection('inventory_items').updateOne({ _id: item }, { $set: { quantity: 3 } });
+  await click(approve);
+  assert.equal((await api('/inventory/restock')).last.state, 'stale');
+  await service.run(new Date(+next + 2 * 86400000));
+  assert.equal((await api('/inventory/restock')).last.state, 'clear');
+  assert.equal(messages.filter((m) => m.template?.name === 'purchase').length, 1);
+  assert.equal(await db.collection('bills').countDocuments({}), 0);
+  assert.equal(await db.collection('vendor_events').countDocuments({}), 0);
+});

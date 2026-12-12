@@ -1,3 +1,4 @@
+import { RestockSupplier } from './NightlyRestock.jsx';
 import { SavedShopLocation, ShopLocation } from './ShopLocation.jsx';
 import React, { useState } from 'react';
 import { LockKeyhole, Pencil } from 'lucide-react';
@@ -73,6 +74,7 @@ export function Profile({ profile, restaurant, onSaved }) {
         </footer>}
         {message && <p role="status">{message}</p>}
       </form>
+      {restaurant && <RestockSupplier ownerPhone={profile.phone}/>}
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { nightlyRestock } from './services/nightly-restock.mjs';
 import { datedForecast } from './services/dated-forecast.mjs';
 import {voiceLogger} from './services/voice-log.mjs';
 import {workspaceHistory} from './services/workspace-assistant.mjs';
@@ -66,6 +67,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
     );
   return {
     ...recipes,
+    restockService: channel => nightlyRestock(db,channel),
     workspaceHistory:workspaceHistory(db),
     async consumeVoiceProposal(restaurant,owner,id){
       const consumed=await db.collection('overview_questions').updateOne({_id:id,restaurant,owner,'answer.proposal':{$exists:true},consumed:{$exists:false},createdAt:{$gte:new Date(Date.now()-15*60000)}},{$set:{consumed:true}},options());

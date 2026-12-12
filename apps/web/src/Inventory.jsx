@@ -1,3 +1,4 @@
+import { RestockInventory } from './NightlyRestock.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownLeft,
@@ -157,6 +158,7 @@ export function Inventory({ revision, onSessionExpired }) {
                 Stock diary
               </button>
               <button type="button" aria-pressed={view === 'usage'} onClick={() => setView('usage')}>Daily usage</button>
+              <button type="button" aria-pressed={view === 'restock'} onClick={() => setView('restock')}>Nightly restock</button>
             </div>
             {view === 'ingredients' && items.length > 0 && (
               <label className="inv-search">
@@ -211,6 +213,8 @@ export function Inventory({ revision, onSessionExpired }) {
                 </div>
               )}
             </section>
+          ) : view === 'restock' ? (
+            <RestockInventory items={items} refresh={refresh}/>
           ) : view === 'usage' ? (
             <DailyUsage version={data.version} onSessionExpired={onSessionExpired} />
           ) : (

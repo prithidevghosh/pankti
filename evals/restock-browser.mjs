@@ -1,0 +1,71 @@
+import express from 'express';
+import test from 'node:test';
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { testDatabase } from '../server/test-database.mjs';
+import { createApp } from '../server/app.mjs';
+
+test('owners configure a supplier and refill quantities on desktop and phone', async (t) => {
+  const { name, db } = await testDatabase(t);
+  const { app, close } = await createApp({
+    database: name,
+    localPhoneOnly: true,
+    whatsapp: { ready: true, stockReady: true },
+  });
+  app.use(express.static('apps/web/dist'));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((r) => server.once('listening', r));
+  t.after(async () => {
+    await new Promise((r) => server.close(r));
+    await close();
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ channel: process.env.PANKTI_BROWSER_CHANNEL || undefined });
+  t.after(() => browser.close());
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    page.setDefaultTimeout(9000);
+    const r = await page.request.post(origin + '/api/auth/signup', {
+      data: {
+        phone: '+91980000' + String(width).padStart(4, '0'),
+        name: 'Owner',
+        businessName: 'QA Kitchen',
+        client: 'web',
+      },
+    });
+    assert.ok(r.ok(), await r.text());
+    const shop = await (await page.request.get(origin + '/api/workspace')).json();
+    await db
+      .collection('inventory_items')
+      .insertOne({
+        _id: String(width).padStart(64, '0'),
+        restaurant: shop.restaurant.id,
+        name: 'Onion',
+        category: 'vegetable',
+        englishLabel: true,
+        quantity: 0,
+        unit: 'kg',
+        threshold: null,
+      });
+    await page.goto(origin + '/#profile');
+    await page.getByRole('button', { name: 'Add supplier' }).click();
+    await page.getByLabel('Supplier name').fill('Market');
+    await page.getByLabel('Supplier WhatsApp number', { exact: true }).fill('9000000002');
+    await page.getByLabel('My supplier accepts').check();
+    await page.getByLabel('Send nightly stock reviews').check();
+    await page.getByRole('button', { name: 'Save supplier' }).click();
+    await page.getByText('Supplier settings saved.').waitFor();
+    await page.goto(origin + '/#inventory');
+    await page.getByRole('button', { name: 'Nightly restock', exact: true }).click();
+    await page.getByLabel('Ingredient', { exact: true }).selectOption({ label: 'Onion (kg)' });
+    await page.getByLabel('Refill quantity (kg)').fill('4');
+    await page.getByRole('button', { name: 'Save target' }).click();
+    await page.getByText('Refill target saved.').waitFor();
+    assert.equal(
+      (await db.collection('inventory_items').findOne({ restaurant: shop.restaurant.id })).refillTarget,
+      4,
+    );
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.close();
+  }
+});

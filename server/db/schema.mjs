@@ -150,8 +150,15 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 11) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 11) return;
+  if (latest?._id > 12) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 12) return;
+  if (latest?._id !== 11) await installThroughEleven(db,history,latest);
+  await db.collection('restock_reports').createIndex({token:1},{unique:true});
+  await db.collection('restock_reports').createIndex({restaurant:1,day:-1});
+  await db.collection('restaurants').createIndex({'restock.enabled':1},{partialFilterExpression:{'restock.enabled':true}});
+  await history.updateOne({_id:12},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+async function installThroughEleven(db,history,latest) {
   if (latest?._id !== 10) await installThroughTen(db,history,latest);
   const log = db.collection('voice_log');
   await log.createIndex({restaurant:1,createdAt:-1});

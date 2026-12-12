@@ -57,7 +57,7 @@ export const movement = z
 const hash = (...parts) => createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 const round = (n) => Math.round(n * 1e6) / 1e6;
 
-function stockIdentity(shop, name, unit) {
+export function stockIdentity(shop, name, unit) {
   const normalized = units.get(unit.toLowerCase()) ?? { unit: unit.toLowerCase(), factor: 1 };
   return { ...normalized, itemId: hash(shop, name.toLowerCase(), normalized.unit) };
 }

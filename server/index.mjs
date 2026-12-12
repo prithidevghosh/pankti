@@ -10,6 +10,7 @@ const { app, close } = await createApp({
   recipeWorker: true,
   weatherWorker: true,
   staffWorker: true,
+  restockWorker: true,
   networkDemo: localPhoneOnly && process.env.PANKTI_NETWORK_DEMO === 'true',
   otp: twilioVerify(),
   phoneEmailClientId: localPhoneOnly ? undefined : process.env.PHONE_EMAIL_CLIENT_ID?.trim(),
