@@ -135,6 +135,14 @@ test('refresh fills an existing recipe once; the active draft or confirmed kitch
     store.reviewOrder(shop, order.number, difference.revision),
   ]);
   assert.equal((await stock()).Mushrooms, 0.68);
+  const half = await sale(randomUUID(), 0.5);
+  await store.recordPayment(shop, half.id, 'upi');
+  assert.equal((await stock()).Mushrooms, 0.64);
+  const date = new Date(Date.parse(half.created) + 19800000).toISOString().slice(0, 10);
+  const usage = await store.dailyUsage(shop, date);
+  assert.equal(usage.orders, 3);
+  assert.equal(usage.ingredients.find(i => i.name === 'Mushrooms').sales, 0.36);
+  assert.deepEqual((await store.dailyUsage('another shop', date)).ingredients, []);
 });
 
 test('research distinguishes cited conversions and planning allowances and rejects a mismatched unit', async (t) => {

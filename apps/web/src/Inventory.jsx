@@ -13,6 +13,7 @@ import { request } from './api.js';
 import { InventoryEntry } from './InventoryEntry.jsx';
 import './inventory.css';
 import { stockMeasure } from './stock-measure.js';
+import { DailyUsage } from './DailyUsage.jsx';
 import { InventoryDashboard } from './InventoryDashboard.jsx';
 
 const date = (value) =>
@@ -155,6 +156,7 @@ export function Inventory({ revision, onSessionExpired }) {
               >
                 Stock diary
               </button>
+              <button type="button" aria-pressed={view === 'usage'} onClick={() => setView('usage')}>Daily usage</button>
             </div>
             {view === 'ingredients' && items.length > 0 && (
               <label className="inv-search">
@@ -209,6 +211,8 @@ export function Inventory({ revision, onSessionExpired }) {
                 </div>
               )}
             </section>
+          ) : view === 'usage' ? (
+            <DailyUsage version={data.version} onSessionExpired={onSessionExpired} />
           ) : (
             <section className="inv-activity" aria-label="Stock diary">
               {!activity.length ? (

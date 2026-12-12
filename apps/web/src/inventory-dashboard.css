@@ -150,3 +150,14 @@
   .stock-trend { display:block; }
   .stock-trend-title { justify-content:space-between; }
 }
+
+.inv-usage { padding:clamp(1rem,3vw,2rem); background:var(--paper,#fffcf5); color:inherit; }
+.inv-usage header { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:1.3rem; }
+.inv-usage h3 { margin:0; font-family:'Instrument Serif',Georgia,serif; font-size:2rem; font-weight:400; }
+.inv-usage header p { margin:.25rem 0 0; }
+.inv-usage label,.inv-usage small { display:block; font-size:.82rem; }
+.inv-usage input { display:block; margin-top:.25rem; padding:.45rem; font:inherit; color:inherit; background:transparent; border:1px solid #aca89d; }
+.inv-usage table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+.inv-usage th,.inv-usage td { padding:.65rem .25rem; text-align:end; border-bottom:1px solid #d8d3c7; }
+.inv-usage th:first-child { text-align:start; overflow-wrap:anywhere; }
+.inv-usage-gap,.inv-usage small { color:#7e451e; }

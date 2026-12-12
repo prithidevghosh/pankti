@@ -228,6 +228,34 @@ export function inventoryStore(db, transaction) {
     history = db.collection('inventory_entries');
   const invoices = db.collection('vendor_invoices');
   return {
+    async dailyUsage(restaurant, date) {
+      const midnight = Date.parse(date + 'T00:00:00+05:30');
+      const created = { $gte: new Date(midnight).toISOString(), $lt: new Date(midnight + 86400000).toISOString() };
+      const ingredients = new Map();
+      let orders = 0, incompleteOrders = 0;
+      const entries = history.find({ restaurant, created, mode: 'use', source: { $in: ['order', 'manual', 'voice'] } },
+        { projection: { source: 1, balances: 1, changes: 1, issues: 1, pending: 1 } });
+      for await (const entry of entries) {
+        const sale = entry.source === 'order';
+        // Reconciliation updates the original order's balances, including returns to stock.
+        const lines = sale && entry.balances ? entry.balances : entry.changes.map(c => ({ ...c, booked: -c.delta, needed: -c.delta }));
+        if (sale) {
+          orders++;
+          if ((entry.pending ?? Boolean(entry.issues?.length)) || lines.some(l => l.needed > l.booked)) incompleteOrders++;
+        }
+        for (const l of lines) {
+          if (!l.needed && !l.booked) continue;
+          const key = l.itemId;
+          const item = ingredients.get(key) ?? { name: l.name, unit: l.unit, sales: 0, kitchen: 0, short: 0 };
+          if (sale) {
+            item.sales = round(item.sales + l.booked);
+            item.short = round(item.short + Math.max(0, l.needed - l.booked));
+          } else item.kitchen = round(item.kitchen + l.booked);
+          ingredients.set(key, item);
+        }
+      }
+      return { date, orders, incompleteOrders, ingredients: [...ingredients.values()].sort((a,b) => a.name.localeCompare(b.name)) };
+    },
     pendingOrders: (restaurant, before = Number.MAX_SAFE_INTEGER) =>
       history
         .find(

@@ -26,6 +26,10 @@ export function registerInventory(
   });
   app.get('/api/inventory/orders/:number',async(req,res)=>res.json(await store.reviewOrder(requireRestaurant(req).id,z.coerce.number().int().positive().parse(req.params.number))));
   app.post('/api/inventory/orders/:number',async(req,res)=>res.json(await store.reviewOrder(requireRestaurant(req).id,z.coerce.number().int().positive().parse(req.params.number),z.string().length(64).parse(req.body.revision))));
+  app.get('/api/inventory/usage', async (req, res) => {
+    const date = z.iso.date().parse(req.query.date);
+    res.json(await store.dailyUsage(requireRestaurant(req).id, date));
+  });
   app.get('/api/inventory', async (req, res) => {
     const shop = requireRestaurant(req).id;
     await store.ensureEnglishInventory(shop, understand);
