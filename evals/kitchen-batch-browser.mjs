@@ -145,9 +145,9 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
         };
       }),
   });
-  await slip.getByText('0.8 g', { exact: true }).waitFor({ timeout: 15000 });
+  await slip.getByText('750 mg', { exact: true }).waitFor({ timeout: 15000 });
   await slip.getByText('22.5 ml', { exact: true }).waitFor();
-  await slip.getByText('0.4 g', { exact: true }).waitFor({ timeout: 15000 });
+  await slip.getByText('400 mg', { exact: true }).waitFor({ timeout: 15000 });
   assert.doesNotMatch(await slip.innerText(), /Reference estimate|planning allowance|Fixture mass/);
   await slip.getByRole('button', { name: 'Review kitchen batch' }).click();
   assert.equal(await slip.getByLabel('Batch quantity for Button mushrooms').inputValue(), '225');
@@ -177,13 +177,13 @@ test('voice-confirm a Mushroom Kadai batch, settle old usage, and compare a shel
   let stock = await inventory();
   assert.deepEqual(
     stock.items.map((i) => i.quantity),
-    [1.85, 0.094, 0.0996],
+    [1.85, 0.094, 0.099625],
   );
   await post('bills', { ...order, request: randomUUID() });
   stock = await inventory();
   assert.deepEqual(
     stock.items.map((i) => i.quantity),
-    [1.7, 0.088, 0.0992],
+    [1.7, 0.088, 0.09925],
   );
   await post('inventory/entries', {
     request: randomUUID(),

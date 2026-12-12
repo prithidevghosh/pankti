@@ -88,11 +88,25 @@ export function MenuRecipe({ item, onConfirmed, label }) {
       }}
     />
   );
-  function measure(i) {
-    if (i.mode === 'omit') return 'Skipped';
-    if (i.quantity == null || i.mode === 'pending')
-      return lookingUp ? 'Looking up…' : 'Needs measure';
+  function measure(i, target) {
     const d = single ? r.portions : 1;
+    if (i.mode === 'omit') return 'Skipped';
+    if (i.quantity == null || i.mode === 'pending') {
+      if (target?.volumeMl > 0) {
+        const tsp = /\b(?:tsp|teaspoons?)\b/i.test(target.sourceMeasure);
+        const tbsp = /\b(?:tbsp|tablespoons?)\b/i.test(target.sourceMeasure);
+        const divisor = tsp ? 5 : tbsp ? 15 : 1;
+        return (
+          <>
+            {amount.format(target.volumeMl / divisor / d)} {tsp ? 'tsp' : tbsp ? 'tbsp' : 'ml'}
+            <small>Weight pending</small>
+          </>
+        );
+      }
+      return lookingUp ? 'Looking up…' : 'Needs measure';
+    }
+    if (i.unit === 'g' && i.quantity / d < 1 && i.maxQuantity == null)
+      return amount.format((1000 * i.quantity) / d) + ' mg';
     return (
       amount.format(i.quantity / d) +
       (i.maxQuantity == null ? '' : '–' + amount.format(i.maxQuantity / d)) +
@@ -187,7 +201,7 @@ export function MenuRecipe({ item, onConfirmed, label }) {
                   {data.draft.lines.map((line, k) => (
                     <div key={k}>
                       <dt>{line.name}</dt>
-                      <dd>{measure(line)}</dd>
+                      <dd>{measure(line, !house && data.targets?.find((t) => t.index === k))}</dd>
                     </div>
                   ))}
                 </dl>
