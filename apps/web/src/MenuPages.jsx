@@ -1,6 +1,7 @@
 import { v4 as randomUUID } from 'uuid';
 import React, { useRef, useState } from 'react';
 import { useIndiaDay } from '../../../shared/use-india-day.js';
+import { MenuBook } from './MenuBook.jsx';
 import { MenuRecipe } from './MenuRecipe.jsx';
 import { Pencil } from 'lucide-react';
 import { asRupees } from './api.js';
@@ -71,7 +72,7 @@ function DishEditor({ row, busy, draft, onSave, onClose, onRemove }) {
   );
 }
 
-export function MenuPages({ rows, draft = false, active, setActive, busy, onSave, onRemove, onAvailability }) {
+export function MenuPages({ rows, shopName, draft = false, active, setActive, busy, onSave, onRemove, onAvailability }) {
   const day = useIndiaDay();
   const groups = new Map();
   const triggers = useRef(new Map());
@@ -83,9 +84,7 @@ export function MenuPages({ rows, draft = false, active, setActive, busy, onSave
     setActive(null);
     requestAnimationFrame(() => triggers.current.get(key)?.focus());
   }
-  return (
-    <div className="menu-pages">
-      {[...groups].map(([category, dishes]) => (
+  const renderChapter = (category, dishes) => (
         <section className="menu-chapter" key={category}>
           <h3>{category}</h3>
           <ul>
@@ -147,7 +146,8 @@ export function MenuPages({ rows, draft = false, active, setActive, busy, onSave
             })}
           </ul>
         </section>
-      ))}
-    </div>
   );
+  if (!draft && rows.length) return <MenuBook groups={groups} renderChapter={renderChapter}
+    locked={Boolean(active)} shopName={shopName} dishCount={rows.length} />;
+  return <div className="menu-pages">{[...groups].map(([category, dishes]) => renderChapter(category, dishes))}</div>;
 }

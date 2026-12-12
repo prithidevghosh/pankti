@@ -394,7 +394,7 @@ export function Vendors({ revision }) {
   );
 }
 
-export function Menu({ menu, onMenu, revision }) {
+export function Menu({ menu, onMenu, revision, shopName }) {
   const [dictating, setDictating] = useState(false);
   const [menuQuestion, setMenuQuestion] = useState(null);
   const [draft, setDraft] = useState([]);
@@ -406,8 +406,40 @@ export function Menu({ menu, onMenu, revision }) {
   const missing = remaining.filter(needsPrice);
   const conflicts = remaining.filter((row) => row.conflict);
   const skipped = draft.length - remaining.length;
+  const savedMenu = (menu.length > 0 || !draft.length) && (
+        <section className={menu.length ? "saved-menu" : "menu-folio"}>
+          {!menu.length && <header className="folio-heading">
+            <div>
+              <h2>Your menu</h2>
+              <p>Your saved dishes will appear here after you review a menu photo.</p>
+            </div>
+          </header>}
+          <MenuPages
+            rows={menu} shopName={shopName}
+            onAvailability={(item, available) => op.run(async () => {
+              const result = await request('/menu/availability', { method: 'PUT', body: [{ item: item.id, available }] });
+              onMenu(result.menu);
+              op.setMessage(item.name + (available ? ' is available again.' : ' is sold out for today.'));
+            })}
+            active={active}
+            setActive={setActive}
+            busy={op.busy || dictating}
+            onSave={async (row) => {
+              let saved = false;
+              await op.run(async () => {
+                const result = await request('/menu/' + row.id, { method: 'PUT', body: menuEntry(row) });
+                onMenu(result.menu);
+                saved = true;
+                op.setMessage('Changes saved.');
+              });
+              return saved;
+            }}
+          />
+        </section>
+      );
   return (
     <>
+      {!draft.length && menu.length > 0 && savedMenu}
       <section className="menu-import action-print">
         <img src="/menu-lettering.webp" alt="" />
         <div>
@@ -558,42 +590,9 @@ export function Menu({ menu, onMenu, revision }) {
           />
         </section>
       )}
+      {(draft.length > 0 || !menu.length) && savedMenu}
       <SpecialPhrases menu={menu} revision={revision} />
-      {(menu.length > 0 || !draft.length) && (
-        <section className="menu-folio">
-          <header className="folio-heading">
-            <div>
-              <h2>Your menu</h2>
-              <p>
-                {menu.length
-                  ? menu.length + ' saved ' + (menu.length === 1 ? 'dish' : 'dishes')
-                  : 'Your saved dishes will appear here after you review a menu photo.'}
-              </p>
-            </div>
-          </header>
-          <MenuPages
-            rows={menu}
-            onAvailability={(item, available) => op.run(async () => {
-              const result = await request('/menu/availability', { method: 'PUT', body: [{ item: item.id, available }] });
-              onMenu(result.menu);
-              op.setMessage(item.name + (available ? ' is available again.' : ' is sold out for today.'));
-            })}
-            active={active}
-            setActive={setActive}
-            busy={op.busy || dictating}
-            onSave={async (row) => {
-              let saved = false;
-              await op.run(async () => {
-                const result = await request('/menu/' + row.id, { method: 'PUT', body: menuEntry(row) });
-                onMenu(result.menu);
-                saved = true;
-                op.setMessage('Changes saved.');
-              });
-              return saved;
-            }}
-          />
-        </section>
-      )}
+
     </>
   );
 }
