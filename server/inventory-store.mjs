@@ -465,6 +465,7 @@ export function inventoryStore(db, transaction) {
                     ? (old?.threshold ?? null)
                     : round(row.threshold * factor),
               },
+              ...(old?.simulatedOpening && data.mode === 'count' && { $unset: { simulatedOpening: '' } }),
             },
             { upsert: true, session },
           );

@@ -165,7 +165,7 @@ export function InventoryDashboard({ items, activity, stale }) {
           <div>
             <div className="stock-source">
               <Activity size={14} />
-              {stale ? 'Last available stock' : 'Live inventory'}
+              {stale ? 'Last available stock' : stock.some(i => i.simulatedOpening) ? 'Includes simulated opening stock' : 'Live inventory'}
             </div>
             <h2>Stock on the shelf</h2>
           </div>
@@ -209,7 +209,7 @@ export function InventoryDashboard({ items, activity, stale }) {
                   ', ' +
                   stockMeasure(i.quantity, i.unit) +
                   ', ' +
-                  { empty: 'out of stock', low: 'running low', ready: 'on hand' }[status]
+                  (i.simulatedOpening ? 'simulated opening stock' : { empty: 'out of stock', low: 'running low', ready: 'on hand' }[status])
                 }
                 className={'stock-food ' + status}
                 onClick={() => setChoice(i._id)}
@@ -218,7 +218,7 @@ export function InventoryDashboard({ items, activity, stale }) {
                 <span className="stock-food-value">{stockMeasure(i.quantity, i.unit)}</span>
                 <strong>{i.name}</strong>
                 <small className="stock-state">
-                  {{ empty: 'Empty', low: 'Low', ready: 'On hand' }[status]}
+                  {i.simulatedOpening ? 'Simulated' : { empty: 'Empty', low: 'Low', ready: 'On hand' }[status]}
                 </small>
               </button>
             );
