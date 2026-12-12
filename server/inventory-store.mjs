@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { metricRecipe, stockBase } from './services/metric-recipe.mjs';
 import { stockPrintStore } from './services/stock-print.mjs';
 import { englishStockLines } from './services/stock-language.mjs';
 import { normalizeLegacyInventory } from './services/legacy-stock.mjs';
@@ -57,6 +58,85 @@ const round = (n) => Math.round(n * 1e6) / 1e6;
 function stockIdentity(shop, name, unit) {
   const normalized = units.get(unit.toLowerCase()) ?? { unit: unit.toLowerCase(), factor: 1 };
   return { ...normalized, itemId: hash(shop, name.toLowerCase(), normalized.unit) };
+}
+
+// The caller owns the bill transaction. A retry either sees the issued bill or
+// replays both writes after an aborted attempt.
+export async function recordOrderUsage(db, session, bill, menu) {
+  const { restaurant, created } = bill;
+  const stock = db.collection('inventory_items');
+  const issues = [],
+    changes = [],
+    required = new Map();
+  for (const line of bill.lines) {
+    const recipe = metricRecipe(menu.get(line.item)?.recipe);
+    if (!(recipe?.portions > 0)) {
+      issues.push(line.name + ' · no recipe yield recorded');
+      continue;
+    }
+    for (const ingredient of recipe.ingredients) {
+      const base = stockBase(ingredient.unit);
+      const label = line.name + ' · ' + ingredient.name;
+      if (!base || !(ingredient.quantity > 0) || ingredient.maxQuantity > ingredient.quantity) {
+        issues.push(label + ' · set a batch measure on the recipe slip');
+        continue;
+      }
+      const [unit, factor] = base;
+      const name = ingredient.name.normalize('NFKC').trim().replace(/\s+/g, ' ');
+      const id = ingredient.stockItem || stockIdentity(restaurant, name, unit).itemId;
+      const target = required.get(id) || { name, unit, quantity: 0 };
+      target.quantity += (ingredient.quantity * factor * line.quantity) / recipe.portions;
+      required.set(id, target);
+    }
+  }
+  const version = await increment(db, session, 'inventory:' + restaurant);
+  for (const [itemId, target] of required) {
+    const row = await stock.findOne({ restaurant, _id: itemId, unit: target.unit }, { session });
+    const needed = round(target.quantity);
+    if (!row) {
+      issues.push(
+        target.name +
+          ' · link a stock item on the recipe slip (' +
+          needed +
+          ' ' +
+          target.unit +
+          ' needed)',
+      );
+      continue;
+    }
+    const before = row.quantity,
+      after = round(Math.max(0, before - needed));
+    if (before < needed)
+      issues.push(row.name + ' · short by ' + round(needed - before) + ' ' + row.unit);
+    if (before === after) continue;
+    await stock.updateOne(
+      { restaurant, _id: itemId },
+      { $set: { quantity: after, updated: created } },
+      { session },
+    );
+    changes.push({
+      itemId,
+      name: row.name,
+      unit: row.unit,
+      before,
+      after,
+      delta: round(after - before),
+    });
+  }
+  await db.collection('inventory_entries').insertOne(
+    {
+      _id: 'order:' + bill._id,
+      restaurant,
+      created,
+      version,
+      source: 'order',
+      mode: 'use',
+      orderNumber: bill.number,
+      changes,
+      issues,
+    },
+    { session },
+  );
 }
 
 export function inventoryStore(db, transaction) {

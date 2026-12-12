@@ -8,7 +8,7 @@ import { connect, increment } from './db/mongo.mjs';
 import { vendorLedger } from './vendor-edits.mjs';
 import { recipeJobs, queuedRecipe, sameRecipe } from './recipe-jobs.mjs';
 import { whatsappStore } from './whatsapp-store.mjs';
-import { inventoryStore } from './inventory-store.mjs';
+import { inventoryStore, recordOrderUsage } from './inventory-store.mjs';
 import { openPhoneStore } from './phone-store.mjs';
 import { archiveWeather, captureOutletForecasts } from '../forecast/outlet-context.mjs';
 import { publishLedger } from '../forecast/publish-ledger.mjs';
@@ -320,6 +320,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
           lines,
         };
         await bills.insertOne(doc, { session });
+        await recordOrderUsage(db, session, doc, byId);
         return view(doc);
       });
     },

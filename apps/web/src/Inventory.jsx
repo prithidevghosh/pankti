@@ -29,7 +29,7 @@ const stateOf = (i) =>
   i.quantity === 0 ? 'empty' : i.threshold !== null && i.quantity <= i.threshold ? 'low' : 'ready';
 const stateName = { empty: 'Out of stock', low: 'Running low', ready: 'On hand' };
 const motionLabel = (entry) =>
-  entry.source === 'bill'
+  entry.source === 'order' ? 'Order #' + entry.orderNumber : entry.source === 'bill'
     ? entry.vendor || 'Vendor bill'
     : { receive: 'Received', use: 'Used in kitchen', count: 'Shelf count' }[entry.mode];
 const changeAmount = (c) => (c.delta > 0 ? '+' : '') + stockMeasure(c.delta,c.unit);
@@ -293,13 +293,14 @@ export function Inventory({ revision, onSessionExpired }) {
                               ? 'Bill ' + (a.billNumber || '')
                               : a.source === 'voice'
                                 ? 'Voice entry'
-                                : 'Manual entry'}
+                                : a.source === 'order' ? 'Recipe usage' : 'Manual entry'}
                           </small>
                           {a.changes.slice(0, 2).map((c, index) => (
                             <span key={index}>
                               {c.name} <b>{changeAmount(c)}</b>
                             </span>
                           ))}
+                          {a.issues?.length > 0 && <details><summary>Needs attention ({a.issues.length})</summary>{a.issues.map((issue, index) => <span key={index}>{issue}</span>)}</details>}
                           {a.changes.length > 2 && (
                             <details>
                               <summary>{a.changes.length - 2} more</summary>
