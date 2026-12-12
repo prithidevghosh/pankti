@@ -6,7 +6,7 @@ import pandas as pd
 from engine import LEVELS, calendar_inputs, day_of_service, forecast, strategies
 from evaluate_service import metrics
 from ingredients import recommend_ingredients, simulate
-from intake import prepare
+from intake import availability_history, prepare
 from policy import apply_policy
 from service import forecast as service_forecast
 
@@ -17,6 +17,27 @@ class ForecastTests(unittest.TestCase):
         self.panel = pd.DataFrame(
             {"tea": np.arange(40) % 5, "rice": np.arange(40) % 3}, index=self.dates
         )
+
+    def test_availability_keeps_sales_but_changes_the_dish_forecast(self):
+        dates = pd.date_range("2025-01-01", periods=10)
+        sales = pd.DataFrame({"paneer": [4] * 7 + [0, 1, 0], "rice": 3}, index=dates)
+        logs = [
+            dict(date="2025-01-08", item="paneer", status="constrained"),
+            dict(date="2025-01-09", item="paneer", status="constrained"),
+            dict(date="2025-01-10", item="tea", status="offered"),
+            dict(date="2025-01-11", item="rice", status="constrained"),
+        ]
+        history = availability_history(sales, logs, dates[-1])
+        self.assertTrue(history.paneer.iloc[-3:-1].isna().all())
+        self.assertEqual(history.paneer.iloc[-1], 0)
+        self.assertEqual(history.tea.count(), 1)
+        self.assertEqual(history.tea.iloc[-1], 0)
+        self.assertEqual(sales.paneer.iloc[-2], 1)
+        outputs = []
+        for panel in (sales, history):
+            out = service_forecast("shop", dates[-1], 1, panel=panel)
+            outputs.append(out.set_index("item_id").loc["paneer", "q50"])
+        self.assertGreater(outputs[1], outputs[0])
 
     def test_cutoff_panel_and_censoring(self):
         stamps = pd.Series(

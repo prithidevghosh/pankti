@@ -5,6 +5,31 @@ import pandas as pd
 from engine import day_of_service
 
 
+def availability_history(sales, observations, as_of):
+    """Keep confirmed offered zeros and omit constrained dish-days from demand fitting."""
+    if not observations:
+        return sales
+    history = sales.copy()
+    open_days = set(sales.dropna(how="all").index)
+    cutoff = pd.Timestamp(as_of)
+    for observation in observations:
+        day = pd.Timestamp(observation["date"])
+        if day > cutoff or day not in open_days:
+            continue
+        item = observation["item"]
+        if observation["status"] == "offered":
+            if item not in history:
+                history[item] = np.nan
+            if pd.isna(history.at[day, item]):
+                history.at[day, item] = 0
+        elif observation["status"] == "constrained":
+            if item in history:
+                history.at[day, item] = np.nan
+        else:
+            raise ValueError("Unknown dish availability status")
+    return history
+
+
 def prepare(
     lines, restaurant_id, as_of, *, cutoff=4, operating=None, menu=None, stockouts=None
 ):

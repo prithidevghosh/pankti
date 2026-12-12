@@ -6,7 +6,7 @@ import pandas as pd
 DAY = pd.Timedelta(days=1)
 
 
-def distribution(history, date, expected_traffic=None):
+def distribution(history, date, expected_traffic=None, recorded_volume=None):
     """Probability-weighted mean and expected marginal sales for each whole portion."""
     past = history.loc[history.index < date].dropna(how="all")
     eligible = past.columns[past.count() >= 7]
@@ -14,9 +14,14 @@ def distribution(history, date, expected_traffic=None):
     age = (date - recent.index).days.to_numpy()
     weights = np.exp2(-age / 28) * (1 + (recent.index.weekday == date.weekday()))
     if expected_traffic is not None and np.isfinite(expected_traffic):
-        traffic = recent.sum(axis=1, min_count=1).to_numpy()
+        traffic = (
+            recent.sum(axis=1, min_count=1)
+            if recorded_volume is None
+            else recorded_volume.reindex(recent.index)
+        ).to_numpy()
         distance = (np.log1p(traffic) - np.log1p(max(0, expected_traffic))) / 0.5
-        weights = weights * (0.1 + 0.9 * np.exp(-0.5 * distance**2))
+        similarity = 0.1 + 0.9 * np.exp(-0.5 * distance**2)
+        weights = weights * np.where(np.isfinite(similarity), similarity, 1.0)
     means = pd.Series(np.nan, index=eligible, dtype=float)
     blocks = []
     for index, key in enumerate(eligible):
@@ -62,7 +67,7 @@ def traffic_mean(means, traffic_forecast):
     return means * (max(0.0, traffic_forecast) / means.sum())
 
 
-def kitchen_forecast(predictions, history, origin, settings):
+def kitchen_forecast(predictions, history, origin, settings, *, recorded_sales=None):
     """Build tomorrow's kitchen forecast after calibration and explicit owner choices."""
     from engine import chronos
 
@@ -81,8 +86,9 @@ def kitchen_forecast(predictions, history, origin, settings):
         return result
     # Limit the auxiliary volume model to the recent service regime. Dish model
     # selection and its calibrated intervals still use their own longer history.
-    window = past.loc[origin - 62 * DAY : origin, eligible]
-    counts = window.sum(axis=1, min_count=1)
+    observed = past if recorded_sales is None else recorded_sales.reindex_like(past)
+    volume_history = observed.loc[:, eligible].sum(axis=1, min_count=1)
+    counts = volume_history.loc[origin - 62 * DAY : origin]
     means, blocks = distribution(past[eligible], target)
     if counts.count() >= 14:
         volume = float(
@@ -90,7 +96,7 @@ def kitchen_forecast(predictions, history, origin, settings):
                 counts.to_numpy()[None], counts.index, pd.date_range(target, periods=7)
             )[0, 0, 2]
         )
-        conditional, matched_blocks = distribution(past[eligible], target, volume)
+        conditional, matched_blocks = distribution(past[eligible], target, volume, volume_history)
         expected = traffic_mean(conditional, volume)
     else:
         expected, matched_blocks = means, blocks

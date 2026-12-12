@@ -11,6 +11,7 @@ import { httpError } from '../server/errors.mjs';
 import { connect } from '../server/db/mongo.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
 
+import { availabilityDays } from './availability.mjs';
 import { outletContext } from './outlet-context.mjs';
 
 const run = promisify(execFile);
@@ -81,7 +82,8 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
       '_id.restaurant': restaurant, '_id.date': { $lte: date }, 'forecastPolicy.selections': { $exists: true },
     }, { sort: { '_id.date': -1 }, projection: { forecastPolicy: 1 } });
     const {settings: contextSettings, context} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather);
-    await writeFile(settings, JSON.stringify({ ...contextSettings, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
+    const availability = await availabilityDays(db, restaurant, days[0], cutoff, cutoffHour);
+    await writeFile(settings, JSON.stringify({ ...contextSettings, availability, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
     let bytes;
     try {
@@ -96,6 +98,8 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
         bytes = await readFile(output);
       }
     } catch (error) {
+      if (error.stderr?.includes('No unconstrained dish history'))
+        throw httpError(422, 'No dish has usable sales history after menu availability is applied.');
       if (error.killed) throw httpError(504, 'The forecast timed out. Try again.');
       if (error.code === 'ENOENT' || error.stderr?.includes('ModuleNotFoundError'))
         throw httpError(503, 'The forecasting runtime needs Python and the Chronos-2 dependencies. Check PANKTI_FORECAST_PYTHON on the server.');

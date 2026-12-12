@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from engine import LEVELS, REVISION, data_panel, forecast as candidate_forecast, tier
+from intake import availability_history
 from menu_demand import kitchen_forecast
 from evaluate_service import origin_predictions
 from policy import select, apply_policy
@@ -412,6 +413,13 @@ def snapshot(args):
             if ids:
                 related["category_" + category] = history[ids].sum(axis=1, min_count=1)
         orders = pd.DataFrame(related, index=history.index)
+    recorded_sales = history
+    history = availability_history(recorded_sales, settings.get("availability"), args.as_of)
+    if history is not recorded_sales:
+        # Include explicit offered zeros before first sale while retaining every receipt.
+        recorded_sales = recorded_sales.reindex_like(history).combine_first(history)
+    if history.dropna(how="all").empty:
+        raise ValueError("No unconstrained dish history")
     out = forecast(
         args.restaurant,
         args.as_of,
@@ -492,12 +500,12 @@ def snapshot(args):
     out = recommend_portions(
         args.restaurant, args.as_of, predictions=out, settings=settings
     )
-    out = kitchen_forecast(out, history, args.as_of, settings)
+    out = kitchen_forecast(out, history, args.as_of, settings, recorded_sales=recorded_sales)
     date = (pd.Timestamp(args.as_of) + DAY).date().isoformat()
     dishes = []
     for row in out.loc[(out.horizon == 1) & out.q50.notna()].itertuples():
         series = (
-            history.loc[: args.as_of]
+            recorded_sales.loc[: args.as_of]
             .reindex(columns=[row.item_id])[row.item_id]
             .tail(14)
         )

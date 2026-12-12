@@ -17,7 +17,11 @@ export async function hostedForecast({input, orders, settings, restaurant, asOf,
       args:['service.py','--settings','settings.json','--restaurant',restaurant,'--input','daily.csv',
         '--as-of',asOf,'--source',source,'--output','result.json',...(orders ? ['--orders','orders.csv'] : [])],
       env:{HF_HUB_OFFLINE:'1',OPENBLAS_NUM_THREADS:'1'}});
-    if (cmd.exitCode !== 0) throw Error('Hosted forecast exited with status '+cmd.exitCode);
+    if (cmd.exitCode !== 0) {
+      if ((await cmd.stderr()).includes('No unconstrained dish history'))
+        throw Object.assign(Error('Insufficient dish history'), {stderr:'No unconstrained dish history'});
+      throw Error('Hosted forecast exited with status '+cmd.exitCode);
+    }
     const result = await sandbox.readFileToBuffer({path:'result.json'});
     if (!result) throw Error('Hosted forecast produced no result');
     return result;
