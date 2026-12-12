@@ -244,6 +244,26 @@ class ForecastTests(unittest.TestCase):
                 corrected.attrs["policy"]["fingerprint"], policy["fingerprint"]
             )
 
+    def test_calibration_supports_different_numeric_types_across_dish_groups(self):
+        from unittest.mock import patch
+
+        dates = pd.date_range("2024-01-01", periods=45)
+        days = np.arange(len(dates))
+        panel = pd.DataFrame({"daily": 1 + days % 5, "rare": (days % 9 == 0).astype(float)}, index=dates)
+
+        def synthetic(values, dates, future, *args):
+            return np.broadcast_to(np.nanmean(values,axis=1)[:,None,None],
+                                   (len(values),len(future),len(LEVELS))).astype(np.float32)
+
+        def choose(valid, modes, horizon):
+            method = "rolling_mean_7" if valid.intermittent.iloc[0] else "M1"
+            return "rolling_mean_7", method, [0.] * len(LEVELS)
+
+        with patch("evaluate_service.chronos",synthetic), patch("engine.chronos",synthetic), patch("service.select",choose):
+            result = service_forecast("mixed", dates[-1],panel=panel)
+            self.assertTrue(result.calibrated.all())
+            self.assertTrue(np.isfinite(result.q85).all())
+
     def test_calendar_vintage(self):
         from local_calendar import CalendarSettings, features
 

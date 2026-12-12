@@ -132,6 +132,8 @@ def forecast(
         selections = []
         errors = []
         if not validation.empty:
+            # Different winning methods return float32 model output or float64 sales rules.
+            validation["old_q85"] = np.nan
             for (h, group), valid in validation.groupby(["h", "intermittent"]):
                 if group and rare_prep != "legacy":
                     rare_specs[str(h)] = fit_rare(valid)
@@ -146,7 +148,7 @@ def forecast(
                     point=lambda v: v[method]
                 )
                 counts = fit_group(observed) if len(observed) else None
-                error_point = valid[method].copy()
+                error_point = valid[method].astype(float).copy()
                 if counts:
                     error_point.loc[observed.index] = apply_group(
                         observed, counts, observed.point
