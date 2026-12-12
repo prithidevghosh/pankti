@@ -1,0 +1,92 @@
+[
+  {
+    "outlet": "DLF Phase 1",
+    "serviceDates": [
+      "2025-01-24",
+      "2025-01-25",
+      "2025-01-26",
+      "2025-01-27",
+      "2025-01-28",
+      "2025-01-29",
+      "2025-01-30"
+    ],
+    "habitServed": 42,
+    "habitSurplus": 211,
+    "forecastServed": 6,
+    "forecastSurplus": 4,
+    "habitSold": 58,
+    "forecastSold": 58
+  },
+  {
+    "outlet": "Greater Kailash 2 (GK2)",
+    "serviceDates": [
+      "2025-01-24",
+      "2025-01-25",
+      "2025-01-26",
+      "2025-01-27",
+      "2025-01-28",
+      "2025-01-29",
+      "2025-01-30"
+    ],
+    "habitServed": 148,
+    "habitSurplus": 370,
+    "forecastServed": 63,
+    "forecastSurplus": 35,
+    "habitSold": 173,
+    "forecastSold": 173
+  },
+  {
+    "outlet": "Sector 135",
+    "serviceDates": [
+      "2025-01-23",
+      "2025-01-24",
+      "2025-01-25",
+      "2025-01-26",
+      "2025-01-28",
+      "2025-01-29",
+      "2025-01-30"
+    ],
+    "habitServed": 34,
+    "habitSurplus": 150,
+    "forecastServed": 11,
+    "forecastSurplus": 10,
+    "habitSold": 50,
+    "forecastSold": 48
+  },
+  {
+    "outlet": "Sector 4",
+    "serviceDates": [
+      "2025-01-24",
+      "2025-01-25",
+      "2025-01-26",
+      "2025-01-27",
+      "2025-01-28",
+      "2025-01-29",
+      "2025-01-30"
+    ],
+    "habitServed": 100,
+    "habitSurplus": 280,
+    "forecastServed": 42,
+    "forecastSurplus": 25,
+    "habitSold": 121,
+    "forecastSold": 120
+  },
+  {
+    "outlet": "Shahdara",
+    "serviceDates": [
+      "2025-01-02",
+      "2025-01-03",
+      "2025-01-04",
+      "2025-01-05",
+      "2025-01-06",
+      "2025-01-07",
+      "2025-01-08"
+    ],
+    "habitServed": 33,
+    "habitSurplus": 180,
+    "forecastServed": 9,
+    "forecastSurplus": 5,
+    "habitSold": 50,
+    "forecastSold": 49
+  }
+]
