@@ -7,7 +7,8 @@ import {createApp} from '../server/app.mjs';
 import {testDatabase} from '../server/test-database.mjs';
 import {randomUUID} from 'node:crypto';
 
-const noisy=process.argv[2]==='--room';
+const shared=process.argv[2]==='--shared';
+const noisy=shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -104,6 +105,14 @@ try{
     await page.getByRole('heading',{name:'Speak now'}).waitFor();
     await page.waitForTimeout(500);
   }
+  if(shared){
+    assert.equal(wavs.length,3,'Supply an incomplete Hindi phrase, its continuation, and a second speaker’s question');
+    const partial=page.waitForResponse(r=>r.url().endsWith('/turn-input') && r.ok());
+    await page.evaluate(bytes=>window.sayFixture(bytes),wavs.shift().toString('base64'));
+    assert.equal((await (await partial).json()).decision,'waiting');
+    assert.equal(await db.collection('overview_questions').countDocuments(),0,'A partial question was submitted');
+    console.log('The classifier waited for the unfinished Hindi question.');
+  }
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
     const sent=noisy && page.waitForRequest(r=>r.url().endsWith('/live/report'),{timeout:9000});
@@ -125,6 +134,13 @@ try{
       for(const stage of ['requested','generated','started','finished'])assert.ok(row.playback[stage],stage);
       assert.ok(!row.playback.interrupted && !row.playback.failed);
       console.log('Spoken reply reached the output analyser and finished:', report.language, report.text);
+      if(shared){
+        assert.equal(report.language,'hi-IN');
+        assert.equal(await db.collection('overview_questions').countDocuments(),index+1);
+        if(index===0)assert.match(row.transcript,/पूछना|रसोई/);
+        await page.waitForTimeout(450);
+        continue;
+      }
       break;
     }
     if(index>=2){

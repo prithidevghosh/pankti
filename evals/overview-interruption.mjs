@@ -81,10 +81,13 @@ try {
     checks++;
     return route.fulfill({
       json: intentional
-        ? { addressed: true, transcript: 'How much rice is left?', inputLanguage: 'en-IN' }
-        : { addressed: false },
+        ? { decision:'ready', addressed: true, transcript: 'How much rice is left?', inputLanguage: 'en-IN' }
+        : { decision:'background', addressed: false },
     });
   });
+  await page.route('**/overview/live/turn-input', route=>route.fulfill({
+    json:{decision:'ready',transcript:'How much rice is left?',inputLanguage:'en-IN'},
+  }));
   let directed=false, replyChecks=0, holdReport, holdSpeech, failSpeech=false, syntheses=0;
   const playback=[];
   await page.route('**/overview/*/playback',async route=>{
@@ -94,7 +97,7 @@ try {
   await page.route('**/overview/live/reply-input',async route=>{
     replyChecks++;
     assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
-    await route.fulfill({json:directed?{addressed:true,transcript:'And yesterday?',inputLanguage:'en-IN'}:{addressed:false}});
+    await route.fulfill({json:directed?{decision:'ready',addressed:true,transcript:'And yesterday?',inputLanguage:'en-IN'}:{decision:'background',addressed:false}});
   });
   await page.route('**/overview/live/report', async (route) => {
     if (reports > 0) assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));

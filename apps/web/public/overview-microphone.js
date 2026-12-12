@@ -99,10 +99,19 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     this.room = new RoomLevel();
     this.guardInterruption = true;
     this.waitForRelease = false;
+    this.sequence = 0;
+    this.probe = null;
     this.port.onmessage = ({ data }) => {
       if (data.finish && this.frames.length) {
         this.finish();
         this.waitForRelease = true;
+      }
+      if (this.probe && data.id === this.probe.id && data.decision) {
+        if (data.decision === 'ready') {
+          this.port.postMessage({type:'end', heard:data.heard});
+          this.resetTurn();
+        } else if (data.decision === 'background') this.discard();
+        else this.probe.waiting = true;
       }
       if (typeof data.guardInterruption === 'boolean') this.guardInterruption = data.guardInterruption;
     };
@@ -144,19 +153,41 @@ class OverviewMicrophone extends AudioWorkletProcessor {
       this.port.postMessage({ type: 'start' });
     } else this.frames.push(frame);
     this.quiet = level > threshold * 0.75 ? 0 : this.quiet + frame.length;
-    if (this.quiet >= sampleRate * 0.72 || this.frames.length * frame.length >= sampleRate * 27) {
-      this.finish();
+    if (this.probe && !this.quiet) {
+      // More speech invalidates any verdict about the earlier prefix.
+      this.port.postMessage({type:'resumed',id:this.probe.id});
+      this.probe=null;
+    }
+    if (!this.probe && this.quiet >= sampleRate * .55) {
+      this.probe={id:++this.sequence,waiting:false};
+      const pcm=this.samples();
+      this.port.postMessage({type:'pause',id:this.probe.id,pcm,rate:sampleRate},[pcm.buffer]);
+    }
+    if ((this.probe?.waiting && this.quiet >= sampleRate * 8) || this.frames.length*frame.length>=sampleRate*42) {
+      this.discard('Please ask again, or tap Send question when you finish.');
     }
     return true;
   }
-  finish() {
+  discard(hint) {
+    this.port.postMessage({type:'discard',hint});
+    this.resetTurn();
+  }
+  resetTurn() {
+    this.frames=[];
+    this.onset=this.quiet=0;
+    this.probe=null;
+  }
+  samples() {
     const pcm = new Int16Array(this.frames.length * this.frames[0].length);
     let index = 0;
     for (const block of this.frames)
       for (const x of block) pcm[index++] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+    return pcm;
+  }
+  finish() {
+    const pcm=this.samples();
     this.port.postMessage({ type: 'end', pcm, rate: sampleRate }, [pcm.buffer]);
-    this.frames = [];
-    this.onset = this.quiet = 0;
+    this.resetTurn();
   }
 }
 registerProcessor('overview-microphone', OverviewMicrophone);

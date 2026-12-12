@@ -24,7 +24,7 @@ export class LiveOverviewCall {
     await this.context.resume();
     if(this.abort.signal.aborted) return;
     await request('/overview/live',{body:{},signal:this.abort.signal});
-    await this.context.audioWorklet.addModule('/overview-microphone.js?v=4');
+    await this.context.audioWorklet.addModule('/overview-microphone.js?v=5');
     if(this.abort.signal.aborted) return;
     this.phase('Opening microphone');
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -102,8 +102,45 @@ export class LiveOverviewCall {
   mark(id,stage){
     void request('/overview/'+id+'/playback',{body:{stage}}).catch(()=>{});
   }
+  async checkPause(event){
+    const controller=new AbortController();
+    this.pauseRequest?.abort();
+    this.pauseRequest=controller;
+    const capture=this.capture;
+    try{
+      if(capture?.report)await capture.report.catch(()=>{});
+      if(controller.signal.aborted || this.abort.signal.aborted)return;
+      const body=new FormData();
+      body.append('audio',wave(event.pcm,event.rate),'question.wav');
+      body.append('checkTurn','true');
+      if(this.previousId)body.append('replyId',this.previousId);
+      if(capture?.opening)body.append('language',this.openingLanguage);
+      const endpoint=capture ? (capture.opening?'opening-input':'reply-input') : 'turn-input';
+      const heard=await request('/overview/live/'+endpoint,{body,signal:controller.signal});
+      if(!controller.signal.aborted){
+        this.processor.port.postMessage({id:event.id,decision:heard.decision,heard});
+      }
+    }catch{
+      if(!controller.signal.aborted && !this.abort.signal.aborted){
+        this.processor.port.postMessage({id:event.id,decision:'waiting'});
+        if(!capture)this.message('Couldn’t check the pause. Keep speaking or tap Send question.');
+      }
+    }finally{if(this.pauseRequest===controller)this.pauseRequest=null;}
+  }
   async handle(event) {
     if(this.abort.signal.aborted) return;
+    if(event.type==='pause')return this.checkPause(event);
+    if(event.type==='resumed'){
+      this.pauseRequest?.abort();
+      return;
+    }
+    if(event.type==='discard'){
+      this.pauseRequest?.abort();this.capture=null;
+      if(!this.opening && !this.protectReply){
+        this.message(event.hint || '');this.phase('Listening');
+      }
+      return;
+    }
     if(event.type==='start'){
       const tail=performance.now()<this.playbackTailUntil;
       if(this.opening || this.protectReply || tail){
@@ -117,11 +154,12 @@ export class LiveOverviewCall {
       return;
     }
     if(event.type!=='end')return;
-    const clip=wave(event.pcm,event.rate);
+    this.pauseRequest?.abort();
+    const clip=event.pcm && wave(event.pcm,event.rate);
     const capture=this.capture;
     this.capture=null;
-    let heard;
-    if(capture){
+    let heard=event.heard;
+    if(capture && !heard){
       // A shop edit may still be committing. Bind the follow-up to its saved result.
       if(capture.report)await capture.report.catch(()=>{});
       if(!this.current(capture.turn))return;
@@ -142,8 +180,8 @@ export class LiveOverviewCall {
         if(!this.opening && !this.protectReply)this.phase('Listening');
         return;
       }
-      this.opening=false;this.silence();
     }
+    if(capture){this.opening=false;this.silence();}
     const fields={turnId:randomUUID(),...this.period(),...(this.previousId && {previousId:this.previousId})};
     let body;
     if(heard){
@@ -224,7 +262,7 @@ export class LiveOverviewCall {
   recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.message(e.message);this.listen();}}
   fail(text){this.close();this.message(text);this.phase('Idle');}
   close(){
-    this.abort.abort();this.silence();
+    this.pauseRequest?.abort();this.abort.abort();this.silence();
     this.processor?.port.close();this.processor?.disconnect();this.source?.disconnect();this.mic?.getTracks().forEach(t=>t.stop());
     if(this.context && this.context.state!=='closed') void this.context.close();
   }

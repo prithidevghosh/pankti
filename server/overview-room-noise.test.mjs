@@ -4,24 +4,32 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../apps/web/public/overview-microphone.js', import.meta.url), 'utf8');
-function microphone(rate) {
+function microphone(rate, autoReady = true) {
   const events = [];
-  let Processor,
+  let processor, probeId, Processor,
     clock = 0,
     seed = 7;
   vm.runInNewContext(source, {
     sampleRate: rate,
     AudioWorkletProcessor: class {
-      port = { postMessage: (msg) => events.push({ type: msg.type, at: clock / rate }) };
+      port = { postMessage: (msg) => {
+        if(msg.type==='pause') {
+          probeId=msg.id;
+          if(autoReady)return;
+        }
+        events.push({type:msg.type,at:clock/rate});
+      } };
     },
     registerProcessor: (_, type) => {
       Processor = type;
     },
   });
-  const processor = new Processor();
+  processor = new Processor();
   processor.port.onmessage({ data: { guardInterruption: false } });
   return {
     events,
+    id:()=>probeId,
+    decide:(id,decision)=>processor.port.onmessage({data:{id,decision}}),
     send: () => processor.port.onmessage({ data: { finish: true } }),
     feed(seconds, { fan = false, speech = false } = {}) {
       const end = clock + Math.round(seconds * rate);
@@ -38,6 +46,10 @@ function microphone(rate) {
           samples[i] = room + voice;
         }
         processor.process([[samples], []]);
+        if(autoReady && probeId){
+          processor.port.onmessage({data:{id:probeId,decision:'ready'}});
+          probeId=null;
+        }
       }
     },
   };
@@ -84,4 +96,24 @@ test('sending a question twice delivers one turn and listening resumes after rel
     mic.events.map((e) => e.type),
     ['start', 'end', 'start', 'end'],
   );
+});
+
+test('a thinking pause keeps the first phrase and rejects a stale completion after speech resumes',()=>{
+  const mic=microphone(48000,false);
+  mic.feed(.5,{speech:true});mic.feed(.8);
+  const first=mic.id();
+  mic.decide(first,'waiting');
+  mic.feed(2);mic.feed(.7,{speech:true});mic.decide(first,'ready');
+  mic.feed(.8);
+  assert.notEqual(mic.id(),first);
+  mic.decide(mic.id(),'ready');
+  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','resumed','pause','end']);
+});
+
+test('background conversation produces no shop turn and a manual send supersedes a pending check',()=>{
+  const mic=microphone(16000,false);
+  mic.feed(.7,{speech:true});mic.feed(.8);mic.decide(mic.id(),'background');
+  mic.feed(.7,{speech:true});mic.feed(.8);
+  const check=mic.id();mic.send();mic.decide(check,'ready');
+  assert.deepEqual(mic.events.map(x=>x.type),['start','pause','discard','start','pause','end']);
 });
