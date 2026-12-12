@@ -85,7 +85,7 @@ try {
         : { addressed: false },
     });
   });
-  let replyChecks=0, holdReport, holdSpeech;
+  let directed=false, replyChecks=0, holdReport, holdSpeech, failSpeech=false, syntheses=0;
   const playback=[];
   await page.route('**/overview/*/playback',async route=>{
     playback.push(route.request().postDataJSON().stage);
@@ -94,7 +94,7 @@ try {
   await page.route('**/overview/live/reply-input',async route=>{
     replyChecks++;
     assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
-    await route.fulfill({json:{addressed:false}});
+    await route.fulfill({json:directed?{addressed:true,transcript:'And yesterday?',inputLanguage:'en-IN'}:{addressed:false}});
   });
   await page.route('**/overview/live/report', async (route) => {
     if (reports > 0) assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
@@ -106,7 +106,9 @@ try {
     });
   });
   await page.route('**/overview/*/speech',async route=>{
+    syntheses++;
     if(holdSpeech)await holdSpeech;
+    if(failSpeech)return route.fulfill({status:502,json:{error:'Speech unavailable'}});
     await route.fulfill({json:{audio:fixture.toString('base64')}});
   });
   await page.goto(origin);
@@ -181,10 +183,25 @@ try {
   assert.ok(replyChecks>before,'Noise during playback was checked');
   assert.equal(await page.evaluate(()=>window.stoppedPlayback),stopped);
   assert.equal(reports,3);
+  // Replay a saved answer and allow an intentional follow-up to interrupt it.
+  const generated=syntheses;
+  await page.getByRole('button',{name:'Play reply'}).click();
+  await state('Speaking').waitFor();
+  assert.equal(syntheses,generated,'Replay should use the downloaded audio');
+  directed=true;failSpeech=true;
+  await page.evaluate(()=>window.roomSound(.45));
+  await page.getByText('Heard 4',{exact:true}).waitFor();
+  await page.getByRole('alert').filter({hasText:'Tap Play reply'}).waitFor();
+  assert.equal(reports,4);
+  failSpeech=false;
+  await page.getByRole('button',{name:'Play reply'}).click();
+  await state('Speaking').waitFor();
+  await state('Listening').waitFor();
+  assert.equal(reports,4,'Retrying speech must not submit a second question or edit');
   await end();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
-  assert.ok(['started','finished'].every(stage=>playback.includes(stage)));
-  console.log('Greeting, shop lookup, speech preparation and playback survive room noise.');
+  assert.ok(['started','finished','interrupted','failed'].every(stage=>playback.includes(stage)));
+  console.log('Greeting, pending speech, playback with room noise, deliberate interruption, speech failure and replay passed.');
 } finally {
   await browser.close();
   await new Promise((r) => server.close(r));

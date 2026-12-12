@@ -12,8 +12,8 @@ function wave(pcm,rate){
   return new Blob([header.buffer,pcm],{type:'audio/wav'});
 }
 export class LiveOverviewCall {
-  constructor({phase, message, caption, period, changed}) {
-    Object.assign(this,{phase,message,caption,period,changed});
+  constructor({phase, message, caption, period, changed, replayable}) {
+    Object.assign(this,{phase,message,caption,period,changed,replayable});
     this.abort=new AbortController();
     this.turn=0;
     this.opening=true;
@@ -37,6 +37,12 @@ export class LiveOverviewCall {
     this.output=this.context.createAnalyser();
     this.output.fftSize=this.input.fftSize;
     this.output.connect(this.context.destination);
+    this.context.onstatechange=()=>{
+      if(this.abort.signal.aborted || this.context.state==='running' || !this.playingReplyId)return;
+      this.mark(this.playingReplyId,'failed');
+      this.silence();this.message('Audio playback paused. Tap Play reply to hear your answer.');
+      this.listen();
+    };
     this.frequencies=new Uint8Array(this.input.frequencyBinCount);
     this.processor=new AudioWorkletNode(this.context,'overview-microphone',{numberOfInputs:2});
     this.source.connect(this.processor,0,0);
@@ -156,7 +162,7 @@ export class LiveOverviewCall {
       const report=await this.reportPending;
       if(!this.current(turn))return;
       this.reportPending=null;this.previousId=report.id;
-      this.voiceId=report.voiceId;
+      this.voiceId=report.voiceId;this.replyAudio=null;this.replayable(Boolean(this.voiceId));
       this.caption(report.text,!report.voiceId,report.sections || []);
       try{localStorage.setItem('pankti.voice.language',report.language);}catch{}
       if(report.menuChanged || report.changed)this.changed();
@@ -171,18 +177,29 @@ export class LiveOverviewCall {
   listen(){
     this.protectReply=false;this.guardInterruption(false);this.phase('Listening');
   }
+  async replay(){
+    if(this.abort.signal.aborted || !this.voiceId || this.protectReply || this.playing)return;
+    // A button press can also restore an audio context suspended by the browser.
+    this.silence();
+    const turn=this.turn;
+    this.pending=new AbortController();
+    this.protectReply=true;this.guardInterruption(true);this.message('');this.phase('Preparing voice');
+    try{await this.context.resume();if(this.current(turn))await this.speakReply(turn);}
+    catch(error){if(this.current(turn))this.recover(error);}
+  }
   async speakReply(turn){
     const id=this.voiceId;
     this.phase('Preparing voice');
     try{
-      const audio=(await request('/overview/'+id+'/speech',{body:{},signal:this.pending.signal})).audio;
+      const audio=this.replyAudio || (await request('/overview/'+id+'/speech',{body:{},signal:this.pending.signal})).audio;
       if(!this.current(turn))return;
       if(this.context.state!=='running')throw Error('Audio playback paused.');
       await this.play(audio,turn,id);
+      if(this.current(turn))this.replyAudio=audio;
     }catch(error){
       if(!this.current(turn))return;
       this.mark(id,'failed');
-      this.message('Audio playback failed. Your answer is shown below.');
+      this.message('Your answer is saved. Tap Play reply to hear it.');
       this.listen();
     }
   }

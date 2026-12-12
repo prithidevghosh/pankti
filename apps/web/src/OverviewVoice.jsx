@@ -19,6 +19,7 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
   const [phase,setPhase]=useState('Idle'),[error,setError]=useState(''),[reply,setReply]=useState('');
   const [sections,setSections]=useState([]);
   const call=useRef(null), period=useRef(null);
+  const [canReplay,setCanReplay]=useState(false);
   const [textOnly,setTextOnly]=useState(false);
   period.current={date,days};
   useEffect(()=>()=>{call.current?.close();call.current=null;},[]);
@@ -29,8 +30,8 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
   }
   async function start(){
     if(call.current && !call.current.abort.signal.aborted) return;
-    setError('');setReply('');setSections([]);setTextOnly(false);setPhase('Connecting');
-    const session=new LiveOverviewCall({phase:setPhase,message:setError,changed:onMenuChanged,caption:(text,onlyText,rows)=>{setReply(text);setTextOnly(onlyText);setSections(rows);},period:()=>period.current});
+    setError('');setReply('');setSections([]);setTextOnly(false);setCanReplay(false);setPhase('Connecting');
+    const session=new LiveOverviewCall({phase:setPhase,message:setError,changed:onMenuChanged,caption:(text,onlyText,rows)=>{setReply(text);setTextOnly(onlyText);setSections(rows);},replayable:setCanReplay,period:()=>period.current});
     call.current=session;
     try{await session.start();}
     catch(e){if(call.current===session&&!session.abort.signal.aborted)session.fail(e.name==='NotAllowedError'?'Allow microphone access to start a conversation.':e.message);}
@@ -47,6 +48,7 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
         <p>{hint}</p>
       </div>
       {error && <p role="alert" className="conversation-error">{error}</p>}
+      {phase==='Listening' && canReplay && <button type="button" className="conversation-control conversation-start" onClick={()=>call.current?.replay()}><Volume2 size={16}/>Play reply</button>}
       {phase==='Listening to you' && <button type="button" className="conversation-control conversation-start" onClick={()=>call.current?.sendQuestion()}>Send question</button>}
       <button type="button" className={'conversation-control'+(active?'':' conversation-start')} onClick={active?end:start}>
         {active?<PhoneOff size={16}/>:<AudioLines size={19}/>}
