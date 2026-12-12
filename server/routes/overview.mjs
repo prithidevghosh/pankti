@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { overviewAnswer,speechLanguages } from '../services/overview-question.mjs';
 import { httpError } from '../errors.mjs';
 
-export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud}) {
+export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,invoke,staffBlocked}) {
   const greet=greetingFor(readAloud);
   app.post('/api/overview/live/greeting',async(req,res)=>{
     requireRestaurant(req);
@@ -22,7 +22,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     const shop=requireRestaurant(req);
     const id=z.uuid().optional().parse(req.body.turnId) || randomUUID();
     const inputHash=createHash('sha256').update(req.file?.buffer || String(req.body.question)).update(JSON.stringify([req.body.previousId,req.body.date,req.body.days])).digest('hex');
-    const respond=(answer,transcript)=>res.json({...answer,...(legacy && {transcript}),id,voiceId:speechLanguages.has(answer.language) && answer.text.length<=2500?id:null});
+    const respond=({proposal,...answer},transcript)=>res.json({...answer,...(legacy && {transcript}),id,voiceId:speechLanguages.has(answer.language) && answer.text.length<=2500?id:null});
     const saved=await store.overviewReply(shop.id,id);
     if(saved){
       if(saved.inputHash!==inputHash) throw httpError(409,'This turn identifier was already used.');
@@ -45,7 +45,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       ...(text === question && { englishGloss: heard?.englishGloss }),
     });
     const answer=await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
-      shop,uid:req.uid,turnId:id,commit,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.inputLanguage,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
+      shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,previousAnswer:previous?.answer,previousQuestion:previous?.transcript,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.inputLanguage,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
     });
     respond(committed?answer:await commit(()=>answer),question);
   });

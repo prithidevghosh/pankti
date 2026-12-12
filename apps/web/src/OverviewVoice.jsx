@@ -29,7 +29,7 @@ export function OverviewVoice({date,days,visible,onMenuChanged}) {
     <div className="conversation-copy">
       <h2>{active?'In conversation':'Talk to Pankti'}</h2>
       {active ? <p className="conversation-state" role="status"><i/>{phase}</p>
-        : <p>Ask about your sales, bills or supplier payments.</p>}
+        : <p>Ask about stock, suppliers or tomorrow’s prep, or tell Pankti what to update.</p>}
       {reply && <p className="conversation-reply" aria-live="polite">{reply}</p>}
       {sections.filter(s=>s.rows.length>3 || s.clipped).map(s=><details key={s.key} className="conversation-results">
         <summary>{s.title} ({s.rows.length})</summary>

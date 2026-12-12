@@ -1,3 +1,4 @@
+import {workspaceAnswer,confirmWorkspace} from './workspace-assistant.mjs';
 import {toolNames} from './shop-tool-catalog.mjs';
 import {performShopAction} from './shop-actions.mjs';
 import {detailKeys,menuAction,operationalDetails} from './overview-operations.mjs';
@@ -26,7 +27,11 @@ export const speechLanguages = new Set(Object.keys(voiceLanguages));
 const money = new Set(['billedSales','collections','paidValue','outstanding','vendorPurchases','vendorPaid','vendorDue']);
 
 export async function overviewAnswer(store, understand, restaurant, transcript, selected, today=indiaDay(), context={}) {
-  const plan = planSchema.parse(await understand('overview',transcript,{today,previousBillRefs:context.previousBillRefs,previousVendorRefs:context.previousVendorRefs,inputLanguage:context.detectedLanguage,previousLanguage:context.previousLanguage,referencedMenuItems:context.previousMenuRefs?.length || 0,pendingAvailability:context.pendingAvailability,pendingTool:context.priorWork?.kind,priorQuestion:context.priorWork?.question,previousFacts:context.previousFacts || []}));
+  if(context.previousAnswer?.proposal) {
+    const confirmed=await confirmWorkspace(store,understand,transcript,context);
+    if(confirmed) return confirmed;
+  }
+  const plan = planSchema.parse(await understand('overview',transcript,{today,previousQuestion:context.previousQuestion,previousAnswer:context.previousAnswer?.text,previousBillRefs:context.previousBillRefs,previousVendorRefs:context.previousVendorRefs,inputLanguage:context.detectedLanguage,previousLanguage:context.previousLanguage,referencedMenuItems:context.previousMenuRefs?.length || 0,pendingAvailability:context.pendingAvailability,pendingTool:context.priorWork?.kind,priorQuestion:context.priorWork?.question,previousFacts:context.previousFacts || []}));
   const detected=locale(context.detectedLanguage);
   const previous=locale(context.previousLanguage);
   const planned=locale(plan.language);
@@ -38,6 +43,8 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   const copy = labels[language];
   if (plan.scope==='outside') return {language,text:scopeReply(language),facts:[]};
   if(plan.scope==='shop' && plan.action){
+    if(['workspaceRead','workspaceEdit'].includes(plan.action.kind))
+      return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:plan.action.kind==='workspaceEdit'});
     if(['enable','disable'].includes(plan.action.kind))
       return menuAction(store,understand,restaurant,transcript,plan.action,context.previousMenuRefs || [],language,context.commit);
     if(!context.commit) throw httpError(422,'Start a conversation to record this change.');

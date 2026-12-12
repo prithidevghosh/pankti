@@ -1,5 +1,7 @@
 // These are shop capabilities, not phrases or commands owners have to memorize.
 export const shopTools={
+  workspaceRead:'Investigate shop questions across vendors, purchases, inventory, sales, recipes, prep forecasts, weather, bank/UPI, staff, audits or comparisons. Use for questions beyond the simple metrics.',
+  workspaceEdit:'Carry out an explicit shop change to inventory, recipes, prep, staff, recipient, hours, location or reconciliation. Can first inspect multiple records.',
   enable:'Make a named or previously identified menu item available.',
   disable:'Mark a menu item sold out for today.',
   billBalance:'Read the received and outstanding amounts of one identified customer bill.',

@@ -1,3 +1,4 @@
+import {dashboardBridge} from './services/workspace-tools.mjs';
 import { startWeatherCapture } from '../forecast/outlet-context.mjs';
 import {batchSave,voiceChanges} from './services/house-batch.mjs';
 import {metricUnits,recipeRevision} from './services/metric-recipe.mjs';
@@ -72,6 +73,7 @@ export async function createApp({
   const stopWeather = weatherWorker ? startWeatherCapture(store) : null;
   const stopWorker = recipeWorker ? startRecipeWorker(store) : null;
   const app = express();
+  const {api:dashboard,invoke}=dashboardBridge(app);
   app.disable('x-powered-by');
   const publicDemo = localPhoneOnly && !phoneEmailClientId && (allowHostedPhoneOnly || networkDemo);
   if (publicDemo && whatsapp.ready) whatsapp = {...whatsapp, ready:false, blocked:true};
@@ -135,7 +137,7 @@ export async function createApp({
     if (!req.restaurant) throw httpError(409, 'Save your business name in Profile first.');
     return req.restaurant;
   };
-  app.get('/api/workspace', async (req, res) => {
+  dashboard.get('/api/workspace', async (req, res) => {
     const id = req.restaurant?.id;
     res.json({
       profile: await store.accountDetails(req.uid),
@@ -144,7 +146,7 @@ export async function createApp({
       pendingBill: id ? await store.pendingBill(id) : null,
     });
   });
-  app.put('/api/profile', async (req, res) => {
+  dashboard.put('/api/profile', async (req, res) => {
     const values = z.object({ name: shortText, businessName: shortText, city: z.string().trim().max(96), location: shopLocation.optional(), serviceHours: serviceHours.nullish(), gstBps: z.number().int().min(0).max(10000).optional() }).strict().parse(req.body);
     const profile = await store.updateProfile(req.uid, values);
     res.json({ profile, restaurant: await workspace(await store.restaurantFor(req.uid)) });
@@ -165,12 +167,12 @@ export async function createApp({
     if(next && wakeRecipes)await wakeRecipes(shop,next);
     res.status(202).json({scheduled:Boolean(next)});
   });
-  app.get('/api/menu/:id/recipe', async (req,res) => {
+  dashboard.get('/api/menu/:id/recipe', async (req,res) => {
     const row = await store.recipeFor(requireRestaurant(req).id,req.params.id);
     if (!row) throw httpError(404,'Menu item not found.');
     res.json({status:row.recipeWork?.status ?? 'queued',...await store.draftView(req.restaurant.id,row.recipe),workKind:row.recipeWork?.kind,recipe:row.recipe ?? null, revision:row.recipe?recipeRevision(row.recipe):null});
   });
-  app.put('/api/menu/:id/recipe/batch',async(req,res)=>{
+  dashboard.put('/api/menu/:id/recipe/batch',async(req,res)=>{
     res.json(await store.confirmBatch(requireRestaurant(req).id,req.params.id,batchSave.parse(req.body)));
   });
   app.post('/api/menu/:id/recipe/voice',upload.single('audio'),async(req,res)=>{
@@ -228,7 +230,7 @@ export async function createApp({
       throw httpError(404, 'Menu item not found.');
     res.json({ menu: await store.menuFor(restaurant.id) });
   });
-  app.get('/api/phrases', async (req, res) =>
+  dashboard.get('/api/phrases', async (req, res) =>
     res.json({ phrases: await store.phrasesFor(requireRestaurant(req).id) }),
   );
   const phraseBody = z.object({ name: shortText, lines: basketSchema.refine((lines) => lines.length > 0) });
@@ -241,14 +243,14 @@ export async function createApp({
   app.delete('/api/phrases/:id', async (req, res) =>
     res.json({ phrases: await store.forgetPhrase(requireRestaurant(req).id, req.params.id) }),
   );
-  registerPrep(app, { store, requireRestaurant, readServiceWeather, forecastOptions });
-  registerOverview(app,{ store, requireRestaurant, upload, speech, understand, readAloud });
+  registerPrep(dashboard, { store, requireRestaurant, readServiceWeather, forecastOptions });
+  registerOverview(app,{ invoke, staffBlocked:whatsapp.blocked, store, requireRestaurant, upload, speech, understand, readAloud });
   if(whatsapp.blocked)
     app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
-  registerStaff(app,{store,requireRestaurant,channel:whatsapp});
-  registerInventory(app, { store, requireRestaurant, upload, speech, understand,drawIngredient });
-  registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
-  registerVendorsRoutes(app, { store, requireRestaurant });
+  registerStaff(dashboard,{store,requireRestaurant,channel:whatsapp});
+  registerInventory(dashboard, { store, requireRestaurant, upload, speech, understand,drawIngredient });
+  registerVendorInvoices(dashboard, { store, requireRestaurant, upload, readInvoice, speech, understand });
+  registerVendorsRoutes(dashboard, { store, requireRestaurant });
   app.post('/api/voice/:task', upload.single('audio'), async (req, res) => {
     const task = z
       .enum(['onboarding', 'menu', 'order', 'phrase', 'vendor', 'vendorEdit'])
@@ -287,7 +289,7 @@ export async function createApp({
     await store.saveQr(restaurant.id, uri, payee);
     res.json({ restaurant: await workspace(await store.restaurantFor(req.uid)) });
   });
-  registerBillsRoutes(app, { store, requireRestaurant });
+  registerBillsRoutes(dashboard, { store, requireRestaurant });
   app.use('/api', (_req, res) => res.status(404).json({ error: 'This route is unavailable.' }));
   app.use((error, _req, res, _next) => {
     if (error instanceof ZodError)
