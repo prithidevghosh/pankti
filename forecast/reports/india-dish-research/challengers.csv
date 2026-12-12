@@ -1,35 +1,44 @@
 dataset,period,method,holiday,menu_sold,dish_days,positive,sold,hits,absolute,excess,filled,prep_on_zero
 Delhi,earlier,fill-first allocation,13,13035.0,31946,6800,12863.0,1981,12823.0,6528.0,6568.0,4951.0
+Delhi,earlier,joint hit-fill-surplus,13,13035.0,31946,6800,12863.0,2575,13177.0,6705.0,6391.0,5904.0
 Delhi,earlier,one each (diagnostic),13,13035.0,31946,6800,12863.0,4093,31209.0,25146.0,6800.0,25146.0
 Delhi,earlier,rounded seven-service mean,13,13035.0,31946,6800,12863.0,1766,12479.0,5525.0,5909.0,4203.0
 Delhi,earlier,sale-size batches,13,13035.0,31946,6800,12863.0,2813,15404.0,7808.0,5267.0,7638.0
 Delhi,earlier,sale-size batches with calendar,13,13035.0,31946,6800,12863.0,2811,15402.0,7807.0,5268.0,7635.0
 Delhi,final seven,fill-first allocation,8,1909.0,5068,985,1890.0,298,1922.0,969.0,937.0,785.0
 Delhi,final seven,fill-first at production budget,8,1909.0,5068,985,1890.0,278,5018.0,4696.0,1568.0,3513.0
+Delhi,final seven,joint at production budget,8,1909.0,5068,985,1890.0,472,3924.0,3461.0,1427.0,2786.0
+Delhi,final seven,joint hit-fill-surplus,8,1909.0,5068,985,1890.0,359,2004.0,1010.0,896.0,916.0
 Delhi,final seven,one each (diagnostic),8,1909.0,5068,985,1890.0,588,4988.0,4083.0,985.0,4083.0
 Delhi,final seven,rounded seven-service mean,8,1909.0,5068,985,1890.0,237,1845.0,785.0,830.0,617.0
 Delhi,final seven,sale-size batches,8,1909.0,5068,985,1890.0,384,2289.0,1152.0,753.0,1122.0
 Delhi,final seven,sale-size batches at production budget,8,1909.0,5068,985,1890.0,566,3944.0,3172.0,1118.0,3103.0
 Delhi,final seven,sale-size batches with calendar,8,1909.0,5068,985,1890.0,383,2292.0,1154.0,752.0,1123.0
 Jalgaon,earlier,fill-first allocation,0,189.0,119,58,189.0,16,194.0,85.0,80.0,67.0
+Jalgaon,earlier,joint hit-fill-surplus,0,189.0,119,58,189.0,21,198.0,87.0,78.0,75.0
 Jalgaon,earlier,one each (diagnostic),0,189.0,119,58,189.0,31,192.0,61.0,58.0,61.0
 Jalgaon,earlier,rounded seven-service mean,0,189.0,119,58,189.0,12,210.0,89.0,68.0,70.0
 Jalgaon,earlier,sale-size batches,0,189.0,119,58,189.0,27,213.0,81.0,57.0,75.0
 Jalgaon,earlier,sale-size batches with calendar,0,189.0,119,58,189.0,27,213.0,81.0,57.0,75.0
 Jalgaon,final seven,fill-first allocation,2,119.0,119,44,119.0,14,108.0,58.0,69.0,41.0
 Jalgaon,final seven,fill-first at production budget,2,119.0,119,44,119.0,11,375.0,366.0,110.0,178.0
+Jalgaon,final seven,joint at production budget,2,119.0,119,44,119.0,11,318.0,307.0,108.0,153.0
+Jalgaon,final seven,joint hit-fill-surplus,2,119.0,119,44,119.0,13,120.0,64.0,63.0,50.0
 Jalgaon,final seven,one each (diagnostic),2,119.0,119,44,119.0,20,150.0,75.0,44.0,75.0
 Jalgaon,final seven,rounded seven-service mean,2,119.0,119,44,119.0,7,122.0,62.0,59.0,43.0
 Jalgaon,final seven,sale-size batches,2,119.0,119,44,119.0,15,160.0,80.0,39.0,76.0
 Jalgaon,final seven,sale-size batches at production budget,2,119.0,119,44,119.0,16,182.0,143.0,80.0,118.0
 Jalgaon,final seven,sale-size batches with calendar,2,119.0,119,44,119.0,14,162.0,81.0,38.0,76.0
 Kolkata,earlier,fill-first allocation,6,925.0,7012,446,894.0,77,1376.0,715.0,233.0,679.0
+Kolkata,earlier,joint hit-fill-surplus,6,925.0,7012,446,894.0,100,1410.0,732.0,216.0,720.0
 Kolkata,earlier,one each (diagnostic),6,925.0,7012,446,894.0,266,7014.0,6566.0,446.0,6566.0
 Kolkata,earlier,rounded seven-service mean,6,925.0,7012,446,894.0,64,1224.0,530.0,200.0,494.0
 Kolkata,earlier,sale-size batches,6,925.0,7012,446,894.0,102,1510.0,782.0,166.0,782.0
 Kolkata,earlier,sale-size batches with calendar,6,925.0,7012,446,894.0,102,1508.0,781.0,167.0,781.0
 Kolkata,final seven,fill-first allocation,2,144.0,1080,69,138.0,11,192.0,81.0,27.0,79.0
 Kolkata,final seven,fill-first at production budget,2,144.0,1080,69,138.0,21,427.0,363.0,74.0,339.0
+Kolkata,final seven,joint at production budget,2,144.0,1080,69,138.0,27,423.0,361.0,76.0,347.0
+Kolkata,final seven,joint hit-fill-surplus,2,144.0,1080,69,138.0,19,188.0,79.0,29.0,79.0
 Kolkata,final seven,one each (diagnostic),2,144.0,1080,69,138.0,43,1080.0,1011.0,69.0,1011.0
 Kolkata,final seven,rounded seven-service mean,2,144.0,1080,69,138.0,8,171.0,53.0,20.0,52.0
 Kolkata,final seven,sale-size batches,2,144.0,1080,69,138.0,19,192.0,81.0,27.0,81.0

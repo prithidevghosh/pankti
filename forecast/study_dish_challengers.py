@@ -11,7 +11,27 @@ from study_dish_production import metrics
 from study_india_errors import HERE, REFERENCE, sources
 
 
-def plans(history, date, weights, budget):
+def choose_batches(utilities, budget):
+    """Maximize total expected utility with at most the available number of portions."""
+    best = np.zeros(budget + 1)
+    choices = np.zeros((len(utilities), budget + 1), dtype=int)
+    for i, options in enumerate(utilities):
+        updated = best.copy()
+        for q, value in enumerate(options[1 : budget + 1], start=1):
+            candidate = best[:-q] + value
+            take = candidate > updated[q:] + 1e-12
+            updated[q:] = np.where(take, candidate, updated[q:])
+            choices[i, q:][take] = q
+        best = updated
+    out = np.zeros(len(utilities), dtype=int)
+    remaining = budget
+    for i in reversed(range(len(utilities))):
+        out[i] = choices[i, remaining]
+        remaining -= out[i]
+    return out
+
+
+def plans(history, weights, budget):
     """Estimate a count distribution per dish. Missing observations carry no weight."""
     values = history.to_numpy(dtype=float)
     valid = np.isfinite(values)
@@ -19,6 +39,7 @@ def plans(history, date, weights, budget):
     filled = np.nan_to_num(values)
     hit_proposals = []
     marginal_units = []
+    marginal_sales = []
     for quantity in range(1, int(np.ceil(filled.max())) + 1):
         hit_prob = (
             weights
@@ -31,6 +52,7 @@ def plans(history, date, weights, budget):
         )
         hit_proposals.append(hit_prob)
         extra_sale = weights @ np.clip(filled - (quantity - 1), 0, 1) / mass
+        marginal_sales.append(extra_sale)
         marginal_units.extend(
             (prob, quantity, index) for index, prob in enumerate(extra_sale) if prob > 0
         )
@@ -51,8 +73,17 @@ def plans(history, date, weights, budget):
     marginal_units.sort(key=lambda unit: (-unit[0], unit[1], unit[2]))
     for _, _, i in marginal_units[:budget]:
         cover[i] += 1
-    return pd.Series(target, index=history.columns), pd.Series(
-        cover, index=history.columns
+    joint = np.zeros(n)
+    if hit_proposals:
+        q = np.arange(1, len(hit_proposals) + 1)[:, None]
+        served = np.cumsum(marginal_sales, axis=0)
+        # Illustrative tradeoff: one point per filled portion or hit and a 0.1-point
+        # penalty per surplus portion. The same weights apply at every outlet.
+        utility = served + np.stack(hit_proposals) - 0.1 * (q - served)
+        options = np.vstack([np.zeros(n), utility]).T
+        joint = choose_batches(options, budget)
+    return tuple(
+        pd.Series(values, index=history.columns) for values in (target, cover, joint)
     )
 
 
@@ -105,11 +136,11 @@ def run(root, jalgaon, saved_days):
             capacity = int(
                 np.floor(prior.sum(axis=1, min_count=1).tail(7).mean() + 0.5)
             )
-            batch, cover = plans(hist, date, w, capacity)
-            cal_batch, _ = (
-                plans(hist, date, calendar_w, capacity)
+            batch, cover, joint = plans(hist, w, capacity)
+            cal_batch, _, _ = (
+                plans(hist, calendar_w, capacity)
                 if special[-1]
-                else (batch, None)
+                else (batch, None, None)
             )
             methods = {
                 "one each (diagnostic)": pd.Series(1.0, index=hist.columns),
@@ -119,14 +150,16 @@ def run(root, jalgaon, saved_days):
                 "sale-size batches": batch,
                 "sale-size batches with calendar": cal_batch,
                 "fill-first allocation": cover,
+                "joint hit-fill-surplus": joint,
             }
             if date in issued.index:
                 cap = int(issued.loc[date, "prepared"])
-                same_target, same_cover = plans(hist, date, w, cap)
+                same_target, same_cover, same_joint = plans(hist, w, cap)
                 methods.update(
                     {
                         "sale-size batches at production budget": same_target,
                         "fill-first at production budget": same_cover,
+                        "joint at production budget": same_joint,
                     }
                 )
             for name, plan in methods.items():
