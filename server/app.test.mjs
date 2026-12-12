@@ -543,8 +543,11 @@ test('checking a conversational pause can wait, ignore chatter or accept either 
   let decision='waiting';
   const call=await start(t,{database,speech:async()=>({transcript:'question',language:'hi-IN'}),
     understand:async(task)=>{assert.equal(task,'conversationTurn');return {decision};}});
-  await call('/workspace',{method:'POST',body:restaurant});
+  const {restaurant:shop}=await call('/workspace',{method:'POST',body:restaurant});
+  const attempt=randomUUID();
+  await call('/overview/live/activity',{method:'POST',body:{attempt,stage:'micReady'}});
   const body=new FormData();
+  body.append('attempt',attempt);
   body.append('audio',new Blob(['fixture'],{type:'audio/wav'}),'turn.wav');
   const check=()=>call('/overview/live/turn-input',{method:'POST',body});
   assert.deepEqual(await check(),{decision:'waiting'});
@@ -553,6 +556,18 @@ test('checking a conversational pause can wait, ignore chatter or accept either 
   decision='ready';
   assert.deepEqual(await check(),{decision:'ready',transcript:'question',inputLanguage:'hi-IN'});
   assert.equal(await db.collection('overview_questions').countDocuments(),0);
+  const activity=db.collection('overview_voice_activity');
+  let events=[];
+  for(let i=0;i<50;i++){
+    events=(await activity.findOne({_id:shop.id})).events;
+    if(events.some(e=>e.stage==='ready'))break;
+    await new Promise(resolve=>setTimeout(resolve,10));
+  }
+  assert.deepEqual(events.filter(e=>e.stage!=='checkingPause').map(e=>e.stage),['micReady','waiting','background','ready']);
+  assert.deepEqual(events.filter(e=>e.transcript).map(e=>[e.attempt,e.transcript]),[[attempt,'question']]);
+  for(let i=0;i<49;i++)await call('/overview/live/activity',{method:'POST',body:{attempt,stage:'speechDetected'}});
+  assert.equal((await activity.findOne({_id:shop.id})).events.length,48);
+  await call('/overview/live/activity',{method:'POST',token:null,status:401,body:{attempt,stage:'micReady'}});
 });
 
 test('a checked inventory question reads fresh balances and cannot use another shop’s hint',async t=>{

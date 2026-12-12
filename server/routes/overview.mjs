@@ -9,6 +9,12 @@ import { overviewAnswer,speechLanguages } from '../services/overview-question.mj
 import { httpError } from '../errors.mjs';
 
 export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,streamAloud,invoke,staffBlocked}) {
+  app.post('/api/overview/live/activity',async(req,res)=>{
+    const shop=requireRestaurant(req);
+    const {attempt,stage}=z.object({attempt:z.uuid(),stage:z.enum(['micReady','speechDetected','captureExpired','micUnavailable'])}).parse(req.body);
+    await store.recordVoiceActivity(shop.id,attempt,stage);
+    res.json({ok:true});
+  });
   const greet=greetingFor(readAloud);
   const stockHints=stockReadHints();
   app.post('/api/overview/live/greeting',async(req,res)=>{
@@ -30,18 +36,26 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     }
     const semantic=req.path.endsWith('/turn-input') || req.body.checkTurn==='true';
     const background=semantic ? {decision:'background'} : {addressed:false};
+    const attempt=z.uuid().optional().parse(req.body.attempt);
+    const trace=(stage,transcript)=>{if(attempt)void store.recordVoiceActivity(shop.id,attempt,stage,transcript).catch(()=>{});};
+    trace('checkingPause');
     let heard;
     try{heard=await voiceInput(speech,req.file,[],'transcribe');}
-    catch(error){if(error.status===422)return res.json(background);throw error;}
-    if(spokenText && repeatsOpening(heard.transcript,spokenText))return res.json(background);
+    catch(error){trace(error.status===422?'noSpeech':'transcriptionFailed');if(error.status===422)return res.json(background);throw error;}
+    if(spokenText && repeatsOpening(heard.transcript,spokenText)){trace('echo');return res.json(background);}
     if(semantic){
-      const result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
-        inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
-      const decision=z.enum(['ready','waiting','background']).parse(result.decision);
+      let result,decision;
+      try{
+        result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
+          inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+        decision=z.enum(['ready','waiting','background']).parse(result.decision);
+      }catch(error){trace('decisionFailed');throw error;}
+      trace(decision,decision==='ready'?heard.transcript:undefined);
       if(decision==='ready')stockHints.remember(shop.id,req.body.replyId,heard,result.stockRead);
       return res.json(decision==='ready'?{decision,...heard}:{decision});
     }
     const {addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+    trace(addressed===true?'ready':'background',addressed===true?heard.transcript:undefined);
     res.json(addressed===true ? {addressed:true,...heard} : {addressed:false});
   });
   app.post('/api/overview/live',async(req,res)=>{

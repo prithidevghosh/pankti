@@ -31,6 +31,12 @@ export class LiveOverviewCall {
     const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
     if(this.abort.signal.aborted){mic.getTracks().forEach(t=>t.stop());return;}
     this.mic=mic;
+    this.captureId=randomUUID();
+    this.activity('micReady');
+    const track=mic.getAudioTracks()[0];
+    track.onended=()=>{if(!this.abort.signal.aborted){this.activity('micUnavailable');this.fail('Microphone disconnected. Reconnect it and start the conversation again.');}};
+    track.onmute=()=>{if(!this.abort.signal.aborted){this.activity('micUnavailable');this.message('Pankti isn’t receiving microphone audio. Check your mic input.');}};
+    track.onunmute=()=>{if(!this.abort.signal.aborted)this.message('');};
     this.input=this.context.createAnalyser();
     this.input.fftSize=2048;
     this.source=this.context.createMediaStreamSource(mic);
@@ -39,7 +45,11 @@ export class LiveOverviewCall {
     this.output.fftSize=this.input.fftSize;
     this.output.connect(this.context.destination);
     this.context.onstatechange=()=>{
-      if(this.abort.signal.aborted || this.context.state==='running' || !this.playingReplyId)return;
+      if(this.abort.signal.aborted || this.context.state==='running')return;
+      if(!this.playingReplyId){
+        this.activity('micUnavailable');this.fail('The browser paused your microphone. Start the conversation to reconnect.');
+        return;
+      }
       this.mark(this.playingReplyId,'failed');
       this.silence();this.message('Audio playback paused. Tap Play reply to hear your answer.');
       this.listen();
@@ -51,6 +61,7 @@ export class LiveOverviewCall {
     this.output.connect(this.processor,0,1);
     this.processor.connect(this.context.destination); // The processor outputs silence.
     this.processor.port.onmessage=({data})=>this.handle(data).catch(e=>this.recover(e));
+    this.processor.onprocessorerror=()=>{if(!this.abort.signal.aborted){this.activity('micUnavailable');this.fail('Audio capture stopped. Start the conversation to reconnect.');}};
     const language=navigator.language;
     this.openingLanguage=language;
     const turn=this.turn;
@@ -100,6 +111,9 @@ export class LiveOverviewCall {
     this.protectReply=false;
     this.playbackTailUntil=0;
   }
+  activity(stage){
+    void request('/overview/live/activity',{body:{attempt:this.captureId,stage}}).catch(()=>{});
+  }
   mark(id,stage){
     void request('/overview/'+id+'/playback',{body:{stage}}).catch(()=>{});
   }
@@ -108,12 +122,14 @@ export class LiveOverviewCall {
     this.pauseRequest?.abort();
     this.pauseRequest=controller;
     const capture=this.capture;
+    const attempt=this.captureId;
     try{
       if(capture?.report)await capture.report.catch(()=>{});
       if(controller.signal.aborted || this.abort.signal.aborted)return;
       const body=new FormData();
       body.append('audio',wave(event.pcm,event.rate),'question.wav');
       body.append('checkTurn','true');
+      body.append('attempt',attempt);
       if(this.previousId)body.append('replyId',this.previousId);
       if(capture?.opening)body.append('language',this.openingLanguage);
       const endpoint=capture ? (capture.opening?'opening-input':'reply-input') : 'turn-input';
@@ -136,6 +152,7 @@ export class LiveOverviewCall {
       return;
     }
     if(event.type==='discard'){
+      if(event.hint)this.activity('captureExpired');
       this.pauseRequest?.abort();const wasProtected=Boolean(this.capture);this.capture=null;
       if(!this.opening && !this.protectReply){
         this.message(event.hint || (wasProtected ? '' : 'I couldn’t make out a question. Please ask again.'));this.phase('Listening');
@@ -143,6 +160,7 @@ export class LiveOverviewCall {
       return;
     }
     if(event.type==='start'){
+      this.captureId=randomUUID();this.activity('speechDetected');
       const tail=performance.now()<this.playbackTailUntil;
       if(this.opening || this.protectReply || tail){
         // Capture a possible interruption. Energy alone cannot cancel a reply.
@@ -158,6 +176,7 @@ export class LiveOverviewCall {
     this.pauseRequest?.abort();
     const clip=event.pcm && wave(event.pcm,event.rate);
     const capture=this.capture;
+    const attempt=this.captureId;
     this.capture=null;
     let heard=event.heard;
     if(capture && !heard){
@@ -166,6 +185,7 @@ export class LiveOverviewCall {
       if(!this.current(capture.turn))return;
       const audio=new FormData();
       audio.append('audio',clip,'interruption.wav');
+      audio.append('attempt',attempt);
       if(capture.opening)audio.append('language',this.openingLanguage);
       else if(this.previousId)audio.append('replyId',this.previousId);
       try{
@@ -183,7 +203,7 @@ export class LiveOverviewCall {
       }
     }
     if(capture){this.opening=false;this.silence();}
-    const fields={turnId:randomUUID(),...this.period(),...(this.previousId && {previousId:this.previousId})};
+    const fields={turnId:attempt,...this.period(),...(this.previousId && {previousId:this.previousId})};
     let body;
     if(heard){
       body={...fields,question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
