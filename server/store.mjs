@@ -419,19 +419,34 @@ export async function openStore(database, { wakeRecipes } = {}) {
       return invoices.find({restaurant,created:issueRange(start,end),'check.rows.status':'difference'},
         {projection:{vendor:1,number:1,'check.rows':1}}).sort({created:-1}).toArray();
     },
-    async overviewFigures(restaurant,start,end) {
+    async overviewFigures(restaurant,start,end, requested = []) {
       const range=issueRange(start,end);
       return transaction(async session=>{
         const result={billedSales:0,collections:0,billCount:0,paidCount:0,paidValue:0,unpaidCount:0,partialCount:0,outstanding:0};
         const dishes=new Map();
+        const daysByMetric = new Map(requested.filter(key => ['peakSalesDay','peakCollectionDay','largestReceipt'].includes(key)).map(key => [key,new Map()]));
+        const countUnits = requested.includes('unitsSold');
+        if (countUnits) result.unitsSold = 0;
+        function addDay(key, at, amount) {
+          const days = daysByMetric.get(key);
+          if (!days) return;
+          const day = indiaDay(Date.parse(at));
+          const previous = days.get(day) || 0;
+          days.set(day, key === 'largestReceipt' ? Math.max(previous, amount) : previous + amount);
+        }
         const filter={restaurant,$or:[{created:range},{paid:range},{'movements.at':range}]};
         for await(const bill of bills.find(filter,{session})) {
           for(const m of bill.movements ?? (bill.paid?[{at:bill.paid,amount:bill.total}]:[])) {
-            if(m.at>=range.$gte && m.at<range.$lt) result.collections+=m.amount;
+            if(m.at>=range.$gte && m.at<range.$lt) {
+              result.collections+=m.amount;
+              addDay('peakCollectionDay', m.at, m.amount);
+              addDay('largestReceipt', m.at, m.amount);
+            }
           }
           if(bill.created<range.$gte || bill.created>=range.$lt) continue;
           result.billCount++;
           result.billedSales+=bill.total;
+          addDay('peakSalesDay', bill.created, bill.total);
           const received=receivedOn(bill);
           result.outstanding+=bill.total-received;
           if(bill.paid) {result.paidCount++;result.paidValue+=bill.total;}
@@ -440,7 +455,12 @@ export async function openStore(database, { wakeRecipes } = {}) {
           for(const line of bill.lines) {
             const name=[line.name,line.variant].filter(Boolean).join(' ');
             dishes.set(name,(dishes.get(name)||0)+line.quantity);
+            if (countUnits) result.unitsSold += line.quantity;
           }
+        }
+        for (const [key, days] of daysByMetric) {
+          const amount = Math.max(0, ...days.values());
+          result[key] = {amount, dates:[...days.keys()].filter(day => amount > 0 && days.get(day) === amount).sort()};
         }
         const highest=Math.max(0,...dishes.values());
         result.topDish=[...dishes].filter(([,q])=>q===highest).map(([name,quantity])=>({name,quantity}));

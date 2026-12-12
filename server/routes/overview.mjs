@@ -14,7 +14,7 @@ function priorTurn(previous){
     previousAnswer:answer, previousQuestion:previous?.transcript, previousLanguage:answer?.language,
     previousBillRefs:answer?.billRefs, previousVendorRefs:answer?.vendorRefs, previousMenuRefs:answer?.menuRefs,
     priorWork:answer?.work, pendingAvailability:answer?.pendingAvailability,
-    previousFacts:(answer?.facts || []).map(({key,start,end})=>({key,start,end})),
+    previousFacts:(answer?.facts || []).map(({key,start,end,dates})=>({key,start,end,...(dates && {dates})})),
   };
 }
 
@@ -95,7 +95,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       }
       let result,decision;
       try{
-        result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
+        result=await understand('conversationTurn',heard.transcript,{previousQuestion:previous?.transcript,previousAnswer:previousText,spokenText,
           inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
         decision=z.enum(['ready','waiting','background']).parse(result.decision);
       }catch(error){trace('decisionFailed');await log.write('decisionFailed');throw error;}

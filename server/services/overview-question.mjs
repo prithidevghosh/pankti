@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { indiaDay, menuStatus } from '../../shared/menu-availability.mjs';
 import { httpError } from '../errors.mjs';
 
+export const ledgerDetailKeys = ['peakSalesDay','peakCollectionDay','largestReceipt','unitsSold'];
 const shopFields = ['menuCount','businessName','ownerName','phone','city','gst','payee','upi'];
 export const overviewMetrics = ['billedSales','collections','billCount','paidCount','paidValue','unpaidCount','partialCount','outstanding','topDish','vendorPurchases','vendorPaid','vendorDue','soldOut',...shopFields];
 const planSchema = z.object({
@@ -22,7 +23,7 @@ const planSchema = z.object({
   courtesy:z.enum(['thanks','listening','identity','none']).optional(),
   period:z.enum(['today','yesterday','lastDays','calendar','selected','previous']), days:z.number().int(),
   start:z.iso.date().nullable(), end:z.iso.date().nullable(), language:z.string().regex(/^[a-z]{2,3}-IN$/),
-  metrics:z.array(z.object({key:z.enum([...overviewMetrics,...detailKeys,...stockMetrics]), label:z.string().trim().min(1).max(120)})).max(15),
+  metrics:z.array(z.object({key:z.enum([...overviewMetrics,...ledgerDetailKeys,...detailKeys,...stockMetrics]), label:z.string().trim().min(1).max(120)})).max(15),
   empty:z.string().trim().max(100), clarification:z.string().trim().max(300).nullable(),
 });
 export const speechLanguages = new Set(Object.keys(voiceLanguages));
@@ -61,6 +62,7 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
     if(!context.commit) throw httpError(422,'Start a conversation to record this change.');
     return performShopAction(store,understand,restaurant,transcript,plan.action,language,{...context,explicitBillNumber:plan.explicitBillNumber});
   }
+  if (plan.scope==='shop' && plan.clarification) return {language,text:plan.clarification,facts:[]};
   if (plan.scope==='assistant' || plan.clarification || !plan.metrics.length) return {language,text:scopeReply(language,plan.courtesy),facts:[]};
   const ago=n=>new Date(Date.parse(today+'T00:00:00Z')-n*86400000).toISOString().slice(0,10);
   let {start,end}=selected;
@@ -98,7 +100,7 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   }
   if(keys.has('unpaidCount')) keys.add('partialCount');
   const values={};
-  if ([...keys].some(k=>!k.startsWith('vendor') && k!=='soldOut' && !shopFields.includes(k))) Object.assign(values,await store.overviewFigures(restaurant,start,end));
+  if ([...keys].some(k=>!k.startsWith('vendor') && k!=='soldOut' && !shopFields.includes(k))) Object.assign(values,await store.overviewFigures(restaurant,start,end,requested));
   if ([...keys].some(k=>k.startsWith('vendor'))) {
     const ledger=await store.vendors(restaurant);
     const events=ledger.events.filter(e=>!e.linkedPurchase && indiaDay(Date.parse(e.created))>=start && indiaDay(Date.parse(e.created))<=end);
@@ -122,6 +124,20 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
     }
   }
   const currency=new Intl.NumberFormat(language,{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2});
+  for (const key of requested.filter(key => ledgerDetailKeys.includes(key))) {
+    keys.delete(key);
+    const label = plan.metrics.find(metric => metric.key === key).label;
+    let value;
+    if (key === 'unitsSold') value = new Intl.NumberFormat(language).format(values[key]);
+    else {
+      const {dates,amount} = values[key];
+      const format = new Intl.DateTimeFormat(language,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+      const winners = dates.map(date => format.format(new Date(date)));
+      value = winners.length ? new Intl.ListFormat(language).format(winners) + ' · ' + currency.format(amount/100) : copy.empty;
+    }
+    details.facts.push({key,label,value,start,end,...(values[key]?.dates && {dates:values[key].dates})});
+    details.spoken.push(label + ' — ' + value + '.');
+  }
   const facts=Array.from(keys,key=>{
     let value=values[key] ?? copy.empty;
     if(money.has(key)) value=currency.format(value/100);

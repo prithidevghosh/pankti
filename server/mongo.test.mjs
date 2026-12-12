@@ -220,3 +220,24 @@ test('spoken reporting counts all bills at IST boundaries and separates payments
   assert.deepEqual(figures,{billedSales:10200,collections:340,billCount:102,paidCount:2,paidValue:200,
     partialCount:1,unpaidCount:99,outstanding:9960,topDish:[{name:'Tea',quantity:102}]});
 });
+
+test('sales days, collection days and individual receipts rank different ledger events in India time',async t=>{
+  const {name,db}=await testDatabase(t);
+  const store=await openStore(name);t.after(()=>store.close());
+  const before='2026-12-05T18:29:59.999Z', first='2026-12-05T18:30:00.000Z', second='2026-12-06T18:30:00.000Z';
+  const bill=(number,created,total,extra={})=>({_id:randomUUID(),request:randomUUID(),restaurant:'shop',number,created,total,
+    paid:null,method:null,lines:[{item:'tea',name:'Tea',variant:'',price:100,quantity:2}],...extra});
+  await db.collection('bills').insertMany([
+    bill(1,first,10000),bill(2,second,10000),bill(3,before,90000,{movements:[
+      {at:first,method:'cash',amount:4000},{at:second,method:'upi',amount:3000},{at:second,method:'upi',amount:3000},{at:second,method:'cash',amount:-500}]}),
+    bill(4,before,500,{paid:first}),bill(5,first,1000000,{restaurant:'other',paid:first}),
+  ]);
+  const keys=['peakSalesDay','peakCollectionDay','largestReceipt','unitsSold'];
+  const result=await store.overviewFigures('shop','2026-12-06','2026-12-12',keys);
+  assert.deepEqual(result.peakSalesDay,{amount:10000,dates:['2026-12-06','2026-12-07']});
+  assert.deepEqual(result.peakCollectionDay,{amount:5500,dates:['2026-12-07']});
+  assert.deepEqual(result.largestReceipt,{amount:4000,dates:['2026-12-06']});
+  assert.equal(result.unitsSold,4);
+  const empty=await store.overviewFigures('shop','2026-12-08','2026-12-12',keys);
+  assert.deepEqual(empty.peakSalesDay,{amount:0,dates:[]});
+});
