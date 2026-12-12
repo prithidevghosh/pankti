@@ -64,11 +64,11 @@ def features(history, date, ids):
 
 
 class HurdleLSTM(nn.Module):
-    def __init__(self, fixed_dim):
+    def __init__(self, fixed_dim, width):
         super().__init__()
-        self.rnn = nn.LSTM(5, 24, batch_first=True)
+        self.rnn = nn.LSTM(5, width, batch_first=True)
         self.head = nn.Sequential(
-            nn.Linear(24 + fixed_dim, 32), nn.ReLU(), nn.Linear(32, 3)
+            nn.Linear(width + fixed_dim, 32), nn.ReLU(), nn.Linear(32, 3)
         )
 
     def forward(self, seq, fixed):
@@ -77,7 +77,7 @@ class HurdleLSTM(nn.Module):
         return out[:, 0], F.softplus(out[:, 1]) + 0.001, F.softplus(out[:, 2]) + 0.05
 
 
-def train_models(seq, x, y):
+def train_models(seq, x, y, width, epochs):
     # A two-part model separates sale occurrence and quantity on a sale day.
     tree_p = HistGradientBoostingClassifier(
         max_iter=100, max_leaf_nodes=15, early_stopping=False, random_state=SEED
@@ -98,11 +98,11 @@ def train_models(seq, x, y):
         ((excess - fit) ** 2 - fit).sum() / max(0.001, np.square(fit).sum()), 0.01, 10
     )
     torch.manual_seed(SEED)
-    model = HurdleLSTM(x.shape[1])
+    model = HurdleLSTM(x.shape[1], width)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     features_seq, features_tab, response = map(torch.from_numpy, (seq, x, y))
     generator = torch.Generator().manual_seed(SEED)
-    for _ in range(8):
+    for _ in range(epochs):
         for idx in torch.randperm(len(y), generator=generator).split(256):
             z, mu, shape = model(features_seq[idx], features_tab[idx])
             truth = response[idx]
@@ -159,7 +159,8 @@ def issue(models, seq, x, budget):
         yield name, mean, median, prep
 
 
-def run(root, jalgaon):
+def run(root, jalgaon, larger_lstm=False):
+    width, epochs = (48, 16) if larger_lstm else (24, 8)
     torch.set_num_threads(2)
     outlets = {}
     tasks = []
@@ -193,7 +194,7 @@ def run(root, jalgaon):
                 pool.append((seq, tab, panel.loc[date, ids].to_numpy(dtype="float32")))
         seq, tab, y = (np.concatenate(part) for part in zip(*pool))
         selected = rng.choice(len(y), min(40000, len(y)), replace=False)
-        models = train_models(seq[selected], tab[selected], y[selected])
+        models = train_models(seq[selected], tab[selected], y[selected], width, epochs)
         print(year, cutoff.date(), len(selected), "training dish-days", flush=True)
         for _, ds, name, tag, date, start in fold:
             panel = outlets[name][0]
@@ -228,14 +229,22 @@ def run(root, jalgaon):
                         "surplus": np.maximum(q - y, 0).sum(),
                     }
                 )
-        pd.DataFrame(results).to_csv(OUT / "trained-models.csv", index=False)
+        pd.DataFrame(results).to_csv(
+            OUT / ("larger-lstm.csv" if larger_lstm else "trained-models.csv"),
+            index=False,
+        )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(".data/rebuild"))
     parser.add_argument("--jalgaon", type=Path, default=HERE / "daily.csv")
+    parser.add_argument(
+        "--larger-lstm",
+        action="store_true",
+        help="Double recurrent width and training epochs on the same rows",
+    )
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(2):
-        run(args.root, args.jalgaon)
+        run(args.root, args.jalgaon, args.larger_lstm)
