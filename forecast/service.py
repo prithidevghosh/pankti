@@ -507,7 +507,7 @@ def snapshot(args):
         series = (
             recorded_sales.loc[: args.as_of]
             .reindex(columns=[row.item_id])[row.item_id]
-            .tail(14)
+            .tail(56)
         )
         dishes.append(
             dict(

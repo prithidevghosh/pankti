@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { indiaDay } from '../../shared/menu-availability.mjs';
 import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
+import { sheetForDate } from '../services/prep-date.mjs';
 import { httpError } from '../errors.mjs';
 
 const snapshots = new Map();
@@ -90,10 +91,16 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const forecast = published ?? await loadReplay('prep-example.json');
     if (!forecast.nextService?.dishes?.length)
       throw httpError(503, 'Generate a next-service forecast before planning this service.');
-    const { version, source, nextService, scorecard } = forecast;
+    const { version, source } = forecast;
+    const firstDate = forecast.nextService.date;
+    const selected = req.query.date === undefined ? undefined : z.string().date().parse(req.query.date);
+    const tomorrow = indiaDay(now() + 86400000);
+    const date = selected ?? (published && req.query.upcoming === '1' && tomorrow > firstDate ? tomorrow : firstDate);
+    const nextService = sheetForDate(forecast.nextService, date);
+    const scorecard = date === firstDate ? forecast.scorecard : null;
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },
-      view: { version, source, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
+      view: { version, source, firstDate, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
     };
   }
   async function nextPlan(req) {
