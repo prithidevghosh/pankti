@@ -1,5 +1,7 @@
 # Forecast context sources
 
+[View the 2026 holiday calendar for every state and union territory](HOLIDAYS-2026.md).
+
 The National Informatics Centre’s National Portal of India publishes a separate holiday calendar for each state and union territory. The included 2026 snapshot covers **28 states and 8 union territories**. Its 1,461 holiday entries were retrieved on 9 December 2026 using the same year, LGD jurisdiction code and calendar endpoint as the public state calendar pages. Each jurisdiction retains its issuing portal page, coverage status and gazetted or restricted classification. The data describes listed government observances. It does not establish that a restaurant closes, that attendance rises, or that every local festival appears in the portal. [Official calendar directory](https://www.india.gov.in/calendar)
 
 To import a new year or review amendments, run `python3 forecast/calendars/refresh.py YEAR`. Inspect the jurisdiction counts and date changes before using the new snapshot. The fetcher rejects partial pages, years with invalid dates, and an incomplete jurisdiction directory; an empty published listing is marked unavailable. Commit reviewed state-year snapshots with their retrieval times. For historical forecasting the service uses saved forecast-time inputs or a source available by that cutoff. Unknown coverage is encoded as missing. Previously saved forecast records retain their original context.

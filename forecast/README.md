@@ -16,6 +16,12 @@ Run the complete matrix from the repository root. The runner verifies the six gu
 
 The optional `--check-target` switch on the report command exits unsuccessfully if any established daily dataset, separate Delhi check, or individual outlet misses 83% on the reported portions. The report is still written. Use `PANKTI_FORECAST_DEVICE=mps` on supported Macs for accelerated inference.
 
+## Outlet weather and holiday dates
+
+The kitchen forecast takes weather from Pankti’s OpenWeather integration for the outlet’s saved location and service hours. The dashboard and daily capture job save the provider reply before service. Entries from uploaded weather files are excluded from dashboard-issued predictions. The evening collector runs on the long-running server when the provider key is configured. Hosted cron runs at 19:00 India time and requires the server-side `CRON_SECRET`. Model selection uses earlier services to decide whether calendar or weather inputs help. To assess live weather, compare predictions issued before the same service against its eventual sales. Historical sales without a matching Pankti forecast cannot establish that accuracy.
+
+[Browse the 2026 state holiday lists](calendars/HOLIDAYS-2026.md).
+
 ## Run locally
 
 From the application repository root:
