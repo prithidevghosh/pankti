@@ -27,8 +27,13 @@ const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=n
 try{
   const page=await browser.newPage({locale:'en-IN',viewport:{width:390,height:844}});
   if(process.env.PANKTI_QA_TRACE)page.on('response',async response=>{
+    if(response.url().endsWith('/playback')) console.log('Playback:',response.request().postDataJSON()?.stage);
     if(/overview\/live\/(turn-input|opening-input|reply-input|report)$/.test(response.url())){
-      try{const data=await response.json();console.log(new URL(response.url()).pathname,response.status(),data.decision || data.text,data.transcript || '');}catch{}
+      try {
+        const data = await response.json();
+        const elapsed = await page.evaluate(() => window.lastWordAt ? Math.round(performance.now() - window.lastWordAt) : null);
+        console.log(new URL(response.url()).pathname,response.status(),data.decision || data.text,data.transcript || '', elapsed === null ? '' : elapsed+' ms from last word');
+      } catch {}
     }
   });
   // Verify the exact frontend served by a running local Pankti instance.
@@ -43,7 +48,9 @@ try{
       await route.fulfill({response:asset});
     });
   }
-  await page.addInitScript(noisyRoom=>{
+  const roomPath = process.env.PANKTI_QA_ROOM_AUDIO;
+  const roomAudio = roomPath ? (await readFile(roomPath)).toString('base64') : null;
+  await page.addInitScript(({noisyRoom, roomAudio})=>{
     const startSource=AudioBufferSourceNode.prototype.start;
     let micContext;
     AudioBufferSourceNode.prototype.start=function(...args){
@@ -59,7 +66,14 @@ try{
       micContext=ctx;
       const floor=ctx.createOscillator(),gain=ctx.createGain();
       gain.gain.value=.0003;floor.connect(gain).connect(dest);floor.start();
-      if(noisyRoom){
+      if(roomAudio){
+        const room = ctx.createBufferSource();
+        room.buffer = await ctx.decodeAudioData(Uint8Array.from(atob(roomAudio), c => c.charCodeAt(0)).buffer);
+        room.loop = true;
+        room.connect(dest);
+        room.start();
+        gain.gain.value = 0;
+      }else if(noisyRoom){
         // Simulate persistent motor rumble and broadband airflow *after* any device suppression.
         floor.frequency.value=85;gain.gain.value=.024;
         const buffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate), samples=buffer.getChannelData(0);
@@ -83,7 +97,7 @@ try{
       };
       return dest.stream;
     };
-  },noisy);
+  },{noisyRoom:noisy, roomAudio});
   const post=async(path,data)=>(await page.request.post(origin+'/api'+path,{data})).json();
   await post('/auth/signup',{phone:'+919000001777',name:'QA',businessName:'Test Counter',client:'web'});
   if(!panel){
@@ -142,7 +156,8 @@ try{
   if(panel)await ringReacts([181,121,50],68);
   if(noisy){
     await page.getByRole('heading',{name:'Speak now'}).waitFor();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(roomAudio ? 4000 : 500);
+    if(roomAudio) assert.equal(await db.collection('overview_questions').countDocuments(),0,'Background audio triggered an unsolicited answer');
   }
   if(shared){
     assert.equal(wavs.length,3,'Supply an incomplete Hindi phrase, its continuation, and a second speaker’s question');
@@ -156,7 +171,7 @@ try{
   }
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
-    const sent=noisy && page.waitForRequest(r=>r.url().endsWith('/live/report'),{timeout:9000});
+    const sent=noisy && page.waitForRequest(r=>r.url().endsWith('/live/report'),{timeout:roomAudio ? 30000 : 9000});
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
     if(panel){
@@ -192,6 +207,7 @@ try{
       const latency=await page.evaluate(()=>Math.round(window.replyLatencyMs));
       assert.ok(latency>0,'Expected spoken answer after the last word');
       console.log('Last input speech to first answer audio:',latency,'ms');
+      if(roomAudio) assert.equal(await db.collection('overview_questions').countDocuments(),index+1,'Room chatter submitted an extra turn');
       console.log('Spoken reply reached the output analyser and finished:', report.language, report.text);
       if(shared){
         assert.equal(report.language,'hi-IN');
