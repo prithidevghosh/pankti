@@ -22,7 +22,7 @@ Run the active evaluation from the repository root with the existing Delhi CSV a
 .data/forecast-env/bin/python forecast/all_datasets.py
 ```
 
-The [default forecast replay and sale-decision experiments](reports/dish-sale-decisions/README.md) cover Delhi and Jalgaon. The local command and dashboard use the same Chronos dish forecast by default. For eligible dishes, the 95th-percentile next-day estimate determines whether to predict a sale. The model estimates quantity from previous positive sales. Explicit owner analogues still take precedence. The active runner scores the ordinary command's next-service JSON and saves its results under `.data/forecast-evaluation/`. The [earlier comparison](reports/delhi-jalgaon-local/README.md) records how the method performed before promotion.
+The active runner scores the ordinary command’s next-service JSON and saves results under `.data/forecast-evaluation/`. The dashboard and local command use the restored dish forecast described above. The [sale-decision study](reports/dish-sale-decisions/README.md) records results for the retired Chronos sale-size trial.
 
 ## Rare dishes and the historical cross-country study
 

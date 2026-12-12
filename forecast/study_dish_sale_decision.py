@@ -8,14 +8,15 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 from engine import LEVELS, chronos
-from menu_demand import DAY, positive_sale_sizes
+from menu_demand import DAY
+from study_dish_chronos_band import positive_sale_sizes
 from release_backtest import panels
 from study_dish_production import metrics
 
 FEATURES = ["binary_chronos", "count_chronos", "long_rate", "recent_rate", "weekday_rate",
             "last_sold", "log_size", "size_match"]
 RANKINGS = ["binary_chronos", "historical", "fitted"]
-PREVIOUS = "Chronos default (p95)"
+PREVIOUS = "former Chronos trial (p95)"
 
 
 def signals(history, target):

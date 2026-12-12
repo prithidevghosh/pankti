@@ -6,41 +6,6 @@ import pandas as pd
 DAY = pd.Timedelta(days=1)
 
 
-def positive_sale_sizes(history, future):
-    """Estimate the size of the next positive sale occasion for each dish."""
-    from engine import LEVELS, chronos
-
-    positives = [row[row > 0] for row in history.to_numpy(dtype=float).T]
-    sizes = np.array([np.median(row) if len(row) else 0.0 for row in positives])
-    modelled = [i for i, row in enumerate(positives) if len(row) >= 3]
-    if modelled:
-        length = max(len(positives[i]) for i in modelled)
-        packed = np.full((len(modelled), length), np.nan)
-        for j, i in enumerate(modelled):
-            packed[j, -len(positives[i]):] = positives[i]
-        sizes[modelled] = chronos(packed, history.index[-length:], future)[:, 0, list(LEVELS).index(0.5)]
-    return sizes
-
-
-DISH_METHOD = "Chronos sale-size forecast (p95 gate)"
-
-
-def dish_estimates(history, origin):
-    """Forecast next-day dish sales using occurrence and positive sale size."""
-    from engine import LEVELS, chronos
-
-    past = history.loc[:origin]
-    past = past.loc[:, past.count() >= 7]
-    if past.empty:
-        return pd.Series(dtype=float)
-    past = past.reindex(pd.date_range(past.index.min(), origin))
-    future = pd.DatetimeIndex([pd.Timestamp(origin) + DAY])
-    q = chronos(past.to_numpy(dtype=float).T, past.index, future)
-    gate = q[:, 0, list(LEVELS).index(0.95)] >= 0.5
-    sizes = positive_sale_sizes(past, future)
-    return pd.Series(np.where(gate, np.floor(sizes + 0.5), 0), index=past.columns)
-
-
 def distribution(history, date, expected_traffic=None, recorded_volume=None):
     """Probability-weighted mean and expected marginal sales for each whole portion."""
     past = history.loc[history.index < date].dropna(how="all")
@@ -131,11 +96,15 @@ def kitchen_forecast(predictions, history, origin, settings, *, recorded_sales=N
                 counts.to_numpy()[None], counts.index, pd.date_range(target, periods=7)
             )[0, 0, 2]
         )
-        conditional, _ = distribution(past[eligible], target, volume, volume_history)
+        conditional, matched_blocks = distribution(past[eligible], target, volume, volume_history)
         expected = traffic_mean(conditional, volume)
     else:
-        expected = means
+        expected, matched_blocks = means, blocks
 
+    # A typical whole-portion estimate minimizes expected whole-portion absolute
+    # loss: each further unit is worthwhile only while its marginal benefit > 1/2.
+    typical_blocks = [block for block in matched_blocks if block[0] > 0.5]
+    typical = allocate(means, typical_blocks, budget=sum(b[2] for b in typical_blocks))
     expected_map = tomorrow.item_id.map(expected)
     result.loc[tomorrow.index, "expected_portions"] = expected_map
     context_methods = {
@@ -146,12 +115,15 @@ def kitchen_forecast(predictions, history, origin, settings, *, recorded_sales=N
         "owner analogue, category share",
     }
     flexible = ~tomorrow.method_used.isin(context_methods)
-    typical = dish_estimates(past[eligible], origin)
-    selected = (tomorrow.item_id.isin(typical.index) & tomorrow.point_estimate.notna()
-                & ~tomorrow.method_used.eq("owner analogue, category share"))
-    ids = tomorrow.loc[selected, "item_id"]
-    result.loc[ids.index, "typical_portions"] = ids.map(typical)
-    result.loc[ids.index, "typical_method"] = DISH_METHOD
+    valid = tomorrow.item_id.map(typical).notna() & flexible
+    result.loc[tomorrow.index[valid], "typical_portions"] = tomorrow.loc[
+        valid, "item_id"
+    ].map(typical)
+    result.loc[tomorrow.index[valid], "typical_method"] = (
+        "dish history matched to predicted outlet volume"
+        if counts.count() >= 14
+        else "weighted dish history"
+    )
     if (
         past.dropna(how="all").shape[0] < 42
         or "quantile" in settings
@@ -165,7 +137,7 @@ def kitchen_forecast(predictions, history, origin, settings, *, recorded_sales=N
         or spec.get("highly_perishable")
         or {"shortage_cost", "surplus_cost"} <= spec.keys()
     }
-    movable = tomorrow.loc[flexible & tomorrow.item_id.map(means).notna() & ~tomorrow.item_id.isin(overrides)]
+    movable = tomorrow.loc[valid & ~tomorrow.item_id.isin(overrides)]
     # The original kitchen plan sets the ceiling; retain all protected dish plans.
     allowed = set(movable.item_id)
     free_blocks = [b for b in blocks if means.index[b[1]] in allowed]

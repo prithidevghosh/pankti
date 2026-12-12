@@ -39,23 +39,6 @@ class ForecastTests(unittest.TestCase):
             outputs.append(out.set_index("item_id").loc["paneer", "q50"])
         self.assertGreater(outputs[1], outputs[0])
 
-    def test_default_dish_forecast_uses_asof_calendar_and_eligible_items(self):
-        from unittest.mock import patch
-        from menu_demand import dish_estimates
-
-        history = self.panel.iloc[:9].copy()
-        history["new"] = [np.nan] * 8 + [10]
-        origin = history.index[-1] + pd.Timedelta(days=2)
-        def quantiles(values, dates, future):
-            if len(dates) == 11:
-                self.assertTrue(np.isnan(values[:, -2:]).all())
-            self.assertEqual(future[0], origin + pd.Timedelta(days=1))
-            return np.full((len(values), 1, len(LEVELS)), 2.0)
-
-        with patch("engine.chronos", side_effect=quantiles):
-            actual = dish_estimates(history, origin)
-        self.assertEqual(actual.to_dict(), {"tea": 2, "rice": 2})
-
     def test_cutoff_panel_and_censoring(self):
         stamps = pd.Series(
             pd.to_datetime(["2024-01-03 01:30"]).tz_localize("Asia/Kolkata")
@@ -104,9 +87,8 @@ class ForecastTests(unittest.TestCase):
             "method_used": "M1", "quantile_used": .85, "quantile_requested": .85,
             "prep_policy": "configured quantile",
         })
-        def quantiles(values, dates, future):
-            return np.full((len(values), len(future), len(LEVELS)), 7.5)
-        with patch("engine.chronos", side_effect=quantiles):
+        quantiles = np.full((1, 7, len(LEVELS)), 7.5)
+        with patch("engine.chronos", return_value=quantiles):
             result = kitchen_forecast(frame, history, origin, {"items": {"fixed": {"quantile": .95}}})
             altered = history.copy()
             altered.loc[dates[-1]] = 100
@@ -116,8 +98,7 @@ class ForecastTests(unittest.TestCase):
             self.assertLessEqual(actual.recommended_portions.sum(), 9)
             self.assertGreater(actual.at["daily", "recommended_portions"], 1.)
             self.assertGreater(actual.at["special", "expected_portions"], 0.)
-            self.assertEqual(actual.at["special", "typical_portions"], 8.)
-            self.assertIn("Chronos sale-size", actual.at["special", "typical_method"])
+            self.assertEqual(actual.at["special", "typical_portions"], 0.)
             self.assertAlmostEqual(actual.expected_portions.sum(), 7.5)
             for config in ({"quantile": .9}, {"rare_prep": "target"}):
                 self.assertTrue(kitchen_forecast(frame, history, origin, config).recommended_portions.equals(frame.recommended_portions))

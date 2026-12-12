@@ -5,7 +5,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from engine import LEVELS, chronos
-from menu_demand import positive_sale_sizes
 from study_dish_production import metrics
 from study_india_errors import HERE, sources
 
@@ -14,6 +13,20 @@ LIVE = HERE / "reports/delhi-jalgaon-local/days.csv"
 LEVEL_PCTS = (50, 75, 85, 90, 95)
 GATE_PCTS = (75, 85, 95)
 MEASURES = ["dish_days", "positive", "sold", "hits", "absolute", "filled", "excess", "prep_on_zero"]
+
+
+def positive_sale_sizes(history, future):
+    """Estimate the size of the next positive sale occasion for each dish."""
+    positives = [row[row > 0] for row in history.to_numpy(dtype=float).T]
+    sizes = np.array([np.median(row) if len(row) else 0.0 for row in positives])
+    modelled = [i for i, row in enumerate(positives) if len(row) >= 3]
+    if modelled:
+        length = max(len(positives[i]) for i in modelled)
+        packed = np.full((len(modelled), length), np.nan)
+        for j, i in enumerate(modelled):
+            packed[j, -len(positives[i]):] = positives[i]
+        sizes[modelled] = chronos(packed, history.index[-length:], future)[:, 0, list(LEVELS).index(0.5)]
+    return sizes
 
 
 def whole(values):
@@ -60,7 +73,7 @@ def select(validation, families):
 
 
 def run(root, jalgaon, output):
-    live = pd.read_csv(LIVE, parse_dates=["date"]).query("method == 'Chronos trial'")
+    live = pd.read_csv(LIVE, parse_dates=["date"]).query("method == 'current'")
     records, choices = [], []
     for dataset, outlet, panel, _ in sources(root, jalgaon):
         benchmark = live[live.outlet == outlet].set_index("date").sort_index()

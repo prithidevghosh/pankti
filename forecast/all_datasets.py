@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 
 from release_backtest import DAY, configuration, panels
-from menu_demand import DISH_METHOD
 from service import main as forecast_command
 from study_dish_production import metrics
 
@@ -40,11 +39,12 @@ def compare_outlet(dataset, outlet, panel, orders, country, state, work):
         if not dishes.index.is_unique or set(dishes.index) != set(expected.index):
             raise ValueError(f"Different dish populations for {outlet} {date}")
         dishes = dishes.reindex(expected.index)
-        if not dishes.typicalMethod.eq(DISH_METHOD).all():
+        recognized = dishes.typicalMethod.isin(["weighted dish history", "dish history matched to predicted outlet volume"])
+        if not (recognized | dishes.typicalMethod.eq(dishes.method)).all():
             raise ValueError(f"Unexpected dish forecast method for {outlet} {date}")
         settings["frozen_policy"] = bundle["forecastPolicy"]
         score = metrics(expected, dishes.pointEstimate)
-        yield dict(dataset=dataset, outlet=outlet, date=date.date(), method="Chronos", **score)
+        yield dict(dataset=dataset, outlet=outlet, date=date.date(), method="restored default", **score)
 
 
 def run(root, jalgaon, output):
