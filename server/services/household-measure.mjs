@@ -51,7 +51,7 @@ export function householdMeasure(line, stockUnit) {
     /^(?:(?:fresh|potable|hot|cold|warm|plain|neutral|cooking|vegetable|sunflower|olive|canola|groundnut|mustard|sesame|coconut|whole|skimmed|heavy|light|low fat|lemon|lime|kewra|rose|soy|ginger|garlic|tomato|red chili|green chili) )*(?:oil|water|milk|cream|juice|vinegar|paste)$/.test(
       ingredient,
     );
-  if (liquid && stockUnit !== 'kg')
+  if ((liquid || ingredient === 'melted butter') && stockUnit !== 'kg')
     return {
       quantity: ml,
       unit: 'ml',

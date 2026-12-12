@@ -285,13 +285,24 @@ export function recipeJobs(db) {
               },
               now,
             );
-            const nextWork = filled.measureReview.remaining.length
-              ? {
-                  ...queuedRecipe(now()),
-                  kind: 'measures',
-                  focused: Boolean(job.recipeWork.focused),
-                }
-              : { status: 'ready' };
+            let nextWork = { status: 'ready' };
+            const retryAt = filled.measureReview.retryAt;
+            if (filled.measureReview.remaining.length) {
+              nextWork = {
+                ...queuedRecipe(now()),
+                kind: 'measures',
+                focused: Boolean(job.recipeWork.focused),
+                followup: Boolean(job.recipeWork.followup),
+              };
+            } else if (!job.recipeWork.followup && retryAt && +retryAt - +now() <= 15 * 60000) {
+              // One unattended retry for a known volume. Later refreshes still respect the cooldown.
+              nextWork = {
+                ...queuedRecipe(retryAt),
+                kind: 'measures',
+                status: 'retrying',
+                followup: true,
+              };
+            }
             const saved = await menu.updateOne(
               { ...owner, recipe: job.recipe },
               { $set: { recipe: filled, recipeWork: nextWork } },

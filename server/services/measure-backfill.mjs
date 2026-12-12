@@ -149,6 +149,24 @@ export async function researchMeasures(
   const accepted = [];
   for (const target of targets) {
     const line = answers['line_' + target.index];
+    if (
+      target.volumeMl != null &&
+      target.preferred !== 'g' &&
+      !powderedForm(target.name) &&
+      ['liquid', 'paste'].includes(line?.form)
+    ) {
+      accepted.push({
+        index: target.index,
+        quantity: target.volumeMl,
+        unit: 'ml',
+        form: line.form,
+        kind: 'published',
+        basis: 'Published batch volume.',
+        source: null,
+        stockItem: target.stockUnit === 'ml' ? target.stockItem : null,
+      });
+      continue;
+    }
     if (line === null) continue;
     const parsed = entry.safeParse(line);
     if (!parsed.success) continue;
@@ -222,10 +240,7 @@ export async function researchMeasures(
         required: ['form', 'method', 'value', 'basis'],
       };
       const fields = Object.fromEntries(
-        remaining.map((t) => [
-          'line_' + t.index,
-          { $ref: '#/$defs/decision' },
-        ]),
+        remaining.map((t) => ['line_' + t.index, { $ref: '#/$defs/decision' }]),
       );
       const result = await response({
         instructions:

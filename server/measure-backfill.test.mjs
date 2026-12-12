@@ -402,3 +402,40 @@ test('reuse a cited teaspoon weight across dishes only when the preparation matc
     null,
   );
 });
+
+test('a known volume left unresolved gets one automatic retry without another refresh', async (t) => {
+  const { db, name } = await testDatabase(t),
+    store = await openStore(name);
+  t.after(() => store.close());
+  const {
+    menu: [dish],
+  } = await store.importMenu('shop', [
+    { name: 'Pilau', price: 9000, category: 'Rice', variant: '' },
+  ]);
+  const recipe = metricRecipe({
+    portions: 2,
+    ingredients: [{ name: 'House spice blend', quantity: 0.5, unit: 'tsp' }],
+  });
+  await db
+    .collection('menu')
+    .updateOne({ _id: dish.id }, { $set: { recipe, recipeWork: { status: 'ready' } } });
+  const start = new Date();
+  await store.checkRecipes('shop', start);
+  let calls = 0;
+  const run = (when) =>
+    store.runRecipe({
+      restaurant: 'shop',
+      now: () => when,
+      enrich: async () => {
+        calls++;
+        return [];
+      },
+    });
+  assert.equal(await run(start), true);
+  const due = await store.nextRecipeDue('shop');
+  assert.equal(+due.dueAt, +start + 15 * 60000);
+  assert.equal(await run(start), false);
+  assert.equal(await run(due.dueAt), true);
+  assert.equal(calls, 2);
+  assert.equal(await store.nextRecipeDue('shop'), null);
+});
