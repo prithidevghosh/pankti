@@ -252,3 +252,20 @@ test('a background verdict can release playback while a longer recording continu
   assert.equal(mic.events.at(-1).type, 'backgroundDuringPlayback');
   assert.ok(!mic.events.some(event => event.type === 'end' || event.type === 'discard'));
 });
+
+test('brief level dips inside resumed speech cannot commit an old partial transcript', () => {
+  const mic = microphone(16000, false);
+  mic.neural(true); mic.feed(.7, {speech:true});
+  mic.neural(false); mic.feed(.24);
+  const first = mic.id();
+  mic.neural(true);
+  for (let syllable = 0; syllable < 13; syllable++) {
+    mic.feed(.032, {speech:true}); mic.feed(.008);
+  }
+  mic.decide(first, 'ready', {transcript:'Pankti, inventory'});
+  mic.neural(false); mic.feed(.55);
+  assert.ok(!mic.events.some(event => event.type === 'end'));
+  assert.notEqual(mic.id(), first);
+  mic.decide(mic.id(), 'ready', {transcript:'Which stock and which menu items are unavailable?'});
+  assert.equal(mic.events.at(-1).type, 'end');
+});

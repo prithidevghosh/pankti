@@ -313,7 +313,11 @@ class OverviewMicrophone extends AudioWorkletProcessor {
     // Loud non-speech can persist for seconds in a kitchen. Use the local speech
     // detector on the captured turn as well as during playback. Its history
     // bridges short gaps within a word. Energy alone is the compatibility fallback.
-    this.burst = speaking ? this.burst + frame.length : 0;
+    // A syllable crosses the room level repeatedly. Small dips inside a VAD
+    // speech frame must not erase all evidence of the speaker resuming.
+    if (speaking) this.burst = Math.min(sampleRate * .16, this.burst + frame.length);
+    else if (neural && this.neural.voice) this.burst = Math.max(0, this.burst - frame.length);
+    else this.burst = 0;
     this.quiet = this.burst >= sampleRate * .045 ? 0 : this.quiet + frame.length;
     if(this.probe && !this.probe.changed && this.quiet >= sampleRate * .45) this.probe.settled=true;
     if (this.probe && !this.probe.changed && this.burst >= sampleRate * (neural ? .064 : .12)) {
