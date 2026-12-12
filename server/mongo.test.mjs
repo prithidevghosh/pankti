@@ -188,11 +188,18 @@ test('daily menu availability is scoped, atomic and expires for billing the next
   const change = { item: dish.id, available: false };
   await assert.rejects(store.setAvailability('other-shop', [change]), {status:422});
   await assert.rejects(store.setAvailability(shop.id, [change, {item:randomUUID(),available:false}]), {status:422});
+  const history = db.collection('dish_availability');
+  assert.equal(await history.countDocuments({}), 0);
   await issue();
+  await store.setAvailability(shop.id, [change]);
   await store.setAvailability(shop.id, [change]);
   await assert.rejects(issue(), {status:409});
   await store.setAvailability(shop.id, [{...change, available:true}]);
   await issue();
+  await store.setAvailability(shop.id, [{...change, offMenu:true}]);
+  const log = await history.findOne({'_id.restaurant':shop.id, '_id.item':dish.id});
+  assert.deepEqual(log.changes.map(e=>e.status), ['sold-out','offered','off-menu']);
+  assert.ok(log.changes.every(e=>Number.isFinite(Date.parse(e.at))));
   await db.collection('menu').updateOne({_id:dish.id}, {$set:{soldOutDay:'2000-01-01'}});
   await issue();
 });

@@ -123,8 +123,14 @@ export function MenuPages({ rows, shopName, draft = false, active, setActive, bu
                     aria-label={item.name + ' ' + (item.variant || '') + ' available today'}
                     aria-checked={item.soldOutDay !== day} disabled={busy || !!active}
                     onClick={() => onAvailability(item, item.soldOutDay === day)}>
-                    <span aria-hidden="true" />{item.soldOutDay === day ? 'Sold out today' : 'Available'}
+                    <span aria-hidden="true" />{item.soldOutDay === day ? (item.availabilityStatus === 'off-menu' ? 'Off menu today' : 'Sold out today') : 'Available'}
                   </button>}
+                  {expanded && onAvailability && <div>
+                    <button type="button" disabled={busy || (item.availabilityDay === day && item.availabilityStatus === 'offered')}
+                      onClick={() => onAvailability(item, true)}>Confirm offered today</button>
+                    <button type="button" disabled={busy || (item.availabilityDay === day && item.availabilityStatus === 'off-menu')}
+                      onClick={() => onAvailability(item, false, true)}>Mark off menu today</button>
+                  </div>}
                   {!draft && <MenuRecipe key={JSON.stringify([item.id,item.name,item.variant,item.category])} item={item}/>}
                   {expanded && (
                     <DishEditor

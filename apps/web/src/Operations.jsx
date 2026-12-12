@@ -416,10 +416,10 @@ export function Menu({ menu, onMenu, revision, shopName }) {
           </header>}
           <MenuPages
             rows={menu} shopName={shopName}
-            onAvailability={(item, available) => op.run(async () => {
-              const result = await request('/menu/availability', { method: 'PUT', body: [{ item: item.id, available }] });
+            onAvailability={(item, available, offMenu) => op.run(async () => {
+              const result = await request('/menu/availability', { method: 'PUT', body: [{ item: item.id, available, offMenu }] });
               onMenu(result.menu);
-              op.setMessage(item.name + (available ? ' is available again.' : ' is sold out for today.'));
+              op.setMessage(item.name + (available ? ' is available today.' : offMenu ? ' is off the menu today.' : ' is sold out for today.'));
             })}
             active={active}
             setActive={setActive}

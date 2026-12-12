@@ -211,12 +211,21 @@ export async function openStore(database, { wakeRecipes } = {}) {
       return { ...result, menu: await menuFor(restaurant) };
     },
     async setAvailability(restaurant, changes) {
-      const day = indiaDay();
       await transaction(async session => {
-        for (const { item, available } of changes) {
-          const update = available ? { $unset: { soldOutDay: '' } } : { $set: { soldOutDay: day } };
-          const result = await menu.updateOne({ restaurant, _id: item }, update, { session });
-          if (!result.matchedCount) throw httpError(422, 'A dish could not be matched to your menu.');
+        const at = new Date();
+        const day = indiaDay(at.getTime());
+        for (const { item, available, offMenu } of changes) {
+          const status = available ? 'offered' : offMenu ? 'off-menu' : 'sold-out';
+          const previous = await menu.findOneAndUpdate({ restaurant, _id: item }, {
+            $set: { availabilityDay: day, availabilityStatus: status, ...(!available && { soldOutDay: day }) },
+            ...(available && { $unset: { soldOutDay: '' } }),
+          }, { session, returnDocument: 'before', projection: { availabilityDay: 1, availabilityStatus: 1 } });
+          if (!previous) throw httpError(422, 'A dish could not be matched to your menu.');
+          if (previous.availabilityDay !== day || previous.availabilityStatus !== status) {
+            // Append in transaction order, including when two changes share a timestamp.
+            await db.collection('dish_availability').updateOne({ _id: { restaurant, day, item } },
+              { $push: { changes: { at: at.toISOString(), status } } }, { upsert: true, session });
+          }
         }
       });
       return menuFor(restaurant);

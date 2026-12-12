@@ -8,7 +8,7 @@ export const shopLocation = z.object({
 export const serviceHours = z.object({
   start: z.number().int().min(0).max(23), end: z.number().int().min(1).max(24),
 }).strict().refine(hours => hours.end > hours.start);
-export const availabilityChanges = z.array(z.object({ item: z.uuid(), available: z.boolean() }))
+export const availabilityChanges = z.array(z.object({ item: z.uuid(), available: z.boolean(), offMenu: z.boolean().optional() }).refine(row => !(row.available && row.offMenu)))
   .min(1).max(200).refine(rows => new Set(rows.map(row => row.item)).size === rows.length);
 export const shortText = z.string().trim().min(1).max(96);
 export const restaurantSchema = z.object({ name: shortText, city: shortText }).strict();
