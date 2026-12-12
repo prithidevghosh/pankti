@@ -9,19 +9,18 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
+from menu_demand import DAY
+from release_backtest import HERE, panels
 from scipy.stats import nbinom
 from sklearn.ensemble import (
     HistGradientBoostingClassifier,
     HistGradientBoostingRegressor,
 )
+from study_menu_demand import OUT, simple_plan
 from threadpoolctl import threadpool_limits
-import torch
 from torch import nn
 from torch.nn import functional as F
-
-from menu_demand import DAY
-from release_backtest import HERE, panels
-from study_menu_demand import OUT, simple_plan
 
 SEED = 419
 LAGS = 28
@@ -210,24 +209,24 @@ def run(root, jalgaon):
             for model, mean, median, prep in issue(models, seq, tab, budget):
                 p, q = median[known], prep[known]
                 results.append(
-                    dict(
-                        dataset=ds,
-                        outlet=name,
-                        date=str(date.date()),
-                        window=tag,
-                        model=model,
-                        training_cutoff=str(cutoff.date()),
-                        training_rows=len(selected),
-                        n=len(y),
-                        actual=y.sum(),
-                        menu_actual=panel.loc[date].sum(),
-                        expected=mean.sum(),
-                        absolute=abs(p - y).sum(),
-                        mean_absolute=abs(mean[known] - y).sum(),
-                        outlet_absolute=abs(mean.sum() - panel.loc[date].sum()),
-                        filled=np.minimum(q, y).sum(),
-                        surplus=np.maximum(q - y, 0).sum(),
-                    )
+                    {
+                        "dataset": ds,
+                        "outlet": name,
+                        "date": str(date.date()),
+                        "window": tag,
+                        "model": model,
+                        "training_cutoff": str(cutoff.date()),
+                        "training_rows": len(selected),
+                        "n": len(y),
+                        "actual": y.sum(),
+                        "menu_actual": panel.loc[date].sum(),
+                        "expected": mean.sum(),
+                        "absolute": abs(p - y).sum(),
+                        "mean_absolute": abs(mean[known] - y).sum(),
+                        "outlet_absolute": abs(mean.sum() - panel.loc[date].sum()),
+                        "filled": np.minimum(q, y).sum(),
+                        "surplus": np.maximum(q - y, 0).sum(),
+                    }
                 )
         pd.DataFrame(results).to_csv(OUT / "trained-models.csv", index=False)
 

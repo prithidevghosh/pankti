@@ -2,11 +2,12 @@
 
 import argparse
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from engine import chronos
 from menu_demand import DAY, allocate, distribution, traffic_mean
-from release_backtest import panels, HERE
+from release_backtest import HERE, panels
 
 OUT = HERE / "reports/2026-12-12-menu-demand"
 
@@ -58,7 +59,7 @@ def count_median(hist, means, fallback):
     return median.where(integer & median.notna(), fallback)
 
 
-def run(root, jalgaon):
+def run(root, jalgaon, audit=False):
     OUT.mkdir(parents=True, exist_ok=True)
     records = []
     for ds, outlet, panel, *_ in panels(root, jalgaon):
@@ -66,6 +67,8 @@ def run(root, jalgaon):
         windows = [("release", dates[-7:])]
         if len(dates) >= 77:
             windows.append(("earlier", dates[-42:-28]))
+        if audit:
+            windows = [("audit", dates[-84:-70])] if len(dates) >= 112 else []
         for label, holdout in windows:
             start = max(panel.index.min(), holdout[0] - 56 * DAY)
             for date in holdout:
@@ -147,33 +150,40 @@ def run(root, jalgaon):
                     freq = hist[y.index].gt(0).sum() / hist[y.index].count()
                     error = (p - y).abs()
                     records.append(
-                        dict(
-                            dataset=ds,
-                            outlet=outlet,
-                            date=str(date.date()),
-                            window=label,
-                            method=method,
-                            n=len(y),
-                            actual=y.sum(),
-                            menu_actual=panel.loc[date].sum(),
-                            predicted=p.sum(),
-                            absolute=error.sum(),
-                            outlet_absolute=abs(p.sum() - panel.loc[date].sum()),
-                            rare_sale_n=(freq.lt(0.5) & y.gt(0)).sum(),
-                            rare_sale_error=error[freq.lt(0.5) & y.gt(0)].sum(),
-                            frequent_n=freq.ge(0.8).sum(),
-                            frequent_error=error[freq.ge(0.8)].sum(),
-                            filled=np.minimum(q, y).sum(),
-                            surplus=(q - y).clip(lower=0).sum(),
-                        )
+                        {
+                            "dataset": ds,
+                            "outlet": outlet,
+                            "date": str(date.date()),
+                            "window": label,
+                            "method": method,
+                            "n": len(y),
+                            "actual": y.sum(),
+                            "menu_actual": panel.loc[date].sum(),
+                            "predicted": p.sum(),
+                            "absolute": error.sum(),
+                            "outlet_absolute": abs(p.sum() - panel.loc[date].sum()),
+                            "rare_sale_n": (freq.lt(0.5) & y.gt(0)).sum(),
+                            "rare_sale_error": error[freq.lt(0.5) & y.gt(0)].sum(),
+                            "frequent_n": freq.ge(0.8).sum(),
+                            "frequent_error": error[freq.ge(0.8)].sum(),
+                            "filled": np.minimum(q, y).sum(),
+                            "surplus": (q - y).clip(lower=0).sum(),
+                        }
                     )
         print(ds, outlet, flush=True)
-    pd.DataFrame(records).to_csv(OUT / "service-days.csv", index=False)
+    pd.DataFrame(records).to_csv(
+        OUT / ("audit-days.csv" if audit else "service-days.csv"), index=False
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(".data/rebuild"))
     parser.add_argument("--jalgaon", type=Path, default=HERE / "daily.csv")
+    parser.add_argument(
+        "--audit",
+        action="store_true",
+        help="Score the separate preselected older window",
+    )
     args = parser.parse_args()
-    run(args.root, args.jalgaon)
+    run(args.root, args.jalgaon, args.audit)

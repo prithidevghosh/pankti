@@ -2,9 +2,10 @@
 
 import argparse
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from engine import forecast, LEVELS
+from engine import LEVELS, forecast
 from release_backtest import DAY, HERE, panels
 from study_menu_demand import OUT
 
@@ -42,18 +43,18 @@ def run(root, jalgaon):
                     ("quantile average", mean),
                 ]:
                     data.append(
-                        dict(
-                            dataset=dataset,
-                            outlet=outlet,
-                            date=str(date.date()),
-                            mode=label,
-                            point=point_name,
-                            n=len(y),
-                            actual=y.sum(),
-                            predicted=point.sum(),
-                            absolute=abs(point - y).sum(),
-                            outlet_absolute=abs(point.sum() - panel.loc[date].sum()),
-                        )
+                        {
+                            "dataset": dataset,
+                            "outlet": outlet,
+                            "date": str(date.date()),
+                            "mode": label,
+                            "point": point_name,
+                            "n": len(y),
+                            "actual": y.sum(),
+                            "predicted": point.sum(),
+                            "absolute": abs(point - y).sum(),
+                            "outlet_absolute": abs(point.sum() - panel.loc[date].sum()),
+                        }
                     )
         print(dataset, outlet, flush=True)
         OUT.mkdir(parents=True, exist_ok=True)
