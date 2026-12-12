@@ -85,17 +85,30 @@ try {
         : { addressed: false },
     });
   });
-  await page.route('**/overview/live/report', (route) => {
+  let replyChecks=0, holdReport, holdSpeech;
+  const playback=[];
+  await page.route('**/overview/*/playback',async route=>{
+    playback.push(route.request().postDataJSON().stage);
+    await route.fulfill({json:{ok:true}});
+  });
+  await page.route('**/overview/live/reply-input',async route=>{
+    replyChecks++;
+    assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
+    await route.fulfill({json:{addressed:false}});
+  });
+  await page.route('**/overview/live/report', async (route) => {
     if (reports > 0) assert.ok(route.request().postDataBuffer().includes(Buffer.from(previousId)));
     reports++;
+    if(holdReport)await holdReport;
     previousId = crypto.randomUUID();
     return route.fulfill({
       json: { id: previousId, text: 'Heard ' + reports, language: 'en-IN', voiceId: previousId },
     });
   });
-  await page.route('**/overview/*/speech', (route) =>
-    route.fulfill({ json: { audio: fixture.toString('base64') } }),
-  );
+  await page.route('**/overview/*/speech',async route=>{
+    if(holdSpeech)await holdSpeech;
+    await route.fulfill({json:{audio:fixture.toString('base64')}});
+  });
   await page.goto(origin);
   for (const room of ['quiet', 'knock', 'echo', 'filler']) {
     await page.evaluate((room) => {
@@ -135,18 +148,43 @@ try {
   assert.equal(reports, 2);
   await state('Speaking').waitFor();
   await state('Listening').waitFor();
-  // Supply continuous sound: sending must work before the automatic endpoint.
+  await page.waitForTimeout(450);
+  let release,releaseReport;
+  holdReport=new Promise(resolve=>{releaseReport=resolve;});
+  holdSpeech=new Promise(resolve=>{release=resolve;});
+  // Send the question manually, then make independent noise between the caption and the audio.
   await page.evaluate(() => window.roomSound(2));
   await page.getByRole('button',{name:'Send question',exact:true}).click();
+  await state('Checking your shop').waitFor();
+  await page.waitForTimeout(2250); // let the manually submitted sound die away
+  await page.evaluate(()=>window.roomSound(.45));
+  await page.waitForTimeout(1500);
+  assert.ok(await state('Checking your shop').isVisible(),'Noise cancelled the pending shop lookup');
+  releaseReport();holdReport=null;
   await page.getByText('Heard 3',{exact:true}).waitFor();
+  await state('Preparing voice').waitFor();
+  await page.waitForTimeout(150);
+  const checkedDuringReport=replyChecks;
+  assert.ok(checkedDuringReport>0,'Buffered sound should be checked against the newly saved answer');
+  await page.evaluate(()=>window.roomSound(.45));
+  await page.waitForTimeout(1500);
+  assert.ok(replyChecks>checkedDuringReport,'Noise must reach the interruption check while speech is pending');
+  assert.equal(reports,3);
+  assert.ok(await state('Preparing voice').isVisible(),'Noise cancelled the pending answer');
+  release();holdSpeech=null;
   await state('Speaking').waitFor();
+  const stopped=await page.evaluate(()=>window.stoppedPlayback);
+  const before=replyChecks;
+  await page.evaluate(()=>window.roomSound(.45));
   await state('Listening').waitFor();
-  assert.equal(reports,3,'manual send must post the captured question exactly once');
+  await page.waitForTimeout(600);
+  assert.ok(replyChecks>before,'Noise during playback was checked');
+  assert.equal(await page.evaluate(()=>window.stoppedPlayback),stopped);
+  assert.equal(reports,3);
   await end();
   assert.equal(await page.evaluate(() => window.testTrack.readyState), 'ended');
-  console.log(
-    'Greeting survives noise, delayed speaker echo and ledger refresh. A deliberate interruption still works.',
-  );
+  assert.ok(['started','finished'].every(stage=>playback.includes(stage)));
+  console.log('Greeting, shop lookup, speech preparation and playback survive room noise.');
 } finally {
   await browser.close();
   await new Promise((r) => server.close(r));

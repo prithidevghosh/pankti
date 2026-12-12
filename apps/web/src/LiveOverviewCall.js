@@ -17,7 +17,7 @@ export class LiveOverviewCall {
     this.abort=new AbortController();
     this.turn=0;
     this.opening=true;
-    this.openingTailUntil=0;
+    this.playbackTailUntil=0;
   }
   async start() {
     this.context=new AudioContext();
@@ -59,7 +59,7 @@ export class LiveOverviewCall {
     }catch{
       if(this.turn===turn && !this.abort.signal.aborted) this.phase('Listening');
     }finally{
-      if(!this.playing){this.opening=false;this.guardInterruption(false);}
+      if(!this.playing){this.opening=false;this.guardInterruption(!!this.protectReply);}
     }
   }
   readVoiceBands(input,output) {
@@ -87,79 +87,126 @@ export class LiveOverviewCall {
     this.turn++;
     this.pending?.abort();
     this.guardInterruption(false);
-    if(this.playing){this.playing.onended=null;this.playing.stop();this.playing.disconnect();this.playing=null;}
+    if(this.playing){
+      if(this.playingReplyId)this.mark(this.playingReplyId,'interrupted');
+      this.playing.onended=null;this.playing.stop();this.playing.disconnect();this.playing=null;this.playingReplyId=null;
+    }
+    this.protectReply=false;
+    this.playbackTailUntil=0;
+  }
+  mark(id,stage){
+    void request('/overview/'+id+'/playback',{body:{stage}}).catch(()=>{});
   }
   async handle(event) {
     if(this.abort.signal.aborted) return;
     if(event.type==='start'){
-      this.openingCapture=this.opening || performance.now()<this.openingTailUntil;
-      if(this.openingCapture){
-        if(!this.opening && !this.checking)this.phase('Listening to you');
+      const tail=performance.now()<this.playbackTailUntil;
+      if(this.opening || this.protectReply || tail){
+        // Capture a possible interruption. Energy alone cannot cancel a reply.
+        this.capture={opening:this.opening || (tail && !this.previousId), turn:this.turn, report:this.reportPending};
+        if(!this.opening && !this.protectReply)this.phase('Listening to you');
         return;
       }
+      this.capture=null;
       this.silence();this.message('');this.phase('Listening to you');
-    } else if(event.type==='end'){
-        const clip=wave(event.pcm,event.rate);
-        const fields={turnId:randomUUID(),...this.period(),...(this.previousId && {previousId:this.previousId})};
-        let body;
-        if(this.openingCapture){
-          this.openingCapture=false;
-          const epoch=this.turn;
-          const audio=new FormData();
-          audio.append('audio',clip,'opening.wav');audio.append('language',this.openingLanguage);
-          let heard;
-          try{heard=await request('/overview/live/opening-input',{body:audio,signal:this.abort.signal});}
-          catch(error){
-            if(epoch===this.turn && !this.abort.signal.aborted){
-              this.message(error.message);
-              if(!this.opening && !this.checking)this.phase('Listening');
-            }
-            return;
-          }
-          if(epoch!==this.turn || this.abort.signal.aborted)return;
-          if(!heard.addressed){
-            if(!this.opening && !this.checking)this.phase('Listening');
-            return;
-          }
-          this.opening=false;this.silence();
-          body={...fields,question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
-        }else{
-          body=new FormData();
-          body.append('audio',clip,'question.wav');
-          for(const [key,value] of Object.entries(fields))body.append(key,value);
-        }
-        const turn=this.turn;
-        const controller=new AbortController();this.pending=controller;
-        this.checking=true;this.phase('Checking your shop');
-        const report=await request('/overview/live/report',{body,signal:controller.signal});
-        if(turn!==this.turn || this.abort.signal.aborted) return;
-        this.checking=false;this.previousId=report.id;
-        this.caption(report.text,!report.voiceId,report.sections || []);
-        try{localStorage.setItem('pankti.voice.language',report.language);}catch{}
-        if(report.menuChanged || report.changed) this.changed();
-        if(report.openTab) window.location.hash=report.openTab;
-        if(!report.voiceId){this.phase('Listening');return;}
-        this.phase('Preparing voice');
-        const {audio}=await request('/overview/'+report.voiceId+'/speech',{body:{},signal:controller.signal});
-        if(turn!==this.turn || this.abort.signal.aborted) return;
-        await this.play(audio,turn);
+      return;
+    }
+    if(event.type!=='end')return;
+    const clip=wave(event.pcm,event.rate);
+    const capture=this.capture;
+    this.capture=null;
+    let heard;
+    if(capture){
+      // A shop edit may still be committing. Bind the follow-up to its saved result.
+      if(capture.report)await capture.report.catch(()=>{});
+      if(!this.current(capture.turn))return;
+      const audio=new FormData();
+      audio.append('audio',clip,'interruption.wav');
+      if(capture.opening)audio.append('language',this.openingLanguage);
+      else if(this.previousId)audio.append('replyId',this.previousId);
+      try{
+        const endpoint=capture.opening?'opening-input':'reply-input';
+        heard=await request('/overview/live/'+endpoint,{body:audio,signal:this.abort.signal});
+      }catch{
+        // An unverified sound must leave the current reply playing.
+        if(this.current(capture.turn) && !this.opening && !this.protectReply)this.phase('Listening');
+        return;
+      }
+      if(!this.current(capture.turn))return;
+      if(!heard.addressed){
+        if(!this.opening && !this.protectReply)this.phase('Listening');
+        return;
+      }
+      this.opening=false;this.silence();
+    }
+    const fields={turnId:randomUUID(),...this.period(),...(this.previousId && {previousId:this.previousId})};
+    let body;
+    if(heard){
+      body={...fields,question:heard.transcript,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss};
+    }else{
+      body=new FormData();
+      body.append('audio',clip,'question.wav');
+      for(const [key,value] of Object.entries(fields))body.append(key,value);
+    }
+    const turn=this.turn;
+    this.pending=new AbortController();
+    this.protectReply=true;this.guardInterruption(true);this.message('');this.phase('Checking your shop');
+    try{
+      this.reportPending=request('/overview/live/report',{body,signal:this.pending.signal});
+      const report=await this.reportPending;
+      if(!this.current(turn))return;
+      this.reportPending=null;this.previousId=report.id;
+      this.voiceId=report.voiceId;
+      this.caption(report.text,!report.voiceId,report.sections || []);
+      try{localStorage.setItem('pankti.voice.language',report.language);}catch{}
+      if(report.menuChanged || report.changed)this.changed();
+      if(report.openTab)window.location.hash=report.openTab;
+      if(this.voiceId)await this.speakReply(turn);
+      else this.listen();
+    }catch(error){
+      if(this.current(turn)){this.reportPending=null;this.recover(error);}
     }
   }
-  async play(audio,turn){
-    const buffer=await this.context.decodeAudioData(Uint8Array.from(atob(audio),c=>c.charCodeAt(0)).buffer);
-    if(turn!==this.turn || this.abort.signal.aborted) return;
-    this.playing=this.context.createBufferSource();
-    this.playing.buffer=buffer;
-    this.playing.connect(this.output);
-    this.playing.onended=()=>{
-      this.playing?.disconnect();this.playing=null;
-      if(this.opening)this.openingTailUntil=performance.now()+320;
-      this.opening=false;this.guardInterruption(false);this.phase('Listening');
-    };
-    this.guardInterruption(true);
-    this.phase('Speaking');this.playing.start();
+  current(turn){return this.turn===turn && !this.abort.signal.aborted;}
+  listen(){
+    this.protectReply=false;this.guardInterruption(false);this.phase('Listening');
   }
-  recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.checking=false;this.message(e.message);this.phase('Listening');}}
+  async speakReply(turn){
+    const id=this.voiceId;
+    this.phase('Preparing voice');
+    try{
+      const audio=(await request('/overview/'+id+'/speech',{body:{},signal:this.pending.signal})).audio;
+      if(!this.current(turn))return;
+      if(this.context.state!=='running')throw Error('Audio playback paused.');
+      await this.play(audio,turn,id);
+    }catch(error){
+      if(!this.current(turn))return;
+      this.mark(id,'failed');
+      this.message('Audio playback failed. Your answer is shown below.');
+      this.listen();
+    }
+  }
+  async play(audio,turn,id){
+    const buffer=await this.context.decodeAudioData(Uint8Array.from(atob(audio),c=>c.charCodeAt(0)).buffer);
+    if(!this.current(turn))return;
+    const source=this.context.createBufferSource();
+    source.buffer=buffer;
+    source.connect(this.output);
+    source.onended=()=>{
+      source.disconnect();
+      if(source!==this.playing)return;
+      if(id)this.mark(id,'finished');
+      this.playing=null;this.playingReplyId=null;
+      this.playbackTailUntil=performance.now()+320;
+      this.opening=false;this.listen();
+    };
+    if(this.context.state!=='running'){source.disconnect();throw Error('Audio playback paused.');}
+    source.start();
+    this.playing=source;this.playingReplyId=id;
+    if(id)this.mark(id,'started');
+    this.guardInterruption(true);this.phase('Speaking');
+  }
+  recover(e){if(!this.abort.signal.aborted && e.name!=='AbortError'){this.message(e.message);this.listen();}}
   fail(text){this.close();this.message(text);this.phase('Idle');}
   close(){
     this.abort.abort();this.silence();

@@ -14,7 +14,7 @@ const confirmation=process.argv[2]==='--paid-confirmation';
 const wavs=await Promise.all(process.argv.slice(confirmation || bengali || panel?3:2).map(path=>readFile(path)));
 assert.ok(wavs.length>=(panel?1:2),'Supply question.wav, follow-up.wav and optionally unrelated questions as WAV files');
 const cleanup=[];
-const {name}=await testDatabase({after:f=>cleanup.push(f)});
+const {name,db}=await testDatabase({after:f=>cleanup.push(f)});
 const {app,close}=await createApp({database:name,localPhoneOnly:true});
 app.use(express.static('apps/web/dist'));
 const server=app.listen(0,'127.0.0.1');
@@ -113,9 +113,16 @@ try{
     if(sent)await sent;
     const response=await reported;const report=await response.json();
     if(panel){
-      assert.match(report.text,/12[.]5|twelve and a half/i);
+      assert.match(report.text,/12[.]5|१२[.]५|twelve and a half|साढ़े बारह/i);
+      const finished=page.waitForResponse(r=>r.url().endsWith('/'+report.id+'/playback') && r.request().postDataJSON()?.stage==='finished' && r.ok());
       await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
+      await ringReacts([181,121,50],68);
       await page.getByRole('heading',{name:'Speak now'}).waitFor({timeout:30000});
+      await finished;
+      const row=await db.collection('overview_questions').findOne({_id:report.id});
+      for(const stage of ['requested','generated','started','finished'])assert.ok(row.playback[stage],stage);
+      assert.ok(!row.playback.interrupted && !row.playback.failed);
+      console.log('Spoken reply reached the output analyser and finished:', report.language, report.text);
       break;
     }
     if(index>=2){
