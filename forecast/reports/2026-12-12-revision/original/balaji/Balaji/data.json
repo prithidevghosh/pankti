@@ -1,0 +1,13 @@
+{
+  "outlet": "Balaji",
+  "device": "mps",
+  "context": 8192,
+  "first": "2022-04-01",
+  "last": "2023-03-30",
+  "open_days": 348,
+  "validation": "2023-01-26",
+  "test": "2023-03-02",
+  "items": 7,
+  "zero_share": 0.6580912863070539,
+  "censored_days": null
+}

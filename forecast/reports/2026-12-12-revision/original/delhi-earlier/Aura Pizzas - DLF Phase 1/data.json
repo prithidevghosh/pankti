@@ -1,0 +1,13 @@
+{
+  "outlet": "Aura Pizzas - DLF Phase 1",
+  "device": "mps",
+  "context": 8192,
+  "first": "2024-09-01",
+  "last": "2024-11-24",
+  "open_days": 85,
+  "validation": "2024-09-29",
+  "test": "2024-10-28",
+  "items": 72,
+  "zero_share": 0.7078427016218618,
+  "censored_days": null
+}
