@@ -25,8 +25,19 @@ const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=n
 try{
   const page=await browser.newPage({locale:'en-IN',viewport:{width:390,height:844}});
   await page.addInitScript(noisyRoom=>{
+    const startSource=AudioBufferSourceNode.prototype.start;
+    let micContext;
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(micContext && this.context!==micContext && this.buffer && window.lastWordAt){
+        const pcm=this.buffer.getChannelData(0);
+        const onset=pcm.findIndex(s=>Math.abs(s)>.004);
+        window.replyLatencyMs=performance.now()+1000*Math.max(onset,0)/this.buffer.sampleRate-window.lastWordAt;
+      }
+      return startSource.apply(this,args);
+    };
     navigator.mediaDevices.getUserMedia=async()=>{
       const ctx=new AudioContext(), dest=ctx.createMediaStreamDestination();
+      micContext=ctx;
       const floor=ctx.createOscillator(),gain=ctx.createGain();
       gain.gain.value=.0003;floor.connect(gain).connect(dest);floor.start();
       if(noisyRoom){
@@ -45,6 +56,10 @@ try{
       window.sayFixture=async bytes=>{
         const source=ctx.createBufferSource();
         source.buffer=await ctx.decodeAudioData(Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)).buffer);
+        const pcm=source.buffer.getChannelData(0);
+        const last=pcm.findLastIndex(s=>Math.abs(s)>.004);
+        window.lastWordAt=performance.now()+1000*(last+1)/source.buffer.sampleRate;
+        window.replyLatencyMs=null;
         source.connect(dest);source.start();
       };
       return dest.stream;
@@ -133,6 +148,9 @@ try{
       const row=await db.collection('overview_questions').findOne({_id:report.id});
       for(const stage of ['requested','generated','started','finished'])assert.ok(row.playback[stage],stage);
       assert.ok(!row.playback.interrupted && !row.playback.failed);
+      const latency=await page.evaluate(()=>Math.round(window.replyLatencyMs));
+      assert.ok(latency>0,'Expected spoken answer after the last word');
+      console.log('Last input speech to first answer audio:',latency,'ms');
       console.log('Spoken reply reached the output analyser and finished:', report.language, report.text);
       if(shared){
         assert.equal(report.language,'hi-IN');
