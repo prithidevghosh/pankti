@@ -554,3 +554,23 @@ test('checking a conversational pause can wait, ignore chatter or accept either 
   assert.deepEqual(await check(),{decision:'ready',transcript:'question',inputLanguage:'hi-IN'});
   assert.equal(await db.collection('overview_questions').countDocuments(),0);
 });
+
+test('a checked inventory question reads fresh balances and cannot use another shop’s hint',async t=>{
+  const question='What is in the kitchen?';
+  const call=await start(t,{speech:async()=>({transcript:question,language:'en-IN'}),understand:async (task,text,ctx)=>{
+    if(task==='inventoryLabels')return {labels:ctx.labels.map((row,index)=>({...row,index,category:'grain'}))};
+    if(task==='conversationTurn')return {decision:'ready',stockRead:'*'};
+    assert.equal(task,'overview');
+    return {period:'today',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null};
+  }});
+  for(const token of ['owner','other'])await call('/workspace',{method:'POST',body:restaurant,token});
+  const audio=new FormData();audio.append('audio',new Blob(['question'],{type:'audio/wav'}),'question.wav');
+  const heard=await call('/overview/live/turn-input',{method:'POST',body:audio});
+  const data={question:heard.transcript,inputLanguage:heard.inputLanguage,date:'2026-12-12',days:'1'};
+  await call('/inventory/entries',{method:'POST',body:{request:randomUUID(),mode:'count',version:0,source:'manual',
+    lines:[{name:'Rice',quantity:2,unit:'kg'},{name:'Oil',quantity:1,unit:'L'}]}});
+  const answer=await call('/overview/live/report',{method:'POST',body:data});
+  assert.match(answer.text,/Rice.*2 kilograms/i);assert.match(answer.text,/Oil.*1 lit(re|er)/i);
+  const other=await call('/overview/live/report',{method:'POST',token:'other',body:{...data,stockRead:'*'}});
+  assert.doesNotMatch(other.text,/Rice|Oil/);
+});

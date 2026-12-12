@@ -1,3 +1,4 @@
+import {stockReadHints,currentStockAnswer} from '../services/overview-stock-answer.mjs';
 import {voiceInput} from '../services/voice-input.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {greetingFor,openingWords,repeatsOpening} from '../services/overview-greeting.mjs';
@@ -7,6 +8,7 @@ import { httpError } from '../errors.mjs';
 
 export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,readAloud,invoke,staffBlocked}) {
   const greet=greetingFor(readAloud);
+  const stockHints=stockReadHints();
   app.post('/api/overview/live/greeting',async(req,res)=>{
     requireRestaurant(req);
     res.json(await greet(z.string().max(40).optional().parse(req.body.language)));
@@ -34,6 +36,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       const result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
         inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
       const decision=z.enum(['ready','waiting','background']).parse(result.decision);
+      if(decision==='ready')stockHints.remember(shop.id,req.body.replyId,heard,result.stockRead);
       return res.json(decision==='ready'?{decision,...heard}:{decision});
     }
     const {addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
@@ -73,7 +76,12 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       ...context, inputLanguage: heard?.inputLanguage,
       ...(text === question && { englishGloss: heard?.englishGloss }),
     });
-    const answer=await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
+    let stockAnswer;
+    if(!previous?.answer?.proposal && !previous?.answer?.work && !previous?.answer?.pendingAvailability){
+      const stock=stockHints.lookup(shop.id,previousId,{transcript:question,inputLanguage:heard.inputLanguage});
+      stockAnswer=await currentStockAnswer(store,shop.id,stock,previous?.answer.language || heard.inputLanguage);
+    }
+    const answer=stockAnswer || await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
       shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,previousAnswer:previous?.answer,previousQuestion:previous?.transcript,previousBillRefs:previous?.answer?.billRefs,previousVendorRefs:previous?.answer?.vendorRefs,priorWork:previous?.answer?.work,pendingAvailability:previous?.answer?.pendingAvailability,previousMenuRefs:previous?.answer?.menuRefs,detectedLanguage:heard?.inputLanguage,previousLanguage:previous?.answer?.language,previousFacts:(previous?.answer?.facts || []).map(({key,start,end})=>({key,start,end})),
     });
     respond(committed?answer:await commit(()=>answer),question);
