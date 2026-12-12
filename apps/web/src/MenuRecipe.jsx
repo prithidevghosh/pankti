@@ -1,3 +1,4 @@
+import { KitchenBatch } from './KitchenBatch.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { ReceiptText, ExternalLink, X } from 'lucide-react';
 import { request } from './api.js';
@@ -10,113 +11,7 @@ const statusText = {
   'needs-review': 'A published recipe with a matching portion size could not be verified.',
 };
 const amount = new Intl.NumberFormat('en-IN', { maximumSignificantDigits: 6 });
-function BatchEditor({ recipe, revision, path, onSaved, onCancel }) {
-  const [index, setIndex] = useState(0),
-    [stock, setStock] = useState([]);
-  const line = recipe.ingredients[index];
-  const [quantity, setQuantity] = useState(line.quantity ?? ''),
-    [unit, setUnit] = useState(line.unit || 'g');
-  const [link, setLink] = useState(line.stockItem || ''),
-    [error, setError] = useState(''),
-    [busy, setBusy] = useState(false);
-  useEffect(() => {
-    const ac = new AbortController();
-    request('/inventory', { signal: ac.signal })
-      .then((data) => setStock(data.items))
-      .catch((e) => {
-        if (!ac.signal.aborted) setError(e.message);
-      });
-    return () => ac.abort();
-  }, []);
-  function choose(next) {
-    setIndex(next);
-    const i = recipe.ingredients[next];
-    setQuantity(i.quantity ?? '');
-    setUnit(i.unit || 'g');
-    setLink(i.stockItem || '');
-  }
-  async function save(e) {
-    e.preventDefault();
-    setBusy(true);
-    setError('');
-    try {
-      await request(path + '/ingredients/' + index, {
-        method: 'PUT',
-        body: { revision, quantity: Number(quantity), unit, stockItem: link || null },
-      });
-      onSaved();
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <form className="slip-editor" onSubmit={save}>
-      <fieldset disabled={busy}>
-        <legend>Kitchen measure · full batch of {recipe.portions}</legend>
-        <label>
-          Ingredient
-          <select value={index} onChange={(e) => choose(Number(e.target.value))}>
-            {recipe.ingredients.map((i, k) => (
-              <option key={k} value={k}>
-                {i.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div>
-          <label>
-            Batch quantity
-            <input
-              type="number"
-              required
-              min="0.000001"
-              step="any"
-              max="100000000"
-              value={quantity}
-              onChange={(e) => setQuantity(e.target.value)}
-            />
-          </label>
-          <label>
-            Unit
-            <select
-              value={unit}
-              onChange={(e) => {
-                setUnit(e.target.value);
-                setLink('');
-              }}
-            >
-              {['g', 'kg', 'ml', 'L'].map((u) => (
-                <option key={u}>{u}</option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <label>
-          Use from stock
-          <select value={link} onChange={(e) => setLink(e.target.value)}>
-            <option value="">Match ingredient name</option>
-            {stock
-              .filter((i) => i.unit === (['g', 'kg'].includes(unit) ? 'kg' : 'L'))
-              .map((i) => (
-                <option value={i._id} key={i._id}>
-                  {i.name} · {i.unit}
-                </option>
-              ))}
-          </select>
-        </label>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit">Save measure</button>{' '}
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      </fieldset>
-    </form>
-  );
-}
-
-export function MenuRecipe({ item }) {
+export function MenuRecipe({ item, onConfirmed, label }) {
   const [open, setOpen] = useState(false),
     [data, setData] = useState(null),
     [error, setError] = useState('');
@@ -169,9 +64,26 @@ export function MenuRecipe({ item }) {
       setBusy(false);
     }
   }
-  const r = data?.recipe;
+  const published = data?.recipe;
+  const house = published?.house;
+  const r = house
+    ? { ...published, portions: house.portions, portion: 'Kitchen batch', ingredients: house.lines }
+    : published;
+  const editor = data && (
+    <KitchenBatch
+      data={data}
+      path={path}
+      onCancel={() => setEditing(false)}
+      onSaved={() => {
+        setEditing(false);
+        setRevision((v) => v + 1);
+        onConfirmed?.();
+      }}
+    />
+  );
   function measure(i) {
-    if (i.quantity == null) return 'Measure needed';
+    if (i.mode === 'omit') return 'Skipped';
+    if (i.quantity == null || i.mode === 'pending') return 'Measure needed';
     const d = single ? r.portions : 1;
     return (
       amount.format(i.quantity / d) +
@@ -190,7 +102,7 @@ export function MenuRecipe({ item }) {
         aria-label={'Recipe for ' + item.name + (item.variant ? ' ' + item.variant : '')}
         onClick={() => setOpen(true)}
       >
-        <ReceiptText size={14} /> Ingredients &amp; portions
+        <ReceiptText size={14} /> {label || 'Ingredients & portions'}
       </button>
       {open && (
         <dialog
@@ -223,6 +135,8 @@ export function MenuRecipe({ item }) {
               <p role="alert">
                 {error} <button onClick={() => setRevision((v) => v + 1)}>Reload</button>
               </p>
+            ) : editing && data ? (
+              editor
             ) : r ? (
               <>
                 <p className="recipe-yield">
@@ -252,33 +166,35 @@ export function MenuRecipe({ item }) {
                     <div key={k}>
                       <dt>
                         {i.name}
+                        {!house && i.quantity == null && i.sourceMeasure && (
+                          <small>{i.sourceMeasure}</small>
+                        )}
+                        {!house && i.maxQuantity > i.quantity && (
+                          <small>
+                            Suggested{' '}
+                            {amount.format(
+                              (i.quantity + i.maxQuantity) / 2 / (single ? r.portions : 1),
+                            )}{' '}
+                            {i.unit} · midpoint
+                          </small>
+                        )}
                         {i.kitchen && <small>Kitchen measure</small>}
                       </dt>
                       <dd>{measure(i)}</dd>
                     </div>
                   ))}
                 </dl>
-                {editing ? (
-                  <BatchEditor
-                    recipe={r}
-                    revision={data.revision}
-                    path={path}
-                    onSaved={() => {
-                      setEditing(false);
-                      setRevision((v) => v + 1);
-                    }}
-                    onCancel={() => setEditing(false)}
-                  />
-                ) : (
-                  <button className="edit-measure" type="button" onClick={() => setEditing(true)}>
-                    Edit kitchen measures
-                  </button>
-                )}
+                <button className="edit-measure" type="button" onClick={() => setEditing(true)}>
+                  {house ? 'Edit kitchen batch' : 'Review kitchen batch'}
+                </button>
                 <footer>
-                  <small>Published recipe estimate</small>
-                  <a href={r.source.url} target="_blank" rel="noreferrer">
-                    {r.source.title} <ExternalLink size={12} />
-                  </a>
+                  <small>{house ? 'Confirmed kitchen batch' : 'Published recipe estimate'}</small>
+                  {!house && <p>Review this batch to start deducting stock for orders.</p>}
+                  {r.source && (
+                    <a href={r.source.url} target="_blank" rel="noreferrer">
+                      {r.source.title} <ExternalLink size={12} />
+                    </a>
+                  )}
                   {r.ingredients.some((i) => i.convertedVolume) && (
                     <p>
                       Kitchen equivalents use 240 ml per cup, 15 ml per tablespoon and 5 ml per
@@ -290,6 +206,11 @@ export function MenuRecipe({ item }) {
             ) : (
               <>
                 <p role="status">{statusText[data?.status] || 'Checking recipe…'}</p>
+                {data && (
+                  <button type="button" onClick={() => setEditing(true)}>
+                    Create kitchen batch
+                  </button>
+                )}
                 {['failed', 'needs-review'].includes(data?.status) && (
                   <button disabled={busy} onClick={retry}>
                     Try lookup again

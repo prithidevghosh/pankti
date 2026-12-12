@@ -1,4 +1,5 @@
 import { startWeatherCapture } from '../forecast/outlet-context.mjs';
+import {batchDraft,batchSave,voiceChanges} from './services/house-batch.mjs';
 import {metricUnits,recipeRevision} from './services/metric-recipe.mjs';
 import { availabilityChanges, shopLocation, serviceHours, basketSchema } from './schemas.mjs';
 import { startRecipeWorker } from './recipe-jobs.mjs';
@@ -161,7 +162,27 @@ export async function createApp({
   app.get('/api/menu/:id/recipe', async (req,res) => {
     const row = await store.recipeFor(requireRestaurant(req).id,req.params.id);
     if (!row) throw httpError(404,'Menu item not found.');
-    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null, revision:row.recipe?recipeRevision(row.recipe):null});
+    res.json({status:row.recipeWork?.status ?? 'queued',recipe:row.recipe ?? null, draft:batchDraft(row.recipe), revision:row.recipe?recipeRevision(row.recipe):null});
+  });
+  app.put('/api/menu/:id/recipe/batch',async(req,res)=>{
+    res.json(await store.confirmBatch(requireRestaurant(req).id,req.params.id,batchSave.parse(req.body)));
+  });
+  app.post('/api/menu/:id/recipe/voice',upload.single('audio'),async(req,res)=>{
+    const row=await store.recipeFor(requireRestaurant(req).id,req.params.id);
+    if(!row)throw httpError(404,'Menu item not found.');
+    if(!req.file?.size || !/^(audio\/|video\/mp4$)/.test(req.file.mimetype))throw httpError(422,'Record a kitchen note first.');
+    let labels, followup;
+    try {
+      labels=JSON.parse(req.body.names || '[]');
+      followup=req.body.clarification && JSON.parse(req.body.clarification);
+    } catch { throw httpError(422,'Reopen the kitchen batch and try the recording again.'); }
+    const names=z.array(z.string().max(220)).max(200).parse(labels);
+    const clarification=z.object({note:z.string().max(1500),question:z.string().max(500)}).optional().parse(followup);
+    const batchPortions=z.coerce.number().positive().max(10000).optional().parse(req.body.portions || undefined);
+    const heard=await voiceInput(speech,req.file,[row.name,...names].slice(0,80));
+    const patch=voiceChanges.parse(await understand('kitchenBatch',heard.transcript,{...heard,dish:row.name,ingredients:names,clarification,batchPortions}));
+    if(patch.changes.some(c=>c.index!=null && c.index>=names.length))throw httpError(422,'The ingredient reference was unclear. Try naming it again.');
+    res.json({transcript:heard.transcript,...patch});
   });
   app.put('/api/menu/:id/recipe/ingredients/:index',async(req,res)=>{
     const shop=requireRestaurant(req).id;

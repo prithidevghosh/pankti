@@ -26,6 +26,12 @@ const optionalAmount = { type: ['number', 'null'] };
 const nullableNumber = { type: ['number', 'null'] };
 const measure = { anyOf: [{ type: 'null' }, shape({ quantity: { type: 'number' }, unit: nullableText })] };
 const types = {
+  kitchenBatch:{
+    schema:shape({portions:nullableNumber,question:nullableText,changes:array(shape({
+      index:{type:['integer','null']},name:nullableText,mode:{enum:['track','pending','omit',null],type:['string','null']},quantity:nullableNumber,unit:{enum:['g','kg','ml','L',null],type:['string','null']}
+    }))}),
+    prompt:'Translate the cook’s explicit changes into a draft of ONE FULL batch. When clarification is present, resolve the previous kitchen note with the new answer. batchPortions is the currently displayed yield; an explicit new yield overrides it. Index refers to the zero-based current rows. Keep unspecified fields null. Give English ingredient names for new rows (index=null). Convert only unambiguous metric units. Never infer weights, densities, spice blends or portion counts. Omit means explicitly unused or explicitly replaced; mark individual replaced rows only when unambiguous. For a premix ask which spices it replaces when unclear. Ask a question for conflicting or ambiguous instructions, including per-portion quantities without a clear batch conversion. If the cook names a new ingredient without its quantity, add it as pending. The cook reviews before saving.'
+  },
   vendorLookup:{
     schema:shape({name:nullableText}),
     prompt:'Match the requested supplier to one stored name, allowing transliteration between scripts. Return the exact stored name only for a unique match. Otherwise return null.',

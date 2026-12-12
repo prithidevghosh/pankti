@@ -387,3 +387,21 @@
  .book-paper {background:#fffbf1;}
 }
 @media(prefers-reduced-motion:reduce){.book-leaf .menu-chapter{transform:none}.book-leaf{background:transparent}.book-controls button{transition:none}}
+.kitchen-batch h5 {font:400 1.65rem 'Pankti Wordmark',Georgia,serif;margin:14px 0 6px}
+.kitchen-batch > p,.kitchen-batch blockquote {font-size:.87rem}
+.kitchen-batch fieldset {border:0;padding:0;margin:14px 0}
+.kitchen-batch label {display:grid;gap:3px;font:500 .78rem var(--display);margin:6px 0}
+.kitchen-batch input,.kitchen-batch select {box-sizing:border-box;width:100%;min-width:0;padding:8px;background:#fffdf7;color:var(--ink);border:1px solid #c7baa3;border-radius:3px}
+.batch-row {border-top:1px dashed #baad95;margin:12px 0;padding:8px 0}
+.batch-row small {color:var(--soft);line-height:1.45}
+.batch-amount {display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.batch-save {display:flex;gap:6px;position:sticky;bottom:0;padding:8px 0;background:#fffaf0}
+.kitchen-batch form button {color:var(--ink);background:#fffaf0;border:1px solid #b9ab90;border-radius:4px;padding:8px 10px;cursor:pointer}
+.kitchen-batch button[type=submit] {background:var(--ink);color:white}
+.kitchen-batch .batch-row {margin:0;padding:0}
+.batch-row summary {display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;padding:12px 0}
+.batch-row summary::before {content:'▸';font-size:.8em}
+.batch-row[open] summary::before {content:'▾'}
+.batch-row summary span {flex:1;font-weight:600}
+.batch-row summary strong {font:500 .8rem ui-monospace,monospace;text-align:right}
+.batch-counts {font-size:.8rem;color:var(--soft)}
