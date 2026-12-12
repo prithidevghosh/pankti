@@ -2,7 +2,7 @@
 import { Sandbox } from '@vercel/sandbox';
 import { readFile } from 'node:fs/promises';
 
-const modules = ['service', 'engine', 'replay', 'local_calendar', 'datasets', 'evaluate_service',
+const modules = ['chronos_prep', 'service', 'engine', 'replay', 'local_calendar', 'datasets', 'evaluate_service',
   'menu_demand', 'count_policy', 'policy', 'rare_demand', 'ingredients', 'intake'];
 export async function hostedForecast({input, orders, settings, restaurant, asOf, source}) {
   const sandbox = await Sandbox.fork({sourceSandbox: 'pankti-chronos-cpu-v1', persistent: false,

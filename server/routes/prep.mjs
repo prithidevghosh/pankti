@@ -6,7 +6,7 @@ import { indiaDay } from '../../shared/menu-availability.mjs';
 import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
 import { savingsWeek, swaadBenchmark } from '../services/prep-impact.mjs';
-import { sheetForDate } from '../services/prep-date.mjs';
+import { sheetForDate, assertForecastDate, lastForecastDate } from '../services/prep-date.mjs';
 import { httpError } from '../errors.mjs';
 
 const snapshots = new Map();
@@ -101,6 +101,8 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     const selected = req.query.date === undefined ? undefined : z.string().date().parse(req.query.date);
     const tomorrow = indiaDay(now() + 86400000);
     const date = selected ?? (published && req.query.upcoming === '1' && tomorrow > firstDate ? tomorrow : firstDate);
+    if (published && req.query.upcoming === '1' && tomorrow > lastForecastDate(firstDate))
+      throw httpError(409, 'Refresh to generate the next seven service dates.');
     const nextService = sheetForDate(forecast.nextService, date);
     const scorecard = date === firstDate ? forecast.scorecard : null;
     const swaad = published && restaurant.localSimulation?.id === 'local-swaad-all-20261212';
@@ -111,7 +113,7 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
       priceBasis:swaad ? '₹347 per portion' : 'current menu prices' };
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },
-      view: { version, source, firstDate, savings, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
+      view: { version, source, firstDate, earliestDate:published && tomorrow > firstDate ? tomorrow : firstDate, lastDate:lastForecastDate(firstDate), savings, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
     };
   }
   async function nextPlan(req) {
@@ -123,15 +125,45 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
   app.post('/api/prep/refresh', async (req, res) => {
     const { id, forecastCutoffHour = 4 } = requireRestaurant(req);
     const asOf = indiaDay((forecastOptions.now ?? Date.now)() - (24 + forecastCutoffHour) * 3600000);
-    const key = JSON.stringify([id, asOf]);
-    let task = refreshes.get(key);
-    if (!task) {
-      task = store.refreshForecast(id, asOf, {readServiceWeather, ...forecastOptions}).finally(() => refreshes.delete(key));
-      refreshes.set(key, task);
+    const firstService = indiaDay(now() + 86400000);
+    if (req.query.date !== undefined) assertForecastDate(z.string().date().parse(req.query.date), firstService);
+    const key = JSON.stringify([id, asOf, firstService]);
+    const streaming = req.headers.accept === 'application/x-ndjson';
+    const send = event => {
+      if (!res.destroyed && !res.writableEnded) res.write(JSON.stringify(event) + '\n');
+    };
+    if (streaming) {
+      res.set({'Content-Type':'application/x-ndjson', 'Cache-Control':'no-store, no-transform', 'X-Accel-Buffering':'no'});
+      res.flushHeaders();
     }
-    await task;
-    weatherCache.delete(id);
-    res.json(await nextPlan(req));
+    let run = refreshes.get(key);
+    if (!run) {
+      run = {events:[], listeners:new Set()};
+      const onProgress = message => {
+        const event = {type:'progress', message};
+        run.events.push(event);
+        for (const listener of run.listeners) listener(event);
+      };
+      run.task = Promise.resolve().then(()=>store.refreshForecast(id, asOf, {readServiceWeather, ...forecastOptions, firstService, onProgress}))
+        .finally(() => refreshes.delete(key));
+      refreshes.set(key,run);
+    }
+    if (streaming) {
+      run.events.forEach(send);
+      run.listeners.add(send);
+      res.once('close',()=>run.listeners.delete(send));
+    }
+    try {
+      await run.task;
+      weatherCache.delete(id);
+      const record = await nextPlan(req);
+      if (streaming) { send({type:'result', record}); res.end(); }
+      else res.json(record);
+    } catch (error) {
+      if (!streaming) throw error;
+      send({type:'error',message:error.status ? error.message : 'The forecast could not be completed.'});
+      res.end();
+    } finally { run.listeners.delete(send); }
   });
   app.put('/api/prep/next', async (req, res) => {
     const { id, view } = await nextContext(req);

@@ -20,9 +20,9 @@ export async function productionCheck() {
   const output = await hostedForecast({restaurant:'public-jalgaon',asOf,source:'Reconstructed Jalgaon sales',settings,input});
   const result = JSON.parse(output);
   if (result.nextService.date !== date || !result.nextService.dishes.length) throw Error('Unexpected forecast date or empty menu');
-  const dishMethod = 'dish history matched to predicted outlet volume';
+  const dishMethod = 'Chronos-2';
   if (!result.nextService.dishes.every(dish => dish.typicalMethod === dishMethod))
-    throw Error('Expected volume-matched dish forecasts for the Jalgaon fixture');
+    throw Error('Expected Chronos-2 dish forecasts for the Jalgaon fixture');
   let absolute = 0, filled = 0, surplus = 0;
   for (const dish of result.nextService.dishes) {
     const y = actual.get(dish.itemId) ?? 0;

@@ -45,7 +45,7 @@ export const toolsForShop = {
   phrases: ['GET /api/phrases', 'Saved order shorthand and the linked menu items.'],
   forecast: [
     'GET /api/prep/forecast',
-    'Real restaurant forecast for a service date. query {date:YYYY-MM-DD}, default tomorrow. Use for predicted order counts, dish demand, dated prep advice and why follow-ups. orderCount is dine-in tickets; dishes contain portions. comparableDays show the exact bill counts behind the average. Report insufficient data when null. Use section dishes and match for a particular dish.',
+    'Real restaurant forecast for a service date. query {date:YYYY-MM-DD}, default tomorrow. Use for predicted order counts, dish demand, dated prep advice and why follow-ups. orderCount is dine-in tickets; dishes contain portions. Order and dish estimates come from the published seven-day Chronos-2 run. Report insufficient data when null. Use section dishes and match for a particular dish.',
   ],
   dailyUsage: [
     'GET /api/inventory/usage',

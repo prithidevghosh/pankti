@@ -1,16 +1,8 @@
 # Pankti demand forecasting
 
-The ledger forecasts menu-item quantities for each of the next seven service days. The checkout keeps stable menu IDs across renames. The shop can save its own final portions, ingredient costs and outcome independently of the model recommendation. The [revised prep comparison](reports/2026-12-12-revision/README.md) evaluates the current rule against the [original study](reports/2026-12-12/README.md).
+Tomorrow’s Prep sends every eligible dish’s sales series to Chronos-2 for a seven-day forecast. A dish needs seven recorded observations after availability filtering. The displayed typical sales are the model median. The kitchen batch converts the chosen model quantile into whole portions. Owners can still edit their plan.
 
-The dashboard’s **Refresh prediction** and the ledger publisher run the redesigned Python service. Hosted refreshes use the pinned Chronos-2 CPU runtime. The [December release backtest](reports/2026-12-12-release/README.md) reports errors on daily sellers, rare items and seasonal dishes, together with prep fill and surplus.
-
-## Typical sales, daily volume and kitchen prep
-
-The [dish-level research and backtest](reports/india-dish-research/README.md) records the earlier comparison of prep plans using the 85–105% dish target, portions served and surplus.
-
-The next-service sheet reports typical dish sales and an estimated total for the menu. A Chronos-2 forecast of outlet volume informs each dish’s share using recent services, matching weekdays and similar traffic. With fewer than 14 observed outlet days, the volume estimate uses recent sales. The original forecast continues to supply calibrated intervals, explicit owner analogues, calendar and weather model choices. The [research and matched backtest](reports/2026-12-12-menu-demand/README.md) includes an LSTM trained across outlets, boosted trees, and separate measurements for daily volume and dish-level demand.
-
-When an outlet has 42 recorded services, the standard plan uses the existing total planned portions as a ceiling and assigns the available portions to dishes by their estimated chance of selling each additional unit. Explicit quantile and prep policies retain their configured quantities. Protected dish choices and per-item costs are respected. Ingredient-order simulations use the point forecasts paired with their calibrated residuals.
+Refresh reads completed dine-in sales, checks the outlet calendar and next-service weather, and publishes the model results. Missing weather and calendar dates stay unknown. Date selection reads an issued model result inside that window. Earlier reports below describe the previous forecasting policies.
 
 ## Indian restaurant benchmark
 

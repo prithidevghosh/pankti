@@ -30,17 +30,30 @@ export function calendarWindow(region, first, last, asOf) {
   return rows;
 }
 
-export async function outletContext(db, restaurant, shop, first, target, originCutoff, now, readWeather = serviceWeather) {
+export async function outletContext(db, restaurant, shop, first, target, originCutoff, now, readWeather = serviceWeather, live = false) {
   const today = now();
   const upcoming = indiaDay(today + DAY);
   const hours = hoursFor(shop);
-  // Collect the next service even when the completed sales ledger ends yesterday.
+  let fresh;
   if (target === indiaDay(today) || target === upcoming || target === indiaDay(today - DAY)) {
-    const weather = await readWeather({location: shop.location, serviceHours: hours, date: upcoming, now, asOfMs: now()});
-    await archiveWeather(db, restaurant, shop, upcoming, weather);
+    fresh = await readWeather({location: shop.location, serviceHours: hours, date: upcoming, now, asOfMs: today});
+    await archiveWeather(db, restaurant, shop, upcoming, fresh);
   }
   const region = shop.location?.region;
   const last = new Date(Date.parse(target) + 6 * DAY).toISOString().slice(0, 10);
+  if (live) {
+    const asIssued = new Date(now()).toISOString();
+    const days = calendarWindow(region, first, last, asIssued);
+    const weather = fresh?.status === 'available' ? [{valid_date:upcoming, issued_at:fresh.retrievedAt,
+      rain_mm:fresh.rainMm, temperature_c:fresh.temperatureC, rain_probability:fresh.rainProbability}] : [];
+    const contexts = {};
+    for (let t=Date.parse(target); t<=Date.parse(last); t+=DAY) {
+      const date = new Date(t).toISOString().slice(0,10);
+      contexts[date] = {serviceHours:hours, calendar:calendarFor(region,date,asIssued),
+        weather:date===upcoming && fresh ? fresh : {status:'unknown'}};
+    }
+    return {settings:{...shop.forecastSettings, inputs_as_of:asIssued, dashboard_days:days, weather}, contexts, context:contexts[target]};
+  }
   const archive = db.collection('outlet_weather');
   await archive.createIndex({'_id.restaurant': 1, '_id.scope': 1, '_id.date': 1, '_id.issued': 1});
   const cursor = archive.find({'_id.restaurant': restaurant, '_id.scope': scope(shop),

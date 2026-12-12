@@ -1,6 +1,6 @@
 import swaadOutlets from './swaad-prep-comparison.json' with { type: 'json' };
 
-import { sheetForDate } from './prep-date.mjs';
+import { sheetForDate, lastForecastDate } from './prep-date.mjs';
 
 const average = values => values.reduce((sum, v) => sum + v, 0) / values.length;
 const percentile85 = values => values.length ? [...values].sort((a,b)=>a-b)[Math.ceil((values.length-1)*.85)] : 0;
@@ -70,7 +70,7 @@ export function savingsWeek(published, selected, prices) {
   const week = [];
   for (let i = 0; i < 7; i++) {
     const date = new Date(monday + i * dayMs).toISOString().split('T')[0];
-    if (date < published.date || date.length !== 10) continue;
+    if (date < published.date || date > lastForecastDate(published.date)) continue;
     let sheet;
     try {
       sheet = date === selected.date ? selected : sheetForDate(published, date);

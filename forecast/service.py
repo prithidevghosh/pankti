@@ -396,23 +396,6 @@ def snapshot(args):
         else inferred_orders
     )
     settings = json.loads(args.settings.read_text()) if args.settings else {}
-    country = settings.get("country", "IN")
-    if (
-        settings.get("state")
-        or settings.get("events")
-        or settings.get("weather")
-        or settings.get("dashboard_days")
-    ):
-        from local_calendar import CalendarSettings
-
-        country = CalendarSettings.from_settings(settings)
-    if orders is not None and settings.get("categories"):
-        related = {"orders": orders}
-        for category in sorted(set(settings["categories"].values())):
-            ids = [i for i in history if settings["categories"].get(i) == category]
-            if ids:
-                related["category_" + category] = history[ids].sum(axis=1, min_count=1)
-        orders = pd.DataFrame(related, index=history.index)
     recorded_sales = history
     history = availability_history(recorded_sales, settings.get("availability"), args.as_of)
     if history is not recorded_sales:
@@ -420,88 +403,13 @@ def snapshot(args):
         recorded_sales = recorded_sales.reindex_like(history).combine_first(history)
     if history.dropna(how="all").empty:
         raise ValueError("No unconstrained dish history")
-    out = forecast(
-        args.restaurant,
-        args.as_of,
-        args.horizon,
-        panel=history,
-        orders=orders,
-        country=country,
-        frozen=settings.get("frozen_policy"),
-        rare_prep=settings.get("rare_prep", "previous"),
-        collect_errors=bool(settings.get("ingredients")),
-    )
-    policy = out.attrs.get("policy", {})
-    settings.setdefault("residual_samples", policy.get("residual_samples", []))
-    # Preserve status rows for catalogued items which have yet to appear on a bill.
-    missing = set(settings.get("labels", {})) - set(out.item_id)
-    if missing:
-        blank = out.loc[out.item_id.eq(out.item_id.iloc[0])].copy()
-        blank[
-            QCOLS
-            + [
-                "point_estimate",
-                "fill_target_portions",
-                "prep_rank",
-                "sale_probability",
-                "validation_zero_share",
-            ]
-        ] = np.nan
-        blank["quantile_method"] = "insufficient history"
-        blank["method_used"] = "insufficient history"
-        blank["confidence_flag"] = "low"
-        blank["auto_order_allowed"] = blank["calibrated"] = False
-        blank["consistency_tier"] = "Unclassified"
-        out = pd.concat(
-            [out] + [blank.assign(item_id=i) for i in sorted(missing)],
-            ignore_index=True,
-        )
-    # A named analogue is an explicit owner decision for a newly launched dish.
-    categories = settings.get("categories", {})
-    for item, reference in settings.get("analogues", {}).items():
-        young = (
-            history.loc[: args.as_of, item].count() < 14 if item in history else True
-        )
-        ids = [
-            key
-            for key in history
-            if categories.get(key) and categories.get(key) == categories.get(item)
-        ]
-        if not young or reference not in ids or not out.item_id.eq(item).any():
-            continue
-        relevant = history.loc[: args.as_of, ids]
-        totals = relevant.sum(axis=1, min_count=1)
-        window = relevant.tail(28)
-        denominator = window.sum().sum()
-        if denominator <= 0:
-            continue
-        share = window[reference].sum() / denominator
-        category = candidate_forecast(
-            totals.to_frame("category"), args.as_of, args.horizon
-        )
-        if category.empty or category.q50.isna().any():
-            continue
-        mask = out.item_id.eq(item)
-        out.loc[mask, QCOLS] = category[QCOLS].to_numpy() * share
-        out.loc[mask, "point_estimate"] = category.q50.to_numpy() * share
-        out.loc[mask, ["method_used", "quantile_method"]] = (
-            "owner analogue, category share"
-        )
-        out.loc[
-            mask,
-            [
-                "fill_target_portions",
-                "prep_rank",
-                "sale_probability",
-                "validation_zero_share",
-            ],
-        ] = np.nan
-        out.loc[mask, "calibrated"] = out.loc[mask, "auto_order_allowed"] = False
-    out = recommend_portions(
-        args.restaurant, args.as_of, predictions=out, settings=settings
-    )
-    out = kitchen_forecast(out, history, args.as_of, settings, recorded_sales=recorded_sales)
-    date = (pd.Timestamp(args.as_of) + DAY).date().isoformat()
+    from chronos_prep import dish_week
+
+    date = settings.get("first_service", (pd.Timestamp(args.as_of) + DAY).date().isoformat())
+    out, tickets = dish_week(history, orders, args.as_of, date, args.horizon, settings)
+    out["restaurant_id"] = args.restaurant
+    out["as_of_date"] = pd.Timestamp(args.as_of)
+    out = recommend_portions(args.restaurant, args.as_of, predictions=out, settings=settings)
     dishes = []
     for row in out.loc[(out.horizon == 1) & out.q50.notna()].itertuples():
         series = (
@@ -518,7 +426,7 @@ def snapshot(args):
                 median=row.q50,
                 pointEstimate=row.typical_portions,
                 typicalMethod=row.typical_method,
-                expectedPortions=None if pd.isna(row.expected_portions) else row.expected_portions,
+                expectedPortions=None,
                 low=row.q10,
                 high=row.q90,
                 autoOrderAllowed=row.auto_order_allowed,
@@ -535,30 +443,18 @@ def snapshot(args):
         )
     from ingredients import recommendation_from_settings
 
-    from local_calendar import official
-
-    source_country = settings.get("country", "IN")
-    state = settings.get("state") or ("ENG" if source_country == "GB" else None)
-    service_day = pd.Timestamp(date)
-    holiday = official(source_country, state, service_day.year).get(service_day.date())
-    fallback_calendar = dict(
-        status="available",
-        region=state or source_country,
-        source="https://holidays.readthedocs.io/en/latest/",
-        provider="Python Holidays",
-        events=[dict(name=holiday, type="Public holiday")] if holiday else [],
-    )
     return dict(
         ingredientOrders=recommendation_from_settings(args.as_of, out, settings),
         tierChanges=tier_changes(history, args.as_of),
-        forecastPolicy=policy,
+        forecastPolicy={},
         model="Pankti daily demand",
         revision=REVISION,
         source=args.source,
         scorecard=None,
         nextService=dict(
             date=date,
-            context=dict(calendar=fallback_calendar),
+            engine="Chronos-2",
+            orderForecasts=tickets,
             asOf=args.as_of,
             channel="dine-in",
             dishes=dishes,

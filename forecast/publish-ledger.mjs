@@ -18,7 +18,7 @@ const run = promisify(execFile);
 const script = fileURLToPath(new URL('./service.py', import.meta.url));
 const DAY = 86400000;
 
-export async function publishLedger({ db, restaurant, asOf, python = process.env.PANKTI_FORECAST_PYTHON || 'python3', now = Date.now, readServiceWeather }) {
+export async function publishLedger({ db, restaurant, asOf, python = process.env.PANKTI_FORECAST_PYTHON || 'python3', now = Date.now, readServiceWeather, firstService, onProgress = () => {} }) {
   z.string().date().parse(asOf);
   const started = now();
 
@@ -28,6 +28,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
   if (!Number.isInteger(cutoffHour) || cutoffHour < 0 || cutoffHour > 23) throw Error('Invalid business-day cutoff hour.');
   if (asOf > indiaDay(started - (24 + cutoffHour) * 3600000))
     throw httpError(422, 'Choose a completed business date.');
+  onProgress("Reading menu and dine-in bills");
   const menu = await db.collection('menu').find({ restaurant }, { projection: { name: 1, variant: 1, category: 1 } }).toArray();
   const labels = new Map();
   const counts = new Map();
@@ -69,7 +70,8 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     for (const [dish, quantity] of [...totals.get(date)].sort(([a], [b]) => a.localeCompare(b, 'en')))
       csv.push(date + ',"' + dish.replaceAll('"', '""') + '",' + quantity);
   }
-  const date = indiaDay(midnight + DAY);
+  const date = firstService ?? indiaDay(midnight + DAY);
+  onProgress("Read " + days.length + " service days of dish sales");
   const work = await mkdtemp(join(tmpdir(), 'pankti-ledger-'));
   try {
     const input = join(work, 'daily.csv');
@@ -78,13 +80,16 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     const orderPath = join(work, 'orders.csv');
     await writeFile(orderPath, ['date,orders', ...[...orders].map(([d,n]) => d + ',' + n)].join('\n'), { mode: 0o600 });
     const settings = join(work, 'settings.json');
-    const prior = await db.collection('prep_forecasts').findOne({
-      '_id.restaurant': restaurant, '_id.date': { $lte: date }, 'forecastPolicy.selections': { $exists: true },
-    }, { sort: { '_id.date': -1 }, projection: { forecastPolicy: 1 } });
-    const {settings: contextSettings, context} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather);
+    onProgress("Checking outlet weather and calendar coverage");
+    const {settings: contextSettings, context, contexts} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather, true);
+    const calendarDays = contextSettings.dashboard_days.filter(day => day.date >= date).length;
+    onProgress(calendarDays ? "Holiday calendar supplied for " + calendarDays + " forecast days" : "No outlet holiday calendar available for these dates");
+    onProgress(contextSettings.weather.length ? "OpenWeather forecast supplied for " + contextSettings.weather[0].valid_date : "Weather unavailable for this run");
     const availability = await availabilityDays(db, restaurant, days[0], cutoff, cutoffHour);
-    await writeFile(settings, JSON.stringify({ ...contextSettings, availability, cutoff: cutoffHour, frozen_policy: prior?.forecastPolicy, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
+    await writeFile(settings, JSON.stringify({ ...contextSettings, first_service:date, availability, cutoff: cutoffHour, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
+    if (availability.length) onProgress("Loaded menu availability records");
+    onProgress("Requesting seven days of dish predictions from Chronos-2");
     let bytes;
     try {
       if (process.env.VERCEL === '1') {
@@ -106,13 +111,16 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
       throw httpError(503, 'Chronos-2 could not finish the forecast. Check that the server can load the model, then try again.');
     }
     const result = JSON.parse(bytes);
-    if (context.calendar.status !== 'available') context.calendar = result.nextService.context.calendar;
+    if (result.nextService?.engine !== 'Chronos-2') throw Error('Unexpected forecast engine');
+    onProgress('Chronos-2 returned predictions for ' + result.nextService.dishes.length + ' dishes');
+    result.nextService.contexts = contexts;
     result.nextService.context = context;
     const version = createHash('sha256').update(JSON.stringify(result)).digest('hex');
     if (result.nextService?.date === date && !result.nextService.dishes?.length)
       throw httpError(422, 'The current menu needs an item with seven open days of sales history.');
     if (result.nextService?.date !== date)
       throw Error('The model did not return a forecast for the requested service.');
+    onProgress("Saving the kitchen forecast");
     const snapshots = db.collection('prep_forecasts');
     await snapshots.createIndex({ '_id.restaurant': 1, '_id.date': -1 });
     const id = { restaurant, date };
