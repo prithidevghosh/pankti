@@ -5,14 +5,11 @@ import express from 'express';
 import { chromium } from 'playwright-core';
 import { createApp } from '../server/app.mjs';
 import { testDatabase } from '../server/test-database.mjs';
-import { publishLedger } from '../forecast/publish-ledger.mjs';
 
 test('issue bills, generate a CPU forecast for this shop, open the service sheet and save it', async t => {
   const { name, db } = await testDatabase(t);
-  const serviceStart = Date.parse('2024-05-17T00:00:00+05:30');
-  let clock = serviceStart - 8 * 3600000;
-  const readServiceWeather = async () => ({status: 'available', provider: 'OpenWeather',
-    rainMm: 7, temperatureC: 29, rainProbability: 0.6, retrievedAt: new Date(clock).toISOString()});
+  let clock = Date.parse('2026-12-13T12:00:00+05:30');
+  const readServiceWeather = async () => ({status:'unknown',reason:'no_test_provider'});
   const forecastOptions = { now: () => clock, readServiceWeather, python: process.env.PANKTI_FORECAST_PYTHON || 'python3' };
   const { app, close } = await createApp({ database: name, localPhoneOnly: true, forecastOptions, readServiceWeather });
   app.use(express.static('apps/web/dist'));
@@ -55,79 +52,61 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
 
   const owner = await createOwner('+919100000001', 'Ledger QA Kitchen', ['Daily thali', 'Seasonal special', 'Later special']);
   const other = await createOwner('+919100000002', 'Separate counter', ['Unrelated dish']);
-  for (let day = 1; day <= 16; day++) {
-    const quantities = { 'Daily thali': day % 7 + 2.25 };
-    if (day === 16) quantities['Seasonal special'] = 1;
-    await issue(owner, '2024-05-' + String(day).padStart(2, '0') + 'T12:00:00+05:30', quantities);
+  for (let day=1;day<=12;day++) {
+    await issue(owner,'2026-12-'+String(day).padStart(2,'0')+'T12:00:00+05:30',{'Daily thali':day%7+2.25});
   }
-  const options = { db, restaurant: owner.restaurant.id, asOf: '2024-05-16', ...forecastOptions };
-  const card = await owner.page.request.get(origin + '/api/prep/weather');
-  assert.equal((await card.json()).weather.rainMm, 7);
-  clock = serviceStart + 4 * 3600000;
-  const first = await publishLedger(options);
-  await issue(owner, '2024-05-17T04:00:00+05:30', { 'Daily thali': 99, 'Later special': 70 });
-  await issue(other, '2024-05-15T12:00:00+05:30', { 'Unrelated dish': 99 });
-  await issue(owner, '2024-05-15T14:00:00+05:30', { 'Later special': 50 }, 'delivery');
-  await issue(owner, '2024-05-15T16:00:00+05:30', { 'Later special': 50 }, 'takeaway');
-  const second = await publishLedger(options);
-  assert.deepEqual(second, first);
-  assert.equal(await db.collection('prep_forecasts').countDocuments(), 1);
+  const target = '2026-12-20';
+  const endpoint = origin + '/api/prep/next?date='+target;
+  const read = async()=> (await owner.page.request.get(endpoint)).json();
+  const refresh = async()=>{
+    const res = await owner.page.request.post(origin+'/api/prep/refresh?date='+target);
+    assert.equal(res.status(),200,await res.text());
+    return res.json();
+  };
+  const dish = record => record.nextService.dishes.find(d=>d.name==='Daily thali');
+  assert.equal((await other.page.request.get(endpoint)).status(),409);
+  const first = await refresh();
+  assert.equal(first.nextService.asOf,'2026-12-12');
+  assert.equal(first.nextService.date,target);
+  assert.equal(dish(first).method,'Chronos-2');
+  assert.ok(first.nextService.dishes.every(d=>d.name==='Daily thali'));
+  await issue(owner,'2026-12-13T12:00:00+05:30',{'Daily thali':20});
+  await issue(other,'2026-12-13T12:00:00+05:30',{'Unrelated dish':99});
+  await issue(owner,'2026-12-13T17:00:00+05:30',{'Daily thali':70},'takeaway');
+  assert.equal((await read()).version,first.version);
+  const intraday = await refresh();
+  assert.equal(dish(intraday).pointEstimate,dish(first).pointEstimate);
+  assert.ok(dish(intraday).history.every(day=>day.date<'2026-12-13'));
 
-  const endpoint = origin + '/api/prep/next';
-  const record = await (await owner.page.request.get(endpoint)).json();
-  assert.equal(record.demo, false);
-  assert.ok(record.nextService.dishes.some(dish => Number.isFinite(dish.expectedPortions) && dish.typicalMethod));
-  assert.equal(new Set(record.nextService.forecasts.map(row => row.horizon)).size, 7);
-  assert.ok(record.nextService.forecasts.some(row => row.method_used === 'insufficient history' && !row.auto_order_allowed));
-  assert.equal(record.nextService.date, '2024-05-17');
-  assert.equal(record.nextService.asOf, options.asOf);
-  assert.equal(record.scorecard, null);
-  assert.match(record.source, /Ledger QA Kitchen/);
-  assert.equal(record.nextService.context.weather.rainMm, 7);
-  assert.equal(record.nextService.context.calendar.status, 'available');
-  assert.ok(record.nextService.dishes.some(d => d.name === 'Daily thali' && d.method === 'M1'));
-  assert.ok(record.nextService.dishes.every(d => d.name !== 'Later special' && d.name !== 'Unrelated dish'));
-  if (record.nextService.dishes.some(d => d.name === 'Seasonal special')) {
-    const sparse = record.nextService.dishes.find(d => d.name === 'Seasonal special');
-    assert.notEqual(sparse.method, 'M1');
-  }
-  await owner.page.goto(origin + '/#prep');
-  await owner.page.getByRole('heading', { name: 'Kitchen prep sheet' }).waitFor();
-  await owner.page.getByText('Typical sales', { exact: true }).first().waitFor();
-  await owner.page.getByText('Customize service', { exact: true }).click();
-  await owner.page.getByRole('button', { name: /^Smaller / }).click();
-  const batch = owner.page.getByRole('spinbutton', { name: 'Batch portions for Daily thali' });
+  // Date selection only reads the issued sheet, even after two days elapse.
+  clock = Date.parse('2026-12-15T12:00:00+05:30');
+  assert.equal((await read()).version,intraday.version);
+  const updated = await refresh();
+  assert.equal(updated.nextService.date,target);
+  assert.equal(updated.nextService.asOf,'2026-12-14');
+  const dec13 = record=>dish(record).history.find(h=>h.date==='2026-12-13').portions;
+  assert.equal(dec13(updated),20);
+  assert.notEqual(updated.version,intraday.version);
+  // Hold the forecasting clock and target fixed, changing only one completed day's sales.
+  await issue(owner,'2026-12-13T18:00:00+05:30',{'Daily thali':40});
+  assert.equal((await read()).version,updated.version);
+  await owner.page.goto(origin+'/#prep');
+  const picker=owner.page.getByLabel('Forecast date');
+  await Promise.all([owner.page.waitForResponse(r=>r.url()===endpoint),picker.fill(target)]);
+  const done=owner.page.waitForResponse(r=>r.url().includes('/api/prep/refresh?date='+target));
+  await owner.page.getByRole('button',{name:'Refresh prediction'}).click();
+  const stream=(await (await done).text()).trim().split('\n').map(JSON.parse);
+  const corrected=stream.at(-1).record;
+  assert.equal(dec13(corrected),60);
+  assert.notEqual(dish(corrected).pointEstimate,dish(updated).pointEstimate);
+  assert.equal((await read()).version,corrected.version);
+  const batch=owner.page.getByLabel('Batch portions for Daily thali',{exact:true});
+  await owner.page.waitForFunction(value=>Number(document.querySelector('.portion-stepper input')?.value)===value,dish(corrected).plans.balanced);
   await batch.fill('6.25');
-  await owner.page.getByRole('button', { name: 'Save kitchen plan' }).click();
-  await owner.page.getByText('Kitchen plan saved', { exact: true }).waitFor();
-  await owner.page.reload();
-  assert.equal(await batch.inputValue(), '6.25');
-  // The button must see newly issued dine-in quantities from the completed service.
-  await issue(owner, '2024-05-16T20:00:00+05:30', { 'Daily thali': 40 });
-  const refresh = owner.page.getByRole('button', { name: 'Refresh prediction' });
-  const result = owner.page.waitForResponse(r => r.url().endsWith('/api/prep/refresh') && r.request().method() === 'POST', { timeout: 10 * 60000 });
-  await refresh.click();
-  await owner.page.getByRole('button', { name: 'Forecasting…', disabled: true }).waitFor();
-  const refreshed = await result;
-  assert.ok(refreshed.ok(), await refreshed.text());
-  const updated = await refreshed.json();
-  await owner.page.getByText(/Updated .*Daily item forecast/).waitFor();
-  const newDish = updated.nextService.dishes.find(d => d.name === 'Daily thali');
-  const oldDish = record.nextService.dishes.find(d => d.name === 'Daily thali');
-  assert.equal(newDish.method, 'M1');
-  assert.equal(newDish.history.at(-1).portions, oldDish.history.at(-1).portions + 40);
-  assert.notEqual(newDish.median, oldDish.median);
-  assert.notEqual(updated.version, record.version);
-  assert.equal(Number(await batch.inputValue()), newDish.plans.balanced);
-  assert.equal((await (await owner.page.request.get(endpoint)).json()).version, updated.version);
-  // A saved decision for the earlier version remains in the owner's log.
-  assert.ok((await (await owner.page.request.get(origin + '/api/prep/log')).json()).entries.some(e => e.version === record.version));
-  assert.equal(await db.collection('prep_forecasts').countDocuments(), 1);
-  // A pre-release prediction stays in history and cannot be shown as the current service.
-  await db.collection('prep_forecasts').insertOne({_id:{restaurant:other.restaurant.id,date:'2024-05-17'},
-    channel:'dine-in',version:'old-replay',nextService:{date:'2024-05-17',dishes:[{name:'Legacy item'}]}});
-  const independent = await (await other.page.request.get(endpoint)).json();
-  assert.equal(independent.demo, true);
-  assert.equal(independent.saved, null);
-  assert.notEqual(independent.version, record.version);
+  await owner.page.getByRole('button',{name:'Save kitchen plan'}).click();
+  await owner.page.getByText('Kitchen plan saved',{exact:true}).waitFor();
+  assert.equal((await read()).saved.portions['Daily thali'],6.25);
+  assert.equal(dish(await read()).pointEstimate,dish(corrected).pointEstimate);
+  console.log('Same 20 December target. Initial, same-day, later, corrected-day dish medians:',
+    [first,intraday,updated,corrected].map(r=>dish(r).pointEstimate));
 });
