@@ -59,3 +59,29 @@ test('inventory serializes concurrent receipts, preserves units and rolls back i
   assert.equal(final.items.find((i) => i.unit === 'kg').quantity, 4);
   assert.deepEqual(final.pending, []);
 });
+
+test('weekly usage assigns changes to Indian dates and keeps zero days and ledger units', async t => {
+  const { name, db } = await testDatabase(t);
+  const store = await openStore(name);
+  t.after(() => store.close());
+  let version = 0;
+  const movement = (restaurant, created, source, delta) => ({
+    _id:randomUUID(), restaurant, created, version:++version, source, mode:'use',
+    changes:[{itemId:'rice',name:'Rice',unit:'kg',delta}]
+  });
+  await db.collection('inventory_entries').insertMany([
+    movement('a','2026-12-06T18:29:59.999Z','manual',-8),
+    movement('a','2026-12-06T18:30:00.000Z','order',-.5),
+    movement('a','2026-12-12T18:29:59.999Z','voice',-.2),
+    movement('a','2026-12-12T18:30:00.000Z','order',-.3),
+    movement('a','2026-12-13T18:30:00.000Z','order',-5),
+    movement('b','2026-12-12T19:00:00.000Z','manual',-3)
+  ]);
+  const end = '2026-12-13';
+  const range = await store.dailyUsage('a',end,7);
+  assert.equal(range.trend.length,7);
+  assert.equal(range.trend[0].date,'2026-12-07');
+  assert.deepEqual(range.trend.map(d=>d.ingredients[0]?.sales ?? 0),[.5,0,0,0,0,0,.3]);
+  assert.deepEqual(range.trend.map(d=>d.ingredients[0]?.kitchen ?? 0),[0,0,0,0,0,.2,0]);
+  assert.deepEqual(range.trend.at(-1), await store.dailyUsage('a',end));
+});

@@ -161,3 +161,24 @@
 .inv-usage th,.inv-usage td { padding:.65rem .25rem; text-align:end; border-bottom:1px solid #d8d3c7; }
 .inv-usage th:first-child { text-align:start; overflow-wrap:anywhere; }
 .inv-usage-gap,.inv-usage small { color:#7e451e; }
+
+.usage-chart { margin:1.4rem 0; padding:clamp(.9rem,2.4vw,1.6rem); background:#edf0ee; color:#293a50; border-radius:10px; }
+.usage-chart figcaption { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:.7rem; }
+.usage-chart h4,.inv-usage-day { font:400 1.55rem/1.2 'Instrument Serif',Georgia,serif; margin:0; }
+.usage-chart figcaption p { margin:.25rem 0 0; font-size:.85rem; }
+.usage-chart figcaption label { min-width:0; max-width:100%; }
+.usage-chart select { display:block; width:100%; max-width:21rem; margin-top:.25rem; padding:.35rem; color:inherit; font:inherit; background:#fffdf6; border:1px solid #a5afb0; border-radius:3px; }
+.usage-chart-legend { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0 .8rem; font-size:.8rem; }
+.usage-chart-legend span::before { content:''; display:inline-block; width:.62rem; height:.62rem; margin-right:.35rem; background:#354f75; }
+.usage-chart-legend span+span::before,.usage-chart-kitchen { background:#ae6943; }
+.usage-chart-sales { background:#354f75; }
+.usage-chart-plot { display:flex; gap:.5rem; }
+.usage-chart-axis { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; padding-bottom:1.5rem; font-size:.72rem; }
+.usage-chart-days { flex:1; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-top:1px solid #c2cdce; }
+.usage-chart-days button { padding:0; display:grid; grid-template-rows:7.5rem 1.5rem; align-items:center; justify-items:center; border:0; background:transparent; color:inherit; font:inherit; font-size:.8rem; cursor:pointer; }
+.usage-chart-days button[aria-pressed=true] { background:#dce3e4; font-weight:700; }
+.usage-chart-days button:focus-visible { outline:2px solid #354f75; outline-offset:1px; }
+.usage-chart-column { height:100%; width:100%; display:flex; flex-direction:column; justify-content:end; align-items:center; border-bottom:1px solid #a5afb0; }
+.usage-chart-column i { display:block; width:55%; max-width:2.8rem; }
+.usage-chart-reading { margin:.85rem 0 0; font-size:.85rem; font-variant-numeric:tabular-nums; }
+.inv-usage-day { margin:1.5rem 0 .7rem; }

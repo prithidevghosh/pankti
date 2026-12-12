@@ -28,7 +28,8 @@ export function registerInventory(
   app.post('/api/inventory/orders/:number',async(req,res)=>res.json(await store.reviewOrder(requireRestaurant(req).id,z.coerce.number().int().positive().parse(req.params.number),z.string().length(64).parse(req.body.revision))));
   app.get('/api/inventory/usage', async (req, res) => {
     const date = z.iso.date().parse(req.query.date);
-    res.json(await store.dailyUsage(requireRestaurant(req).id, date));
+    const days = z.enum(['1','7']).default('1').parse(req.query.days);
+    res.json(await store.dailyUsage(requireRestaurant(req).id, date, Number(days)));
   });
   app.get('/api/inventory', async (req, res) => {
     const shop = requireRestaurant(req).id;

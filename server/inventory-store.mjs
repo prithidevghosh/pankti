@@ -1,3 +1,4 @@
+import { indiaDay } from '../shared/menu-availability.mjs';
 import { batchDraft } from './services/house-batch.mjs';
 import { createHash } from 'node:crypto';
 import { recipeRevision, stockBase } from './services/metric-recipe.mjs';
@@ -228,20 +229,25 @@ export function inventoryStore(db, transaction) {
     history = db.collection('inventory_entries');
   const invoices = db.collection('vendor_invoices');
   return {
-    async dailyUsage(restaurant, date) {
+    async dailyUsage(restaurant, date, days = 1) {
       const midnight = Date.parse(date + 'T00:00:00+05:30');
-      const created = { $gte: new Date(midnight).toISOString(), $lt: new Date(midnight + 86400000).toISOString() };
-      const ingredients = new Map();
-      let orders = 0, incompleteOrders = 0;
+      const dayMs = 86400000;
+      const first = midnight - (days - 1) * dayMs;
+      const created = { $gte: new Date(first).toISOString(), $lt: new Date(midnight + dayMs).toISOString() };
+      const byDate = new Map(Array.from({ length: days }, (_, i) => [
+        indiaDay(first + i * dayMs), { orders: 0, incompleteOrders: 0, ingredients: new Map() }
+      ]));
       const entries = history.find({ restaurant, created, mode: 'use', source: { $in: ['order', 'manual', 'voice'] } },
-        { projection: { source: 1, balances: 1, changes: 1, issues: 1, pending: 1 } });
+        { projection: { created: 1, source: 1, balances: 1, changes: 1, issues: 1, pending: 1 } });
       for await (const entry of entries) {
+        const day = byDate.get(indiaDay(Date.parse(entry.created)));
+        const ingredients = day.ingredients;
         const sale = entry.source === 'order';
         // Reconciliation updates the original order's balances, including returns to stock.
         const lines = sale && entry.balances ? entry.balances : entry.changes.map(c => ({ ...c, booked: -c.delta, needed: -c.delta }));
         if (sale) {
-          orders++;
-          if ((entry.pending ?? Boolean(entry.issues?.length)) || lines.some(l => l.needed > l.booked)) incompleteOrders++;
+          day.orders++;
+          if ((entry.pending ?? Boolean(entry.issues?.length)) || lines.some(l => l.needed > l.booked)) day.incompleteOrders++;
         }
         for (const l of lines) {
           if (!l.needed && !l.booked) continue;
@@ -254,7 +260,11 @@ export function inventoryStore(db, transaction) {
           ingredients.set(key, item);
         }
       }
-      return { date, orders, incompleteOrders, ingredients: [...ingredients.values()].sort((a,b) => a.name.localeCompare(b.name)) };
+      const trend = Array.from(byDate, ([date, day]) => ({
+        date, orders: day.orders, incompleteOrders: day.incompleteOrders,
+        ingredients: [...day.ingredients.values()].sort((a, b) => a.name.localeCompare(b.name))
+      }));
+      return days === 1 ? trend[0] : { ...trend.at(-1), trend };
     },
     pendingOrders: (restaurant, before = Number.MAX_SAFE_INTEGER) =>
       history
