@@ -1,3 +1,4 @@
+import {voiceLogger} from './services/voice-log.mjs';
 import {workspaceHistory} from './services/workspace-assistant.mjs';
 import { indiaDay } from '../shared/menu-availability.mjs';
 import { billTotals } from '../shared/bill-totals.mjs';
@@ -146,6 +147,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
       for (const shop of notifications) await notifyRecipeChanges(shop);
       return result;
     },
+    voiceLog: voiceLogger(db),
     async recordVoiceActivity(restaurant,attempt,stage,transcript){
       const event={at:new Date(),attempt,stage,...(transcript && {transcript:transcript.slice(0,1200)})};
       await db.collection('overview_voice_activity').updateOne({_id:restaurant},
@@ -160,8 +162,7 @@ export async function openStore(database, { wakeRecipes } = {}) {
     overviewReply(restaurant,id) {
       return db.collection('overview_questions').findOne({_id:id,restaurant},{projection:{answer:1,inputHash:1,transcript:1}});
     },
-    async recordTranscript(owner, restaurant, task, transcript) {
-      const _id = randomUUID();
+    async recordTranscript(owner, restaurant, task, transcript, _id = randomUUID()) {
       await db.collection('voice_transcripts').insertOne({
         _id, owner, restaurant, task, transcript, createdAt: new Date(),
         ...(!owner && { expiresAt: new Date(Date.now() + 86400000) }),

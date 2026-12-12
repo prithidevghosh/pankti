@@ -41,7 +41,8 @@ export async function planStaffVoice({ store, understand, speech, channel }, row
   const heard = await voiceInput(
     speech,
     file,
-    menu.map((i) => i.name),
+    menu.map((i) => i.name), 'verbatim',
+    store.voiceLog('staffVoice', {restaurant:shop, channel:'whatsapp', member:row.memberId, attempt:row.request}),
   );
   const { transcript, ...language } = heard;
   const parse = (kind, context = {}) => understand(kind, transcript, { ...language, ...context });

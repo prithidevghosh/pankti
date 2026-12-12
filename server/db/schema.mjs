@@ -150,8 +150,16 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 10) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 10) return;
+  if (latest?._id > 11) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 11) return;
+  if (latest?._id !== 10) await installThroughTen(db,history,latest);
+  const log = db.collection('voice_log');
+  await log.createIndex({restaurant:1,createdAt:-1});
+  await log.createIndex({owner:1,createdAt:-1});
+  await log.createIndex({expiresAt:1},{expireAfterSeconds:0});
+  await history.updateOne({_id:11},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+async function installThroughTen(db,history,latest) {
   if (latest?._id !== 9) await installThroughNine(db,history,latest);
   const movements=db.collection('inventory_entries');
   await movements.createIndex({restaurant:1,source:1,orderNumber:-1});

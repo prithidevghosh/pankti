@@ -61,7 +61,8 @@ export function registerInventory(
     if (!req.file?.size || !/^(audio\/|video\/mp4$)/.test(req.file.mimetype))
       throw httpError(422, 'Record your ingredients first.');
     const items = (await store.inventoryNames(restaurant)).slice(0, 200);
-    const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, items);
+    const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, items, 'verbatim',
+      store.voiceLog('inventory', {restaurant, owner:req.uid}));
     const draft = await understand('inventory', transcript, {
       items,
       mode,

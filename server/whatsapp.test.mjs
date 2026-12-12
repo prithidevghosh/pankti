@@ -190,6 +190,10 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
     await work(id);
   }
   assert.equal(audio.length, 6);
+  const logged=await db.collection('voice_log').find({channel:'whatsapp'}).toArray();
+  assert.equal(logged.length,6);
+  assert.equal(new Set(logged.map(row=>row.attempt)).size,6);
+  assert.ok(logged.every(row=>row.restaurant && row.member && row.transcript && row.status==='transcribed'));
   assert.equal(replies.length, 6);
   const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const analytics = await req('/analytics?date=' + date);

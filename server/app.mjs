@@ -111,8 +111,9 @@ export async function createApp({
       if (!req.file?.size) throw httpError(400, 'Record your signup details first.');
       if (!/^(audio\/|video\/mp4$)/.test(req.file.mimetype))
         throw httpError(400, 'This recording format is unavailable.');
-      const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, [], 'transcribe');
-      const noteId = await store.recordTranscript(null, null, 'signup', transcript);
+      const log = store.voiceLog('signup');
+      const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, [], 'transcribe', log);
+      const noteId = await store.recordTranscript(null, null, 'signup', transcript, log.id);
       const normalized = normalizeSignupTranscript(transcript);
       const draft = await understand('signup', normalized, { inputLanguage, englishGloss: normalized === transcript ? englishGloss : undefined });
       const name = shortText.safeParse(draft.name);
@@ -189,7 +190,8 @@ export async function createApp({
     const names=z.array(z.string().max(220)).max(200).parse(labels);
     const clarification=z.object({note:z.string().max(1500),question:z.string().max(500)}).optional().parse(followup);
     const batchPortions=z.coerce.number().positive().max(10000).optional().parse(req.body.portions || undefined);
-    const heard=await voiceInput(speech,req.file,[row.name,...names].slice(0,80));
+    const heard=await voiceInput(speech,req.file,[row.name,...names].slice(0,80),'verbatim',
+      store.voiceLog('kitchenBatch',{restaurant:req.restaurant.id,owner:req.uid}));
     const patch=voiceChanges.parse(await understand('kitchenBatch',heard.transcript,{...heard,dish:row.name,ingredients:names,clarification,batchPortions}));
     if(patch.changes.some(c=>c.index!=null && c.index>=names.length))throw httpError(422,'The ingredient reference was unclear. Try naming it again.');
     res.json({transcript:heard.transcript,...patch});

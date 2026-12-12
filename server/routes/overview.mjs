@@ -18,8 +18,18 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
   const greet=greetingFor(readAloud);
   const stockHints=stockReadHints();
   app.post('/api/overview/live/greeting',async(req,res)=>{
-    requireRestaurant(req);
-    res.json(await greet(z.string().max(40).optional().parse(req.body.language)));
+    const shop=requireRestaurant(req);
+    const preferred=z.string().max(40).optional().parse(req.body.language);
+    const {language,text}=openingWords(preferred);
+    const log=store.voiceLog('overviewGreeting',{restaurant:shop.id,owner:req.uid,speaker:'pankti'});
+    try{
+      const greeting=await greet(preferred);
+      await log.write(greeting.audio?'audioReady':'textOnly',{transcript:text,inputLanguage:language});
+      res.json(greeting);
+    }catch(error){
+      await log.write('synthesisFailed',{transcript:text,inputLanguage:language});
+      throw error;
+    }
   });
   app.post(['/api/overview/live/opening-input','/api/overview/live/reply-input','/api/overview/live/turn-input'],upload.single('audio'),async(req,res)=>{
     const shop=requireRestaurant(req);
@@ -38,23 +48,29 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     const background=semantic ? {decision:'background'} : {addressed:false};
     const attempt=z.uuid().optional().parse(req.body.attempt);
     const trace=(stage,transcript)=>{if(attempt)void store.recordVoiceActivity(shop.id,attempt,stage,transcript).catch(()=>{});};
+    const log=store.voiceLog('overviewPause',{restaurant:shop.id,owner:req.uid,attempt});
     trace('checkingPause');
     let heard;
-    try{heard=await voiceInput(speech,req.file,[],'transcribe');}
+    try{heard=await voiceInput(speech,req.file,[],'transcribe',log);}
     catch(error){trace(error.status===422?'noSpeech':'transcriptionFailed');if(error.status===422)return res.json(background);throw error;}
-    if(spokenText && repeatsOpening(heard.transcript,spokenText)){trace('echo');return res.json(background);}
+    if(spokenText && repeatsOpening(heard.transcript,spokenText)){trace('echo');await log.write('echo');return res.json(background);}
     if(semantic){
       let result,decision;
       try{
         result=await understand('conversationTurn',heard.transcript,{previousAnswer:previousText,spokenText,
           inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
         decision=z.enum(['ready','waiting','background']).parse(result.decision);
-      }catch(error){trace('decisionFailed');throw error;}
+      }catch(error){trace('decisionFailed');await log.write('decisionFailed');throw error;}
+      await log.write(decision);
       trace(decision,decision==='ready'?heard.transcript:undefined);
       if(decision==='ready')stockHints.remember(shop.id,req.body.replyId,heard,result.stockRead);
       return res.json(decision==='ready'?{decision,...heard}:{decision});
     }
-    const {addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss});
+    let addressed;
+    try{
+      ({addressed}=await understand('openingInterruption',heard.transcript,{greeting:spokenText,inputLanguage:heard.inputLanguage,englishGloss:heard.englishGloss}));
+    }catch(error){await log.write('decisionFailed');throw error;}
+    await log.write(addressed===true?'ready':'background');
     trace(addressed===true?'ready':'background',addressed===true?heard.transcript:undefined);
     res.json(addressed===true ? {addressed:true,...heard} : {addressed:false});
   });
@@ -75,7 +91,8 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
       if(saved.inputHash!==inputHash) throw httpError(409,'This turn identifier was already used.');
       return respond(saved.answer,saved.transcript);
     }
-    const heard=req.file ? await voiceInput(speech,req.file,[],'transcribe') :
+    const heard=req.file ? await voiceInput(speech,req.file,[],'transcribe',
+      store.voiceLog('overviewQuestion',{restaurant:shop.id,owner:req.uid,attempt:id})) :
       z.object({inputLanguage:z.string().max(40).optional(),englishGloss:z.string().max(1600).optional()}).parse(req.body);
     const {question,date,days,previousId}=z.object({question:z.string().trim().min(1).max(1200),date:z.iso.date(),days:z.enum(['1','7','14','30']),previousId:z.uuid().optional()}).parse({
       ...req.body,question:heard?.transcript || req.body.question,
@@ -108,7 +125,10 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     if(!reply) throw httpError(404,'Answer not found.');
     if(!speechLanguages.has(reply.answer.language) || reply.answer.text.length>2500)
       throw httpError(422,'Audio is unavailable for this answer.');
-    await store.markPlayback(shop.id,req.params.id,'requested');
+    const log=store.voiceLog('overviewReply',{restaurant:shop.id,owner:req.uid,speaker:'pankti',attempt:req.params.id});
+    await Promise.all([store.markPlayback(shop.id,req.params.id,'requested'),
+      log.write('synthesizing',{transcript:reply.answer.text,inputLanguage:reply.answer.language})]);
+    const synthesis=async status=>Promise.all([store.markPlayback(shop.id,req.params.id,status),log.write(status)]);
     if(req.body?.stream===true && streamAloud){
       const controller=new AbortController();
       const disconnected=()=>{if(!res.writableEnded)controller.abort();};
@@ -117,10 +137,11 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
         const stream=await streamAloud(reply.answer.text,reply.answer.language,controller.signal);
         res.set({'Content-Type':'audio/pcm','Cache-Control':'no-store'});
         await pipeline(Readable.fromWeb(stream),res,{signal:controller.signal});
-        await store.markPlayback(shop.id,req.params.id,'generated');
+        await synthesis('generated');
       }catch(error){
-        if(!controller.signal.aborted){
-          await store.markPlayback(shop.id,req.params.id,'synthesisFailed');
+        if(controller.signal.aborted)await log.write('disconnected');
+        else{
+          await synthesis('synthesisFailed');
           if(!res.headersSent)throw error;
         }
       }finally{res.off('close',disconnected);}
@@ -128,8 +149,8 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     }
     let audio;
     try{audio=await readAloud(reply.answer.text,reply.answer.language);}
-    catch(error){await store.markPlayback(shop.id,req.params.id,'synthesisFailed');throw error;}
-    await store.markPlayback(shop.id,req.params.id,'generated');
+    catch(error){await synthesis('synthesisFailed');throw error;}
+    await synthesis('generated');
     res.json({audio});
   });
   app.post('/api/overview/:id/playback',async(req,res)=>{

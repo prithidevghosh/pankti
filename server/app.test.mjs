@@ -68,6 +68,10 @@ test('voice order goes through billing, records payment once and appears in owne
   const { result: draft } = await record('order');
   assert.equal(await db.collection('voice_transcripts').countDocuments({ owner: 'owner' }), 3);
   assert.equal((await db.collection('voice_transcripts').findOne({ restaurant: saved.id, task: 'order' })).transcript, 'do samosa, nahi ek samosa');
+  const logged=await db.collection('voice_log').findOne({restaurant:saved.id,task:'order'});
+  assert.equal(logged.transcript,'do samosa, nahi ek samosa');
+  assert.equal(logged.status,'transcribed');
+  assert.equal(await db.collection('voice_log').countDocuments({owner:'owner'}),3);
   const body = { request: randomUUID(), basket: draft.lines };
   const { bill } = await call('/bills', { method: 'POST', status: 201, body });
   assert.equal(bill.lines[0].quantity, 1);
@@ -255,6 +259,9 @@ test('overview speaks only server-rendered answers saved for the signed-in shop'
   await call(pathPlayback,{method:'POST',body:{stage:'finished'}});
   const {playback}=await db.collection('overview_questions').findOne({_id:answer.id});
   for(const stage of ['requested','generated','finished'])assert.ok(playback[stage] instanceof Date);
+  const reply=await db.collection('voice_log').findOne({attempt:answer.id,speaker:'pankti'});
+  assert.equal(reply.transcript,answer.text);
+  assert.equal(reply.status,'generated');
   const audio=new FormData();
   audio.append('audio',new Blob(['echo'],{type:'audio/wav'}),'input.wav');
   audio.append('replyId',answer.id);
@@ -567,6 +574,9 @@ test('checking a conversational pause can wait, ignore chatter or accept either 
   assert.deepEqual(events.filter(e=>e.transcript).map(e=>[e.attempt,e.transcript]),[[attempt,'question']]);
   for(let i=0;i<49;i++)await call('/overview/live/activity',{method:'POST',body:{attempt,stage:'speechDetected'}});
   assert.equal((await activity.findOne({_id:shop.id})).events.length,48);
+  const checks=await db.collection('voice_log').find({restaurant:shop.id,attempt}).sort({createdAt:1}).toArray();
+  assert.deepEqual(checks.map(row=>row.status),['waiting','background','ready']);
+  assert.ok(checks.every(row=>row.transcript==='question' && row.inputLanguage==='hi-IN'));
   await call('/overview/live/activity',{method:'POST',token:null,status:401,body:{attempt,stage:'micReady'}});
 });
 

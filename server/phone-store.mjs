@@ -43,13 +43,18 @@ export function openPhoneStore(db, transaction, options=()=>({})) {
     const uid = randomUUID();
     await accounts.insertOne({ _id: phone, uid, disabled: false }, { session });
     await profiles.insertOne({ _id: uid, name }, { session });
+    const restaurant = randomUUID();
     await restaurants.insertOne(
-      { _id: randomUUID(), owner: uid, name: businessName, city: '', ...(location && { location }), qr: null, payee: null },
+      { _id: restaurant, owner: uid, name: businessName, city: '', ...(location && { location }), qr: null, payee: null },
       { session },
     );
     if (signupNotes.length) await db.collection('voice_transcripts').updateMany(
       { _id: { $in: signupNotes }, owner: null, task: 'signup', expiresAt: { $gt: new Date() } },
       { $set: { owner: uid }, $unset: { expiresAt: '' } }, { session },
+    );
+    if (signupNotes.length) await db.collection('voice_log').updateMany(
+      { _id: { $in: signupNotes }, owner: null, task: 'signup', expiresAt: { $gt: new Date() } },
+      { $set: { owner: uid, restaurant, expiresAt: new Date(Date.now() + 30 * 86400000) } }, { session },
     );
     return uid;
   }

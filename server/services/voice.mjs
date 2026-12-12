@@ -57,7 +57,8 @@ export async function interpretRecording({ store, speech, understand, owner }, t
       .optional()
       .parse(supplied.previous);
   }
-  const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, file, keyterms);
+  const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, file, keyterms, 'verbatim',
+    store.voiceLog(task, {owner, restaurant:restaurant?.id}));
   Object.assign(context, { inputLanguage, englishGloss });
   await store.recordTranscript(owner, restaurant?.id || null, task, transcript);
   const result = await understand(task, transcript, context);

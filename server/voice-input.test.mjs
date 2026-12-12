@@ -23,3 +23,13 @@ test('translation failure preserves the original and its locale', async () => {
   };
   assert.deepEqual(await voiceInput(speech, {}), {transcript:'original',inputLanguage:'sat-IN'});
 });
+
+test('recognition failures and silent recordings produce distinct log outcomes', async () => {
+  for (const [status,outcome] of [[422,'noSpeech'],[502,'transcriptionFailed']]) {
+    const events=[];
+    const error=Object.assign(new Error('provider details'),{status});
+    const log={write:async (stage,fields)=>events.push([stage,fields])};
+    await assert.rejects(voiceInput(async()=>{throw error;}, {}, [], 'verbatim', log),e=>e===error);
+    assert.deepEqual(events,[['transcribing',undefined],[outcome,{errorType:'Error',errorStatus:status}]]);
+  }
+});

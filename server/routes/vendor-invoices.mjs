@@ -30,7 +30,8 @@ export function registerVendorInvoices(app, { store, requireRestaurant, upload, 
     if (!req.file?.size || !/^(audio\/|video\/mp4$)/.test(req.file.mimetype)) throw httpError(422,'Record the delivery details first.');
     const revision = z.coerce.number().int().nonnegative().parse(req.body.revision);
     if (revision !== invoice.revision) throw httpError(409,'This check has changed. Reload before recording.');
-    const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, invoice.lines.map(l=>l.name));
+    const { transcript, inputLanguage, englishGloss } = await voiceInput(speech, req.file, invoice.lines.map(l=>l.name),'verbatim',
+      store.voiceLog('deliveryCheck',{restaurant:shop,owner:req.uid}));
     const {claims} = await understand('deliveryClaim',transcript,{inputLanguage,englishGloss,lines:invoice.lines.map(({name,unit},line)=>({line,name,unit}))});
     if (!claims?.length) throw httpError(422,'No delivery quantities were understood. Say the item, ordered amount and received amount.');
     const check = { transcript, ...compareDelivery(invoice,claims) };

@@ -2,7 +2,24 @@ import { locale, voiceLanguages } from '../../shared/overview-languages.mjs';
 
 // Keep the transcript in the speaker's language. The acoustic locale is a
 // hint for the interpreter, particularly for languages sharing a script.
-export async function voiceInput(speech, file, keyterms = [], mode = 'verbatim') {
+export async function voiceInput(speech, file, keyterms = [], mode = 'verbatim', log) {
+  const start = log?.write('transcribing');
+  let input;
+  try {
+    input = await recognize(speech, file, keyterms, mode);
+  } catch (error) {
+    await start;
+    await log?.write(error.status === 422 ? 'noSpeech' : 'transcriptionFailed', {
+      errorType: error.name, ...(Number.isInteger(error.status) && { errorStatus: error.status }),
+    });
+    throw error;
+  }
+  await start;
+  await log?.write('transcribed', input);
+  return input;
+}
+
+async function recognize(speech, file, keyterms, mode) {
   const heard = await speech(file, keyterms, { withLanguage: true, mode });
   if (typeof heard === 'string') return { transcript: heard };
   const inputLanguage = locale(heard.language);

@@ -178,6 +178,10 @@ test('local phone signup shares a workspace across clients without exposing veri
     const storedNote = await db.collection('voice_transcripts').findOne({ _id: draft.noteId });
     assert.equal(storedNote.owner, (await db.collection('phone_accounts').findOne({ _id: phone })).uid);
     assert.equal(storedNote.transcript, 'Spoken signup');
+    const log=await db.collection('voice_log').findOne({_id:draft.noteId});
+    assert.equal(log.restaurant,web.restaurant.id);
+    assert.equal(log.transcript,storedNote.transcript);
+    assert.equal(log.owner,storedNote.owner);
 
     const attemptPhoneEdit = await fetch(origin + '/profile', {
       method: 'PUT', headers: { Cookie: cookie, 'Content-Type': 'application/json' },
