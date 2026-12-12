@@ -31,5 +31,8 @@ test('daily capture is scoped by outlet, pin and service window, and only earlie
   assert.equal((await replay('other', shop, issued)).settings.weather.length, 0);
   assert.equal((await replay('a', {...shop,serviceHours:{start:8,end:12}}, issued)).settings.weather.length, 0);
   await archiveWeather(db, 'a', shop, target, {...weather,retrievedAt:'2026-10-25T05:00:00Z'});
+  await archiveWeather(db, 'other', shop, target, {...weather, provider: 'Imported'});
+  const withUpload = await replay('other', {...shop, forecastSettings: {weather: [{rain_mm: 99}]}}, issued);
+  assert.equal(withUpload.settings.weather.length, 0);
   assert.equal(await db.collection('outlet_weather').countDocuments(), 2);
 });

@@ -191,11 +191,9 @@ def main():
 
         transfer(a.data, a.out)
         from secondary_studies import promotions, diwali
-        from weather_replay import study
 
         promotions(a.data, a.out)
         diwali(a.data, a.out)
-        study(a.data, a.out)
         from lead_time import study as lead_time_study
 
         lead_time_study(a.data, a.out)

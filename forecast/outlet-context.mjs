@@ -12,7 +12,7 @@ function scope(shop) {
 }
 
 export async function archiveWeather(db, restaurant, shop, date, weather) {
-  if (weather?.status !== 'available') return;
+  if (weather?.status !== 'available' || weather.provider !== 'OpenWeather') return;
   const issued = Date.parse(weather.retrievedAt);
   if (!Number.isFinite(issued) || issued >= Date.parse(date + 'T00:00:00+05:30')) return;
   const id = {restaurant, scope: scope(shop), date, issued: weather.retrievedAt};
@@ -44,7 +44,7 @@ export async function outletContext(db, restaurant, shop, first, target, originC
   const archive = db.collection('outlet_weather');
   await archive.createIndex({'_id.restaurant': 1, '_id.scope': 1, '_id.date': 1, '_id.issued': 1});
   const cursor = archive.find({'_id.restaurant': restaurant, '_id.scope': scope(shop),
-    '_id.date': {$gte: first, $lte: last}, '_id.issued': {$lte: originCutoff}}).sort({'_id.issued': 1});
+    '_id.date': {$gte: first, $lte: last}, '_id.issued': {$lte: originCutoff}, 'weather.provider': 'OpenWeather'}).sort({'_id.issued': 1});
   const saved = await cursor.toArray();
   const settings = shop.forecastSettings ?? {};
   const weather = saved.map(({_id, weather: w}) => ({
@@ -53,7 +53,7 @@ export async function outletContext(db, restaurant, shop, first, target, originC
   }));
   return {
     settings: {...settings, state: stateCode(region) ?? settings.state, dashboard_days: calendarWindow(region, first, last, originCutoff),
-      weather: [...(settings.weather ?? []), ...weather]},
+      weather},
     context: {serviceHours: hours, calendar: calendarFor(region, target, originCutoff),
       weather: saved.filter(r => r._id.date === target).at(-1)?.weather ?? {status: 'unknown', reason: 'no_saved_outlet_forecast'}},
   };
@@ -67,7 +67,7 @@ export async function captureOutletForecasts(db, {now = Date.now, readWeather = 
   const shops = db.collection('restaurants').find({'location.latitude': {$type: 'number'}, 'location.longitude': {$type: 'number'}},
     {projection: {location: 1, serviceHours: 1}});
   for await (const shop of shops) {
-    if (await archive.findOne({'_id.restaurant': shop._id, '_id.scope': scope(shop), '_id.date': date}, {projection: {_id: 1}})) {
+    if (await archive.findOne({'_id.restaurant': shop._id, '_id.scope': scope(shop), '_id.date': date, 'weather.provider': 'OpenWeather'}, {projection: {_id: 1}})) {
       totals.alreadySaved++;
       continue;
     }
