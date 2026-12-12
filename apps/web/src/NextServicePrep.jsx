@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
-import { CalendarDays, ChartNoAxesColumn, Check, ChevronLeft, ChevronRight, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
+import { ChartNoAxesColumn, Check, ChevronLeft, ChevronRight, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
 import { dishArt, DishRow, ForecastHighlights, typicalDemand } from './PrepBoard.jsx';
 
 const policies = [
@@ -137,18 +137,21 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
       <RefreshCw size={16} aria-hidden="true"/><span>{refreshing ? 'Forecasting…' : <>Refresh<span className="refresh-object"> prediction</span></>}</span>
     </button>, toolbar)}
     <header className="prep-hero">
-      <div className="prep-dateline"><span><CalendarDays size={17}/>{formatDate(date)}</span>
+      <div className="prep-dateline">
         <label className="prep-date-choice">Forecast date<input type="date" aria-label="Forecast date" min={record.firstDate} value={date} disabled={busy}
           onChange={e => {
             if (e.target.value && e.target.validity.valid && (status !== 'Unsaved changes' || window.confirm('Leave your unsaved portion edits?'))) selectDate(e.target.value);
           }}/></label>
-        <span>{record.demo ? 'Jalgaon sample plan' : 'Dine-in forecast'}</span></div>
+        {record.demo && <span>Jalgaon sample plan</span>}
       {refreshing ? <p className="forecast-feedback" role="status">Updating tomorrow’s portions from your latest dine-in bills and local conditions…</p> :
         refreshError ? <p className="forecast-feedback" role="alert">{refreshError}</p> :
-        record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST · Daily item forecast</small>}
+        record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST</small>}
+      </div>
+      <span className="prep-print-date">{formatDate(date)}</span>
     </header>
     {nextService.basis === 'weekday-outlook' && <p className="prep-basis">Long-range outlook based on matching weekdays in the available sales history. Refresh closer to service for the seven-day model forecast.</p>}
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
+    <PrepSavings savings={record.savings} date={date}/>
     <form onSubmit={save} onInvalid={event => {
       const drawer = event.target.closest('details');
       if (drawer) drawer.open = true;
@@ -253,7 +256,6 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
         <p>Ingredient budget <strong>{priced.length ? asRupees(budget) : '—'}</strong> · {priced.length} of {offered.length} dishes priced</p>
       </details>
     </form>
-    <PrepSavings savings={record.savings} date={date}/>
     <details className="prep-drawer"><summary>Upcoming local weather</summary><ShopWeather restaurantId={restaurantId} revision={revision} onSessionExpired={onSessionExpired}/></details>
     <details className="prep-drawer"><summary><ChartNoAxesColumn size={17} aria-hidden="true"/>How we estimated sales<ChevronDown size={16} aria-hidden="true"/></summary>
       <p>{source}. Dine-in sales through {formatDate(asOf)}.</p>
