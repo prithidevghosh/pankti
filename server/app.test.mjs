@@ -448,7 +448,8 @@ test('Overview receives the verified quantities on a supplier bill once and pres
       if(task==='inventoryLabels')return {labels:ctx.labels.map((l,index)=>({...l,index,category:'dairy'}))};
       assert.equal(task,'workspaceStep');
       if(text==='receive')return {op:'receiveInvoiceStock',args:JSON.stringify({params:{id:invoiceId}}),text:'Received the delivery.'};
-      return {op:'savePrep',args:JSON.stringify({body:{version:next.version,date:next.nextService.date,portions:{[dish]:8}}}),text:'Saved eight portions.'};
+      if(!ctx.observations.length)return {op:'prep',args:'{}',text:''};
+      return {op:'savePrep',args:JSON.stringify({body:{portions:{[dish]:8}}}),text:'Saved eight portions.'};
     }
   });
   await call('/workspace',{method:'POST',body:restaurant});
@@ -468,7 +469,10 @@ test('Overview receives the verified quantities on a supplier bill once and pres
   const portions=Object.fromEntries(dishes.map(d=>[d.name,2]));
   const costs={[dishes[1].name]:1500};
   await call('/prep/next',{method:'PUT',body:{version:next.version,date:next.nextService.date,policy:'balanced',portions,costs}});
-  assert.equal((await ask('prep')).changed,true);
+  const receipt=await ask('prep');
+  assert.equal(receipt.changed,true);
+  assert.ok(receipt.text.includes(next.nextService.date));
+  assert.ok(receipt.text.includes(dish+' × 8'));
   const saved=(await call('/prep/next')).saved;
   assert.deepEqual(saved.portions,{...portions,[dish]:8});
   assert.deepEqual(saved.costs,costs);

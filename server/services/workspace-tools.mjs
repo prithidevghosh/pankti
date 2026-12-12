@@ -68,7 +68,7 @@ export const toolsForShop = {
   ],
   savePrep: [
     'PUT /api/prep/next',
-    'Update specific prep dishes. Read prep first. body {version,date,portions?:{dish:quantity},costs?:{dish:paise},policy?,service?:{event,excluded}}. Existing choices are preserved for omitted dishes.',
+    'Edit the current prep sheet only. Read prep first. Its date and version are supplied by the server. body {portions?:{dish:quantity},costs?:{dish:paise},policy?,service?:{event,excluded}}. Existing choices are preserved for omitted dishes.',
   ],
   refreshPrep: [
     'POST /api/prep/refresh',

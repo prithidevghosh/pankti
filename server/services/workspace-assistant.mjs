@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import actionWords from '../locales/shop-actions.json' with { type: 'json' };
 import { toolsForShop } from './workspace-tools.mjs';
 import { httpError } from '../errors.mjs';
 import { indiaPhone } from '../phone-auth.mjs';
@@ -359,6 +360,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
           result: readPage(view, args),
           ...(op === 'prep' && {
             demo: data.demo,
+            version: data.version,
             date: data.nextService.date,
             prepRanking: prepRanking(data),
           }),
@@ -403,6 +405,15 @@ export async function workspaceAnswer(store, understand, question, selected, tod
           return { ...reply(step.text), changed: true };
         });
       }
+      if (op === 'savePrep') {
+        const sheet = observations.findLast((o) => o.op === 'prep' && o.ok);
+        if (!sheet) {
+          observations.push({ op, error: 'Read the current prep sheet first.' });
+          continue;
+        }
+        // Bind the edit to the sheet actually read. The dashboard handler rejects a superseded version.
+        req.body = { ...req.body, version: sheet.version, date: sheet.date };
+      }
       if (op === 'refreshPrep') {
         const data = await invoke(route, req);
         return { ...reply(step.text + ' · ' + data.nextService.date), changed: true };
@@ -421,7 +432,22 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             },
           };
         }
-        await invoke(route, op === 'savePrep' ? await prepPatch(invoke, req) : req);
+        if (op === 'savePrep') {
+          const saved = await invoke(route, await prepPatch(invoke, req));
+          const details = Object.keys(req.body.portions ?? {}).map(
+            (name) => name + ' × ' + saved.saved.portions[name],
+          );
+          const receipt = [
+            actionWords[language].saved,
+            saved.demo ? 'Demo' : null,
+            saved.nextService.date,
+            ...details,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return { ...reply(receipt), changed: true };
+        }
+        await invoke(route, req);
         return { ...reply(step.text), changed: true };
       });
     } catch (err) {
