@@ -3,6 +3,9 @@ import { startRecipeWorker } from './recipe-jobs.mjs';
 import { registerPrep } from './routes/prep.mjs';
 import { registerOverview } from './routes/overview.mjs';
 import { registerBillsRoutes } from './routes/bills.mjs';
+import { registerStaff,registerMetaWebhook } from './routes/whatsapp.mjs';
+import { metaChannel } from './services/whatsapp-meta.mjs';
+import { startStaffWorker } from './services/staff-voice.mjs';
 import { registerInventory } from './routes/inventory.mjs';
 import { registerVendorInvoices } from './routes/vendor-invoices.mjs';
 import { registerVendorsRoutes } from './routes/vendors.mjs';
@@ -53,6 +56,9 @@ export async function createApp({
   understand = interpret,
   scan = scanMenu,
   recipeWorker = false,
+  whatsapp=metaChannel(),
+  staffWorker=false,
+  dispatchWhatsApp,
   wakeRecipes,
   readInvoice = scanVendorInvoice,
 }) {
@@ -60,6 +66,10 @@ export async function createApp({
   const stopWorker = recipeWorker ? startRecipeWorker(store) : null;
   const app = express();
   app.disable('x-powered-by');
+  const publicDemo = localPhoneOnly && !phoneEmailClientId && (allowHostedPhoneOnly || networkDemo);
+  if (publicDemo && whatsapp.ready) whatsapp = {...whatsapp, ready:false, blocked:true};
+  registerMetaWebhook(app,{store,channel:whatsapp,dispatch:dispatchWhatsApp});
+  const stopStaff=staffWorker && whatsapp.ready ? startStaffWorker({store,channel:whatsapp,speech,understand}) : null;
   app.use('/api', express.json({ limit: '256kb' }), (_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
@@ -182,6 +192,9 @@ export async function createApp({
   );
   registerPrep(app, { store, requireRestaurant, readServiceWeather, forecastOptions });
   registerOverview(app,{ store, requireRestaurant, upload, speech, understand, readAloud });
+  if(whatsapp.blocked)
+    app.use('/api/staff',(_req,_res,next)=>next(httpError(403,'Enable verified owner sign-in to manage a live WhatsApp team.')));
+  registerStaff(app,{store,requireRestaurant,channel:whatsapp});
   registerInventory(app, { store, requireRestaurant, upload, speech, understand });
   registerVendorInvoices(app, { store, requireRestaurant, upload, readInvoice, speech, understand });
   registerVendorsRoutes(app, { store, requireRestaurant });
@@ -237,5 +250,5 @@ export async function createApp({
     if (status === 500) console.error(error.name, error.message);
     res.status(status).json({ error: status === 500 ? 'Something went wrong. Try again.' : error.message });
   });
-  return { app, close: async () => { await stopWorker?.(); await store.close(); } };
+  return { app, close: async () => { await Promise.all([stopWorker?.(),stopStaff?.()]); await store.close(); } };
 }
