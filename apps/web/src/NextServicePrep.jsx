@@ -6,7 +6,7 @@ import { asRupees, request } from './api.js';
 import { formatDate, formatUnits, Scorecard } from './PrepFacts.jsx';
 
 import { CalendarDays, ChartNoAxesColumn, Check, IndianRupee, Printer, RefreshCw, Undo2, ChevronDown, Minus, NotebookPen, SlidersHorizontal } from 'lucide-react';
-import { dishArt, DishRow, ForecastHighlights } from './PrepBoard.jsx';
+import { dishArt, DishRow, ForecastHighlights, typicalDemand } from './PrepBoard.jsx';
 
 const policies = [
   { id: 'lean', label: 'Smaller' },
@@ -62,7 +62,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
   const [error, setError] = useState('');
   const isExcluded = name => service.excluded.includes(name);
   const ranked = [...dishes].sort((a, b) =>
-    Number(isExcluded(a.name)) - Number(isExcluded(b.name)) || (b.median ?? b.baseline) - (a.median ?? a.baseline) || a.name.localeCompare(b.name)
+    Number(isExcluded(a.name)) - Number(isExcluded(b.name)) || typicalDemand(b) - typicalDemand(a) || a.name.localeCompare(b.name)
   );
   const offered = ranked.filter(dish => !isExcluded(dish.name));
   const enteredCost = name => costs[name] !== undefined && costs[name] !== '';
@@ -72,7 +72,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
   const [lastAdjustment, setLastAdjustment] = useState(null);
   const [expanded, setExpanded] = useState(null);
   const rowButtons = useRef(new Map());
-  const peak = Math.max(1, ...offered.map(dish => dish.median ?? dish.baseline ?? 0));
+  const peak = Math.max(1, ...offered.map(dish => typicalDemand(dish) ?? 0));
   function inspect(name) {
     setExpanded(name);
     const button = rowButtons.current.get(name);
@@ -140,6 +140,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
           <img src="/prep-counter.webp" alt=""/>
         </div>
         <ForecastHighlights offered={offered} inspect={inspect}/>
+        {offered.length > 0 && offered.every(dish => Number.isFinite(dish.expectedPortions)) && <p>Estimated demand across the menu · {formatUnits(offered.reduce((sum, dish) => sum + dish.expectedPortions, 0))} portions</p>}
         {priced.length > 0 && <small className="cook-print-budget">Ingredient budget {asRupees(budget)} for {priced.length} priced dishes</small>}
       </section>
       <section className="cook-sheet" aria-label="Interactive dine-in demand forecast">
@@ -153,7 +154,7 @@ function KitchenSheet({ record, onSessionExpired, restaurantId, revision, toolba
             }}><Undo2 size={16} aria-hidden="true"/>Undo</button>}
           <span className="prep-sr" role="status">{lastAdjustment && lastAdjustment.name + ', ' + portions[lastAdjustment.name] + ' portions to cook'}</span>
         </header>
-        <div className="cook-columns"><span>Dish</span><span>Expected sales</span><span>To cook</span></div>
+        <div className="cook-columns"><span>Dish</span><span>Typical sales</span><span>To cook</span></div>
         <ol className="cook-list">{ranked.map(dish => <DishRow key={dish.name} dish={dish} off={isExcluded(dish.name)}
           register={button => { if (button) rowButtons.current.set(dish.name, button); else rowButtons.current.delete(dish.name); }}
           expanded={expanded === dish.name} onInspect={() => setExpanded(expanded === dish.name ? null : dish.name)}

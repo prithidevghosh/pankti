@@ -8,24 +8,24 @@ export function dishArt(name) {
   const key = name.trim().toLowerCase().replace(/\s+/g, '-');
   return '/prep-dishes/' + (art.has(key) ? key : 'casserole') + '.webp';
 }
-const demand = dish => dish.median ?? dish.baseline;
+export const typicalDemand = dish => dish.pointEstimate ?? dish.median ?? dish.baseline;
 function demandLabel(dish) {
-  const amount = demand(dish);
+  const amount = typicalDemand(dish);
   if (!Number.isFinite(amount)) return 'Estimate unavailable';
-  if (amount > 0 && amount < 1) return 'Under 1 portion expected';
+  if (amount > 0 && amount < 1) return 'Usually under 1 portion';
   const n = Math.round(amount);
-  return 'About ' + n + (n === 1 ? ' portion' : ' portions') + ' expected';
+  return 'About ' + n + (n === 1 ? ' portion' : ' portions') + ' on a typical day';
 }
 
 export function ForecastHighlights({ offered, inspect }) {
-  const known = offered.filter(d => Number.isFinite(demand(d)));
+  const known = offered.filter(d => Number.isFinite(typicalDemand(d)));
   if (!known.length) return <p>{offered.length ? 'Sales estimates are unavailable for this menu.' : 'All dishes are off the menu for this service.'}</p>;
   const first = known[0], last = known.at(-1);
-  const different = demand(first) !== demand(last);
+  const different = typicalDemand(first) !== typicalDemand(last);
   const cards = different ? [first, last] : [first];
   return <div className="prep-highlights">{cards.map((dish, i) => {
-    const tied = known.filter(d => demand(d) === demand(dish)).length > 1;
-    const label = known.length === 1 ? 'Expected sales' : !different ? 'All dishes forecast alike'
+    const tied = known.filter(d => typicalDemand(d) === typicalDemand(dish)).length > 1;
+    const label = known.length === 1 ? 'Typical sales' : !different ? 'All dishes forecast alike'
       : (tied ? 'Joint ' : 'Likely ') + (i ? 'slowest seller' : 'bestseller');
     const Icon = i ? ArrowDownRight : ArrowUpRight;
     return <button type="button" className={'dish-poster ' + (i ? 'quiet' : 'busy')} key={dish.name}
@@ -117,13 +117,13 @@ export function DishRow({ dish, off, expanded, onInspect, register, value, onCha
         aria-label={'Inspect forecast for ' + name} className="cook-name">
         <span className="cook-dish"><img src={dishArt(name)} alt="" loading="lazy"/><strong>{name}</strong><ChevronDown size={15} aria-hidden="true"/></span>
         <span className="cook-estimate"><small>{off ? 'Off menu' : demandLabel(dish)}</small>
-          {!off && <i className="cook-bar" aria-hidden="true"><i style={{width: 100 * (demand(dish) || 0) / peak + '%'}}/></i>}
+          {!off && <i className="cook-bar" aria-hidden="true"><i style={{width: 100 * (typicalDemand(dish) || 0) / peak + '%'}}/></i>}
         </span>
       </button>
       <PortionStepper name={name} value={off ? 0 : value} disabled={disabled || off} onChange={onChange}/>
     </div>
     <div hidden={!expanded} id={htmlId} className="cook-history">
-      {expanded && <><DishHistory dish={dish}/><small>{Number.isFinite(dish.high) && Number.isFinite(dish.low)
+      {expanded && <><DishHistory dish={dish}/>{Number.isFinite(dish.expectedPortions) && <small>Estimated average demand · {formatUnits(dish.expectedPortions)} portions per service</small>}<small>{Number.isFinite(dish.high) && Number.isFinite(dish.low)
         ? (rangeQualified ? 'Forecast range' : 'Early estimate') + ' · ' + Math.floor(dish.low) + '–' + Math.ceil(dish.high) + ' portions'
         : 'Estimate based on recent weekdays'}</small></>}
     </div>

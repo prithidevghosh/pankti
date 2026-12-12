@@ -76,6 +76,7 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   const endpoint = origin + '/api/prep/next';
   const record = await (await owner.page.request.get(endpoint)).json();
   assert.equal(record.demo, false);
+  assert.ok(record.nextService.dishes.some(dish => Number.isFinite(dish.expectedPortions) && dish.typicalMethod));
   assert.equal(new Set(record.nextService.forecasts.map(row => row.horizon)).size, 7);
   assert.ok(record.nextService.forecasts.some(row => row.method_used === 'insufficient history' && !row.auto_order_allowed));
   assert.equal(record.nextService.date, '2024-05-17');
@@ -92,6 +93,7 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   }
   await owner.page.goto(origin + '/#prep');
   await owner.page.getByRole('heading', { name: 'Kitchen prep sheet' }).waitFor();
+  await owner.page.getByText('Typical sales', { exact: true }).first().waitFor();
   await owner.page.getByText('Customize service', { exact: true }).click();
   await owner.page.getByRole('button', { name: /^Smaller / }).click();
   const batch = owner.page.getByRole('spinbutton', { name: 'Batch portions for Daily thali' });
