@@ -2,11 +2,11 @@
 
 **How much should we cook tomorrow?** Make too few chapatis and the kitchen runs out mid-service. Make too many and the last batch goes to waste. Pankti uses an independent restaurant’s own dine-in bills to forecast demand **dish by dish for the next seven business days**. The owner chooses a date, adjusts the suggested portions and prints a sheet the kitchen can cook from.
 
-**[Try the forecast on Pankti](https://pankti.xyz/#prep)** · After signing in to a new workspace, open **Tomorrow’s Prep → Open Jalgaon sample plan**. The built-in example works without API keys. [Run locally](#run-it-with-docker) · [Watch the restaurant demo (2:48)](https://www.youtube.com/watch?v=u4FQ8Gmn4iE)
+**[Open Tomorrow’s Prep](https://pankti.xyz/#prep) · [Run locally](#run-it-with-docker) · [Watch the restaurant demo (2:48)](https://www.youtube.com/watch?v=u4FQ8Gmn4iE)**
 
-![Jalgaon sample kitchen sheet showing typical sales beside editable prep quantities for chapati, bhakri, shev bhaji and jira rice.](docs/media/kitchen-prep-sheet.png)
+![Swaad’s Tomorrow’s Prep dashboard for 14 December 2026, showing the service week, estimated savings, kitchen ticket and likely bestseller.](docs/media/swaad-forecast.png)
 
-In this sample, the forecast for bhakri is **2.82 portions on a typical day**. The kitchen sheet proposes **11 to cook** under its selected batch policy. Those numbers answer different questions. One estimates demand. The other lets the owner decide how much risk to take on running out. The owner can change that batch with a tap.
+**Inside Swaad’s kitchen.** For Monday, 14 December, the kitchen ticket calls for **202 portions** across the menu and picks **Bone in Jamaican Grilled Chicken** as the likely bestseller. Selecting another service date opens that day’s forecast. The charts compare the plan with usual prep in rupees and kilograms. Swaad is a simulated outlet, and the savings shown are estimates.
 
 ## From a spoken order to a kitchen plan
 
@@ -18,7 +18,7 @@ In this sample, the forecast for bhakri is **2.82 portions on a typical day**. T
 
 ## A shift with Pankti
 
-[![Pankti. Your restaurant. Your voice. An illustrated view through the restaurant’s serving hatch.](docs/media/restaurant-masthead.jpg)](https://pankti.xyz/)
+![Swaad’s Overview dashboard with collections, paid bills, the voice assistant and hourly payments for 7–13 December 2026.](docs/media/swaad-overview.png)
 
 | At the restaurant | What Pankti does |
 | --- | --- |
@@ -44,7 +44,7 @@ On a connected restaurant account, Pankti checks empty ingredients at **10 p.m. 
 
 **Try voice billing** · Create an account with sample details. In **Menu**, choose **Dictate dishes**, say “Tea, twenty rupees,” then review and save. In **Orders**, say “Two teas” and create the bill. With the default zero GST, the ticket should show **₹40**. Open **Overview** to see the sale. Browser recording needs microphone permission and HTTPS or localhost.
 
-**Without provider keys** · Start the Docker workspace below, register a sample shop and open **Tomorrow’s Prep** to explore the Jalgaon example. To check persistence, edit the business name in **Profile**, save and reload. Voice interpretation, document extraction and live WhatsApp messaging need their respective integrations.
+**Without provider keys** · Start the Docker workspace below, register a sample shop and open **Tomorrow’s Prep** and select **Open Jalgaon sample plan** to explore forecasting on a new account. To check persistence, edit the business name in **Profile**, save and reload. Voice interpretation, document extraction and live WhatsApp messaging need their respective integrations.
 
 ## Run it with Docker
 
