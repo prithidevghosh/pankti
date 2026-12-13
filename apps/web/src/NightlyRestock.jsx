@@ -1,6 +1,6 @@
 import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Info, Moon, ScanLine } from 'lucide-react';
+import { ArrowRight, Info, Moon, ScanLine, CircleAlert, FileText } from 'lucide-react';
 import { request } from './api.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import './restock.css';
@@ -230,7 +230,7 @@ export function RestockInventory({ items, refresh }) {
     try {
       const updated = await request(path + '/check', { method: 'POST' });
       set(updated);
-      notify('Stock check complete. ' + (labels[updated.last?.state] || 'Review status updated') + '.');
+
     } catch (err) {
       notify(err.message);
     } finally {
@@ -250,52 +250,49 @@ export function RestockInventory({ items, refresh }) {
     }
   }
   return (
-    <section className="restock-panel">
-      <header>
-        <Moon size={22} aria-hidden="true" />
-        <h2>Nightly restock</h2>
-        <button type="button" className="stock-scan" disabled={busy || !canCheck}
-          aria-busy={checking} onClick={checkNow}>
-          <ScanLine size={19} aria-hidden="true" />
-          {checking ? 'Checking stock…' : 'Check stock now'}
-        </button>
-      </header>
-      <p>
-        {settings?.enabled
-          ? '10 p.m. IST · Owner approval required before ordering from ' + settings.vendor.name + '.'
-          : canCheck ? 'Manual checks are available. The 10 p.m. schedule is off.' : 'Set up your restock supplier in Profile.'}
-      </p>
-      {settings && !canCheck && <p>{settings.senderNotice || (settings.publicDemo ? 'Live checks require a private workspace.' : 'Connect WhatsApp and save a consenting supplier in Profile to send a stock review.')}</p>}
-      {message && <p role="status">{message}</p>}
-      {last && (
-        <div className="restock-receipt">
-          <strong>{labels[last.state] || last.state}</strong> · {last.day}
-          {(last.vendorDelivery || last.ownerDelivery) && (
-            <p>
-              {last.vendorDelivery ? 'Supplier' : 'Owner'} WhatsApp ·{' '}
-              {last.vendorDelivery || last.ownerDelivery}
-            </p>
-          )}
-          {last.failure && <p>{last.failure}</p>}
-          {['vendor_failed', 'owner_failed', 'review', 'stale'].includes(last.state) && (
-            <button
-              className="inv-secondary"
-              disabled={busy || !canCheck}
-              onClick={retry}
-            >
-              {last.state === 'vendor_failed' ? 'Retry approved order' : 'Send updated review'}
-            </button>
-          )}
+    <section className="restock-desk" aria-label="Nightly restock">
+      <header className="restock-cover">
+        <img src="/closing-the-counter.webp" alt="" />
+        <div className="restock-cover-copy">
+          <div className="restock-clock"><Moon size={15} aria-hidden="true" />
+            {settings ? settings.enabled ? 'Every evening at 10 p.m. IST' : 'Manual review' : 'Loading schedule…'}
+          </div>
+          <h2>Nightly restock</h2>
+          <p>{settings?.vendor?.name
+            ? <>Review shortages before placing an order with <strong>{settings.vendor.name}</strong>.</>
+            : 'Check what ran out and approve the quantities to order.'}</p>
+          <button className="restock-run" type="button" disabled={busy || !canCheck}
+            aria-busy={checking} onClick={checkNow}>
+            <ScanLine size={18} aria-hidden="true" />{checking ? 'Checking stock…' : 'Check stock now'}
+          </button>
         </div>
-      )}
+      </header>
+      {settings && !canCheck && <p className="restock-help">{settings.senderNotice || (settings.publicDemo ? 'Live checks require a private workspace.' : 'Connect WhatsApp and save a consenting supplier in Profile to send a stock review.')}</p>}
       {error && <p role="alert">{error}</p>}
-      {!!items.length && (
-        <form onSubmit={update}>
+      <div className="restock-workspace">
+        <section className="restock-outcome" aria-label="Latest review" aria-live="polite">
+          <div className="restock-subhead"><h3>Latest review</h3>{last && <time dateTime={last.day}>{new Intl.DateTimeFormat('en-IN', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(last.day+'T00:00:00Z'))}</time>}</div>
+          {last ? <div className="restock-result" data-failed={Boolean(last.failure)}>
+            {last.failure ? <CircleAlert size={20} aria-hidden="true" /> : <FileText size={20} aria-hidden="true" />}
+            <div>
+              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : labels[last.state] || last.state}</strong>
+              {last.failure && <>
+                <p>{/132001/.test(last.failure) ? 'Check the WhatsApp template name and language before sending again.' : 'See the delivery details before retrying.'}</p>
+                <details><summary>Delivery details</summary><small>{last.failure}</small></details>
+              </>}
+              {(last.vendorDelivery || last.ownerDelivery) && <p>{last.vendorDelivery ? 'Supplier' : 'Owner'} WhatsApp · {last.vendorDelivery || last.ownerDelivery}</p>}
+              {['vendor_failed','owner_failed','review','stale'].includes(last.state) &&
+                <button type="button" className="restock-text-action" disabled={busy || !canCheck} onClick={retry}>
+                  {last.state === 'vendor_failed' ? 'Retry approved order' : last.state === 'owner_failed' ? 'Retry review' : 'Send updated review'}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>}
+            </div>
+          </div> : <p>{settings ? 'Your first stock check will appear here.' : 'Loading latest review…'}</p>}
+        </section>
+        {!!items.length && (
+        <form className="restock-target" onSubmit={update}>
           <h3>Refill targets</h3>
-          <p>
-            Set how much to buy when an ingredient runs out. Without a target, Pankti uses its positive
-            low-stock threshold, then the quantity for one confirmed batch of each affected dish.
-          </p>
+          <p>Choose how much to buy when an ingredient runs out.</p>
           <div className="restock-fields">
             <label>
               Ingredient
@@ -337,8 +334,11 @@ export function RestockInventory({ items, refresh }) {
               Save target
             </button>
           )}
+          <details><summary>How default quantities work</summary><small>Pankti uses the low-stock threshold first, then the quantity for one confirmed batch of each affected dish.</small></details>
         </form>
       )}
+      </div>
+      {message && <p role="status">{message}</p>}
     </section>
   );
 }

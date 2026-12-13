@@ -75,12 +75,23 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
     await page.getByRole('button', { name: 'Save target' }).click();
     await page.getByText('Refill target saved.').waitFor();
     await page.getByRole('button', { name: 'Check stock now' }).click();
-    await page.getByText('Stock check complete. Awaiting owner decision.').waitFor();
+    await page.getByLabel('Latest review').getByText('Awaiting owner decision').waitFor();
     assert.equal(
       (await db.collection('inventory_items').findOne({ restaurant: shop.restaurant.id })).refillTarget,
       4,
     );
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await db.collection('restock_reports').updateOne({restaurant: shop.restaurant.id}, {
+      $set: {state: 'owner_failed', failure: 'WhatsApp provider HTTP 404 (Meta 132001)'}
+    });
+    await page.goto(origin + '/#profile');
+    await page.goto(origin + '/#inventory');
+    await page.getByRole('button', {name:'Nightly restock',exact:true}).click();
+    const result = page.getByLabel('Latest review');
+    await result.getByText('Owner review couldn’t be sent').waitFor();
+    await result.getByText('Delivery details', {exact:true}).click();
+    await result.getByText(/Meta 132001/).waitFor();
+    await result.getByText('Delivery details', {exact:true}).click();
     await page.close();
   }
 });
