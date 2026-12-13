@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowRight, BookOpen, ReceiptText } from 'lucide-react';
+import React, { useId, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, ReceiptText } from 'lucide-react';
 import { asRupees } from './api.js';
 
 const dayLabel = new Intl.DateTimeFormat('en-IN', {
@@ -55,13 +55,17 @@ export function OverviewStatement({ analytics, days, date }) {
 }
 
 function HourlyTakings({ values }) {
-  const peak = Math.max(...values, 0),
-    low = Math.min(...values, 0);
-  const [hour, setHour] = useState(() =>
-    values.indexOf(peak) >= 0 && peak ? values.indexOf(peak) : values.indexOf(low),
-  );
-  const span = peak - low || 1,
-    baseline = (-low / span) * 100;
+  const hatch = useId();
+  const [picked, setPicked] = useState(null);
+  const high = Math.max(0, ...values);
+  const low = Math.min(0, ...values);
+  const hour = picked ?? values.indexOf(high || low);
+  const hasPayments = high !== 0 || low !== 0;
+  // Each point sits at the centre of its hour, aligned with its touch target.
+  const x = (i) => (i + 0.5) * 20;
+  const y = (value) => 6 + ((high - value) * 106) / (high - low || 1);
+  const line = values.map((v, i) => (i === 0 ? 'M' : 'L') + x(i) + ' ' + y(v)).join(' ');
+  const area = line + ' L' + x(23) + ' ' + y(0) + ' L' + x(0) + ' ' + y(0) + ' Z';
   function onKey(event, index) {
     const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: 1, ArrowDown: -1 };
     let next;
@@ -73,53 +77,149 @@ function HourlyTakings({ values }) {
     event.currentTarget.parentElement.children[next].focus();
   }
   return (
-    <section className="daybook-hours">
-      <h2>Payments by hour</h2>
-      {peak || low ? (
-        <>
-          <p className="daybook-hour-value">
-            {hourLabel(hour)} <span>·</span> <strong>{money(values[hour])}</strong>
-          </p>
-          <div
-            className="daybook-plot"
-            role="radiogroup"
-            aria-label="Money received by hour in India"
-            style={{ '--zero': baseline + '%' }}
-          >
-            {values.map((value, i) => (
-              <button
-                type="button"
-                key={i}
-                role="radio"
-                aria-checked={hour === i}
-                aria-label={hourLabel(i) + ', ' + money(value)}
-                tabIndex={hour === i ? 0 : -1}
-                onFocus={() => setHour(i)}
-                onClick={() => setHour(i)}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') setHour(i);
-                }}
-                onKeyDown={(e) => onKey(e, i)}
-              >
-                <i
-                  style={{
-                    bottom: (value < 0 ? baseline + (value / span) * 100 : baseline) + '%',
-                    height: (Math.abs(value) / span) * 100 + '%',
+    <section className="daybook-hours" aria-label="Payments by hour">
+      <div className="daybook-takings">
+        <h2>Payments by hour</h2>
+        {hasPayments && (
+          <div className="daybook-hour-value">
+            <strong>{money(values[hour])}</strong>
+            <span>
+              {hourLabel(hour)} – {hourLabel((hour + 1) % 24)} IST
+            </span>
+          </div>
+        )}
+        <img src="/bill-handoff.webp" alt="" loading="lazy" />
+      </div>
+      {hasPayments ? (
+        <div className="daybook-chart">
+          <div className="daybook-scale" aria-hidden="true">
+            <span>{money(high)}</span>
+            <span>{money(low)}</span>
+          </div>
+          <div className="daybook-graph">
+            <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M-1 1 L1 -1 M0 6 L6 0 M5 7 L7 5"
+                    fill="none"
+                    stroke="#60877c"
+                    strokeWidth="1"
+                  />
+                </pattern>
+              </defs>
+              {[6, 59, 112].map((v) => (
+                <path key={v} d={'M0 ' + v + ' H480'} className="daybook-gridline" />
+              ))}
+              <path d={area} fill="#d8e5d9" />
+              <path d={area} fill={'url(#' + hatch + ')'} />
+              <path d={'M0 ' + y(0) + ' H480'} className="daybook-zero" />
+              <path d={line} className="daybook-trace" />
+            </svg>
+            <div
+              className="daybook-plot"
+              role="radiogroup"
+              aria-label="Money received by hour in India"
+            >
+              {values.map((v, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  role="radio"
+                  aria-checked={hour === i}
+                  aria-label={hourLabel(i) + ', ' + money(v)}
+                  tabIndex={hour === i ? 0 : -1}
+                  onFocus={() => setPicked(i)}
+                  onClick={() => setPicked(i)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setPicked(i);
                   }}
-                />
-              </button>
-            ))}
+                  onKeyDown={(e) => onKey(e, i)}
+                >
+                  {hour === i && <i style={{ top: (y(v) * 100) / 118 + '%' }} />}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="daybook-hours-axis" aria-hidden="true">
-            <span>12 am</span>
-            <span>6 am</span>
-            <span>Noon</span>
-            <span>6 pm</span>
-            <span>11 pm</span>
+            {[0, 6, 12, 18, 23].map((tick) => (
+              <span key={tick} style={{ left: ((tick + 0.5) * 100) / 24 + '%' }}>
+                {tick === 12 ? 'Noon' : hourLabel(tick)}
+              </span>
+            ))}
           </div>
-        </>
+          <nav className="daybook-hour-nav" aria-label="Browse hourly payments">
+            <button aria-label="Previous hour" onClick={() => setPicked((hour + 23) % 24)}>
+              <ChevronLeft size={16} />
+            </button>
+            <button aria-label="Next hour" onClick={() => setPicked((hour + 1) % 24)}>
+              <ChevronRight size={16} />
+            </button>
+          </nav>
+        </div>
       ) : (
         <p className="daybook-empty">No hourly totals to show for this period.</p>
+      )}
+    </section>
+  );
+}
+
+function DishRankings({ items }) {
+  const [page, setPage] = useState(0);
+  const perPage = 4;
+  const last = Math.max(0, Math.ceil(items.length / perPage) - 1);
+  const start = Math.min(page, last) * perPage;
+  const group = items.slice(start, start + perPage);
+  return (
+    <section className="daybook-dishes daybook-page">
+      <header className="daybook-page-head">
+        <h2>Top dishes</h2>
+      </header>
+      {items.length ? (
+        <>
+          <div className="daybook-dish-key">
+            <span>On fully paid bills</span>
+            <span>Portions</span>
+          </div>
+          <ol start={start + 1} aria-label="Dish rankings">
+            {group.map((dish, i) => (
+              <li key={start + i}>
+                <span className="daybook-rank" aria-hidden="true">
+                  {start + i + 1}
+                </span>
+                <span className="daybook-dish-name">
+                  {dish.name}
+                  {dish.variant && <small>{dish.variant}</small>}
+                </span>
+                <i className="daybook-leader" aria-hidden="true" />
+                <strong>{dish.quantity.toLocaleString('en-IN')}</strong>
+              </li>
+            ))}
+          </ol>
+          {last > 0 && (
+            <nav className="daybook-pages" aria-label="Dish ranking pages">
+              <span aria-live="polite">
+                {start + 1}–{start + group.length} of {items.length}
+              </span>
+              <button
+                aria-label="Previous dishes"
+                disabled={!start}
+                onClick={() => setPage(start / perPage - 1)}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                aria-label="Next dishes"
+                disabled={start / perPage === last}
+                onClick={() => setPage(start / perPage + 1)}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </nav>
+          )}
+        </>
+      ) : (
+        <p className="daybook-empty">Dishes appear here when a bill is fully paid.</p>
       )}
     </section>
   );
@@ -129,32 +229,21 @@ export function OverviewReports({ analytics, days, date, menuCount, showBill }) 
   const { items, bills } = analytics;
   return (
     <div className="daybook-reports">
-      <div className="daybook-performance">
-        <HourlyTakings key={date + '-' + days} values={analytics.hourly} />
-        <section className="daybook-dishes">
-          <h2>Top dishes</h2>
-          {!!items.length && <p className="daybook-dish-caption">Portions on fully paid bills</p>}
-          {items.length ? (
-            <ol>
-              {items.map((dish, i) => (
-                <li key={JSON.stringify([dish.name, dish.variant])}>
-                  <span className="daybook-rank">{i + 1}</span>
-                  <span>{[dish.name, dish.variant].filter(Boolean).join(' ')}</span>
-                  <strong>{dish.quantity} sold</strong>
-                  <span className="daybook-dish-line" aria-hidden="true">
-                    <i style={{ width: (dish.quantity / (items[0].quantity || 1)) * 100 + '%' }} />
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="daybook-empty">Dishes appear here when a bill is fully paid.</p>
-          )}
-        </section>
-      </div>
-      <div className="daybook-service">
-        <section className="daybook-bills">
-          <header>
+      <HourlyTakings key={date + '-' + days} values={analytics.hourly} />
+      <div className="daybook-ledgers">
+        <div className="daybook-menu-leaf">
+          <DishRankings key={days + '-' + date} items={items} />
+          <a className="daybook-prep" href="#prep">
+            <img src="/prep-counter.webp" alt="" loading="lazy" />
+            <div>
+              <h2>Tomorrow’s Prep</h2>
+              <span>Plan kitchen portions</span>
+            </div>
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+        <section className="daybook-bills daybook-page">
+          <header className="daybook-page-head">
             <h2>Recent bills</h2>
             {!!bills.length && (
               <a href="#orders">
@@ -166,51 +255,41 @@ export function OverviewReports({ analytics, days, date, menuCount, showBill }) 
             <ul>
               {bills.slice(0, 4).map((bill) => {
                 const created = new Date(bill.created);
+                const status = bill.paid
+                  ? 'Paid'
+                  : bill.received
+                    ? money(bill.total - bill.received) + ' due'
+                    : 'Awaiting payment';
                 return (
                   <li key={bill.id}>
                     <button type="button" onClick={() => showBill(bill.id)}>
-                      <ReceiptText size={18} aria-hidden="true" />
-                      <span>
+                      <span className="daybook-bill-id">
+                        <ReceiptText aria-hidden="true" size={18} />
                         <b>Bill #{String(bill.number).padStart(4, '0')}</b>
-                        <small>
-                          {days !== '1' && billDate.format(created) + ' · '}
-                          {clock.format(created)}
-                        </small>
                       </span>
-                      <span className="daybook-bill-total">
-                        <b>{money(bill.total)}</b>
-                        <small>
-                          {bill.paid
-                            ? 'Paid'
-                            : bill.received
-                              ? money(bill.total - bill.received) + ' due'
-                              : 'Awaiting payment'}
-                        </small>
+                      <time dateTime={bill.created}>
+                        {days !== '1' && billDate.format(created) + ' · '}
+                        {clock.format(created)}
+                      </time>
+                      <span className="daybook-payment" data-paid={Boolean(bill.paid)}>
+                        {status}
                       </span>
+                      <b className="daybook-bill-total">{money(bill.total)}</b>
+                      <ChevronRight className="daybook-bill-open" aria-hidden="true" size={15} />
                     </button>
                   </li>
                 );
               })}
             </ul>
           ) : (
-            <>
+            <div className="daybook-bills-empty">
               <p className="daybook-empty">No bills created in this period.</p>
               <a className="daybook-action" href={menuCount ? '#orders' : '#menu'}>
                 {menuCount ? 'Take an order' : 'Add your menu'} <ArrowRight size={16} />
               </a>
-            </>
+            </div>
           )}
         </section>
-        <a className="daybook-prep" href="#prep">
-          <img src="/prep-counter.webp" alt="" loading="lazy" />
-          <div>
-            <BookOpen size={20} aria-hidden="true" />
-            <h2>Tomorrow’s Prep</h2>
-            <span>
-              Plan kitchen portions <ArrowRight size={16} />
-            </span>
-          </div>
-        </a>
       </div>
     </div>
   );
