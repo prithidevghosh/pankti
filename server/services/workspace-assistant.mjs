@@ -337,6 +337,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
     let args;
     try {
       args = parseArgs(step.args, route, op);
+      ctx.onActivity?.(op);
       if (sensitive.has(op)) {
         const proposal = checkedProposal(op, args, shop);
         return { ...reply(withReadback(step.text, proposal)), proposal };

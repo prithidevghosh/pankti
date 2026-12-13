@@ -64,6 +64,7 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
           ? context.previousAnswer?.forecastDate : undefined,
         allowPrepExample:plan.action.kind==='workspaceRead' && plan.action.target==='prepExample'});
     if(!context.commit) throw httpError(422,'Start a conversation to record this change.');
+    context.onActivity?.(plan.action.kind);
     return performShopAction(store,understand,restaurant,transcript,plan.action,language,{...context,explicitBillNumber:plan.explicitBillNumber});
   }
   if (plan.scope==='shop' && plan.clarification) return {language,text:plan.clarification,facts:[]};
@@ -89,9 +90,10 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   if(plan.metrics.filter(metric=>metric.key==='stockQuantity').length>1)
     return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:false});
   const requested=[...new Set(plan.metrics.map(m=>m.key))];
-  const details=await operationalDetails(store,restaurant,requested,start,end,today,language,plan.vendorName,understand);
+  const details=await operationalDetails(store,restaurant,requested,start,end,today,language,plan.vendorName,understand,context.onActivity);
   const keys=new Set(requested.filter(key=>!detailKeys.includes(key) && !stockMetrics.includes(key)));
   for(const {key,label} of plan.metrics.filter(metric=>stockMetrics.includes(metric.key))){
+    context.onActivity?.('inventory');
     let text,value;
     if(key==='inventoryCount'){
       const {items}=await store.inventory(restaurant);
@@ -108,8 +110,12 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   }
   if(keys.has('unpaidCount')) keys.add('partialCount');
   const values={};
-  if ([...keys].some(k=>!k.startsWith('vendor') && k!=='soldOut' && !shopFields.includes(k))) Object.assign(values,await store.overviewFigures(restaurant,start,end,requested));
+  if ([...keys].some(k=>!k.startsWith('vendor') && k!=='soldOut' && !shopFields.includes(k))) {
+    context.onActivity?.('sales');
+    Object.assign(values,await store.overviewFigures(restaurant,start,end,requested));
+  }
   if ([...keys].some(k=>k.startsWith('vendor'))) {
+    context.onActivity?.('vendors');
     const ledger=await store.vendors(restaurant);
     const events=ledger.events.filter(e=>!e.linkedPurchase && indiaDay(Date.parse(e.created))>=start && indiaDay(Date.parse(e.created))<=end);
     values.vendorPurchases=events.reduce((n,e)=>n+(e.kind==='purchase'?e.amount:0),0);
@@ -117,16 +123,21 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
     values.vendorDue=ledger.balances.reduce((n,b)=>n+Math.max(0,b.due),0);
   }
   if(keys.has('soldOut')){
+    context.onActivity?.('menuAvailability');
     const {soldOut:disabled}=menuStatus(await store.menuFor(restaurant),today);
     values.soldOut=disabled.map(i=>[i.name,i.variant].filter(Boolean).join(' '));
     details.menuRefs.push(...disabled.map(i=>i.id));
   }
-  if(keys.has('menuCount')) values.menuCount=(await store.menuFor(restaurant)).length;
+  if(keys.has('menuCount')){
+    context.onActivity?.('menuAvailability');
+    values.menuCount=(await store.menuFor(restaurant)).length;
+  }
   const shop=context.shop;
   if(shop){
     Object.assign(values,{businessName:shop.name,city:shop.city,gst:(shop.gstBps||0)/100+'%',payee:shop.payee,
       upi:shop.qr ? new URL(shop.qr).searchParams.get('pa') : null});
     if(keys.has('ownerName') || keys.has('phone')){
+      context.onActivity?.('profile');
       const profile=await store.accountDetails(context.uid);
       Object.assign(values,{ownerName:profile.name,phone:profile.phone});
     }

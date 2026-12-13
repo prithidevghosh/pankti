@@ -33,7 +33,7 @@ export async function menuAction(store,understand,restaurant,transcript,action,p
   });
 }
 
-export async function operationalDetails(store,restaurant,keys,start,end,today,language,vendorName,understand){
+export async function operationalDetails(store,restaurant,keys,start,end,today,language,vendorName,understand,onActivity){
   const words=copy[language];
   const currency=new Intl.NumberFormat(language,{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0});
   const money=paise=>currency.format(paise/100);
@@ -56,6 +56,7 @@ export async function operationalDetails(store,restaurant,keys,start,end,today,l
     facts.push({key,label:title,value:preview+more,start:from,end:to});
   }
   if(keys.includes('vendorBalances')){
+    onActivity?.('vendors');
     const {balances}=await store.vendors(restaurant);
     if(vendorName && understand && !balances.some(b=>vendorMatches(b.vendor))){
       const match=await understand('vendorLookup',vendorName,{names:balances.map(b=>b.vendor)});
@@ -74,6 +75,7 @@ export async function operationalDetails(store,restaurant,keys,start,end,today,l
     add('vendorBalances',due.map(b=>b.vendor+' · '+money(b.due)),true,sentence);
   }
   if(keys.includes('maxPrice')){
+    onActivity?.('menuAvailability');
     const menu=await store.menuFor(restaurant);
     const max=menu.reduce((n,i)=>Math.max(n,i.price),-1);
     const most=menu.filter(i=>i.price===max);
@@ -82,6 +84,7 @@ export async function operationalDetails(store,restaurant,keys,start,end,today,l
   }
   const orderKeys=keys.filter(k=>['orders','cashOrders','upiOrders'].includes(k));
   if(orderKeys.length){
+    onActivity?.('sales');
     const bills=await store.ordersInPeriod(restaurant,start,end);
     for(const key of orderKeys){
       const method=key==='cashOrders'?'cash':'upi';
@@ -98,6 +101,7 @@ export async function operationalDetails(store,restaurant,keys,start,end,today,l
     }
   }
   if(keys.includes('vendorMismatches')){
+    onActivity?.('invoices');
     const invoices=await store.checkedInvoicesInPeriod(restaurant,start,end);
     const rows=[];
     const measure=m=>m?[m.quantity,m.unit].filter(x=>x!=null).join(' '):'—';

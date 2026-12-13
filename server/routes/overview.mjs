@@ -1,3 +1,4 @@
+import {overviewActivity} from '../services/overview-activity.mjs';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
 import {voiceInput} from '../services/voice-input.mjs';
@@ -19,6 +20,12 @@ function priorTurn(previous){
 }
 
 export function registerOverview(app,{store,requireRestaurant,upload,speech,understand,planOverviewEarly,readAloud,streamAloud,invoke,staffBlocked}) {
+  const activity = overviewActivity();
+  const activityKey = (req,shop,id)=>JSON.stringify([req.uid,shop.id,id]);
+  app.get('/api/overview/live/work/:id',(req,res)=>{
+    const shop=requireRestaurant(req);
+    activity.subscribe(activityKey(req,shop,z.uuid().parse(req.params.id)),res);
+  });
   app.post('/api/overview/live/activity',async(req,res)=>{
     const shop=requireRestaurant(req);
     const {attempt,stage}=z.object({attempt:z.uuid(),stage:z.enum(['micReady','speechDetected','captureExpired','micUnavailable'])}).parse(req.body);
@@ -166,6 +173,7 @@ export function registerOverview(app,{store,requireRestaurant,upload,speech,unde
     };
     const answer=await overviewAnswer(store,interpretTurn,shop.id,question,{start,end:date},undefined,{
       splitRead:req.body.splitRead===true,
+      onActivity:activity.track(activityKey(req,shop,id),res),
       shop,uid:req.uid,turnId:id,commit,invoke,staffBlocked,previousId,...priorTurn(previous),detectedLanguage:heard?.inputLanguage,
     });
     const savedAnswer=committed?answer:await commit(()=>answer);
