@@ -2,8 +2,17 @@
 // different quantities so accidentally reading tomorrow cannot pass another day's case.
 export const serviceDate = (today, offset) => new Date(Date.parse(today)+offset*86400000).toISOString().slice(0,10);
 
-export async function seedVoiceForecast(db, shop, menu, today, {simulation=true, tickets=true}={}) {
+export async function seedVoiceForecast(db, shop, menu, today, {simulation=true, tickets=true, savingsHistory=false}={}) {
   const dishes = menu.map(({id,name})=>({itemId:id,name}));
+  if (savingsHistory) {
+    const serviceWeekday = new Date(serviceDate(today,2)).getUTCDay();
+    for (const dish of dishes) {
+      dish.history = Array.from({length:28}, (_,i) => {
+        const date = serviceDate(today,i-28);
+        return {date,portions:new Date(date).getUTCDay()===serviceWeekday ? 3 : 50};
+      });
+    }
+  }
   const first = serviceDate(today,1);
   const version = 'f'.repeat(64);
   const rows = [], orderForecasts = {};

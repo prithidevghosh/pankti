@@ -72,5 +72,13 @@ export function forecastVoiceScenarios(today){
   add('How many tickets will we get tomorrow?',{words:['unavailable|cannot|can.t|not available|no .*estimate|no .*forecast|no .*prediction|don.t have|isn.t|not have'],absent:noSample},{noTickets:true});
   add('Kal ki prep sheet mein kitne Dosa banane hain?',{words:['29'],absent:noSample,sheet:{date:day(1),field:'saved'}});
   add('कल मुझे कुल कितने पोर्शन तैयार करने चाहिए?',{words:['43'],absent:noSample,sheet:{date:day(1),field:'total'}});
+  const prior = ['परसों कुल कितने पोर्शन तैयार करने चाहिए?',{words:['45'],brief:true}];
+  const savings = {words:['बच|बचत|फायदा'],absent:noSample,brief:true,sheet:{date:day(2),field:'savings'}};
+  add('उस दिन कितना पैसा बच रहा है फोरकास्ट के कारण?',savings,{prior,savingsHistory:true});
+  add('kitna paisa bachega?',savings,{prior,savingsHistory:true});
+  add('How much money could the forecast save me the day after tomorrow?',{
+    ...savings,words:['sav'],absent:[...noSample,'guaranteed']},{savingsHistory:true});
+  add('How much will I save tomorrow with the prep forecast?',{brief:true,
+    words:['history|historical|comparable|data|past sales'],absent:[...noSample,'₹']});
   return cases;
 }

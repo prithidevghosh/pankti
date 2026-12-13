@@ -55,7 +55,7 @@ async function seed(api,scenario) {
   await db.collection('bills').insertMany([bill(1,0,'Tea',2,[[0,40,'cash']]),bill(2,0,'Dosa',1,[[0,30,'upi']]),
     bill(3,1,'Dosa',4,[[1,150,'cash'],[0,250,'upi']]),bill(4,6,'Tea',1,[]),bill(5,8,'Tea',5,[[8,100,'cash']])]);
   if (group==='dated-forecast' || (group==='forecast-voice' && !scenario.noForecast))
-    await seedVoiceForecast(db,id,menu,today,{tickets:!scenario.noTickets});
+    await seedVoiceForecast(db,id,menu,today,{tickets:!scenario.noTickets,savingsHistory:scenario.savingsHistory});
   await api('/inventory/entries',{request:randomUUID(),version:0,mode:'count',source:'manual',lines:[
     {name:'Rice',unit:'kg',quantity:12.5},{name:'Oil',unit:'L',quantity:2},...(group==='measures'?[{name:'Baking powder',unit:'g',quantity:35.346},{name:'Vanilla extract',unit:'ml',quantity:87.654}]:[])]});
   await api('/vendors',{request:randomUUID(),entries:[{kind:'purchase',vendor:'Sonu',amount:20000,note:'Rice'},
@@ -93,6 +93,7 @@ function check(answer, expected, saved, after, fixtures) {
     if(expected.end)assert.equal(f.end,expected.end);
     if(expected.winning)assert.ok(f.dates?.includes(expected.winning),'Wrong winning date');
   }
+  if(expected.brief) assert.ok(answer.text.trim().split(/\s+/u).length<=28 && !answer.text.includes('\n'), 'Expected a short spoken answer: '+answer.text);
   for(const term of words||[])assert.match(answer.text,new RegExp(term,'iu'));
   for(const term of absent||[])assert.doesNotMatch(answer.text,new RegExp(term,'iu'));
   if(rows){const section=answer.sections?.find(s=>s.key===rows[0]);assert.equal(section?.rows.length,rows[2]);assert.ok(section.rows.join(' ').includes(rows[1]));}
@@ -151,8 +152,9 @@ async function run(c) {
       const dish=name=>sheet.nextService.dishes.find(d=>d.name===name);
       const offered=sheet.nextService.dishes.filter(d=>!sheet.saved.service.excluded.includes(d.name))
         .sort((a,b)=>b.pointEstimate-a.pointEstimate);
+      const net=sheet.savings.estimate?.netPaise;
       const values={
-        tickets:[sheet.orderCount], demand:[dish('Dosa').pointEstimate], tea:[dish('Tea').pointEstimate],
+        savings:[Math.round(Math.abs(net)/100)], tickets:[sheet.orderCount], demand:[dish('Dosa').pointEstimate], tea:[dish('Tea').pointEstimate],
         saved:[sheet.saved.portions.Dosa], highest:[offered[0].name], lowest:[offered.at(-1).name],
         total:[Object.values(sheet.saved.portions).reduce((a,b)=>a+b,0)], range:[dish('Tea').low,dish('Tea').high],
         excluded:sheet.saved.service.excluded,
@@ -162,7 +164,7 @@ async function run(c) {
       assert.equal(sheet.nextService.date,expected.sheet.date);
       const terms=expected.words;
       for(const v of values) {
-        if(typeof v==='number') assert.match(answer.text,new RegExp('(?<![0-9])'+v+'(?![0-9])'),'Expected dashboard value '+v);
+        if(typeof v==='number') assert.match(answer.text.replaceAll(',',''),new RegExp('(?<![0-9])'+v+'(?![0-9])'),'Expected dashboard value '+v);
         else if(expected.sheet.field==='excluded'){
           assert.equal(v,'Paneer');
           assert.doesNotMatch(answer.text,/not excluded|is included|still included|is on the menu|no indication/i);

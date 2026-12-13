@@ -104,6 +104,7 @@ try{
       return dest.stream;
     };
   },{noisyRoom:noisy, roomAudio});
+  let expectedSaving;
   const post=async(path,data)=>(await page.request.post(origin+'/api'+path,{data})).json();
   await post('/auth/signup',{phone:'+919000001777',name:'QA',businessName:'Test Counter',client:'web'});
   if(!panel){
@@ -118,11 +119,16 @@ try{
       const {restaurant}=await (await page.request.get(origin+'/api/workspace')).json();
       const {menu}=await post('/menu',['Dosa','Tea','Paneer'].map(name=>({name,price:10000,category:'Kitchen',variant:''})));
       const today=indiaDay(), date=serviceDate(today,2);
-      await seedVoiceForecast(db,restaurant.id,menu,today);
+      await seedVoiceForecast(db,restaurant.id,menu,today,{savingsHistory:wavs.length>1});
       await page.goto(origin+'/#prep');
       await page.locator('button[data-date="'+date+'"]').click();
       await page.locator('button[data-date="'+date+'"][aria-pressed=true]').waitFor();
       assert.equal((await page.locator('.cook-total strong').innerText()).trim(),'45');
+      if(wavs.length>1){
+        const label=await page.locator('.saving-graph.netPaise .saving-number').innerText();
+        assert.match(label,/^\+₹[\d,]+$/);
+        expectedSaving=label.replace(/[^\d]/g,'');
+      }
     }
     if(peakDay){
       const {menu}=await post('/menu',[{name:'Tea',price:3500,category:'Drinks',variant:''}]);
@@ -212,7 +218,12 @@ try{
         assert.equal((await inventory()).version, before.version);
         console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
       } else if(forecast){
-        assert.match(report.text,/(?<![0-9])45(?![0-9])/);
+        if(index===0) assert.match(report.text,/(?<![0-9])45(?![0-9])/);
+        else {
+          assert.match(report.text.replaceAll(',',''),new RegExp('(?<![0-9])'+expectedSaving+'(?![0-9])'));
+          assert.match(report.text,/बच|फायदा/);
+          assert.ok(report.text.split(/\s+/u).length<=28);
+        }
         assert.doesNotMatch(report.text,/demo|डेमो|Jalgaon/i);
         assert.equal(report.forecastDate,serviceDate(indiaDay(),2));
       } else if(stockMeasure){
@@ -244,6 +255,7 @@ try{
       console.log('Last input speech to first answer audio:',latency,'ms');
       if(roomAudio) assert.equal(await db.collection('overview_questions').countDocuments(),index+1,'Room chatter submitted an extra turn');
       console.log('Spoken reply reached the output analyser and finished:', report.language, report.text);
+      if(forecast && index+1<wavs.length){await page.waitForTimeout(450);continue;}
       if(shared){
         assert.equal(report.language,'hi-IN');
         assert.equal(await db.collection('overview_questions').countDocuments(),index+1);
