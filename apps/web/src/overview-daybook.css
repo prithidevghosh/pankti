@@ -36,7 +36,6 @@
 .daybook-totals dt {font:.88rem var(--display);color:var(--soft);}
 .daybook-totals dd {margin:0;font:550 clamp(1.15rem,2vw,1.55rem) var(--display);overflow-wrap:anywhere;}
 .ledger[data-view='overview'] .conversation-panel {margin-block:clamp(16px,2.2vw,30px);}
-.ledger[data-view='overview'] .conversation-orb {max-width:320px;}
 .daybook-performance,.daybook-service {
   display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);
   border-top:1px solid #b8b09f;padding-block:24px;

@@ -266,7 +266,7 @@ export class LiveOverviewCall {
     }
     const turn=this.turn;
     this.pending=new AbortController();
-    this.protectReply=true;this.guardInterruption(true);this.message('');this.phase('Checking your shop');
+    this.protectReply=true;this.guardInterruption(true);this.message('');this.phase('Checking your shop',attempt,heard?.transcript);
     try{
       this.reportPending=request('/overview/live/report',{body,signal:this.pending.signal});
       const report=await this.reportPending;

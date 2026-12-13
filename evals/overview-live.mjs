@@ -11,12 +11,13 @@ import {seedVoiceForecast,serviceDate} from './forecast-voice-fixture.mjs';
 import {indiaDay} from '../shared/menu-availability.mjs';
 
 const forecast=process.argv[2]==='--forecast';
+const menuRead=process.argv[2]==='--menu-read';
 const shared=process.argv[2]==='--shared';
 const stockUpdate=process.argv[2]==='--stock-update';
 const compound=process.argv[2]==='--compound';
 const peakDay=process.argv[2]==='--peak-day';
 const stockMeasure=process.argv[2]==='--stock-measure';
-const noisy=forecast || stockMeasure || peakDay || compound || stockUpdate || shared || process.argv[2]==='--room';
+const noisy=menuRead || forecast || stockMeasure || peakDay || compound || stockUpdate || shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -136,7 +137,7 @@ try{
       const {bill}=await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:3}]});
       await db.collection('bills').updateOne({_id:bill.id},{$set:{created:new Date(Date.now()-86400000).toISOString()}});
     }
-    if(compound){
+    if(compound || menuRead){
       const {menu}=await post('/menu',[{name:'Masala Dosa',price:7000,category:'Breakfast',variant:''}]);
       const disabled=await page.request.put(origin+'/api/menu/availability',{data:[{item:menu[0].id,available:false}]});
       assert.ok(disabled.ok());
@@ -154,7 +155,16 @@ try{
       assert.ok(await section.evaluate(e=>e.scrollWidth<=e.clientWidth), 'Voice panel overflows at '+width);
       if(process.env.PANKTI_QA_SCREENSHOTS)await section.screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/idle-'+width+'.png'});
     }
-    await page.getByRole('button',{name:'Start conversation'}).click();
+    await page.waitForFunction(()=>{
+      const canvas=document.querySelector('.voice-steam');
+      return canvas.width===Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
+    });
+    await page.evaluate(()=>{
+      const canvas=document.querySelector('.voice-steam');
+      window.steamPrint=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+    });
+    if(menuRead) await page.locator('label.conversation-visual').click();
+    else await page.getByRole('button',{name:'Start conversation'}).click();
     await page.getByRole('heading',{name:'Starting the conversation…'}).waitFor();
     if(process.env.PANKTI_QA_SCREENSHOTS)await page.locator('.conversation-panel').screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/ready.png'});
     release();
@@ -163,25 +173,22 @@ try{
   await state.locator('h2').filter({hasText:/^Pankti is speaking$/}).waitFor({timeout:35000});
   assert.match(await page.locator('.conversation-reply').innerText(),/Pankti/);
   // Start the owner's first question during the opening greeting.
-  // Measure the painted rings so a UI that ignores its audio analysers fails the check.
-  async function ringRadius(rgb){
-    return page.locator('.conversation-orb').evaluate((canvas,colour)=>{
-      const w=canvas.width, h=canvas.height, pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
-      let radius=0;
-      for(let i=0;i<pixels.length;i+=4){
-        if(colour.some((v,k)=>Math.abs(v-pixels[i+k])>12)||pixels[i+3]<160)continue;
-        const pos=i/4;
-        radius=Math.max(radius,Math.hypot(pos%w+.5-w/2,Math.floor(pos/w)+.5-h/2)*220/h);
-      }
-      return radius;
-    },rgb);
+  // Compare each ink ribbon to its own resting print. A static decoration,
+  // or motion from the wrong analyser, cannot pass the per-speaker check.
+  async function steamReacts(colour){
+    const moved=await page.waitForFunction(rgb=>{
+      const canvas=document.querySelector('.voice-steam');
+      const resting=window.steamPrint;
+      if(!resting || resting.width!==canvas.width || resting.height!==canvas.height)return false;
+      const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      let changed=0;
+      const isInk=(bytes,i)=>bytes[i+3]>160 && rgb.every((v,k)=>Math.abs(v-bytes[i+k])<12);
+      for(let i=0;i<pixels.length;i+=4)if(isInk(pixels,i)!==isInk(resting.data,i))changed++;
+      return changed>canvas.width*canvas.height*.001;
+    },colour,{timeout:3500});
+    await moved.dispose();
   }
-  async function ringReacts(rgb,limit){
-    const deadline=Date.now()+3500;
-    while(Date.now()<deadline){if(await ringRadius(rgb)>limit)return;await new Promise(r=>setTimeout(r,40));}
-    assert.fail('Expected the voice spectrum to move its ring');
-  }
-  if(panel)await ringReacts([181,121,50],68);
+  if(panel)await steamReacts([181,121,50]);
   if(noisy){
     await page.getByRole('heading',{name:'Speak now'}).waitFor();
     await page.waitForTimeout(roomAudio ? 4000 : 500);
@@ -197,16 +204,29 @@ try{
     assert.equal(await db.collection('overview_questions').countDocuments(),0,'A partial question was submitted');
     console.log('The classifier waited for the unfinished Hindi question.');
   }
+  if(forecast || menuRead){
+    await page.evaluate(expected=>{
+      const panel=document.querySelector('.conversation-panel');
+      window.lookupActivitySeen=false;
+      new MutationObserver(()=>{
+        if(panel.dataset.phase==='Checking your shop' && panel.querySelector('h2')?.textContent===expected)
+          window.lookupActivitySeen=true;
+      }).observe(panel,{subtree:true,childList:true,characterData:true});
+    },menuRead?'Checking the menu':'Reading the forecast');
+  }
   let firstDay;
   for(const [index,wav] of wavs.entries()) {
     const sent=noisy && page.waitForRequest(r=>r.url().endsWith('/live/report'),{timeout:roomAudio ? 30000 : 9000});
+    const workScreenshot=forecast && process.env.PANKTI_QA_SCREENSHOTS && page.getByRole('heading',{name:'Reading the forecast'}).waitFor({timeout:12000})
+      .then(()=>page.locator('.conversation-panel').screenshot({path:process.env.PANKTI_QA_SCREENSHOTS+'/forecast.png'})).catch(()=>{});
     const reported=page.waitForResponse(r=>r.url().endsWith('/live/report'),{timeout:30000});
     await page.evaluate(bytes=>window.sayFixture(bytes),wav.toString('base64'));
     if(panel){
-      await ringReacts([57,122,121],82);
+      await steamReacts([57,122,121]);
     }
     const [,response]=await Promise.all([sent,reported]);
     const report=await response.json();
+    if(workScreenshot) await workScreenshot;
     if(panel){
       if (stockUpdate) {
         assert.ok(report.changed, JSON.stringify(report));
@@ -217,7 +237,11 @@ try{
         assert.equal(replay.id, report.id);
         assert.equal((await inventory()).version, before.version);
         console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
+      } else if(menuRead){
+        assert.match(report.text,/Masala Dosa|मसाला डोसा/i);
+        assert.ok(await page.evaluate(()=>window.lookupActivitySeen),'Expected the menu activity during lookup');
       } else if(forecast){
+        if(index===0) assert.ok(await page.evaluate(()=>window.lookupActivitySeen),'Expected live forecast activity before reply');
         if(index===0) assert.match(report.text,/(?<![0-9])45(?![0-9])/);
         else {
           assert.match(report.text.replaceAll(',',''),new RegExp('(?<![0-9])'+expectedSaving+'(?![0-9])'));
@@ -243,7 +267,7 @@ try{
       } else assert.match(report.text,/12[.]5|१२[.]५|twelve and a half|साढ़े बारह/i);
       const finished=page.waitForResponse(r=>r.url().endsWith('/'+report.id+'/playback') && r.request().postDataJSON()?.stage==='finished' && r.ok());
       await page.getByRole('heading',{name:'Pankti is speaking'}).waitFor();
-      await ringReacts([181,121,50],68);
+      await steamReacts([181,121,50]);
       await page.getByRole('heading',{name:'Speak now'}).waitFor({timeout:30000});
       await finished;
       const row=await db.collection('overview_questions').findOne({_id:report.id});
