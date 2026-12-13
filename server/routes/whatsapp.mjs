@@ -45,6 +45,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
             const value = change.value;
             if (change.field !== 'messages' || value?.metadata?.phone_number_id !== channel.phoneId)
               continue;
+            if (/^\d{1,32}$/.test(entry.id || '')) await restock?.rememberBusinessAccount?.(entry.id);
             for (const status of value.statuses ?? []) {
               whatsappLog('Meta delivery update', { ref: messageRef(status.id), status: status.status, code: status.errors?.[0]?.code });
               await restock?.delivery(status);
@@ -63,6 +64,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
                 age >= 86400
               )
                 continue;
+              await restock?.recordInbound?.(phone, timestamp);
               whatsappLog('Inbound message', { type: m.type, ref: messageRef(m.id) });
               const button = m.type === 'button' ? m.button?.payload :
                 m.type === 'interactive' ? m.interactive?.button_reply?.id : null;

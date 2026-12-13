@@ -53,7 +53,8 @@ export function metaChannel(env = process.env, fetcher = fetch) {
       const detail = (await response.json().catch(() => null))?.error;
       const code = detail?.code;
       whatsappLog('Meta request rejected', { http: response.status, code, subcode: detail?.error_subcode });
-      throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '')), { providerStatus: response.status, providerCode: code, providerSubcode: detail?.error_subcode });
+      const reason = String(detail?.error_data?.details || detail?.message || '').replaceAll(token || '\0', '[redacted]').slice(0, 400);
+      throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '') + (reason ? ' · ' + reason : '')), { providerStatus: response.status, providerCode: code, providerSubcode: detail?.error_subcode });
     }
     return response;
   }
@@ -114,6 +115,40 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     async stockDocument(role, phone, report, pdf) {
       const document = await pdfMedia('Pankti-' + (role === 'owner' ? 'Stock-' : 'PO-') + report.day + '.pdf', pdf)
         .catch(error => { error.beforeDispatch = true; throw error; });
+      const callback = 'restock:' + report.token + ':' + role + ':' + report.attempt;
+      if (report.replyWindowOpen) {
+        const message = role === 'owner' ? {
+          type: 'interactive', interactive: { type: 'button', header: { type: 'document', document },
+            body: { text: 'Review the attached stock list. Approve to send the order to your supplier.' },
+            action: { buttons: ['approve', 'decline'].map((decision, i) => ({ type: 'reply',
+              reply: { id: 'restock:' + report.token + ':' + decision, title: i === 0 ? 'Approve order' : 'Decline' } })) } }
+        } : { type: 'document', document: { ...document, caption: 'Your approved purchase order is attached.' } };
+        return send(phone, null, { ...message, biz_opaque_callback_data: callback });
+      }
+      if (!templates[role]) throw Object.assign(Error('This recipient has no recorded open WhatsApp chat. Configure the approved template or ask them to message the business number.'), { templateSetup: true, beforeDispatch: true });
+      const business = env.WHATSAPP_BUSINESS_ACCOUNT_ID || report.businessAccountId;
+      let language = env.WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE;
+      if (business && /^\d{1,32}$/.test(business)) {
+        const query = new URLSearchParams({ name: templates[role], fields: 'name,status,language', limit: '100' });
+        const result = await graph(base + '/' + business + '/message_templates?' + query)
+          .then(r => r.json()).catch(error => {
+            // Messaging-only tokens may send registered templates without listing the catalog.
+            if (error.providerCode === 10 || error.providerCode === 200) return null;
+            error.beforeDispatch = true;
+            throw error;
+          });
+        if (result) {
+          const entries = (result.data || []).filter(t => t.name === templates[role]);
+          const approved = entries.filter(t => t.status === 'APPROVED');
+          const match = approved.find(t => t.language === (language || 'en_US')) || (!language && approved.length === 1 && approved[0]);
+          if (!match) {
+            const available = entries.map(t => t.language + ' (' + t.status + ')').join(', ') || 'no matching entries';
+            throw Object.assign(Error('WhatsApp template “' + templates[role] + '”: ' + available +
+              '. Check the name and language in WhatsApp Manager.'), { beforeDispatch: true, templateSetup: true });
+          }
+          language = match.language;
+        }
+      }
       const components = [{ type: 'header', parameters: [{ type: 'document', document }] }];
       if (role === 'owner') {
         for (const [index, decision] of ['approve', 'decline'].entries())
@@ -121,7 +156,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
             parameters: [{ type: 'payload', payload: 'restock:' + report.token + ':' + decision }] });
       }
       return send(phone, null, { type: 'template', biz_opaque_callback_data: 'restock:' + report.token + ':' + role + ':' + report.attempt,
-        template: { name: templates[role], language: { code: env.WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE || 'en_US' }, components } });
+        template: { name: templates[role], language: { code: language || 'en_US' }, components } });
     },
     async audio(id) {
       if (!/^\d+$/.test(id)) throw httpError(422, 'Please send a fresh WhatsApp voice note.');

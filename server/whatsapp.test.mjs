@@ -354,3 +354,20 @@ test('WhatsApp sends the PDF and bill-specific payment choices together and omit
   await meta.receipt('+919000001111', 'wamid.paid', { ...bill, paid: true }, Buffer.from('%PDF'), 'Paid');
   assert.equal(sends[1].document.id, '123456');
 });
+
+test('restock uses chat documents in an open recipient window and resolves approved template language outside it', async () => {
+  const sends = [];
+  const channel = metaChannel({ WHATSAPP_PHONE_NUMBER_ID:'123', WHATSAPP_ACCESS_TOKEN:'test',
+    WHATSAPP_RESTOCK_OWNER_TEMPLATE:'evening_pdf' }, async (url, options) => {
+    if (url.endsWith('/media')) return Response.json({ id:'pdf' });
+    if (url.includes('/message_templates?')) return Response.json({data:[{name:'evening_pdf',language:'en_GB',status:'APPROVED'}]});
+    sends.push(JSON.parse(options.body));
+    return Response.json({messages:[{id:'wamid.test'}]});
+  });
+  const report = { token:'test', day:'2026-12-13', attempt:'a', businessAccountId:'12345' };
+  for(const role of ['owner','vendor']) await channel.stockDocument(role,'+919000000001',{...report,replyWindowOpen:true},Buffer.from('PDF'));
+  await channel.stockDocument('owner','+919000000001',report,Buffer.from('PDF'));
+  assert.equal(sends[0].interactive.action.buttons[0].reply.id,'restock:test:approve');
+  assert.equal(sends[1].type,'document');
+  assert.equal(sends[2].template.language.code,'en_GB');
+});

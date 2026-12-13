@@ -150,8 +150,13 @@ async function installCoreCollections(db) {
 export async function ensureSchema(db) {
   const history = db.collection('schema_versions');
   const latest = await history.find().sort({ _id: -1 }).limit(1).next();
-  if (latest?._id > 12) throw Error('This database requires a newer Pankti server.');
-  if (latest?._id === 12) return;
+  if (latest?._id > 13) throw Error('This database requires a newer Pankti server.');
+  if (latest?._id === 13) return;
+  await db.collection('whatsapp_reply_windows').createIndex({expiresAt:1},{expireAfterSeconds:0});
+  if (latest?._id !== 12) await installThroughTwelve(db, history, latest);
+  await history.updateOne({_id:13},{$setOnInsert:{appliedAt:new Date()}},{upsert:true});
+}
+async function installThroughTwelve(db, history, latest) {
   if (latest?._id !== 11) await installThroughEleven(db,history,latest);
   await db.collection('restock_reports').createIndex({token:1},{unique:true});
   await db.collection('restock_reports').createIndex({restaurant:1,day:-1});

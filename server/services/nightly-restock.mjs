@@ -61,6 +61,17 @@ export function nightlyRestock(db, channel) {
     shops = db.collection('restaurants'),
     stock = db.collection('inventory_items');
   const connected = !!(channel.ready && channel.stockReady);
+  let businessAccountId;
+  async function rememberBusinessAccount(id) {
+    if (businessAccountId === id) return;
+    await db.collection('whatsapp_senders').updateOne({ _id: channel.phoneId }, { $set: { businessAccountId: id } }, { upsert: true });
+    businessAccountId = id;
+  }
+  const windows = db.collection('whatsapp_reply_windows');
+  async function recordInbound(phone, timestamp) {
+    const expiresAt = new Date((timestamp + 86400) * 1000);
+    await windows.updateOne({ _id: channel.phoneId + '/' + phone }, { $max: { expiresAt } }, { upsert: true });
+  }
   async function account(shop) {
     return db
       .collection('phone_accounts')
@@ -101,7 +112,7 @@ export function nightlyRestock(db, channel) {
     const filter = { _id: report._id, token: report.token };
     const attempt = randomUUID();
     if (
-      !connected ||
+      !channel.ready ||
       !(
         await reports.updateOne(
           { ...filter, state: from },
@@ -122,11 +133,15 @@ export function nightlyRestock(db, channel) {
         return;
       }
       const pdf = await restockPdf(report, role);
+      if (!businessAccountId && channel.phoneId)
+        businessAccountId = (await db.collection('whatsapp_senders').findOne({ _id: channel.phoneId }))?.businessAccountId;
+      const recipient = role === 'owner' ? report.ownerPhone : report.vendor.phone;
+      const activeWindow = await windows.findOne({ _id: channel.phoneId + '/' + recipient, expiresAt: { $gt: new Date(Date.now() + 60000) } });
       started = true;
       const id = await channel.stockDocument(
         role,
-        role === 'owner' ? report.ownerPhone : report.vendor.phone,
-        { ...report, attempt },
+        recipient,
+        { ...report, attempt, businessAccountId, replyWindowOpen: Boolean(activeWindow) },
         pdf,
       );
       await reports.updateOne(
@@ -141,7 +156,7 @@ export function nightlyRestock(db, channel) {
         {
           $set: {
             state: role + (rejected ? '_failed' : '_uncertain'),
-            failure: error.providerStatus
+            failure: error.providerStatus || error.templateSetup
               ? error.message
               : rejected
                 ? 'Document preparation or upload failed.'
@@ -330,9 +345,11 @@ export function nightlyRestock(db, channel) {
     run,
     decide,
     delivery,
+    rememberBusinessAccount,
+    recordInbound,
     connected,
     async checkNow(id, now = new Date()) {
-      if (!connected) throw httpError(503, 'Connect the WhatsApp sender and restock templates first.');
+      if (!channel.ready) throw httpError(503, 'Connect the WhatsApp sender first.');
       const shop = await shops.findOne({ _id: id });
       if (!shop?.restock?.vendorConsent || !shop.restock.vendor?.phone)
         throw httpError(409, 'Add a consenting WhatsApp supplier in Profile first.');
@@ -348,7 +365,7 @@ export function nightlyRestock(db, channel) {
         .sort({ day: -1 })
         .limit(1)
         .next();
-      return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderNotice: await channel.restockNotice?.() ?? null, last };
+      return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderReady: !!channel.ready, senderNotice: await channel.restockNotice?.() ?? null, last };
     },
     async configure(id, settings) {
       if (settings.enabled && !connected)
@@ -366,7 +383,7 @@ export function nightlyRestock(db, channel) {
     },
     async retry(id, now = new Date()) {
       const report = await reports.find({ restaurant: id }).sort({ day: -1 }).limit(1).next();
-      if (!connected || !report || report.expiresAt <= now)
+      if (!channel.ready || !report || report.expiresAt <= now)
         throw httpError(409, 'There is no active report to retry.');
       if (report.state === 'vendor_failed') {
         if (

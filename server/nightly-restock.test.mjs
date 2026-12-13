@@ -153,10 +153,11 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
       signed,
     );
   assert.equal((await click(buttons[0], owner, false)).status, 403);
+  assert.equal(await db.collection('whatsapp_reply_windows').countDocuments(), 0);
   await click(buttons[0], vendor);
   assert.equal(messages.length, 1);
   await Promise.all([click(buttons[0]), click(buttons[0])]);
-  const orders = messages.filter((m) => m.template?.name === 'purchase');
+  const orders = messages.filter((m) => m.type === 'document' && m.to === vendor.slice(1));
   assert.equal(orders.length, 1);
   assert.equal(orders[0].to, vendor.slice(1));
   assert.deepEqual(files, ['Pankti-Stock-' + day + '.pdf', 'Pankti-PO-' + day + '.pdf']);
@@ -173,20 +174,21 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
   });
   assert.equal((await api('/inventory/restock')).last.vendorDelivery, 'delivered');
   const next = new Date(+at + 86400000);
+  await db.collection('whatsapp_reply_windows').updateMany({}, { $set: { expiresAt: new Date(0) } });
   await service.run(next);
   const decline = messages.at(-1).template.components[2].parameters[0].payload;
   await click(decline);
   await click(decline.replace('decline', 'approve'));
   assert.equal((await api('/inventory/restock')).last.state, 'declined');
-  assert.equal(messages.filter((m) => m.template?.name === 'purchase').length, 1);
+  assert.equal(messages.filter((m) => m.type === 'document' && m.to === vendor.slice(1)).length, 1);
   await service.run(new Date(+next + 86400000));
-  const approve = messages.at(-1).template.components[1].parameters[0].payload;
+  const approve = messages.at(-1).interactive.action.buttons[0].reply.id;
   await db.collection('inventory_items').updateOne({ _id: item }, { $set: { quantity: 3 } });
   await click(approve);
   assert.equal((await api('/inventory/restock')).last.state, 'stale');
   await service.run(new Date(+next + 2 * 86400000));
   assert.equal((await api('/inventory/restock')).last.state, 'clear');
-  assert.equal(messages.filter((m) => m.template?.name === 'purchase').length, 1);
+  assert.equal(messages.filter((m) => m.type === 'document' && m.to === vendor.slice(1)).length, 1);
   assert.equal(await db.collection('bills').countDocuments({}), 0);
   assert.equal(await db.collection('vendor_events').countDocuments({}), 0);
 });
