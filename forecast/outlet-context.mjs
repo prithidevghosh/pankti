@@ -34,25 +34,35 @@ export async function outletContext(db, restaurant, shop, first, target, originC
   const today = now();
   const upcoming = indiaDay(today + DAY);
   const hours = hoursFor(shop);
-  let fresh;
-  if (target === indiaDay(today) || target === upcoming || target === indiaDay(today - DAY)) {
-    fresh = await readWeather({location: shop.location, serviceHours: hours, date: upcoming, now, asOfMs: today});
-    await archiveWeather(db, restaurant, shop, upcoming, fresh);
-  }
   const region = shop.location?.region;
   const last = new Date(Date.parse(target) + 6 * DAY).toISOString().slice(0, 10);
   if (live) {
+    // Each service date uses its own hours from the same issued provider bulletin.
+    let bulletin;
+    const fetchImpl = (...args) => {
+      bulletin ??= fetch(...args).then(async response => {
+        const data = response.ok ? await response.json() : null;
+        return {ok:response.ok, status:response.status, json:async () => data};
+      });
+      return bulletin;
+    };
+    const dates = Array.from({length:7}, (_,i) => new Date(Date.parse(target) + i * DAY).toISOString().slice(0,10));
+    const readings = await Promise.all(dates.map(date => readWeather({location:shop.location, serviceHours:hours,
+      date, now, asOfMs:today, fetchImpl})));
+    await Promise.all(readings.map((reading,i) => archiveWeather(db,restaurant,shop,dates[i],reading)));
     const asIssued = new Date(now()).toISOString();
     const days = calendarWindow(region, first, last, asIssued);
-    const weather = fresh?.status === 'available' ? [{valid_date:upcoming, issued_at:fresh.retrievedAt,
-      rain_mm:fresh.rainMm, temperature_c:fresh.temperatureC, rain_probability:fresh.rainProbability}] : [];
-    const contexts = {};
-    for (let t=Date.parse(target); t<=Date.parse(last); t+=DAY) {
-      const date = new Date(t).toISOString().slice(0,10);
-      contexts[date] = {serviceHours:hours, calendar:calendarFor(region,date,asIssued),
-        weather:date===upcoming && fresh ? fresh : {status:'unknown'}};
-    }
+    const weather = readings.flatMap((reading, i) => reading.status === 'available' ? [{
+      valid_date:dates[i], issued_at:reading.retrievedAt, rain_mm:reading.rainMm,
+      temperature_c:reading.temperatureC, rain_probability:reading.rainProbability,
+    }] : []);
+    const contexts = Object.fromEntries(dates.map((date,i) => [date, {serviceHours:hours,
+      calendar:calendarFor(region,date,asIssued),weather:readings[i]}]));
     return {settings:{...shop.forecastSettings, inputs_as_of:asIssued, dashboard_days:days, weather}, contexts, context:contexts[target]};
+  }
+  if (target === indiaDay(today) || target === upcoming || target === indiaDay(today - DAY)) {
+    const fresh = await readWeather({location: shop.location, serviceHours: hours, date: upcoming, now, asOfMs: today});
+    await archiveWeather(db, restaurant, shop, upcoming, fresh);
   }
   const archive = db.collection('outlet_weather');
   await archive.createIndex({'_id.restaurant': 1, '_id.scope': 1, '_id.date': 1, '_id.issued': 1});

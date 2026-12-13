@@ -84,7 +84,8 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     const {settings: contextSettings, context, contexts} = await outletContext(db, restaurant, shop, days[0], date, cutoff, now, readServiceWeather, true);
     const calendarDays = contextSettings.dashboard_days.filter(day => day.date >= date).length;
     onProgress(calendarDays ? "Holiday calendar supplied for " + calendarDays + " forecast days" : "No outlet holiday calendar available for these dates");
-    onProgress(contextSettings.weather.length ? "OpenWeather forecast supplied for " + contextSettings.weather[0].valid_date : "Weather unavailable for this run");
+    const weatherDays = Object.values(contexts).filter(day => day.weather.status === 'available').length;
+    onProgress(weatherDays ? "OpenWeather supplied for " + weatherDays + " of 7 service dates" : "Weather unavailable for this run");
     const availability = await availabilityDays(db, restaurant, days[0], cutoff, cutoffHour);
     await writeFile(settings, JSON.stringify({ ...contextSettings, first_service:date, availability, cutoff: cutoffHour, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
