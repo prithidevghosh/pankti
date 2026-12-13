@@ -7,7 +7,7 @@ export const toolsForShop = {
   ],
   menuAvailability: [
     'GET /api/menu/availability',
-    'Live availability switches for every dish/variant on today’s menu. Includes total, availableCount, soldOutCount, available and soldOut lists. For a named dish choose section available or soldOut and match its name.',
+    'Live availability switches for every dish/variant on today’s menu. Includes total, availableCount, soldOutCount, available and soldOut lists. Future service exclusions are stored in forecast, not here. For a named dish choose section available or soldOut and match its name.',
   ],
   setMenuAvailability: [
     'PUT /api/menu/availability',
@@ -45,7 +45,7 @@ export const toolsForShop = {
   phrases: ['GET /api/phrases', 'Saved order shorthand and the linked menu items.'],
   forecast: [
     'GET /api/prep/forecast',
-    'Real restaurant forecast for a service date. query {date:YYYY-MM-DD}, default tomorrow. Use for predicted order counts, dish demand, dated prep advice and why follow-ups. orderCount is dine-in tickets; dishes contain portions. Order and dish estimates come from the published seven-day Chronos-2 run. Report insufficient data when null. Use section dishes and match for a particular dish.',
+    'Selected Tomorrow’s Prep sheet for this signed-in outlet. query {date:YYYY-MM-DD, measure}. Default date tomorrow. Choose measure demand for quantities expected to SELL (बिकने का अनुमान), cook for quantities to PREPARE or saved portions (बनाने हैं) and future service exclusions (dishes.offMenu), orders for dine-in bill counts, or details for mixed questions and provenance. Use for predicted order counts, dish demand, dated prep advice and why follow-ups. orderCount is dine-in tickets; dishes contain portions. Order and dish estimates come from the published seven-day Chronos-2 run. For what to cook, use plannedPortions and totalPlannedPortions. For best and worst sellers use mostExpected and leastExpected. If orderCount is null, no ticket estimate is available. Use section dishes and match for a particular dish.',
   ],
   dailyUsage: [
     'GET /api/inventory/usage',

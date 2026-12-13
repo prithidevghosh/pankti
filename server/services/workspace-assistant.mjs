@@ -1,3 +1,4 @@
+import {forecastMeasureView} from './dated-forecast.mjs';
 import {spokenStockMeasure} from './overview-stock-answer.mjs';
 import { z } from 'zod';
 import actionWords from '../locales/shop-actions.json' with { type: 'json' };
@@ -284,6 +285,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
   const { shop, uid, invoke } = ctx;
   const available = Object.fromEntries(
     Object.entries(toolsForShop)
+      .filter(([op]) => op !== 'prepExample' || ctx.allowPrepExample)
       .filter(
         ([op, [route]]) =>
           ctx.canWrite ||
@@ -299,6 +301,8 @@ export async function workspaceAnswer(store, understand, question, selected, tod
   for (let round = 0; round < 9; round++) {
     const step = await understand('workspaceStep', question, {
       today,
+      tomorrow: new Date(Date.parse(today)+86400000).toISOString().slice(0,10),
+      dayAfterTomorrow: new Date(Date.parse(today)+2*86400000).toISOString().slice(0,10),
       selected,
       language,
       tools: available,
@@ -306,16 +310,19 @@ export async function workspaceAnswer(store, understand, question, selected, tod
       previous: ctx.previousAnswer && {
         question: ctx.previousQuestion,
         answer: ctx.previousAnswer.text,
+        forecastDate: ctx.previousAnswer.forecastDate,
       },
     });
     if (step.op === 'clarify') return reply(step.text);
     if (step.op === 'answer' && observations.at(-1)?.ok) {
-      const example = observations.findLast(o => ['prep','prepExample','forecast'].includes(o.op) && o.ok);
-      return reply(
-        example?.demo && !step.text.includes(example.date)
-          ? 'Demo · ' + example.date + '. ' + step.text
+      const sheet = observations.findLast(o => ['prep','prepExample','forecast'].includes(o.op) && o.ok);
+      const response = reply(
+        sheet?.demo && !step.text.includes(sheet.date)
+          ? 'Demo · ' + sheet.date + '. ' + step.text
           : step.text,
       );
+      if (sheet && !sheet.demo && sheet.date) response.forecastDate = sheet.date;
+      return response;
     }
     if (!Object.hasOwn(available, step.op)) {
       observations.push({ error: ctx.canWrite ? 'Choose an operation from the available tools.' :
@@ -332,6 +339,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
         return { ...reply(withReadback(step.text, proposal)), proposal };
       }
       let req = { uid, restaurant: shop, params: args.params, query: args.query, body: args.body };
+      if (op === 'prep' && !ctx.canWrite) req.query = {...req.query, upcoming:'1'};
       if (
         op === 'paymentSetup' ||
         op === 'history' ||
@@ -345,7 +353,8 @@ export async function workspaceAnswer(store, understand, question, selected, tod
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
         const prepSheet = op === 'prep' || op === 'prepExample';
-        const view = op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :
+        const view = op === 'forecast' ? forecastMeasureView(data,args.query.measure) :
+          op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :
           op === 'vendors' ? spokenVendorLedger(data,language) :
           prepSheet && !args.section
             ? {
@@ -443,11 +452,12 @@ export async function workspaceAnswer(store, understand, question, selected, tod
       }
       if (op === 'savePrep') {
         const sheet = observations.findLast((o) => o.op === 'prep' && o.ok);
-        if (!sheet) {
+        if (!sheet?.version) {
           observations.push({ op, error: 'Read the current prep sheet first.' });
           continue;
         }
         // Bind the edit to the sheet actually read. The dashboard handler rejects a superseded version.
+        req.query = {date:sheet.date};
         req.body = { ...req.body, version: sheet.version, date: sheet.date };
       }
       if (op === 'refreshPrep') {
@@ -493,7 +503,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
         (err.status >= 400 && err.status < 500)
       ))
         throw err;
-      if ((op === 'prep' || op === 'forecast') && err.status === 409) {
+      if ((op === 'prep' || op === 'forecast') && [409, 422].includes(err.status)) {
         observations.push({op,ok:true,result:{available:false,message:err.message}});
         continue;
       }

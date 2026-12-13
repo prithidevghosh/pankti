@@ -409,10 +409,11 @@ test('prep replay keeps forecasts blind, decisions tenant-scoped and revealed sa
 test('Overview looks up cross-area records and applies a grounded stock count once', async t=>{
   const plan = {scope:'shop',period:'selected',days:1,start:null,end:null,language:'en-IN',metrics:[],empty:'None',clarification:null};
   const call=await start(t,{understand:async(task,text,ctx)=>{
-    if(task==='overview')return {...plan,action:{kind:text==='count'?'workspaceEdit':'workspaceRead',target:null}};
+    if(task==='overview')return {...plan,action:{kind:text==='count'?'workspaceEdit':'workspaceRead',target:text.includes('prep example')?'prepExample':null}};
     if(task==='inventoryLabels')return {labels:ctx.labels.map((l,index)=>({...l,index,category:'grain'}))};
     assert.equal(task,'workspaceStep');
     const step=(op,args={},message='Working')=>({op,args:JSON.stringify(args),text:message});
+    assert.equal(Object.hasOwn(ctx.tools,'prepExample'),text.includes('prep example'));
     if(!ctx.observations.length)return step('inventory');
     if(text==='count')return step('changeStock',{body:{version:ctx.observations[0].result.version,mode:'count',lines:[{name:'Rice',unit:'kg',quantity:4}]}},'Recorded 4 kg of rice.');
     if(!ctx.observations[1])return step('vendors');

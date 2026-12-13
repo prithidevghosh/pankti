@@ -1,31 +1,65 @@
 import test from 'node:test';
-import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { createApp } from './app.mjs';
 import { testDatabase } from './test-database.mjs';
-import { datedForecast } from './services/dated-forecast.mjs';
+import { seedVoiceForecast, serviceDate } from '../evals/forecast-voice-fixture.mjs';
 
-test('dated predictions distinguish order tickets, historical portions and published dish forecasts', async t => {
-  const {db} = await testDatabase(t);
-  const shop = {id:'kitchen', forecastCutoffHour:4};
-  let number = 0;
-  const ordered = (created, restaurant='kitchen', serviceChannel='dine-in') => ({_id:randomUUID(),request:randomUUID(),number:++number,total:200,paid:null,method:null,restaurant, created:new Date(created).toISOString(),serviceChannel,
-    lines:[{name:'Rice bowl',item:'rice',variant:'',price:100,quantity:2}]});
-  // The 03:59 bill still belongs to Monday service. The 04:00 bill belongs to Tuesday.
-  await db.collection('bills').insertMany([
-    ordered('2026-11-30T10:00+05:30'), ordered('2026-12-07T19:00+05:30'), ordered('2026-12-08T03:59+05:30'),
-    ordered('2026-12-08T04:00+05:30'), ordered('2026-12-07T12:00+05:30','other'),
-    ordered('2026-12-07T12:00+05:30','kitchen','delivery'), ordered('2026-12-14T12:00+05:30'),
-  ]);
-  const date = '2026-12-14', now = Date.parse('2026-12-13T11:00+05:30');
-  const estimate = () => datedForecast(db,shop,date,now);
-  await assert.rejects(estimate,{status:409});
-  await assert.rejects(datedForecast(db,shop,'2027-01-13',now),{status:422});
-  await db.collection('prep_forecasts').insertOne({
-    _id:{restaurant:'kitchen',date:'2026-12-13'}, version:'test',nextService:{engine:'Chronos-2',orderForecasts:{[date]:2.3},date:'2026-12-13',asOf:'2026-12-12',dishes:[{itemId:'rice',name:'Rice bowl'}],
-      forecasts:[{item_id:'rice',target_date:date+'T00:00:00.000',expected_portions:9,q10:1,q50:8,q90:14,typical_portions:8,recommended_portions:12,method_used:'Chronos-2',typical_method:'Chronos-2'}]}});
-  const published = await estimate();
-  assert.equal(published.orderCount,2.3);
-  assert.equal(published.dishes[0].expectedPortions,8);
-  assert.equal(published.dishes[0].recommendedPortions,12);
-  assert.equal(published.dishes[0].method,'Chronos-2');
+test('voice reads the same dated, restaurant-scoped publication and saved decisions as the prep date picker', async t => {
+  const {name,db}=await testDatabase(t);
+  const today='2026-12-13';
+  const {app,close}=await createApp({database:name,verify:async token=>token,
+    forecastOptions:{now:()=>Date.parse(today+'T23:59+05:30')}});
+  const server=app.listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await close();});
+  const request=(owner,path,body)=>fetch('http://127.0.0.1:'+server.address().port+'/api'+path,{
+    method:body?'POST':'GET',headers:{authorization:'Bearer '+owner,'Content-Type':'application/json'},
+    body:body && JSON.stringify(body)});
+  for(const owner of ['cafe','other'])
+    await request(owner,'/workspace',{name:owner,city:'Mumbai'});
+  const {restaurant:{id}}=await (await request('cafe','/workspace')).json();
+  const menu=['Dosa','Tea','Paneer'].map(name=>({name,id:name}));
+  await seedVoiceForecast(db,id,menu,today);
+  for(let n=1;n<=7;n++){
+    const date=serviceDate(today,n), query='?date='+date;
+    const voice=await (await request('cafe','/prep/forecast'+query)).json();
+    const screen=await (await request('cafe','/prep/next'+query)).json();
+    assert.equal(voice.date,screen.nextService.date);
+    assert.equal(voice.version,screen.version);
+    assert.equal(voice.demo,false);
+    assert.equal(voice.simulatedSales,true);
+    assert.equal(voice.orderCount,30+n);
+    assert.deepEqual(voice.mostExpected,['Dosa']);
+    assert.deepEqual(voice.leastExpected,['Tea']);
+    for(const d of screen.nextService.dishes){
+      const spoken=voice.dishes.find(row=>row.name===d.name);
+      assert.equal(spoken.expectedPortions,d.pointEstimate);
+      assert.equal(spoken.recommendedPortions,d.plans[screen.saved.policy]);
+      assert.equal(spoken.plannedPortions,screen.saved.portions[d.name]);
+    }
+    assert.equal(voice.totalPlannedPortions,Object.values(screen.saved.portions).reduce((a,b)=>a+b,0));
+  }
+  assert.equal((await (await request('cafe','/prep/forecast')).json()).date,serviceDate(today,1));
+  assert.equal((await request('other','/prep/forecast')).status,409);
+  assert.equal((await request('cafe','/prep/forecast?date='+serviceDate(today,8))).status,422);
+  assert.equal((await request('cafe','/prep/forecast?date='+today)).status,422);
+  const foreign=await db.collection('prep_forecasts').findOne({});
+  await db.collection('prep_forecasts').insertOne({...foreign,_id:{restaurant:id,date:serviceDate(today,2)},channel:'delivery',version:'WRONG'});
+  assert.equal((await (await request('cafe','/prep/forecast?date='+serviceDate(today,2))).json()).version,foreign.version);
+  const firstPlan = {_id:{restaurant:id,version:foreign.version,date:serviceDate(today,1),mode:'next'}};
+  await db.collection('prep_plans').updateOne(firstPlan,{$set:{'kitchen.service.excluded':['Paneer','Dosa','Tea']}});
+  const closed = await (await request('cafe','/prep/forecast')).json();
+  assert.equal(closed.totalPlannedPortions,0);
+  assert.deepEqual(closed.mostExpected,[]);
+  assert.deepEqual(closed.leastExpected,[]);
+  await db.collection('prep_plans').deleteOne(firstPlan);
+  await db.collection('prep_forecasts').updateOne({_id:foreign._id},{$set:{
+    'nextService.forecasts.$[].q50':10,'nextService.orderForecasts':{}}});
+  const tied = await (await request('cafe','/prep/forecast')).json();
+  assert.equal(tied.orderCount,null);
+  assert.deepEqual(tied.mostExpected,['Dosa','Paneer','Tea']);
+  assert.deepEqual(tied.leastExpected,tied.mostExpected);
+  assert.ok(tied.dishes.every(d=>d.plannedPortions===d.recommendedPortions && d.savedPortions===null));
+  await db.collection('prep_forecasts').deleteMany({});
+  assert.equal((await request('cafe','/prep/forecast')).status,409);
 });

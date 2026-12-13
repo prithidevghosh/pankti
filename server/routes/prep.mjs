@@ -7,6 +7,7 @@ import { calendarFor } from '../../forecast/context.mjs';
 import { serviceWeather } from '../../shared/service-weather.mjs';
 import { savingsWeek, swaadBenchmark } from '../services/prep-impact.mjs';
 import { sheetForDate, assertForecastDate, lastForecastDate } from '../services/prep-date.mjs';
+import { spokenForecastView } from '../services/dated-forecast.mjs';
 import { httpError } from '../errors.mjs';
 
 const snapshots = new Map();
@@ -62,10 +63,6 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
   const now = forecastOptions.now ?? Date.now;
   const weatherCache = new Map();
   const refreshes = new Map();
-  app.get('/api/prep/forecast', async (req, res) => {
-    const date = z.iso.date().parse(req.query.date ?? indiaDay(now() + 86400000));
-    res.json(await store.datedForecast(requireRestaurant(req), date, now()));
-  });
   app.get('/api/prep/weather', async (req, res) => {
     const { id, location, city, serviceHours } = requireRestaurant(req);
     const date = indiaDay(now() + 86400000);
@@ -90,7 +87,7 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
     res.json({ date, place: [city, location?.region].filter(Boolean).join(', '), weather: await forecast, calendar: calendarFor(location?.region, date, new Date(now()).toISOString()) });
   });
 
-  async function nextContext(req, example = false) {
+  async function nextContext(req, example = false, query = req.query) {
     const restaurant = requireRestaurant(req);
     const published = example ? null : await store.nextForecast(restaurant.id);
     if (!example && !published) throw httpError(409, 'Refresh to generate a forecast from your outlet’s dine-in sales.');
@@ -99,10 +96,10 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
       throw httpError(503, 'Generate a next-service forecast before planning this service.');
     const { version, source } = forecast;
     const firstDate = forecast.nextService.date;
-    const selected = req.query.date === undefined ? undefined : z.string().date().parse(req.query.date);
+    const selected = query.date === undefined ? undefined : z.string().date().parse(query.date);
     const tomorrow = indiaDay(now() + 86400000);
-    const date = selected ?? (published && req.query.upcoming === '1' && tomorrow > firstDate ? tomorrow : firstDate);
-    if (published && req.query.upcoming === '1' && tomorrow > lastForecastDate(firstDate))
+    const date = selected ?? (published && query.upcoming === '1' && tomorrow > firstDate ? tomorrow : firstDate);
+    if (published && query.upcoming === '1' && tomorrow > lastForecastDate(firstDate))
       throw httpError(409, 'Refresh to generate the next seven service dates.');
     const nextService = sheetForDate(forecast.nextService, date);
     const scorecard = date === firstDate ? forecast.scorecard : null;
@@ -114,15 +111,22 @@ export function registerPrep(app, { store, requireRestaurant, readServiceWeather
       priceBasis:swaad ? '₹347 per portion' : 'current menu prices' };
     return {
       id: { restaurant: restaurant.id, version, date: nextService.date, mode: 'next' },
-      view: { version, source, firstDate, earliestDate:published && tomorrow > firstDate ? tomorrow : firstDate, lastDate:lastForecastDate(firstDate), savings, nextService, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
+      view: { version, source, firstDate, earliestDate:published && tomorrow > firstDate ? tomorrow : firstDate, lastDate:lastForecastDate(firstDate), savings, nextService, orderCount: forecast.nextService.orderForecasts?.[date] ?? null, scorecard, generatedAt: published?.generatedAt ?? null, demo: !published },
     };
   }
-  async function nextPlan(req, example = false) {
-    const { id, view } = await nextContext(req, example);
+  async function nextPlan(req, example = false, query = req.query) {
+    const { id, view } = await nextContext(req, example, query);
     const stored = await store.prepPlan(id);
     return { ...view, saved: stored?.kitchen ?? null, locked: Boolean(stored?.outcome) };
   }
   app.get('/api/prep/next', async (req, res) => res.json(await nextPlan(req)));
+  app.get('/api/prep/forecast', async (req, res) => {
+    const tomorrow = indiaDay(now() + 86400000);
+    const date = z.iso.date().parse(req.query.date ?? tomorrow);
+    assertForecastDate(date, tomorrow);
+    const record = await nextPlan(req, false, {date, upcoming:'1'});
+    res.json(spokenForecastView(record, Boolean(requireRestaurant(req).localSimulation)));
+  });
   app.get('/api/prep/example', async (req, res) => res.json(await nextPlan(req,true)));
   app.post('/api/prep/refresh', async (req, res) => {
     const { id, forecastCutoffHour = 4 } = requireRestaurant(req);

@@ -1,27 +1,36 @@
-import { indiaDay } from '../../shared/menu-availability.mjs';
-import { assertForecastDate, sheetForDate } from './prep-date.mjs';
-
-export async function datedForecast(db, shop, date, now) {
-  assertForecastDate(date, indiaDay(now + 86400000));
-  const snapshot = await db.collection('prep_forecasts').findOne({
-    '_id.restaurant':shop.id, '_id.date':{$lte:date}, 'nextService.asOf':{$lt:date},
-    'nextService.engine':'Chronos-2',
-  }, {sort:{'_id.date':-1}, projection:{nextService:1,version:1}});
-  if (!snapshot) throw Object.assign(new Error('Refresh Tomorrow’s Prep to generate a Chronos-2 forecast.'), {status:409});
-  const sheet = sheetForDate(snapshot.nextService, date);
-  const saved = await db.collection('prep_plans').findOne({
-    _id:{restaurant:shop.id,version:snapshot.version,date,mode:'next'},
-  }, {projection:{kitchen:1}});
-  const dishes = sheet.dishes.map(d => ({
-    name:d.name, expectedPortions:d.pointEstimate,
-    recommendedPortions:d.plans?.[saved?.kitchen?.policy ?? 'balanced'],
-    savedPortions:saved?.kitchen?.portions?.[d.name] ?? null,
+// Project the selected Tomorrow’s Prep sheet into a compact, speakable tool result.
+export function spokenForecastView({nextService, saved, version, orderCount, generatedAt}, simulatedSales = false) {
+  const policy = saved?.policy ?? 'balanced';
+  const excluded = new Set(saved?.service?.excluded);
+  const dishes = nextService.dishes.map(d => ({
+    name:d.name, expectedPortions:d.pointEstimate, recommendedPortions:d.plans[policy],
+    plannedPortions:excluded.has(d.name) ? 0 : saved?.portions?.[d.name] ?? d.plans[policy],
+    savedPortions:saved?.portions?.[d.name] ?? null, offMenu:excluded.has(d.name),
     low:d.low, high:d.high, method:d.method,
     recentPortions:d.history?.filter(h=>Number.isFinite(h.portions)).slice(-4),
-  })).filter(d=>Number.isFinite(d.expectedPortions));
-  dishes.sort((a,b)=>b.expectedPortions-a.expectedPortions || a.name.localeCompare(b.name));
-  return {date,channel:'dine-in',demo:Boolean(shop.localSimulation),
-    orderCount:snapshot.nextService.orderForecasts?.[date] ?? null,
-    orderBasis:'Chronos-2 median forecast from daily dine-in bill counts.',
-    dishBasis:'Chronos-2 median forecast for each dish.',asOf:sheet.asOf,dishes};
+  })).sort((a,b)=>b.expectedPortions-a.expectedPortions || a.name.localeCompare(b.name));
+  const offered = dishes.filter(d=>!d.offMenu);
+  const tiedAt = value => offered.filter(d=>d.expectedPortions===value).map(d=>d.name);
+  return {date:nextService.date, version, generatedAt, channel:'dine-in', demo:false, simulatedSales,
+    orderCount, orderBasis:'Chronos-2 median forecast from daily dine-in bill counts.',
+    dishBasis:'Chronos-2 median forecast for each dish.', asOf:nextService.asOf, policy,
+    totalPlannedPortions:offered.reduce((sum,d)=>sum+d.plannedPortions,0),
+    mostExpected:tiedAt(offered[0]?.expectedPortions), leastExpected:tiedAt(offered.at(-1)?.expectedPortions),
+    dishes};
+}
+
+// Give the speaker the measurements relevant to the question. A cook can deliberately
+// plan more than the forecast, so these are separate views even for the same dish.
+export function forecastMeasureView(data, measure) {
+  const {date, asOf, simulatedSales, channel} = data;
+  const source = {date, asOf, simulatedSales, channel};
+  if (measure === 'orders') return {...source, orderCount:data.orderCount, basis:data.orderBasis};
+  if (measure === 'demand') return {...source, basis:data.dishBasis,
+    mostExpected:data.mostExpected, leastExpected:data.leastExpected,
+    dishes:data.dishes.map(({name,expectedPortions,low,high,offMenu,recentPortions})=>
+      ({name,expectedPortions,low,high,offMenu,recentPortions}))};
+  if (measure === 'cook') return {...source, policy:data.policy, totalPlannedPortions:data.totalPlannedPortions,
+    dishes:data.dishes.map(({name,plannedPortions,recommendedPortions,savedPortions,offMenu})=>
+      ({name,plannedPortions,recommendedPortions,savedPortions,offMenu}))};
+  return data;
 }
