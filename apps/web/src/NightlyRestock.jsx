@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Moon } from 'lucide-react';
 import { request } from './api.js';
+import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import './restock.css';
 
 const path = '/inventory/restock';
@@ -48,7 +49,6 @@ export function RestockSupplier({ ownerPhone }) {
       wait(false);
     }
   }
-  const phoneLabel = (number) => number?.replace(/^(\+91)(\d{5})(\d{5})$/, '$1 $2 $3');
   function openEditor() {
     edit({
       name: settings.vendor.name,
@@ -59,59 +59,55 @@ export function RestockSupplier({ ownerPhone }) {
     notify('');
   }
   return (
-    <section className="profile-supplier" aria-labelledby="supplier-title">
-      <div className="supplier-spread">
-        <div className="supplier-intro">
-          <img className="supplier-print" src="/market-balance.webp" width="160" height="160" alt="" />
-          <div className="supplier-copy">
-            <h2 id="supplier-title">Restock supplier</h2>
-            <p>Review what ran out. Your supplier receives the order when you approve it on WhatsApp.</p>
-          </div>
-        </div>
-        <div className="supplier-address">
-          {error && <p role="alert">{error}</p>}
-          {!settings && !error && <p role="status">Loading supplier details…</p>}
-          {settings?.publicDemo && (
-            <p>
-              Live supplier messaging is available in private workspaces and with verified owner sign-in.
-            </p>
-          )}
-          {settings && !settings.publicDemo && (
-            <>
-              <dl>
-                <div>
-                  <dt>Nightly review</dt>
-                  <dd>
-                    10 p.m. IST{' '}
-                    <span className="supplier-state" data-on={settings.enabled}>
-                      {settings.enabled ? 'On' : 'Off'}
-                    </span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Owner’s WhatsApp</dt>
-                  <dd>{phoneLabel(ownerPhone) || 'No registered number'}</dd>
-                </div>
-                <div>
-                  <dt>Supplier</dt>
-                  <dd>
-                    {settings.vendor.name || 'None added'}
-                    {settings.vendor.phone && <small>{phoneLabel(settings.vendor.phone)}</small>}
-                  </dd>
-                </div>
-              </dl>
-              {!draft && (
-                <button type="button" className="supplier-action" onClick={openEditor}>
-                  {settings.vendor.name ? 'Edit supplier' : 'Add supplier'}{' '}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              )}
-            </>
-          )}
-        </div>
-      </div>
+    <section className="profile-contact profile-supplier" aria-labelledby="supplier-title">
+      <ProfileContactHeader
+        id="supplier-title"
+        title="Restock supplier"
+        artwork="/market-balance.webp"
+        description="Review what ran out. Your supplier receives the order when you approve it on WhatsApp."
+      >
+        {error && <p role="alert">{error}</p>}
+        {!settings && !error && <p role="status">Loading supplier details…</p>}
+        {settings?.publicDemo && (
+          <p>
+            Live supplier messaging is available in private workspaces and with verified owner sign-in.
+          </p>
+        )}
+        {settings && !settings.publicDemo && (
+          <>
+            <dl>
+              <div>
+                <dt>Nightly review</dt>
+                <dd>
+                  10 p.m. IST{' '}
+                  <span className="contact-state" data-on={settings.enabled}>
+                    {settings.enabled ? 'On' : 'Off'}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Owner’s WhatsApp</dt>
+                <dd>{formatContactPhone(ownerPhone) || 'No registered number'}</dd>
+              </div>
+              <div>
+                <dt>Supplier</dt>
+                <dd>
+                  {settings.vendor.name || 'None added'}
+                  {settings.vendor.phone && <small>{formatContactPhone(settings.vendor.phone)}</small>}
+                </dd>
+              </div>
+            </dl>
+            {!draft && (
+              <button type="button" className="contact-action" onClick={openEditor}>
+                {settings.vendor.name ? 'Edit supplier' : 'Add supplier'}{' '}
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
+          </>
+        )}
+      </ProfileContactHeader>
       {draft && (
-        <form className="supplier-editor" onSubmit={save}>
+        <form className="contact-editor" onSubmit={save}>
           <h3>Supplier details</h3>
           <div className="restock-fields">
             <label>
@@ -160,12 +156,12 @@ export function RestockSupplier({ ownerPhone }) {
             </p>
           )}
           <div className="restock-actions">
-            <button className="supplier-action" disabled={busy}>
+            <button className="contact-action" disabled={busy}>
               Save supplier
             </button>
             <button
               type="button"
-              className="supplier-cancel"
+              className="contact-cancel"
               disabled={busy}
               onClick={() => {
                 edit(null);
@@ -178,7 +174,7 @@ export function RestockSupplier({ ownerPhone }) {
         </form>
       )}
       {message && (
-        <p className="supplier-feedback" role="status">
+        <p className="contact-feedback" role="status">
           {message}
         </p>
       )}

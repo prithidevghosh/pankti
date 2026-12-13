@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { MessageCircle, UserPlus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import { request } from './api.js';
 import './whatsapp-staff.css';
 
 export function WhatsAppStaff() {
   const [data, setData] = useState(null),
+    [editing, setEditing] = useState(false),
     [name, setName] = useState(''),
     [phone, setPhone] = useState(''),
     [busy, setBusy] = useState(false),
@@ -49,66 +51,133 @@ export function WhatsAppStaff() {
       await request('/staff', { body: { name, phone: full } });
       setName('');
       setPhone('');
+      setEditing(false);
     });
   }
   return (
-    <section className="wa-staff" aria-labelledby="wa-title">
-      <header>
-        <MessageCircle size={22} />
-        <h2 id="wa-title">WhatsApp staff</h2>
-      </header>
-      <p>
-        Add the number each worker uses on WhatsApp to record orders, sales, vendor payments and
-        kitchen stock.
-      </p>
-      {data && (
-        <p className="wa-status">
-          {data.connected
-            ? 'Channel configured' + (data.number ? ' · ' + data.number : '')
-            : 'Channel setup pending · You can add your team now.'}
+    <section className="profile-contact wa-staff" aria-labelledby="wa-title">
+      <ProfileContactHeader
+        id="wa-title"
+        title="WhatsApp staff"
+        artwork="/bill-handoff.webp"
+        description="Your team can send voice notes to record orders, sales, vendor payments and kitchen stock."
+      >
+        {data ? (
+          <>
+            <dl>
+              <div>
+                <dt>WhatsApp channel</dt>
+                <dd>{data.connected ? 'Configured' : 'Setup pending'}</dd>
+              </div>
+              {data.connected && data.number && (
+                <div>
+                  <dt>Send notes to</dt>
+                  <dd>{formatContactPhone(data.number)}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Team access</dt>
+                <dd>
+                  {data.staff.length
+                    ? data.staff.length + (data.staff.length === 1 ? ' member' : ' members')
+                    : 'No staff added'}
+                </dd>
+              </div>
+            </dl>
+            {!editing && (
+              <button
+                type="button"
+                className="contact-action"
+                onClick={() => {
+                  setEditing(true);
+                  setError('');
+                }}
+              >
+                Add staff <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
+          </>
+        ) : (
+          <p role={error ? 'alert' : 'status'}>{error || 'Loading staff access…'}</p>
+        )}
+      </ProfileContactHeader>
+      {editing && (
+        <form className="contact-editor" onSubmit={add}>
+          <h3>Add a team member</h3>
+          <div className="restock-fields">
+            <label>
+              Staff name
+              <input
+                autoFocus
+                required
+                maxLength={96}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <label>
+              WhatsApp number
+              <input
+                required
+                type="tel"
+                placeholder="+91 98765 43210"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </label>
+          </div>
+          {error && <p role="alert">{error}</p>}
+          <div className="restock-actions">
+            <button className="contact-action" disabled={busy}>
+              {busy ? 'Saving…' : 'Save staff member'}
+            </button>
+            <button
+              type="button"
+              className="contact-cancel"
+              disabled={busy}
+              onClick={() => {
+                setEditing(false);
+                setName('');
+                setPhone('');
+                setError('');
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+      {data && error && !editing && (
+        <p className="wa-alert" role="alert">
+          {error}
         </p>
       )}
-      <form onSubmit={add}>
-        <label>
-          Staff name
-          <input required maxLength={96} value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>
-          WhatsApp number
-          <input
-            required
-            type="tel"
-            placeholder="+91"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </label>
-        <button disabled={busy}>
-          <UserPlus size={16} /> Add staff
-        </button>
-      </form>
-      {error && <p role="alert">{error}</p>}
-      <ul>
-        {data?.staff.map((s) => (
-          <li key={s.phone}>
-            <span>
-              <strong>{s.name}</strong>
-              <small>{s.phone}</small>
-            </span>
-            <button
-              disabled={busy}
-              aria-label={'Remove ' + s.name}
-              onClick={() =>
-                change(() => request('/staff/' + encodeURIComponent(s.phone), { method: 'DELETE' }))
-              }
-            >
-              Remove access
-            </button>
-          </li>
-        ))}
-      </ul>
+      {!!data?.staff.length && (
+        <section className="wa-register">
+          <h3>Team members</h3>
+          <ul>
+            {data.staff.map((s) => (
+              <li key={s.phone}>
+                <span>
+                  <strong>{s.name}</strong>
+                  <small>{formatContactPhone(s.phone)}</small>
+                </span>
+                <button
+                  disabled={busy}
+                  aria-label={'Remove ' + s.name}
+                  onClick={() =>
+                    change(() => request('/staff/' + encodeURIComponent(s.phone), { method: 'DELETE' }))
+                  }
+                >
+                  Remove access
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {data?.reviews?.length > 0 && (
-        <>
+        <section className="wa-register">
           <h3>Sales awaiting dish details</h3>
           <ul>
             {data.reviews.map((r) => (
@@ -135,10 +204,10 @@ export function WhatsAppStaff() {
               </li>
             ))}
           </ul>
-        </>
+        </section>
       )}
       {data?.activity.length > 0 && (
-        <>
+        <section className="wa-register">
           <h3>Recent staff entries</h3>
           <ul>
             {data.activity.map((a, i) => (
@@ -153,7 +222,7 @@ export function WhatsAppStaff() {
               </li>
             ))}
           </ul>
-        </>
+        </section>
       )}
     </section>
   );

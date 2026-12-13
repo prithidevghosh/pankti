@@ -1,0 +1,174 @@
+.profile-contact {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  color: var(--ink);
+  background: #f6f1e6;
+  border-block: 1px solid var(--rule);
+}
+.contact-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 5cqi, 78px);
+  padding: clamp(22px, 3cqi, 44px);
+}
+.contact-intro {
+  display: grid;
+  grid-template-columns: clamp(116px, 14cqi, 182px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.6cqi, 40px);
+}
+.contact-print {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.contact-copy h2,
+.contact-editor h3 {
+  font:
+    400 clamp(2.1rem, 3.6cqi, 3.5rem) / 1.06 'Pankti Wordmark',
+    Georgia,
+    serif;
+  margin: 0;
+}
+.contact-copy p {
+  margin: 12px 0 0;
+  color: var(--soft);
+  line-height: 1.5;
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+.contact-address {
+  min-width: 0;
+  padding-inline-start: clamp(20px, 3cqi, 44px);
+  border-inline-start: 1px solid var(--rule);
+}
+.contact-address dl {
+  margin: 0;
+}
+.contact-address dl > div {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.18fr);
+  gap: 12px;
+  padding-block: 8px;
+  align-items: baseline;
+}
+.contact-address dl > div + div {
+  border-block-start: 1px solid #d9d2c3;
+}
+.contact-address dt {
+  font-size: 0.87rem;
+  color: var(--soft);
+}
+.contact-address dd {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.contact-address dd small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  color: var(--soft);
+}
+.contact-state {
+  display: inline-block;
+  margin-inline-start: 5px;
+  padding: 1px 7px;
+  border: 1px solid #bfb9ab;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.contact-state[data-on='true'] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.profile-contact .contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fffcf5;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact-address .contact-action {
+  margin-top: 8px;
+}
+.contact-action:hover {
+  filter: brightness(1.12);
+}
+.contact-editor {
+  padding: clamp(20px, 3cqi, 44px);
+  padding-block-start: 22px;
+  background: #fffcf5;
+  border-top: 1px solid var(--rule);
+}
+.contact-editor h3 {
+  font-size: 1.8rem;
+}
+.contact-editor .restock-fields label {
+  max-width: 360px;
+}
+.contact-editor .stock-check {
+  line-height: 1.45;
+}
+.contact-editor .restock-actions {
+  margin-top: 16px;
+}
+.contact-cancel {
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  padding-inline: 12px;
+}
+.contact-editor p,
+.contact-feedback {
+  color: var(--soft);
+  line-height: 1.5;
+}
+.contact-feedback {
+  margin: 0;
+  padding: 0 clamp(18px, 3cqi, 44px) 18px;
+}
+@container (max-width: 710px) {
+  .contact-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px;
+  }
+  .contact-intro {
+    grid-template-columns: clamp(85px, 22cqi, 130px) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .contact-copy h2 {
+    font-size: clamp(1.85rem, 7.8cqi, 2.65rem);
+  }
+  .contact-copy p {
+    margin-top: 6px;
+    font-size: 0.93rem;
+  }
+  .contact-address {
+    padding: 8px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-address dl > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

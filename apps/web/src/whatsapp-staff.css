@@ -1,75 +1,66 @@
 .wa-staff {
-  margin: 24px 0;
-  padding: clamp(18px, 3vw, 32px);
-  border: 1px solid var(--rule);
+  margin-block: 24px;
+}
+.wa-staff .contact-spread {
+  background: #f1f1e9;
+}
+.wa-staff .wa-register {
+  padding: 20px clamp(20px, 3cqi, 44px);
+  border-top: 1px solid var(--rule);
   background: #fffcf5;
-  border-radius: 12px;
-  color: var(--ink);
 }
-.wa-staff header,
-.wa-staff form,
-.wa-staff li,
-.wa-staff button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.wa-staff header svg {
-  color: #315c50;
-}
-.wa-staff h2 {
+.wa-register h3 {
   font:
-    400 2rem 'Pankti Wordmark',
+    400 1.8rem/1.2 'Pankti Wordmark',
     Georgia,
     serif;
+  margin: 0 0 10px;
 }
-.wa-staff p {
-  margin: 10px 0;
-  line-height: 1.45;
-}
-.wa-staff .wa-status {
-  color: #315c50;
-  font-size: 0.85rem;
-}
-.wa-staff form {
-  align-items: flex-end;
-  flex-wrap: wrap;
-  margin: 16px 0;
-}
-.wa-staff label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.84rem;
-}
-.wa-staff input,
-.wa-staff button {
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 9px 12px;
-}
-.wa-staff form button {
-  background: #285448;
-  color: #fff;
-}
-.wa-staff ul {
+.wa-register ul {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
-.wa-staff li {
+.wa-register li {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--rule);
-  padding: 10px 0;
+  gap: 18px;
+  padding-block: 9px;
 }
-.wa-staff small {
+.wa-register li + li {
+  border-top: 1px solid #d9d2c3;
+}
+.wa-register li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wa-register li small {
   display: block;
   color: var(--soft);
+  font-variant-numeric: tabular-nums;
   margin-top: 3px;
 }
-.wa-staff li button {
+.wa-register button {
   background: transparent;
-  font-size: 0.8rem;
+  border: 0;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 4px 2px 4px 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: inherit;
+  font-size: 0.87rem;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.wa-staff p[role='alert'] {
-  color: #8b3a29;
+.wa-staff .contact-editor input {
+  width: 100%;
+}
+.wa-staff [role='alert'] {
+  color: #88351e;
+}
+.wa-staff .wa-alert {
+  margin: 0;
+  padding: 0 clamp(20px, 3cqi, 44px) 16px;
 }

@@ -66,9 +66,10 @@ test('owner adds staff, receives a WhatsApp stock update, sees the receipt and r
   });
   assert.ok(signup.ok(), await signup.text());
   await page.goto(origin + '/#profile');
+  await page.getByRole('button', { name: 'Add staff', exact:true }).click();
   await page.getByLabel('Staff name').fill('Asha');
   await page.getByLabel('WhatsApp number').fill('9000002222');
-  await page.getByRole('button', { name: 'Add staff' }).click();
+  await page.getByRole('button', { name: 'Save staff member' }).click();
   await page.getByRole('button', { name: 'Remove Asha' }).waitFor();
   const payload = JSON.stringify({
     object: 'whatsapp_business_account',
@@ -104,7 +105,9 @@ test('owner adds staff, receives a WhatsApp stock update, sees the receipt and r
   });
   assert.equal(ack.status(), 200);
   await page.getByText(/Received 5 (?:kg|kilograms?) (?:of )?rice/i).waitFor({ timeout: 60000 });
-  assert.equal(replies.length, 1);
+  assert.equal(replies.length, 2);
+  assert.match(replies[0][2], /Got your voice note/i);
+  assert.match(replies[1][2], /Received 5 (?:kg|kilograms?) (?:of )?rice/i);
   await page.goto(origin + '/#inventory');
   await page.locator('.inv-item-head').getByText('5 kg', { exact: true }).waitFor();
   await page.goto(origin + '/#profile');
