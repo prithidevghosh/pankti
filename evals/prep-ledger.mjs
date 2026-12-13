@@ -96,6 +96,13 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   const done=owner.page.waitForResponse(r=>r.url().includes('/api/prep/refresh?date='+target));
   await owner.page.getByRole('button',{name:'Refresh prediction'}).click();
   const stream=(await (await done).text()).trim().split('\n').map(JSON.parse);
+  const salesEvent = stream.find(event=>event.salesDates);
+  assert.equal(salesEvent.salesDates.length,salesEvent.serviceDays);
+  assert.equal(salesEvent.salesDates.at(-1),'2026-12-13');
+  const forecastDates = stream.find(event=>event.forecastDates).forecastDates;
+  assert.equal(forecastDates.length,7);
+  assert.ok(forecastDates.every(day=>day.weather===null));
+  assert.ok(forecastDates.some(day=>day.date===target));
   const corrected=stream.at(-1).record;
   assert.equal(dec13(corrected),60);
   assert.notEqual(dish(corrected).pointEstimate,dish(updated).pointEstimate);

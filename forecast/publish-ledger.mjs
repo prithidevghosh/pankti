@@ -71,7 +71,7 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
       csv.push(date + ',"' + dish.replaceAll('"', '""') + '",' + quantity);
   }
   const date = firstService ?? indiaDay(midnight + DAY);
-  onProgress("Read " + days.length + " service days of dish sales", {stage:"sales", serviceDays:days.length});
+  onProgress("Read " + days.length + " service days of dish sales", {stage:"sales", serviceDays:days.length, salesDates:days});
   const work = await mkdtemp(join(tmpdir(), 'pankti-ledger-'));
   try {
     const input = join(work, 'daily.csv');
@@ -89,7 +89,13 @@ export async function publishLedger({ db, restaurant, asOf, python = process.env
     await writeFile(settings, JSON.stringify({ ...contextSettings, first_service:date, availability, cutoff: cutoffHour, labels: Object.fromEntries(labels), categories: Object.fromEntries(menu.filter(item => item.category).map(item => [item._id,item.category])) }), { mode: 0o600 });
     const source = [shop.name, shop.city, 'Issued dine-in bills'].filter(Boolean).join(' · ');
     if (availability.length) onProgress("Loaded menu availability records");
-    onProgress("Requesting seven days of dish predictions from Chronos-2", {stage:"model"});
+    const forecastDates = Object.entries(contexts).map(([date, {weather, calendar}]) => ({
+      date, weather:weather.status === 'available' ? {
+        temperatureC:weather.temperatureC, rainMm:weather.rainMm, rainProbability:weather.rainProbability,
+      } : null,
+      holidays:calendar.status === 'available' ? calendar.events.map(event=>event.name) : null,
+    }));
+    onProgress("Requesting seven days of dish predictions from Chronos-2", {stage:"model", forecastDates});
     let bytes;
     try {
       if (process.env.VERCEL === '1') {
