@@ -1,14 +1,24 @@
-[![Pankti. Your restaurant. Your voice. An illustrated view through the restaurant’s serving hatch.](docs/media/restaurant-masthead.jpg)](https://pankti.xyz/)
+# Pankti · Tomorrow’s Prep
 
-# Pankti
+**How much should we cook tomorrow?** Make too few chapatis and the kitchen runs out mid-service. Make too many and the last batch goes to waste. Pankti uses an independent restaurant’s own dine-in bills to forecast demand **dish by dish for the next seven business days**. The owner chooses a date, adjusts the suggested portions and prints a sheet the kitchen can cook from.
 
-**Say the order once.** At a busy counter, “दो समोसे, नहीं एक, और एक चाय” is one samosa and one chai. Pankti turns that correction into a bill. With a confirmed recipe, the same sale updates ingredient stock. At closing time, the owner can ask what sold, who still owes money and how much to cook tomorrow.
+**[Try the forecast on Pankti](https://pankti.xyz/#prep)** · After signing in to a new workspace, open **Tomorrow’s Prep → Open Jalgaon sample plan**. The built-in example works without API keys. [Run locally](#run-it-with-docker) · [Watch the restaurant demo (2:48)](https://www.youtube.com/watch?v=u4FQ8Gmn4iE)
 
-Pankti is a multilingual, voice-first web app for independent restaurants in India. The cashier, kitchen and owner share one set of books.
+![Jalgaon sample kitchen sheet showing typical sales beside editable prep quantities for chapati, bhakri, shev bhaji and jira rice.](docs/media/kitchen-prep-sheet.png)
 
-**[Open Pankti](https://pankti.xyz/) · [Watch Sameera and Ravi’s shift on YouTube (2:48)](https://www.youtube.com/watch?v=u4FQ8Gmn4iE) · [Run it with Docker](#run-it-with-docker)**
+In this sample, the forecast for bhakri is **2.82 portions on a typical day**. The kitchen sheet proposes **11 to cook** under its selected batch policy. Those numbers answer different questions. One estimates demand. The other lets the owner decide how much risk to take on running out. The owner can change that batch with a tap.
+
+## From a spoken order to a kitchen plan
+
+1. **Record service as it happens.** A cashier takes an order by voice. Issued dine-in bills feed each dish’s sales history. Marking a dish sold out helps Pankti account for days when the kitchen couldn’t offer it.
+2. **Plan the next service.** Chronos-2 forecasts eligible dishes after at least seven recorded observations. Pick a day, compare **Smaller**, **Usual** and **Extra** batches, or ask the voice assistant about that date. For your own outlet, set its location and service hours in **Profile** and choose **Refresh prediction**. The sheet shows weather and calendar context when available.
+3. **Close the loop.** Save the portions, print the sheet, then log how much was prepared and discarded. In the Jalgaon sample’s historical replay, choose your quantities first and reveal the recorded sales afterward.
+
+**How well does it forecast?** We replayed the final seven services per outlet, using only earlier sales for each prediction. Across ten Delhi NCR **delivery** outlets, the mean absolute error was **0.32 portions per dish-day**. On Jalgaon’s **reconstructed dine-in** data, it was **0.85**. Both averages include zero-sale days. On days a dish sold, the forecast landed within the study’s narrow 85–105% band in 157 of 985 Delhi cases and 9 of 44 Jalgaon cases. These are historical benchmarks. [Per-date results and scoring](forecast/reports/restored-dish-forecast/README.md) · [Forecast model and data requirements](forecast/README.md)
 
 ## A shift with Pankti
+
+[![Pankti. Your restaurant. Your voice. An illustrated view through the restaurant’s serving hatch.](docs/media/restaurant-masthead.jpg)](https://pankti.xyz/)
 
 | At the restaurant | What Pankti does |
 | --- | --- |
@@ -30,15 +40,9 @@ On a connected restaurant account, Pankti checks empty ingredients at **10 p.m. 
 
 *The dashboard replay above uses a test restaurant. On a connected sender, delivery and read statuses come from WhatsApp.* [Open the owner’s sample stock review](apps/web/public/whatsapp/owner-sample.pdf) · [Open the supplier’s sample purchase order](apps/web/public/whatsapp/vendor-sample.pdf)
 
-### Tomorrow’s Prep
-
-“How many portions of dal should I make on Friday?” Pick the service date to see a dish-level forecast for the next seven business days. Pankti uses eligible dine-in sales and shows ranges when there is enough history. The owner can choose **Smaller**, **Usual** or **Extra** batches, change the portions and print the kitchen sheet. After service, the kitchen can log what it prepared and discarded.
-
-The built-in **Jalgaon sample plan** lets you try this on a fresh account. Its historical replay lets you make a prep decision before revealing the recorded sales. For a shop’s own forecast, set its location and service hours in **Profile**, classify bills as **Dine-in**, then use **Refresh prediction**. Weather and calendar context depend on coverage for that outlet. [Forecast model, datasets and backtests](forecast/README.md)
-
 ## Try it yourself
 
-**On the website** · Create an account with sample details. In **Menu**, choose **Dictate dishes**, say “Tea, twenty rupees,” then review and save. In **Orders**, say “Two teas” and create the bill. With the default zero GST, the ticket should show **₹40**. Open **Overview** to see the sale. Browser recording needs microphone permission and HTTPS or localhost.
+**Try voice billing** · Create an account with sample details. In **Menu**, choose **Dictate dishes**, say “Tea, twenty rupees,” then review and save. In **Orders**, say “Two teas” and create the bill. With the default zero GST, the ticket should show **₹40**. Open **Overview** to see the sale. Browser recording needs microphone permission and HTTPS or localhost.
 
 **Without provider keys** · Start the Docker workspace below, register a sample shop and open **Tomorrow’s Prep** to explore the Jalgaon example. To check persistence, edit the business name in **Profile**, save and reload. Voice interpretation, document extraction and live WhatsApp messaging need their respective integrations.
 
