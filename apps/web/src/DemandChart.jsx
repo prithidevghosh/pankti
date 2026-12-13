@@ -12,10 +12,17 @@ export function ForecastInputs({ context }) {
   const rain = Number.isFinite(weather?.rainMm) ? formatUnits(weather.rainMm) + ' mm forecast rain' : '';
   const probability = Number.isFinite(weather?.rainProbability) ? Math.round(weather.rainProbability * 100) + '% peak rain chance' : '';
   const temperature = Number.isFinite(weather?.temperatureC) ? formatUnits(weather.temperatureC) + ' °C' : '';
+  const reasons = {
+    missing_location: 'Set the outlet pin in Profile, then refresh the prediction',
+    incomplete_service_window: 'OpenWeather does not cover this full service window yet',
+    missing_api_key: 'Weather provider key is missing',
+    historical_forecast_unavailable: 'No live weather for this replay',
+    no_saved_outlet_forecast: 'No archived weather forecast for this service',
+  };
   const weatherText = weather?.status === 'available' ? [rain, probability, temperature].filter(Boolean).join(' · ') || 'Weather forecast available' :
-    weather?.reason === 'historical_forecast_unavailable' ? 'Weather forecast unavailable for this replay' : 'Weather unavailable for this forecast';
+    reasons[weather?.reason] || 'Weather unavailable for this forecast';
   const eventText = calendar?.status === 'available' ?
-    calendar.events?.map(event => event.name).filter(Boolean).join(', ') || 'No listed public holiday' : 'Official calendar coverage unavailable';
+    calendar.events?.map(event => event.name).filter(Boolean).join(', ') || 'No listed public holiday' : !calendar?.region ? 'Set the outlet state in Profile to check its holiday calendar' : 'Official calendar coverage unavailable for this date';
   return <div className="forecast-inputs">
     <span><CloudRain size={17} aria-hidden="true"/>{weatherText}</span>
     <span><CalendarDays size={17} aria-hidden="true"/>{eventText}{calendar?.source && <> · <a href={calendar.source} target="_blank" rel="noreferrer">View calendar</a></>}</span>
