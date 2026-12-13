@@ -276,9 +276,12 @@ export function RestockInventory({ items, refresh }) {
             <div>
               <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : labels[last.state] || last.state}</strong>
               {last.failure && <>
-                {last.needsRecipientChat && <p>Send “hello” to Pankti from the {last.state === 'vendor_failed' ? 'supplier’s' : 'registered owner’s'} WhatsApp number, then retry.</p>}
+                {last.needsRecipientChat && <>
+                  <p>{last.failure}</p>
+                  <p>For a one-time test, message Pankti from the {last.state === 'vendor_failed' ? 'supplier’s' : 'registered owner’s'} WhatsApp number, then retry.</p>
+                </>}
                 {last.attemptedAt && <small>Last attempt at {new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(last.attemptedAt))} IST</small>}
-                <details><summary>Delivery details</summary><small>{last.failure}</small></details>
+                {!last.needsRecipientChat && <details><summary>Delivery details</summary><small>{last.failure}</small></details>}
               </>}
               {(last.vendorDelivery || last.ownerDelivery) && <p>{last.vendorDelivery ? 'Supplier' : 'Owner'} WhatsApp · {last.vendorDelivery || last.ownerDelivery}</p>}
               {['vendor_failed','owner_failed','review','stale'].includes(last.state) &&
