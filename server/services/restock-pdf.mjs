@@ -19,11 +19,15 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 const quantityFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 });
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
+export function restockReference(report, role) {
+  const suffix = report.day.replaceAll('-', '') + '-' + report.token.slice(0, 8).toUpperCase();
+  return (role === 'vendor' ? 'PO-' : 'SR-') + suffix;
+}
+
 export async function restockPdf(report, role) {
   const order = role === 'vendor';
   const title = order ? 'Purchase order' : 'Stock requisition';
-  const suffix = report.day.replaceAll('-', '') + '-' + report.token.slice(0, 8).toUpperCase();
-  const ref = (order ? 'PO-' : 'SR-') + suffix;
+  const ref = restockReference(report, role);
   const reportDate = new Date(report.day + 'T12:00:00+05:30');
   const date = dateFormat.format(order && report.decidedAt ? new Date(report.decidedAt) : reportDate);
   const pdf = new PDFDocument({

@@ -144,10 +144,6 @@
 .restock-proposal { border-inline-start: 1px solid var(--rule); padding-inline-start: clamp(20px,3cqi,42px); }
 .restock-subhead { justify-content: space-between; flex-wrap: wrap; }
 .restock-subhead time,.restock-desk details { color: #535b65; font-size: .82rem; }
-.restock-result { display: flex; align-items: flex-start; gap: 12px; background: #edf1f5; padding: 17px; border-radius: 5px; margin-top: 14px; }
-.restock-result > svg { flex: none; }
-.restock-result[data-failed=true] { background: #f5eade; color: #704329; }
-.restock-result p { margin: 5px 0; font-size: .9rem; }
 .restock-desk summary { cursor: pointer; width: fit-content; padding-block: 7px; }
 .restock-desk details small { display: block; line-height: 1.5; font-size: .82rem; overflow-wrap: anywhere; }
 .restock-text-action { min-height: 44px; padding: 5px 0; background: transparent; border: 0; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
@@ -171,4 +167,38 @@
 @media(max-width:600px) {
   .inventory .inv-views { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 10px; }
   .inventory .inv-views button { padding: 10px 3px; text-align: start; }
+}
+
+.restock-desk .restock-workspace { display: block; }
+.restock-desk .restock-proposal { margin-top: 1.25rem; border: 0; border-top: 1px solid var(--rule); padding: 1rem 0 0; }
+.restock-trail { --trail-ink: #293e60; --trail-line: #a9b1b3; --trail-paper: #fffcf5; display: grid; grid-template-columns: 1fr .82fr 1fr; margin: 1.4rem 0 .5rem; padding: 0; list-style: none; }
+.restock-stop { position: relative; min-width: 0; padding: 0 clamp(14px,2cqi,32px) 0 0; }
+.restock-stop:last-child { padding-right: 0; }
+.restock-stop:not(:last-child)::before { content: ''; position: absolute; inset: 17px 0 auto 35px; border-top: 1px dashed var(--trail-line); }
+.restock-stop[data-stage=done]:not(:last-child)::before { border-top: 2px solid var(--trail-ink); transform-origin: left; animation: restock-connect .5s ease-out both; }
+.restock-stop-icon { display: grid; place-items: center; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid var(--trail-line); border-radius: 50%; background: var(--trail-paper); color: #586372; }
+.restock-stop[data-stage=done] .restock-stop-icon { color: #fff9e9; background: var(--trail-ink); border-color: var(--trail-ink); }
+.restock-stop[data-stage=active] .restock-stop-icon { color: #604521; border-color: #aa824c; background: #f8edda; animation: restock-wait 2s ease-in-out infinite; }
+.restock-stop[data-stage=failed] .restock-stop-icon { color: #833e31; border-color: #b46b56; }
+.restock-stop h4 { margin: .8rem 0 .25rem; color: var(--trail-ink); font-size: 1.05rem; line-height: 1.25; }
+.restock-recipient,.restock-arrived { color: #515d68; font-size: .82rem; line-height: 1.5; }
+.restock-receipt { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-weight: 650; margin-top: .4rem; font-size: .89rem; animation: restock-ink .36s ease-out both; }
+.restock-receipt time { color: #535b65; font-size: .8rem; font-weight: 400; }
+.restock-stop blockquote { margin: .8rem 0 .2rem; white-space: pre-line; font-size: .91rem; line-height: 1.5; overflow-wrap: anywhere; }
+.restock-po-ref { display: block; margin-top: .6rem; color: #515d68; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.restock-document { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .85rem; font-weight: 650; color: var(--trail-ink); text-underline-offset: .2em; }
+.restock-document:focus-visible { outline: 2px solid #506998; outline-offset: 2px; }
+@keyframes restock-connect { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes restock-ink { from { opacity: .3; } to { opacity: 1; } }
+@keyframes restock-wait { 50% { box-shadow: 0 0 0 4px #ad844319; } }
+@container (max-width: 680px) {
+  .restock-trail { display: block; }
+  .restock-stop,.restock-stop:last-child { padding: 0 0 1.15rem 50px; min-height: 55px; }
+  .restock-stop-icon { position: absolute; inset: 0 auto auto 0; }
+  .restock-stop:not(:last-child)::before { inset: 36px auto 0 17px; border: 0; border-left: 1px dashed var(--trail-line); }
+  .restock-stop[data-stage=done]:not(:last-child)::before { border: 0; border-left: 2px solid var(--trail-ink); animation: none; }
+  .restock-stop h4 { margin-top: 0; padding-top: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restock-stop::before,.restock-stop-icon,.restock-receipt { animation: none !important; }
 }

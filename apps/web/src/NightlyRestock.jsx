@@ -1,9 +1,10 @@
 import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Info, Moon, ScanLine, CircleAlert, FileText } from 'lucide-react';
+import { ArrowRight, Info, Moon, ScanLine } from 'lucide-react';
 import { request } from './api.js';
 import { stockMeasure } from './stock-measure.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
+import { RestockTimeline, reviewHeadline } from './RestockTimeline.jsx';
 import './restock.css';
 
 const path = '/inventory/restock';
@@ -167,21 +168,6 @@ export function RestockSupplier({ ownerPhone }) {
   );
 }
 
-const labels = {
-  clear: 'No shortages',
-  owner_queued: 'Review queued',
-  owner_sending: 'Sending review',
-  review: 'Awaiting owner decision',
-  stale: 'Stock changed since the review',
-  declined: 'Declined by owner',
-  approved: 'Purchase order queued',
-  vendor_sending: 'Sending purchase order',
-  ordered: 'Purchase order accepted by WhatsApp',
-  owner_failed: 'Review failed',
-  vendor_failed: 'Purchase order failed',
-  owner_uncertain: 'Review dispatch unconfirmed',
-  vendor_uncertain: 'Purchase order dispatch unconfirmed',
-};
 export function RestockInventory() {
   const { settings, set, error } = useSettings();
   const [message, notify] = useState(''), [busy, wait] = useState(false);
@@ -252,11 +238,9 @@ export function RestockInventory() {
       {error && <p role="alert">{error}</p>}
       <div className="restock-workspace">
         <section className="restock-outcome" aria-label="Latest review" aria-live="polite">
-          <div className="restock-subhead"><h3>Latest review</h3>{last && <time dateTime={last.day}>{new Intl.DateTimeFormat('en-IN', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(last.day+'T00:00:00Z'))}</time>}</div>
-          {last ? <div className="restock-result" data-failed={Boolean(last.failure)}>
-            {last.failure ? <CircleAlert size={20} aria-hidden="true" /> : <FileText size={20} aria-hidden="true" />}
-            <div>
-              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : last.state === 'review' && !last.orderable ? 'Stock check complete' : labels[last.state] || last.state}</strong>
+          <div className="restock-subhead"><h3>{last ? reviewHeadline(last) : 'Latest review'}</h3>{last && <time dateTime={last.day}>{new Intl.DateTimeFormat('en-IN', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(last.day+'T00:00:00Z'))}</time>}</div>
+          {last ? <>
+              <RestockTimeline last={last}/>
               {legacy && <p>Run a fresh stock check for automatically calculated quantities.</p>}
               {last.failure && <>
                 {last.needsRecipientChat && <>
@@ -266,17 +250,15 @@ export function RestockInventory() {
                 {last.attemptedAt && <small>Last attempt at {new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date(last.attemptedAt))} IST</small>}
                 {!last.needsRecipientChat && <details><summary>Delivery details</summary><small>{last.failure}</small></details>}
               </>}
-              {(last.vendorDelivery || last.ownerDelivery) && <p>{last.vendorDelivery ? 'Supplier' : 'Owner'} WhatsApp · {last.vendorDelivery || last.ownerDelivery}</p>}
               {['vendor_failed','owner_failed','review','stale'].includes(last.state) &&
                 <button type="button" className="restock-text-action" disabled={busy || !canCheck} onClick={retry}>
                   {last.state === 'vendor_failed' ? 'Retry approved order' : last.state === 'owner_failed' ? 'Retry review' : 'Send updated review'}
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>}
-            </div>
-          </div> : <p>{settings ? 'Your first stock check will appear here.' : 'Loading latest review…'}</p>}
+          </> : <p>{settings ? 'Your first stock check will appear here.' : 'Loading latest review…'}</p>}
         </section>
         <section className="restock-proposal" aria-label="Proposed order">
-          <h3>Proposed order</h3>
+          <h3>{last?.vendorDocument ? 'Ordered ingredients' : 'Proposed order'}</h3>
           {!legacy && proposed.length > 0 ? <details>
             <summary>View {proposed.length} {proposed.length === 1 ? 'ingredient' : 'ingredients'}</summary>
             <ul>{proposed.map(line => <li key={line.id}>

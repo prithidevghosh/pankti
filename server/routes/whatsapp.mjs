@@ -70,7 +70,8 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
                 m.type === 'interactive' ? m.interactive?.button_reply?.id : null;
               const decision = /^restock:([a-f0-9-]{36}):(approve|decline)$/.exec(button || '');
               if (decision) {
-                const reply = await restock?.decide(decision[1], phone, decision[2]);
+                const title = m.button?.text ?? m.interactive?.button_reply?.title;
+                const reply = await restock?.decide(decision[1], phone, decision[2], new Date(), typeof title === 'string' ? title : undefined);
                 if (reply) await channel.reply(phone,m.id,reply);
                 continue;
               }

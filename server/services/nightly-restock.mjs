@@ -4,7 +4,7 @@ import { indiaDay } from '../../shared/menu-availability.mjs';
 import { stockIdentity } from '../inventory-store.mjs';
 import { batchDraft } from './house-batch.mjs';
 import { stockBase } from './metric-recipe.mjs';
-import { restockPdf } from './restock-pdf.mjs';
+import { restockPdf, restockReference } from './restock-pdf.mjs';
 import { httpError } from '../errors.mjs';
 
 function proposalLine(item, amount, basis) {
@@ -209,7 +209,13 @@ export function nightlyRestock(db, channel) {
         recipient,
         { ...report, attempt, businessAccountId, replyWindowOpen: Boolean(activeWindow) },
         pdf,
+        details => reports.updateOne({ ...filter, [role + 'Attempt']: attempt }, {
+          $set: { [role + 'Content']: details },
+        }),
       );
+      await reports.updateOne({ ...filter, [role + 'Attempt']: attempt }, {
+        $set: { [role + 'AcceptedAt']: new Date() },
+      });
       await reports.updateOne(
         { ...filter, state: sending },
         { $set: { state: role === 'owner' ? 'review' : 'ordered', [role + 'Message']: id } },
@@ -321,7 +327,7 @@ export function nightlyRestock(db, channel) {
     if (failures) throw httpError(503, failures + ' nightly stock checks need another run.');
     return { day, due, shops: count };
   }
-  async function decide(token, phone, decision, now = new Date()) {
+  async function decide(token, phone, decision, now = new Date(), replyText) {
     const report = await reports.findOne({ token, ownerPhone: phone });
     if (!report || !(await scope(report))) return;
     if (report.expiresAt <= now) return 'That evening review has expired.';
@@ -353,7 +359,7 @@ export function nightlyRestock(db, channel) {
           'Stock or supplier details changed. Review the latest stock in Inventory before ordering.';
       } else state = 'approved';
     }
-    if (!(await reports.updateOne(filter, { $set: { state, decidedAt: now } })).modifiedCount) return;
+    if (!(await reports.updateOne(filter, { $set: { state, decidedAt: now, decision, ...(replyText && { replyText: replyText.slice(0, 100) }) } })).modifiedCount) return;
     if (state !== 'approved') return message;
     await send({ ...report, decidedAt: now }, 'vendor');
     const result = await reports.findOne({ _id: report._id });
@@ -387,6 +393,9 @@ export function nightlyRestock(db, channel) {
       [role === 'owner' ? 'ownerPhone' : 'vendor.phone']: '+' + status.recipient_id,
       $or: [{ [field]: { $exists: false } }, { [field]: status.id }],
     };
+    const seconds = Number(status.timestamp);
+    if (Number.isSafeInteger(seconds) && seconds > 0 && seconds < 1e11)
+      await reports.updateOne(filter, { $min: { [role + 'Times.' + status.status]: new Date(seconds * 1000) } });
     const current = await reports.findOne(filter);
     if (!current) return;
     const ranks = { sent: 1, failed: 2, delivered: 3, read: 4 };
@@ -404,10 +413,11 @@ export function nightlyRestock(db, channel) {
         'Meta reported failed delivery' +
         (Number.isInteger(status.errors?.[0]?.code) ? ' (' + status.errors[0].code + ')' : '') +
         '.';
-    await reports.updateOne(
+    const updated = await reports.updateOne(
       { ...filter, state: current.state, [deliveryField]: current[deliveryField] ?? { $exists: false } },
       { $set: next },
     );
+    if (!updated.matchedCount) await delivery(status);
   }
   return {
     run,
@@ -424,16 +434,36 @@ export function nightlyRestock(db, channel) {
         throw httpError(409, 'Add a consenting WhatsApp supplier in Profile first.');
       await prepare(shop, indiaDay(+now), true);
     },
+    async document(id, day, role, revision) {
+      const field = role + 'Message';
+      const report = await reports.findOne({restaurant:id, day, token:revision, [field]:{$type:'string'}});
+      if (!report) throw httpError(404, 'That document is unavailable.');
+      return restockPdf(report, role);
+    },
     async settings(id) {
       const shop = await shops.findOne({ _id: id }, { projection: { restock: 1 } });
       const last = await reports
         .find(
           { restaurant: id },
-          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1, lines: 1, unestimated: 1, orderable: 1 } },
+          { projection: { day: 1, state: 1, token: 1, ownerMessage: 1, vendorMessage: 1, vendor: 1, ownerPhone: 1,
+            ownerContent: 1, vendorContent: 1, ownerAcceptedAt: 1, vendorAcceptedAt: 1,
+            ownerTimes: 1, vendorTimes: 1, receiptTimeSource: 1, decidedAt: 1, decision: 1, replyText: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1, lines: 1, unestimated: 1, orderable: 1 } },
         )
         .sort({ day: -1 })
         .limit(1)
         .next();
+      if (last) {
+        for (const role of ['owner','vendor']) {
+          last[role + 'Document'] = Boolean(last[role + 'Message']);
+          delete last[role + 'Message'];
+        }
+        if (last.vendorDocument) last.poReference = restockReference(last, 'vendor');
+        last.ownerSuffix = last.ownerPhone?.slice(-4);
+        delete last.ownerPhone;
+        last.supplierName = last.vendor?.name;
+        last.supplierSuffix = last.vendor?.phone?.slice(-4);
+        delete last.vendor;
+      }
       return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderReady: !!channel.ready, senderNotice: await channel.restockNotice?.() ?? null, last };
     },
     async configure(id, settings) {
@@ -455,7 +485,7 @@ export function nightlyRestock(db, channel) {
               { _id: report._id, state: 'vendor_failed' },
               {
                 $set: { state: 'approved' },
-                $unset: { vendorMessage: '', vendorDelivery: '', failure: '', needsRecipientChat: '' },
+                $unset: { vendorMessage: '', vendorDelivery: '', vendorTimes: '', vendorContent: '', vendorAcceptedAt: '', failure: '', needsRecipientChat: '' },
               },
             )
           ).modifiedCount
@@ -480,7 +510,7 @@ export function nightlyRestock(db, channel) {
             token: randomUUID(),
             state: contents.lines.length || contents.soldOut.length || contents.unestimated.length ? 'owner_queued' : 'clear',
           },
-          $unset: { ownerMessage: '', ownerDelivery: '', failure: '', needsRecipientChat: '' },
+          $unset: { ownerMessage: '', ownerDelivery: '', ownerTimes: '', ownerContent: '', ownerAcceptedAt: '', decidedAt: '', decision: '', replyText: '', failure: '', needsRecipientChat: '' },
         },
         { returnDocument: 'after' },
       );

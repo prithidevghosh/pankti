@@ -113,7 +113,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
       return send(phone, null, { type: 'document', document: { ...document, caption },
         biz_opaque_callback_data: 'restock-sample:' + reference });
     },
-    async stockDocument(role, phone, report, pdf) {
+    async stockDocument(role, phone, report, pdf, recordMessage) {
       const document = await pdfMedia('Pankti-' + (role === 'owner' ? 'Stock-' : 'PO-') + report.day + '.pdf', pdf)
         .catch(error => { error.beforeDispatch = true; throw error; });
       const callback = 'restock:' + report.token + ':' + role + ':' + report.attempt;
@@ -126,13 +126,15 @@ export function metaChannel(env = process.env, fetcher = fetch) {
             action: { buttons: ['approve', 'decline'].map((decision, i) => ({ type: 'reply',
               reply: { id: 'restock:' + report.token + ':' + decision, title: i === 0 ? 'Approve order' : 'Decline' } })) } }
         } : { type: 'document', document: { ...document, caption: 'Your approved purchase order is attached.' } };
+        await recordMessage?.({ text: message.interactive?.body.text ?? message.document.caption });
         return send(phone, null, { ...message, biz_opaque_callback_data: callback });
       }
       if (!templates[role]) throw Object.assign(Error('This recipient has no recorded open WhatsApp chat. Configure the approved template or ask them to message the business number.'), { templateSetup: true, beforeDispatch: true });
       const business = env.WHATSAPP_BUSINESS_ACCOUNT_ID || report.businessAccountId;
       let language = env.WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE;
+      let templateText;
       if (business && /^\d{1,32}$/.test(business)) {
-        const query = new URLSearchParams({ name: templates[role], fields: 'name,status,language', limit: '100' });
+        const query = new URLSearchParams({ name: templates[role], fields: 'name,status,language,components', limit: '100' });
         const result = await graph(base + '/' + business + '/message_templates?' + query)
           .then(r => r.json()).catch(error => {
             // Messaging-only tokens may send registered templates without listing the catalog.
@@ -150,6 +152,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
               '. Check the name and language in WhatsApp Manager.'), { beforeDispatch: true, templateSetup: true });
           }
           language = match.language;
+          templateText = match.components?.find(c => c.type === 'BODY')?.text;
         }
       }
       const components = [{ type: 'header', parameters: [{ type: 'document', document }] }];
@@ -158,6 +161,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
           components.push({ type: 'button', sub_type: 'quick_reply', index: String(index),
             parameters: [{ type: 'payload', payload: 'restock:' + report.token + ':' + decision }] });
       }
+      await recordMessage?.({ template: templates[role], language: language || 'en_US', ...(templateText && {text:templateText}) });
       return send(phone, null, { type: 'template', biz_opaque_callback_data: 'restock:' + report.token + ':' + role + ':' + report.attempt,
         template: { name: templates[role], language: { code: language || 'en_US' }, components } });
     },

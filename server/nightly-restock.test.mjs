@@ -154,7 +154,7 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
             timestamp: String(Math.floor(Date.now() / 1000)),
             id: 'click',
             type: 'button',
-            button: { payload },
+            button: { payload, text:payload.endsWith('approve') ? 'Approve order' : 'Decline' },
           },
         ],
       },
@@ -170,17 +170,37 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
   assert.equal(orders[0].to, vendor.slice(1));
   assert.deepEqual(files, ['Pankti-Stock-' + day + '.pdf', 'Pankti-PO-' + day + '.pdf']);
   assert.equal((await api('/inventory/restock')).last.state, 'ordered');
-  await webhook({
+  const supplierId = 'wamid.' + (messages.indexOf(orders[0]) + 1);
+  const statusCallback = await webhook({
     statuses: [
       {
-        id: 'wamid.2',
-        status: 'delivered',
+        id: supplierId,
+        status: 'delivered', timestamp: '1797134583',
         biz_opaque_callback_data: orders[0].biz_opaque_callback_data,
         recipient_id: vendor.slice(1),
       },
     ],
   });
-  assert.equal((await api('/inventory/restock')).last.vendorDelivery, 'delivered');
+  assert.equal(statusCallback.status,200,await statusCallback.text());
+  const { last } = await api('/inventory/restock');
+  assert.equal(last.vendorDelivery, 'delivered');
+  assert.equal(last.vendorTimes.delivered, new Date(1797134583000).toISOString());
+  assert.equal(last.ownerContent.template, 'review');
+  assert.equal(last.vendorContent.text, orders[0].document.caption);
+  assert.equal(last.replyText, 'Approve order');
+  assert.equal(last.decision, 'approve');
+  assert.equal(last.supplierSuffix, vendor.slice(-4));
+  const documentUrl = root + '/inventory/restock/documents/' + day + '/' + last.token + '/vendor';
+  const po = await fetch(documentUrl, {headers:{Authorization:'Bearer owner'}});
+  assert.equal(po.status,200);
+  assert.equal(Buffer.from(await po.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
+  assert.notEqual((await fetch(documentUrl)).status,200);
+  const receipt = {id:supplierId, biz_opaque_callback_data:orders[0].biz_opaque_callback_data, recipient_id:vendor.slice(1)};
+  await service.delivery({...receipt,status:'read',timestamp:'1797134590'});
+  await service.delivery({...receipt,status:'sent',timestamp:'1797134579'});
+  const completed = (await service.settings('shop')).last;
+  assert.equal(completed.vendorDelivery,'read');
+  assert.equal(+completed.vendorTimes.sent,1797134579000);
   const next = new Date(+at + 86400000);
   await db.collection('whatsapp_reply_windows').updateMany({}, { $set: { expiresAt: new Date(0) } });
   await service.run(next);

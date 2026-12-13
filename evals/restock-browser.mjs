@@ -89,6 +89,21 @@ test('owners review automatic purchase quantities on desktop and phone', async (
     await result.getByText('Delivery details', {exact:true}).click();
     await page.getByRole('button', { name: 'Check stock now' }).click();
     await result.getByText('Awaiting owner decision').waitFor();
+    await db.collection('restock_reports').updateOne({restaurant:shop.restaurant.id}, {$set:{
+      state:'ordered', decision:'approve', decidedAt:new Date(), replyText:'Approve order',
+      ownerDelivery:'read',vendorDelivery:'read',vendorMessage:'wamid.test-order',
+      ownerContent:{text:'Review today’s shortages.'}, vendorContent:{text:'Your approved purchase order is attached.'},
+    }});
+    await page.reload();
+    if (!await result.isVisible()) await page.getByRole('button', {name:'Nightly restock',exact:true}).click();
+    await result.getByRole('heading',{name:'Supplier read the purchase order'}).waitFor();
+    await result.getByText('Approve order',{exact:true}).waitFor();
+    await result.getByText('Your approved purchase order is attached.',{exact:true}).waitFor();
+    const attachment = await page.request.get(origin + await result.getByRole('link',{name:'Open purchase order PDF'}).getAttribute('href'));
+    assert.equal(attachment.headers()['content-type'],'application/pdf');
+    await result.scrollIntoViewIfNeeded();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    if (process.env.PANKTI_RESTOCK_SCREENSHOTS) await result.screenshot({path:process.env.PANKTI_RESTOCK_SCREENSHOTS+'/restock-'+width+'.png'});
     await page.close();
   }
 });

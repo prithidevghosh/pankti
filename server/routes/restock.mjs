@@ -16,6 +16,16 @@ export function registerRestock(app, service, requireRestaurant, publicDemo) {
       });
     res.json(await service.settings(id));
   });
+  app.get(path + '/documents/:day/:revision/:role', async (req, res) => {
+    const id = requireRestaurant(req).id;
+    if (publicDemo) throw httpError(403, 'Restaurant documents require a private workspace.');
+    const { day, revision, role } = z.object({
+      day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), revision: z.string().uuid(), role: z.enum(['owner','vendor']),
+    }).parse(req.params);
+    const pdf = await service.document(id, day, role, revision);
+    const name = 'Pankti-' + (role === 'owner' ? 'Stock-' : 'PO-') + day + '.pdf';
+    res.set({'Content-Type':'application/pdf','Content-Disposition':'inline; filename="' + name + '"','Cache-Control':'private, no-store'}).send(pdf);
+  });
   app.put('/api/profile/restock', async (req, res) => {
     if (publicDemo)
       throw httpError(403, 'Supplier messaging requires a private workspace or verified sign-in.');
