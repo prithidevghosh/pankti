@@ -415,6 +415,11 @@ test('Overview looks up cross-area records and applies a grounded stock count on
     const step=(op,args={},message='Working')=>({op,args:JSON.stringify(args),text:message});
     assert.equal(Object.hasOwn(ctx.tools,'prepExample'),text.includes('prep example'));
     if(!ctx.observations.length)return step('inventory');
+    if(text==='remaining'){
+      if(ctx.observations.length===1) return step('changeStock',{body:{mode:'count'}});
+      assert.ok(ctx.observations.at(-1).readOnlyRejection);
+      return step('answer',{},'There would be 2 kg of rice left.');
+    }
     if(text==='count')return step('changeStock',{body:{version:ctx.observations[0].result.version,mode:'count',lines:[{name:'Rice',unit:'kg',quantity:4}]}},'Recorded 4 kg of rice.');
     if(!ctx.observations[1])return step('vendors');
     if(!ctx.observations[2])return step('prepExample');
@@ -431,6 +436,8 @@ test('Overview looks up cross-area records and applies a grounded stock count on
   const [first,again]=await Promise.all([ask('count',id),ask('count',id)]);
   assert.deepEqual(first,again);
   assert.equal((await call('/inventory')).activity.length,1);
+  assert.match((await ask('remaining')).text,/2 kg/);
+  assert.equal((await call('/inventory')).items[0].quantity,4);
   assert.match((await ask('compare with the prep example')).text,/₹500/);
 });
 

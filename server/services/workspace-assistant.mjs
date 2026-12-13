@@ -314,7 +314,9 @@ export async function workspaceAnswer(store, understand, question, selected, tod
       },
     });
     if (step.op === 'clarify') return reply(step.text);
-    if (step.op === 'answer' && observations.at(-1)?.ok) {
+    const last = observations.at(-1);
+    const canAnswer = last?.ok || (last?.readOnlyRejection && observations.some(o=>o.ok));
+    if (step.op === 'answer' && canAnswer) {
       const sheet = observations.findLast(o => ['prep','prepExample','forecast'].includes(o.op) && o.ok);
       const response = reply(
         sheet?.demo && !step.text.includes(sheet.date)
@@ -325,7 +327,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
       return response;
     }
     if (!Object.hasOwn(available, step.op)) {
-      observations.push({ error: ctx.canWrite ? 'Choose an operation from the available tools.' :
+      observations.push({ readOnlyRejection:!ctx.canWrite, error: ctx.canWrite ? 'Choose an operation from the available tools.' :
         'This is a read-only question. For a hypothetical stock calculation, read inventory once and answer the arithmetic without changing stock.' });
       continue;
     }
