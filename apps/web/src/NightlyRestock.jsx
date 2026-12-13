@@ -1,6 +1,6 @@
 import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Info, Moon, ScanLine } from 'lucide-react';
+import { ArrowRight, ChevronDown, Info, Layers, Moon, ScanLine } from 'lucide-react';
 import { request } from './api.js';
 import { stockMeasure } from './stock-measure.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
@@ -237,10 +237,10 @@ export function RestockInventory() {
       {settings && !canCheck && <p className="restock-help">{settings.senderNotice || (settings.publicDemo ? 'Live checks require a private workspace.' : 'Connect WhatsApp and save a consenting supplier in Profile to send a stock review.')}</p>}
       {error && <p role="alert">{error}</p>}
       <div className="restock-workspace">
-        <section className="restock-outcome" aria-label="Latest review" aria-live="polite">
-          <div className="restock-subhead"><h3>{last ? reviewHeadline(last) : 'Latest review'}</h3>{last && <time dateTime={last.day}>{new Intl.DateTimeFormat('en-IN', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(last.day+'T00:00:00Z'))}</time>}</div>
+        <section className="restock-outcome" aria-label="Latest review">
+          <div className="restock-subhead"><h3 aria-live="polite">{last ? reviewHeadline(last) : 'Latest review'}</h3>{last && <time dateTime={last.day}>{new Intl.DateTimeFormat('en-IN', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(last.day+'T00:00:00Z'))}</time>}</div>
           {last ? <>
-              <RestockTimeline last={last}/>
+              <RestockTimeline key={last.token} last={last}/>
               {legacy && <p>Run a fresh stock check for automatically calculated quantities.</p>}
               {last.failure && <>
                 {last.needsRecipientChat && <>
@@ -258,13 +258,14 @@ export function RestockInventory() {
           </> : <p>{settings ? 'Your first stock check will appear here.' : 'Loading latest review…'}</p>}
         </section>
         <section className="restock-proposal" aria-label="Proposed order">
-          <h3>{last?.vendorDocument ? 'Ordered ingredients' : 'Proposed order'}</h3>
-          {!legacy && proposed.length > 0 ? <details>
-            <summary>View {proposed.length} {proposed.length === 1 ? 'ingredient' : 'ingredients'}</summary>
+          {!legacy && proposed.length > 0 ? <details className="restock-manifest">
+            <summary><Layers size={17} aria-hidden="true"/><strong>{last?.vendorDocument ? 'Ordered ingredients' : 'Proposed order'}</strong>
+              <span>View {proposed.length} {proposed.length === 1 ? 'ingredient' : 'ingredients'}</span><ChevronDown size={17} aria-hidden="true"/>
+            </summary>
             <ul>{proposed.map(line => <li key={line.id}>
               <span>{line.name}<small>{line.basis}</small></span><strong>{stockMeasure(line.qty, line.unit)}</strong>
             </li>)}</ul>
-          </details> : <p>{last && !legacy ? 'No purchase quantities proposed for this check.' : 'Pankti calculates quantities when you check stock.'}</p>}
+          </details> : <><h3>Proposed order</h3><p>{last && !legacy ? 'No purchase quantities proposed for this check.' : 'Pankti calculates quantities when you check stock.'}</p></>}
           {!!last?.unestimated?.length && <details>
             <summary>Excluded from purchase ({last.unestimated.length})</summary>
             <p>Insufficient stock or recipe history for {last.unestimated.join(', ')}.</p>

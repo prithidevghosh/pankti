@@ -97,7 +97,18 @@ test('owners review automatic purchase quantities on desktop and phone', async (
     await page.reload();
     if (!await result.isVisible()) await page.getByRole('button', {name:'Nightly restock',exact:true}).click();
     await result.getByRole('heading',{name:'Supplier read the purchase order'}).waitFor();
+    const tab = name => result.getByRole('tab',{name:new RegExp(name)});
+    assert.equal(await tab('Purchase order').getAttribute('aria-selected'),'true');
+    await tab('Owner reply').click();
     await result.getByText('Approve order',{exact:true}).waitFor();
+    await tab('Owner reply').press('ArrowLeft');
+    await result.getByText('Review today’s shortages.',{exact:true}).waitFor();
+    await tab('Stock review').press('End');
+    await result.getByRole('button',{name:'Replay'}).click();
+    assert.equal(await tab('Stock review').getAttribute('aria-selected'),'true');
+    await page.waitForFunction(() => document.querySelector('[role=tab][aria-selected=true]')?.textContent.includes('Owner reply'));
+    await result.getByRole('button',{name:'Pause'}).click();
+    await tab('Purchase order').click();
     await result.getByText('Your approved purchase order is attached.',{exact:true}).waitFor();
     const attachment = await page.request.get(origin + await result.getByRole('link',{name:'Open purchase order PDF'}).getAttribute('href'));
     assert.equal(attachment.headers()['content-type'],'application/pdf');
