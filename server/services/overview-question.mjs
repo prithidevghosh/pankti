@@ -32,6 +32,7 @@ const money = new Set(['billedSales','collections','paidValue','outstanding','ve
 export function overviewPlanInput(today,context){
   return {
     today, previousQuestion:context.previousQuestion, previousAnswer:context.previousAnswer?.text,
+    previousForecastDate:context.previousAnswer?.forecastDate,
     previousBillRefs:context.previousBillRefs, previousVendorRefs:context.previousVendorRefs,
     inputLanguage:context.detectedLanguage, previousLanguage:context.previousLanguage,
     referencedMenuItems:context.previousMenuRefs?.length || 0, pendingAvailability:context.pendingAvailability,
@@ -59,6 +60,8 @@ export async function overviewAnswer(store, understand, restaurant, transcript, 
   if(plan.scope==='shop' && plan.action){
     if(['workspaceRead','workspaceEdit'].includes(plan.action.kind))
       return workspaceAnswer(store,understand,transcript,selected,today,language,{...context,canWrite:plan.action.kind==='workspaceEdit',
+        forecastDate:plan.action.target==='previousForecast' || plan.action.target===context.previousAnswer?.forecastDate
+          ? context.previousAnswer?.forecastDate : undefined,
         allowPrepExample:plan.action.kind==='workspaceRead' && plan.action.target==='prepExample'});
     if(!context.commit) throw httpError(422,'Start a conversation to record this change.');
     return performShopAction(store,understand,restaurant,transcript,plan.action,language,{...context,explicitBillNumber:plan.explicitBillNumber});

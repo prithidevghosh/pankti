@@ -1,4 +1,4 @@
-import {forecastMeasureView} from './dated-forecast.mjs';
+import {forecastMeasureView,speakPrepSavings} from './dated-forecast.mjs';
 import {spokenStockMeasure} from './overview-stock-answer.mjs';
 import { z } from 'zod';
 import actionWords from '../locales/shop-actions.json' with { type: 'json' };
@@ -304,6 +304,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
       tomorrow: new Date(Date.parse(today)+86400000).toISOString().slice(0,10),
       dayAfterTomorrow: new Date(Date.parse(today)+2*86400000).toISOString().slice(0,10),
       selected,
+      forecastDate:ctx.forecastDate,
       language,
       tools: available,
       observations,
@@ -341,6 +342,7 @@ export async function workspaceAnswer(store, understand, question, selected, tod
         return { ...reply(withReadback(step.text, proposal)), proposal };
       }
       let req = { uid, restaurant: shop, params: args.params, query: args.query, body: args.body };
+      if (op === 'forecast' && ctx.forecastDate) req.query = {...req.query,date:ctx.forecastDate};
       if (op === 'prep' && !ctx.canWrite) req.query = {...req.query, upcoming:'1'};
       if (
         op === 'paymentSetup' ||
@@ -354,6 +356,10 @@ export async function workspaceAnswer(store, understand, question, selected, tod
             : op === 'history'
               ? await store.workspaceHistory(shop.id, args.query)
               : await invoke(route, req);
+        if (op==='forecast' && !ctx.canWrite && args.query.measure==='savings' && !observations.length) {
+          const text=speakPrepSavings(data,language);
+          if (text) return {...reply(text),forecastDate:data.date};
+        }
         const prepSheet = op === 'prep' || op === 'prepExample';
         const view = op === 'forecast' ? forecastMeasureView(data,args.query.measure) :
           op === 'inventory' ? {...data,items:data.items.map(row=>({...row,spokenQuantity:spokenStockMeasure(row,language)}))} :

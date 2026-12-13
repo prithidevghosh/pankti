@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spokenForecastView, forecastMeasureView, speakPrepSavings } from './services/dated-forecast.mjs';
 import { createApp } from './app.mjs';
 import { testDatabase } from './test-database.mjs';
 import { seedVoiceForecast, serviceDate } from '../evals/forecast-voice-fixture.mjs';
@@ -62,4 +63,35 @@ test('voice reads the same dated, restaurant-scoped publication and saved decisi
   assert.ok(tied.dishes.every(d=>d.plannedPortions===d.recommendedPortions && d.savedPortions===null));
   await db.collection('prep_forecasts').deleteMany({});
   assert.equal((await request('cafe','/prep/forecast')).status,409);
+});
+
+test('dated net savings are expressed in whole rupees, including losses, zero and unavailable estimates', () => {
+  for (const [estimate,amount,reason] of [
+    [{netPaise:371223.96,days:8},'₹3,712',null],
+    [{netPaise:-15550,days:4},'-₹156',null],
+    [{netPaise:0,days:4},'₹0',null],
+    [{netPaise:null,days:4},null,'Missing menu prices'],
+    [null,null,'Insufficient comparable sales'],
+  ]) {
+    const sheet={nextService:{date:'2026-12-15',dishes:[]},savings:{estimate,benchmark:{netPaise:999999}}};
+    const view=forecastMeasureView(spokenForecastView(sheet),'savings');
+    assert.equal(view.date,'2026-12-15');
+    assert.equal(view.estimatedNetMoneySaved,amount);
+    if(reason) assert.ok(view.unavailableReason.startsWith(reason));
+    else assert.equal(view.unavailableReason,null);
+  }
+});
+
+test('simple spoken savings distinguish gains, losses, no savings and missing data', () => {
+  for(const [netPaise,english,hindi] of [
+    [371223.96,/save about ₹3,712/,/3,712 रुपये बच/],
+    [-15550,/loss of about ₹156/,/156 रुपये का नुकसान/],
+    [0,/no net savings/,/कोई फ़र्क/],
+    [null,/missing prices/,/दाम नहीं/],
+  ]){
+    const record=spokenForecastView({nextService:{date:'2026-12-15',dishes:[]},savings:{estimate:{netPaise,days:8}}});
+    assert.match(speakPrepSavings(record,'en-IN'),english);
+    assert.match(speakPrepSavings(record,'hi-IN'),hindi);
+    assert.equal(speakPrepSavings(record,'ta-IN'),null);
+  }
 });
