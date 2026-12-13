@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "api": "node --env-file-if-exists=.env server/index.mjs",
+    "api:dev": "nodemon --signal SIGTERM --watch server --watch shared --watch \"forecast/*.mjs\" --watch .env --ext mjs,json,env --exec \"node --env-file-if-exists=.env\" server/index.mjs",
     "web": "npm run dev --workspace @pankti/web",
     "build": "npm run build --workspace @pankti/web",
     "test": "node --test server/*.test.mjs",
@@ -40,6 +41,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "playwright-core": "^1.56.1"
   }
 }

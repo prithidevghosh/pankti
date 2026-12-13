@@ -84,7 +84,7 @@ The React website is in `apps/web`. In development, Vite proxies `/api` to Expre
 1. Install Node.js 22.13 or newer and run `npm ci` from the project root.
 2. Copy `.env.example` to `.env` for the default phone-only development workspace.
 3. Start MongoDB on port **27117** and initialize its replica set using the [local database instructions](docs/BACKEND.md#run-mongodb-locally).
-4. Run `npm run api` in one terminal and `npm run web` in another. Open the address printed by Vite.
+4. Run `npm run api:dev` in one terminal and `npm run web` in another. Open the address printed by Vite. The API restarts on the same port when you save server code, shared files, forecast modules, or the root `.env`. Vite reloads frontend edits. To view frontend edits on the API port itself (default `4100`), run `npm run build -- --watch` from `apps/web` in the second terminal and refresh the page after each build. For a single API run without a watcher, use `npm run api`.
 
 | Verify a change | Command | Requires |
 | --- | --- | --- |
