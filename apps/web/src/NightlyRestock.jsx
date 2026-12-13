@@ -1,6 +1,6 @@
 import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, Moon } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Info, Moon } from 'lucide-react';
 import { request } from './api.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import './restock.css';
@@ -25,6 +25,11 @@ export function RestockSupplier({ ownerPhone }) {
   const [draft, edit] = useState(null),
     [message, notify] = useState(''),
     [busy, wait] = useState(false);
+  const trigger = useRef(null);
+  function closeEditor() {
+    edit(null);
+    requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+  }
   const change = (values) => edit({ ...draft, ...values });
   async function save(e) {
     e.preventDefault();
@@ -42,7 +47,7 @@ export function RestockSupplier({ ownerPhone }) {
         },
       });
       set(data);
-      edit(null);
+      closeEditor();
       notify('Supplier settings saved.');
     } catch (err) {
       notify(err.message);
@@ -60,8 +65,8 @@ export function RestockSupplier({ ownerPhone }) {
     notify('');
   }
   return (
-    <section className="profile-contact profile-supplier" aria-labelledby="supplier-title">
-      <ProfileContactHeader
+    <section className="profile-contact profile-supplier" aria-labelledby={draft ? "supplier-edit-title" : "supplier-title"}>
+      {!draft && <ProfileContactHeader
         id="supplier-title"
         title="Restock supplier"
         artwork="/market-balance.webp"
@@ -98,75 +103,56 @@ export function RestockSupplier({ ownerPhone }) {
                 </dd>
               </div>
             </dl>
-            {!draft && (
-              <button type="button" className="contact-action" onClick={openEditor}>
-                {settings.vendor.name ? 'Edit supplier' : 'Add supplier'}{' '}
-                <ArrowRight size={16} aria-hidden="true" />
-              </button>
-            )}
+            <button ref={trigger} type="button" className="contact-action" onClick={openEditor}>
+              {settings.vendor.name ? 'Edit supplier' : 'Add supplier'}{' '}
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
           </>
         )}
-      </ProfileContactHeader>
+      </ProfileContactHeader>}
       {draft && (
-        <form className="contact-editor" onSubmit={save}>
-          <h3>Supplier details</h3>
-          <div className="restock-fields">
-            <label>
-              Supplier name
-              <input
-                required
-                autoFocus
-                maxLength={96}
-                value={draft.name}
-                onChange={(e) => change({ name: e.target.value })}
-              />
-            </label>
-            <label>
-              Supplier WhatsApp number
-              <input
-                required
-                type="tel"
-                placeholder="+91 98765 43210"
-                value={draft.phone}
-                onChange={(e) => change({ phone: e.target.value, consent: false, enabled: false })}
-              />
-            </label>
+        <form className="supplier-sheet" onSubmit={save} aria-labelledby="supplier-edit-title">
+          <div className="supplier-sheet-body">
+            <div className="supplier-contact-fields">
+              <div className="supplier-sheet-title">
+                <img src="/market-balance.webp" alt="" width="68" height="68" />
+                <h2 id="supplier-edit-title">Supplier details</h2>
+              </div>
+              <label className="supplier-field">
+                Supplier name
+                <input required autoFocus autoComplete="off" maxLength={96} value={draft.name}
+                  onChange={(e) => change({ name: e.target.value })} />
+              </label>
+              <label className="supplier-field">
+                Supplier WhatsApp number
+                <input required type="tel" inputMode="tel" placeholder="+91 98765 43210"
+                  value={draft.phone}
+                  onChange={(e) => change({ phone: e.target.value, consent: false, enabled: false })} />
+              </label>
+              <label className="supplier-consent">
+                <input type="checkbox" checked={draft.consent}
+                  onChange={(e) => change({ consent: e.target.checked, enabled: e.target.checked && draft.enabled })} />
+                <span>My supplier accepts purchase orders on WhatsApp.</span>
+              </label>
+            </div>
+            <div className="supplier-review">
+              <div className="supplier-review-heading"><Moon size={20} aria-hidden="true" /><h3>Nightly stock review</h3></div>
+              <p className="supplier-review-time">10:00 <span>p.m. IST</span></p>
+              <p>Review shortages on your WhatsApp. Your supplier gets the order once you approve it.</p>
+              <label className="supplier-review-switch">
+                <span>Send nightly stock reviews{ownerPhone && <small>To {formatContactPhone(ownerPhone)}</small>}</span>
+                <input type="checkbox" role="switch" checked={draft.enabled}
+                  disabled={!settings.connected || !draft.consent}
+                  onChange={(e) => change({ enabled: e.target.checked })} />
+              </label>
+              {!draft.consent && <small className="supplier-review-hint">Confirm supplier consent to turn this on.</small>}
+            </div>
           </div>
-          <label className="stock-check">
-            <input
-              type="checkbox"
-              checked={draft.consent}
-              onChange={(e) =>
-                change({ consent: e.target.checked, enabled: e.target.checked && draft.enabled })
-              }
-            />
-            My supplier accepts purchase orders on WhatsApp.
-          </label>
-          <label className="stock-check">
-            <input
-              type="checkbox"
-              disabled={!settings.connected || !draft.consent}
-              checked={draft.enabled}
-              onChange={(e) => change({ enabled: e.target.checked })}
-            />
-            Send nightly stock reviews to my registered number.
-          </label>
-          {settings.senderNotice && <p role="status">{settings.senderNotice}</p>}
-          <div className="restock-actions">
-            <button className="contact-action" disabled={busy}>
-              Save supplier
-            </button>
-            <button
-              type="button"
-              className="contact-cancel"
-              disabled={busy}
-              onClick={() => {
-                edit(null);
-                notify('');
-              }}
-            >
-              Cancel
-            </button>
+          {settings.senderNotice && <div className="supplier-notice" role="status"><Info size={16} aria-hidden="true" /><span>{settings.senderNotice}</span></div>}
+          <div className="supplier-sheet-actions">
+            <button type="button" className="contact-cancel" disabled={busy}
+              onClick={() => { closeEditor(); notify(''); }}>Cancel</button>
+            <button className="contact-action" disabled={busy}>{busy ? 'Saving…' : 'Save supplier'}</button>
           </div>
         </form>
       )}

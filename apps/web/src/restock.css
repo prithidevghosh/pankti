@@ -69,3 +69,82 @@
 .inv-register .inv-views {
   flex-wrap: wrap;
 }
+
+.supplier-sheet {
+  --review-ink: #293e61;
+  padding: clamp(18px, 3.5cqi, 46px);
+  background: #fffcf5;
+  color: var(--ink);
+}
+.supplier-sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr);
+  align-items: start;
+  gap: clamp(24px, 5cqi, 70px);
+}
+.supplier-sheet-title, .supplier-review-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.supplier-sheet-title { margin-bottom: 22px; }
+.supplier-sheet-title img { width: 58px; height: 58px; }
+.supplier-sheet-title h2, .supplier-review-heading h3 {
+  margin: 0;
+  font: 400 clamp(2rem, 3.6cqi, 3.3rem)/1.04 'Pankti Wordmark', Georgia, serif;
+}
+.supplier-field { display: grid; gap: 6px; margin-bottom: 15px; font-size: .87rem; font-weight: 600; }
+.supplier-field input {
+  width: 100%; min-width: 0; min-height: 46px; padding: 8px 12px;
+  border: 1px solid #aca89a; border-radius: 5px;
+  background: #fffefb; color: var(--ink);
+  font-family: inherit; font-size: 1rem; font-weight: 400; font-variant-numeric: tabular-nums;
+}
+.supplier-sheet :is(input, button):focus-visible { outline: 2px solid #526d9b; outline-offset: 3px; }
+.supplier-consent, .supplier-review-switch {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  font-size: .91rem; line-height: 1.4; cursor: pointer;
+}
+.supplier-consent input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.supplier-review {
+  padding: clamp(20px, 2.6cqi, 34px); background: #e8edf2; color: var(--review-ink);
+  border-radius: 6px;
+}
+.supplier-review-heading { gap: 9px; }
+.supplier-review-heading h3 { font-size: 1.65rem; }
+.supplier-review-time {
+  margin: 16px 0 10px; font: 400 clamp(2.8rem, 5cqi, 4.3rem)/1 'Pankti Wordmark', Georgia, serif;
+}
+.supplier-review-time span { font: 500 .82rem/1.2 system-ui, sans-serif; white-space: nowrap; }
+.supplier-review-time + p { margin: 0; font-size: .94rem; line-height: 1.48; max-width: 37ch; }
+.supplier-review-switch { margin-top: 18px; border-top: 1px solid #b9c4d0; padding-top: 14px; justify-content: space-between; font-weight: 600; }
+.supplier-review-switch small, .supplier-review-hint { display: block; font-size: .8rem; font-weight: 400; line-height: 1.45; color: #445672; }
+.supplier-review-switch input {
+  appearance: none; flex: none; margin: 0; width: 40px; height: 24px;
+  border: 1px solid #778396; border-radius: 999px; background: #f8f9fb; cursor: pointer;
+}
+.supplier-review-switch input::before {
+  content: ''; display: block; width: 16px; height: 16px; margin: 3px; border-radius: 50%; background: #586782;
+  transition: transform .16s ease;
+}
+.supplier-review-switch input:checked { background: var(--review-ink); }
+.supplier-review-switch input:checked::before { transform: translateX(16px); background: white; }
+.supplier-review-switch input:disabled { opacity: .6; cursor: default; }
+.supplier-review-hint { margin-top: 8px; }
+.supplier-notice { display: flex; align-items: baseline; gap: 9px; margin-top: 14px; color: #685039; font-size: .86rem; line-height: 1.5; }
+.supplier-notice svg { flex: none; align-self: flex-start; margin-top: 2px; }
+.supplier-sheet-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+@container (max-width: 650px) {
+  .supplier-sheet-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .supplier-sheet-title { margin-bottom: 14px; }
+  .supplier-sheet-title img { width: 46px; height: 46px; }
+  .supplier-review-time { font-size: 2.75rem; margin-block: 9px; }
+  .supplier-sheet-actions .contact-action { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .supplier-review-switch input::before { transition: none; }
+}
+@media (forced-colors: active) {
+  .supplier-review-switch input { appearance: auto; }
+  .supplier-review-switch input::before { display: none; }
+}

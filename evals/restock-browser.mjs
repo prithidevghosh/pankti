@@ -59,10 +59,13 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
     }
     await previews.locator('summary').click();
     await page.getByRole('button', { name: 'Add supplier' }).click();
+    const schedule = page.getByRole('switch', { name: /Send nightly stock reviews/ });
+    assert.ok(await schedule.isDisabled());
+    assert.equal(await page.getByRole('heading', { name: 'Restock supplier' }).count(), 0);
     await page.getByLabel('Supplier name').fill('Market');
     await page.getByLabel('Supplier WhatsApp number', { exact: true }).fill('9000000002');
     await page.getByLabel('My supplier accepts').check();
-    await page.getByLabel('Send nightly stock reviews').check();
+    await schedule.check();
     await page.getByRole('button', { name: 'Save supplier' }).click();
     await page.getByText('Supplier settings saved.').waitFor();
     await page.goto(origin + '/#inventory');
