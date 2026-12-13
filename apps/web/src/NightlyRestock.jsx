@@ -151,11 +151,7 @@ export function RestockSupplier({ ownerPhone }) {
             />
             Send nightly stock reviews to my registered number.
           </label>
-          {!settings.connected && (
-            <p>
-              Nightly reviews can start once your WhatsApp sender and both restock templates are configured. Preview the messages below.
-            </p>
-          )}
+          {settings.senderNotice && <p role="status">{settings.senderNotice}</p>}
           <div className="restock-actions">
             <button className="contact-action" disabled={busy}>
               Save supplier

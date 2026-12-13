@@ -39,12 +39,13 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     const response = await fetcher(url, {
       ...options,
       redirect: 'error',
-      signal: AbortSignal.timeout(20000),
+      signal: options.signal ?? AbortSignal.timeout(20000),
       headers: { Authorization: 'Bearer ' + token, ...options.headers },
     });
     if (!response.ok) {
-      const code = (await response.json().catch(() => null))?.error?.code;
-      throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '')), { providerStatus: response.status });
+      const detail = (await response.json().catch(() => null))?.error;
+      const code = detail?.code;
+      throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '')), { providerStatus: response.status, providerCode: code, providerSubcode: detail?.error_subcode });
     }
     return response;
   }
@@ -67,7 +68,25 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     return { id: media, filename };
   }
   const templates = { owner: env.WHATSAPP_RESTOCK_OWNER_TEMPLATE, vendor: env.WHATSAPP_RESTOCK_VENDOR_TEMPLATE };
+  let senderCheck, checkAgainAt = 0;
+  function restockNotice() {
+    if (!ready) return 'The WhatsApp sender is not configured. You can still save your supplier.';
+    const missing = [!templates.owner && 'owner stock review', !templates.vendor && 'supplier purchase order'].filter(Boolean);
+    if (missing.length) return 'The server is missing the template name for the ' + missing.join(' and the ') + '. You can still save your supplier.';
+    if (Date.now() >= checkAgainAt) {
+      checkAgainAt = Date.now() + 5 * 60_000;
+      senderCheck = graph(base + '/' + phoneId + '?fields=id', { signal: AbortSignal.timeout(2000) })
+        .then(() => null, error => {
+          if (error.providerCode === 190) return error.providerSubcode === 463
+            ? 'The WhatsApp access token has expired. You can save your supplier now. Sending requires a renewed token.'
+            : 'Meta rejected the WhatsApp access token. You can save your supplier while the sender is reconnected.';
+          return 'Pankti could not verify the WhatsApp sender just now. You can still save your supplier.';
+        });
+    }
+    return senderCheck;
+  }
   return {
+    restockNotice,
     ready,
     phoneId,
     secret,

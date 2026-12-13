@@ -322,13 +322,13 @@ export function nightlyRestock(db, channel) {
         .sort({ day: -1 })
         .limit(1)
         .next();
-      return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, last };
+      return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderNotice: await channel.restockNotice?.() ?? null, last };
     },
     async configure(id, settings) {
       if (settings.enabled && !connected)
         throw httpError(
           503,
-          'Connect WhatsApp and approve both stock templates before enabling nightly orders.',
+          'Finish configuring the WhatsApp sender and restock template names before enabling nightly orders.',
         );
       await shops.updateOne({ _id: id }, { $set: { restock: settings } });
     },

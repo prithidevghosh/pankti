@@ -43,6 +43,7 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
       WHATSAPP_RESTOCK_VENDOR_TEMPLATE: 'purchase',
     },
     async (url, options) => {
+      if (url.endsWith('?fields=id')) return Response.json({ id: '123' });
       if (url.endsWith('/media')) {
         const pdf = options.body.get('file');
         files.push(pdf.name);
@@ -228,4 +229,22 @@ test('sample documents reach their intended role and sample receipts cannot chan
     assert.equal((await samples.findOne({ _id: reference })).delivery, 'delivered');
   }
   assert.equal(await db.collection('restock_reports').countDocuments(), 0);
+});
+
+test('Profile distinguishes missing template names from an expired sender token', async () => {
+  const config = { WHATSAPP_PHONE_NUMBER_ID: '123', WHATSAPP_ACCESS_TOKEN: 'test',
+    WHATSAPP_APP_SECRET: 'test', WHATSAPP_VERIFY_TOKEN: 'test', WHATSAPP_RESTOCK_OWNER_TEMPLATE: 'owner' };
+  let calls = 0;
+  const expired = async () => {
+    calls++;
+    return Response.json({ error: { code: 190, error_subcode: 463 } }, { status: 401 });
+  };
+  assert.match(await metaChannel(config, expired).restockNotice(), /template name for the supplier purchase order/);
+  assert.equal(calls, 0);
+  config.WHATSAPP_RESTOCK_VENDOR_TEMPLATE = 'vendor';
+  const channel = metaChannel(config, expired);
+  const results = await Promise.all([channel.restockNotice(), channel.restockNotice()]);
+  assert.ok(results.every(text => text.includes('access token has expired')));
+  assert.equal(calls, 1);
+  assert.equal(await metaChannel(config, async () => Response.json({ id: '123' })).restockNotice(), null);
 });
