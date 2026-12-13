@@ -1,0 +1,620 @@
+dataset,outlet,date,split,actual,production,tuned
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-17,earlier,33.000000,27.178957,24.150000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-18,earlier,26.000000,28.670807,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-19,earlier,17.000000,27.066910,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-20,earlier,15.000000,22.648476,22.950000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-21,earlier,21.000000,25.136433,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-22,earlier,27.000000,23.810343,24.650000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-23,earlier,13.000000,25.096355,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-24,final week,25.000000,22.323498,22.950000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-25,final week,102.000000,24.014099,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-26,final week,45.000000,27.828117,24.150000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-27,final week,16.000000,26.578674,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-28,final week,37.000000,24.462845,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-29,final week,26.000000,26.775587,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-30,final week,20.000000,26.514301,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-10,earlier,23.000000,29.400814,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-11,earlier,18.000000,29.137405,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-12,earlier,32.000000,25.297241,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-13,earlier,19.000000,28.682625,29.750000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-14,earlier,57.000000,25.341766,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-15,earlier,19.000000,30.211750,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-16,earlier,26.000000,27.642410,24.150000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-03,earlier,22.000000,33.454765,34.850000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-04,earlier,38.000000,32.735218,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-05,earlier,25.000000,31.174763,27.300000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-06,earlier,13.000000,30.118153,31.450000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-07,earlier,23.000000,24.955044,25.500000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-08,earlier,29.000000,27.131445,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-09,earlier,23.000000,28.778297,26.250000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-27,earlier,13.000000,55.451660,55.451660
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-28,earlier,27.000000,35.808502,33.600000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-29,earlier,24.000000,26.690128,27.200000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-30,earlier,34.000000,24.557384,25.500000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-31,earlier,104.000000,28.906824,27.300000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-01,earlier,111.000000,36.364681,31.500000
+Delhi,Aura Pizzas - DLF Phase 1,2025-01-02,earlier,25.000000,42.555859,36.750000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-20,earlier,41.000000,42.857433,37.800000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-21,earlier,69.000000,38.774921,33.600000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-22,earlier,29.000000,32.818439,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-23,earlier,35.000000,26.106731,27.200000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-24,earlier,37.000000,36.897202,31.500000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-25,earlier,26.000000,40.106277,36.750000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-26,earlier,88.000000,34.807232,31.500000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-13,earlier,56.000000,31.433496,27.300000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-14,earlier,117.000000,32.845604,33.150000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-15,earlier,27.000000,32.113583,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-16,earlier,33.000000,23.213890,23.100000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-17,earlier,30.000000,29.806335,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-18,earlier,30.000000,34.205624,31.500000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-19,earlier,53.000000,33.122051,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-06,earlier,58.000000,25.558250,25.200000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-07,earlier,39.000000,30.050047,28.350000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-08,earlier,39.000000,23.235737,19.950000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-09,earlier,18.000000,22.758482,19.950000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-10,earlier,27.000000,22.312523,19.950000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-11,earlier,27.000000,26.668442,25.200000
+Delhi,Aura Pizzas - DLF Phase 1,2024-12-12,earlier,31.000000,30.748793,28.350000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-17,earlier,64.000000,43.549343,39.900000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-18,earlier,77.000000,46.893936,47.600000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-19,earlier,60.000000,48.636826,51.000000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-20,earlier,24.000000,49.086327,42.000000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-21,earlier,47.000000,43.821629,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-22,earlier,59.000000,45.698166,40.950000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-23,earlier,41.000000,45.969631,39.900000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-24,final week,52.000000,47.670498,40.950000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-25,final week,199.000000,51.320339,53.550000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-26,final week,59.000000,51.114498,51.114498
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-27,final week,30.000000,47.395935,40.950000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-28,final week,43.000000,54.296314,49.350000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-29,final week,35.000000,43.467411,40.950000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-30,final week,29.000000,40.896545,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-10,earlier,69.000000,41.509201,39.900000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-11,earlier,52.000000,46.267365,47.600000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-12,earlier,52.000000,44.558235,43.050000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-13,earlier,28.000000,42.027382,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-14,earlier,102.000000,36.845421,33.600000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-15,earlier,43.000000,43.301834,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-16,earlier,40.000000,40.515007,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-03,earlier,19.000000,42.292244,42.500000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-04,earlier,54.000000,42.085075,42.500000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-05,earlier,41.000000,45.970062,43.050000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-06,earlier,28.000000,43.804459,43.050000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-07,earlier,33.000000,40.665073,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-08,earlier,32.000000,44.539082,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-09,earlier,38.000000,36.950619,37.400000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-27,earlier,30.000000,66.379616,58.800000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-28,earlier,63.000000,48.274109,50.150000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-29,earlier,50.000000,44.645599,42.000000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-30,earlier,42.000000,43.259018,43.050000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-31,earlier,119.000000,41.358150,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-01,earlier,125.000000,53.860039,51.450000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2025-01-02,earlier,26.000000,52.802094,45.150000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-18,earlier,39.000000,44.901058,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-19,earlier,44.000000,42.743958,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-20,earlier,67.000000,45.212620,39.900000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-21,earlier,121.000000,52.045349,54.400000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-22,earlier,8.000000,48.739540,51.000000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-25,earlier,96.000000,39.178040,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-26,earlier,109.000000,45.105862,38.850000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-11,earlier,31.000000,37.928307,32.550000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-12,earlier,25.000000,37.129398,32.550000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-13,earlier,43.000000,36.118923,32.550000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-14,earlier,197.000000,40.881733,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-15,earlier,49.000000,41.221081,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-16,earlier,76.000000,37.553719,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-17,earlier,73.000000,41.719002,36.750000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-04,earlier,38.000000,41.285614,35.700000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-05,earlier,25.000000,40.679634,35.700000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-06,earlier,58.000000,39.804478,41.650000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-07,earlier,56.000000,41.021389,35.700000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-08,earlier,59.000000,39.588223,35.700000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-09,earlier,24.000000,41.560844,35.700000
+Delhi,Aura Pizzas - Greater Kailash 2 (GK2),2024-12-10,earlier,35.000000,39.014000,33.600000
+Delhi,Aura Pizzas - Sector 135,2025-01-17,earlier,12.000000,15.808763,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-18,earlier,31.000000,15.886889,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-19,earlier,11.000000,16.385128,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-20,earlier,6.000000,15.446105,13.650000
+Delhi,Aura Pizzas - Sector 135,2025-01-21,earlier,31.000000,13.841417,12.600000
+Delhi,Aura Pizzas - Sector 135,2025-01-22,earlier,10.000000,15.871965,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-23,earlier,15.000000,15.462931,13.650000
+Delhi,Aura Pizzas - Sector 135,2025-01-24,final week,25.000000,16.585140,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-25,final week,50.000000,17.224749,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-26,final week,16.000000,18.624924,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-27,final week,11.000000,17.533541,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-28,final week,24.000000,16.766449,14.700000
+Delhi,Aura Pizzas - Sector 135,2025-01-29,final week,15.000000,17.586046,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-30,final week,10.000000,17.134882,15.750000
+Delhi,Aura Pizzas - Sector 135,2025-01-10,earlier,7.000000,17.583790,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-11,earlier,18.000000,15.235135,13.650000
+Delhi,Aura Pizzas - Sector 135,2025-01-12,earlier,16.000000,17.087246,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-13,earlier,22.000000,17.156786,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-14,earlier,64.000000,17.863375,18.700000
+Delhi,Aura Pizzas - Sector 135,2025-01-15,earlier,11.000000,20.191721,18.900000
+Delhi,Aura Pizzas - Sector 135,2025-01-16,earlier,12.000000,18.149069,18.700000
+Delhi,Aura Pizzas - Sector 135,2025-01-03,earlier,17.000000,19.698227,18.900000
+Delhi,Aura Pizzas - Sector 135,2025-01-04,earlier,8.000000,20.729147,18.900000
+Delhi,Aura Pizzas - Sector 135,2025-01-05,earlier,25.000000,17.573795,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-06,earlier,21.000000,19.400465,19.550000
+Delhi,Aura Pizzas - Sector 135,2025-01-07,earlier,10.000000,19.723400,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-08,earlier,12.000000,18.803879,18.803879
+Delhi,Aura Pizzas - Sector 135,2025-01-09,earlier,13.000000,18.268238,18.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-27,earlier,9.000000,23.720539,21.000000
+Delhi,Aura Pizzas - Sector 135,2024-12-28,earlier,21.000000,19.439051,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-29,earlier,21.000000,18.926121,17.850000
+Delhi,Aura Pizzas - Sector 135,2024-12-30,earlier,11.000000,19.777557,19.777557
+Delhi,Aura Pizzas - Sector 135,2024-12-31,earlier,48.000000,17.680424,17.850000
+Delhi,Aura Pizzas - Sector 135,2025-01-01,earlier,64.000000,19.387836,18.900000
+Delhi,Aura Pizzas - Sector 135,2025-01-02,earlier,15.000000,22.191771,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-20,earlier,20.000000,19.359566,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-21,earlier,35.000000,21.626472,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-22,earlier,18.000000,17.891928,17.850000
+Delhi,Aura Pizzas - Sector 135,2024-12-23,earlier,23.000000,16.696400,14.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-24,earlier,31.000000,19.358765,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-25,earlier,18.000000,20.633099,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-26,earlier,43.000000,20.798172,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-13,earlier,26.000000,20.587358,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-14,earlier,66.000000,21.037632,21.250000
+Delhi,Aura Pizzas - Sector 135,2024-12-15,earlier,17.000000,17.898430,18.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-16,earlier,22.000000,14.389535,14.450000
+Delhi,Aura Pizzas - Sector 135,2024-12-17,earlier,14.000000,18.332565,18.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-18,earlier,28.000000,18.628651,18.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-19,earlier,13.000000,20.998003,18.900000
+Delhi,Aura Pizzas - Sector 135,2024-12-06,earlier,9.000000,26.462183,23.100000
+Delhi,Aura Pizzas - Sector 135,2024-12-07,earlier,25.000000,22.906166,19.950000
+Delhi,Aura Pizzas - Sector 135,2024-12-08,earlier,20.000000,17.003120,17.850000
+Delhi,Aura Pizzas - Sector 135,2024-12-09,earlier,14.000000,16.530369,14.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-10,earlier,14.000000,17.392324,17.850000
+Delhi,Aura Pizzas - Sector 135,2024-12-11,earlier,37.000000,18.348488,18.700000
+Delhi,Aura Pizzas - Sector 135,2024-12-12,earlier,22.000000,21.402781,18.900000
+Delhi,Aura Pizzas - Sector 4,2025-01-17,earlier,72.000000,50.306496,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-18,earlier,77.000000,53.047615,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-19,earlier,58.000000,55.360641,56.100000
+Delhi,Aura Pizzas - Sector 4,2025-01-20,earlier,17.000000,53.518169,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-21,earlier,26.000000,43.990135,45.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-22,earlier,48.000000,43.260361,45.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-23,earlier,39.000000,48.482777,49.300000
+Delhi,Aura Pizzas - Sector 4,2025-01-24,final week,71.000000,46.867535,40.950000
+Delhi,Aura Pizzas - Sector 4,2025-01-25,final week,161.000000,54.667389,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-26,final week,68.000000,60.579964,57.750000
+Delhi,Aura Pizzas - Sector 4,2025-01-27,final week,36.000000,47.122715,49.300000
+Delhi,Aura Pizzas - Sector 4,2025-01-28,final week,40.000000,46.664509,40.950000
+Delhi,Aura Pizzas - Sector 4,2025-01-29,final week,40.000000,48.013180,40.950000
+Delhi,Aura Pizzas - Sector 4,2025-01-30,final week,51.000000,49.886074,51.850000
+Delhi,Aura Pizzas - Sector 4,2025-01-10,earlier,66.000000,44.734985,45.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-11,earlier,48.000000,54.015388,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-12,earlier,60.000000,49.903419,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-13,earlier,37.000000,51.282768,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-14,earlier,108.000000,43.818802,45.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-15,earlier,33.000000,53.960293,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-16,earlier,60.000000,47.250916,43.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-03,earlier,29.000000,44.271912,45.050000
+Delhi,Aura Pizzas - Sector 4,2025-01-04,earlier,48.000000,42.622120,42.622120
+Delhi,Aura Pizzas - Sector 4,2025-01-05,earlier,66.000000,45.921486,47.600000
+Delhi,Aura Pizzas - Sector 4,2025-01-06,earlier,47.000000,57.964081,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-07,earlier,25.000000,54.784035,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-08,earlier,47.000000,40.496307,42.500000
+Delhi,Aura Pizzas - Sector 4,2025-01-09,earlier,41.000000,47.418388,49.300000
+Delhi,Aura Pizzas - Sector 4,2024-12-27,earlier,15.000000,85.797775,81.900000
+Delhi,Aura Pizzas - Sector 4,2024-12-28,earlier,44.000000,52.315651,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-29,earlier,53.000000,44.508930,45.050000
+Delhi,Aura Pizzas - Sector 4,2024-12-30,earlier,55.000000,37.459068,32.550000
+Delhi,Aura Pizzas - Sector 4,2024-12-31,earlier,164.000000,45.775982,47.600000
+Delhi,Aura Pizzas - Sector 4,2025-01-01,earlier,182.000000,53.628670,49.350000
+Delhi,Aura Pizzas - Sector 4,2025-01-02,earlier,34.000000,72.351906,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-20,earlier,78.000000,54.879513,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-21,earlier,47.000000,63.266899,55.650000
+Delhi,Aura Pizzas - Sector 4,2024-12-22,earlier,61.000000,42.118973,42.000000
+Delhi,Aura Pizzas - Sector 4,2024-12-23,earlier,53.000000,35.669689,32.550000
+Delhi,Aura Pizzas - Sector 4,2024-12-24,earlier,58.000000,44.514091,45.050000
+Delhi,Aura Pizzas - Sector 4,2024-12-25,earlier,85.000000,49.018780,49.300000
+Delhi,Aura Pizzas - Sector 4,2024-12-26,earlier,103.000000,59.332870,52.500000
+Delhi,Aura Pizzas - Sector 4,2024-12-13,earlier,83.000000,49.017452,49.300000
+Delhi,Aura Pizzas - Sector 4,2024-12-14,earlier,192.000000,55.759274,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-15,earlier,56.000000,50.122093,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-16,earlier,32.000000,32.665375,34.000000
+Delhi,Aura Pizzas - Sector 4,2024-12-17,earlier,32.000000,38.999649,33.600000
+Delhi,Aura Pizzas - Sector 4,2024-12-18,earlier,35.000000,42.449558,36.750000
+Delhi,Aura Pizzas - Sector 4,2024-12-19,earlier,57.000000,44.650448,46.750000
+Delhi,Aura Pizzas - Sector 4,2024-12-06,earlier,57.000000,51.681324,45.150000
+Delhi,Aura Pizzas - Sector 4,2024-12-07,earlier,55.000000,55.977238,49.350000
+Delhi,Aura Pizzas - Sector 4,2024-12-08,earlier,47.000000,45.243481,42.000000
+Delhi,Aura Pizzas - Sector 4,2024-12-09,earlier,21.000000,37.910759,36.750000
+Delhi,Aura Pizzas - Sector 4,2024-12-10,earlier,33.000000,37.085251,36.750000
+Delhi,Aura Pizzas - Sector 4,2024-12-11,earlier,31.000000,41.852589,36.750000
+Delhi,Aura Pizzas - Sector 4,2024-12-12,earlier,45.000000,44.700520,46.750000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-23,earlier,19.000000,12.286787,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-24,earlier,17.000000,11.726423,10.500000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-25,earlier,20.000000,12.864399,12.864399
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-26,earlier,40.000000,13.985552,13.650000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-27,earlier,3.000000,16.262117,16.262117
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-28,earlier,12.000000,11.900214,11.900214
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-29,earlier,10.000000,12.501991,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-30,final week,8.000000,12.651902,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-31,final week,34.000000,11.237429,10.500000
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-01,final week,35.000000,12.358205,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-02,final week,9.000000,13.787077,12.600000
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-03,final week,18.000000,12.180109,10.500000
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-04,final week,11.000000,13.124614,12.600000
+Delhi,Aura Pizzas - Vasant Kunj,2025-01-05,final week,6.000000,12.554821,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-16,earlier,12.000000,9.992139,9.450000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-17,earlier,19.000000,9.756899,10.200000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-18,earlier,16.000000,11.814101,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-19,earlier,3.000000,12.816401,11.550000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-20,earlier,11.000000,8.040541,8.040541
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-21,earlier,14.000000,10.065359,10.200000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-22,earlier,36.000000,10.494446,10.494446
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-09,earlier,4.000000,9.560069,9.450000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-10,earlier,18.000000,6.590964,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-11,earlier,4.000000,8.286572,8.500000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-12,earlier,22.000000,7.021845,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-13,earlier,11.000000,7.709130,7.709130
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-14,earlier,24.000000,8.923831,9.350000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-15,earlier,16.000000,9.846357,9.450000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-02,earlier,13.000000,7.481041,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-03,earlier,46.000000,8.472204,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-04,earlier,15.000000,10.656425,11.050000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-05,earlier,6.000000,10.135925,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-06,earlier,4.000000,9.179674,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-07,earlier,18.000000,6.974987,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-08,earlier,19.000000,8.073065,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-25,earlier,3.000000,8.639934,8.639934
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-26,earlier,5.000000,6.712387,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-27,earlier,38.000000,7.453276,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-28,earlier,5.000000,8.367970,8.500000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-29,earlier,6.000000,6.990022,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-30,earlier,13.000000,6.456383,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-12-01,earlier,10.000000,5.809593,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-18,earlier,6.000000,7.963027,7.963027
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-19,earlier,1.000000,7.192060,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-20,earlier,6.000000,6.867466,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-21,earlier,13.000000,7.129458,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-22,earlier,8.000000,8.401417,8.500000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-23,earlier,62.000000,9.764647,8.400000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-24,earlier,6.000000,10.249550,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-11,earlier,10.000000,9.057442,9.350000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-12,earlier,10.000000,9.857740,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-13,earlier,6.000000,7.433093,7.650000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-14,earlier,18.000000,7.139850,6.300000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-15,earlier,63.000000,7.798998,5.250000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-16,earlier,20.000000,8.918930,9.350000
+Delhi,Aura Pizzas - Vasant Kunj,2024-11-17,earlier,6.000000,8.698897,5.250000
+Delhi,Swaad - DLF Phase 1,2025-01-17,earlier,3.000000,7.879395,7.879395
+Delhi,Swaad - DLF Phase 1,2025-01-18,earlier,9.000000,6.114799,5.250000
+Delhi,Swaad - DLF Phase 1,2025-01-19,earlier,2.000000,7.877436,7.877436
+Delhi,Swaad - DLF Phase 1,2025-01-20,earlier,55.000000,5.037180,7.650000
+Delhi,Swaad - DLF Phase 1,2025-01-21,earlier,13.000000,9.219086,8.400000
+Delhi,Swaad - DLF Phase 1,2025-01-22,earlier,13.000000,8.165814,8.500000
+Delhi,Swaad - DLF Phase 1,2025-01-23,earlier,11.000000,10.054513,9.450000
+Delhi,Swaad - DLF Phase 1,2025-01-24,final week,10.000000,10.098432,9.450000
+Delhi,Swaad - DLF Phase 1,2025-01-25,final week,11.000000,10.260392,9.450000
+Delhi,Swaad - DLF Phase 1,2025-01-26,final week,9.000000,10.915331,9.450000
+Delhi,Swaad - DLF Phase 1,2025-01-27,final week,7.000000,9.707747,9.450000
+Delhi,Swaad - DLF Phase 1,2025-01-28,final week,6.000000,8.237778,8.237778
+Delhi,Swaad - DLF Phase 1,2025-01-29,final week,7.000000,7.841745,7.841745
+Delhi,Swaad - DLF Phase 1,2025-01-30,final week,8.000000,8.248909,8.248909
+Delhi,Swaad - DLF Phase 1,2025-01-09,earlier,8.000000,6.919539,6.919539
+Delhi,Swaad - DLF Phase 1,2025-01-10,earlier,8.000000,7.567161,7.650000
+Delhi,Swaad - DLF Phase 1,2025-01-12,earlier,14.000000,7.303624,7.650000
+Delhi,Swaad - DLF Phase 1,2025-01-13,earlier,9.000000,8.822862,8.400000
+Delhi,Swaad - DLF Phase 1,2025-01-14,earlier,9.000000,7.658019,7.350000
+Delhi,Swaad - DLF Phase 1,2025-01-15,earlier,9.000000,8.712621,8.712621
+Delhi,Swaad - DLF Phase 1,2025-01-16,earlier,6.000000,8.924625,8.400000
+Delhi,Swaad - DLF Phase 1,2025-01-02,earlier,10.000000,8.404299,8.500000
+Delhi,Swaad - DLF Phase 1,2025-01-03,earlier,8.000000,8.616582,8.616582
+Delhi,Swaad - DLF Phase 1,2025-01-04,earlier,5.000000,7.417534,7.650000
+Delhi,Swaad - DLF Phase 1,2025-01-05,earlier,8.000000,6.226567,6.226567
+Delhi,Swaad - DLF Phase 1,2025-01-06,earlier,8.000000,8.723881,8.723881
+Delhi,Swaad - DLF Phase 1,2025-01-07,earlier,7.000000,7.689132,7.689132
+Delhi,Swaad - DLF Phase 1,2025-01-08,earlier,6.000000,7.495496,7.650000
+Delhi,Swaad - DLF Phase 1,2024-12-26,earlier,12.000000,12.381270,12.381270
+Delhi,Swaad - DLF Phase 1,2024-12-27,earlier,11.000000,11.615658,11.900000
+Delhi,Swaad - DLF Phase 1,2024-12-28,earlier,6.000000,11.533569,10.500000
+Delhi,Swaad - DLF Phase 1,2024-12-29,earlier,6.000000,10.056724,9.450000
+Delhi,Swaad - DLF Phase 1,2024-12-30,earlier,4.000000,8.623135,8.623135
+Delhi,Swaad - DLF Phase 1,2024-12-31,earlier,5.000000,8.789604,8.789604
+Delhi,Swaad - DLF Phase 1,2025-01-01,earlier,10.000000,8.028839,8.028839
+Delhi,Swaad - DLF Phase 1,2024-12-19,earlier,7.000000,17.557787,17.850000
+Delhi,Swaad - DLF Phase 1,2024-12-20,earlier,27.000000,12.245114,12.245114
+Delhi,Swaad - DLF Phase 1,2024-12-21,earlier,15.000000,12.448246,12.750000
+Delhi,Swaad - DLF Phase 1,2024-12-22,earlier,10.000000,12.563421,12.750000
+Delhi,Swaad - DLF Phase 1,2024-12-23,earlier,2.000000,11.674474,11.900000
+Delhi,Swaad - DLF Phase 1,2024-12-24,earlier,3.000000,11.002686,9.450000
+Delhi,Swaad - DLF Phase 1,2024-12-25,earlier,12.000000,11.436928,10.500000
+Delhi,Swaad - DLF Phase 1,2024-12-12,earlier,8.000000,11.921795,10.500000
+Delhi,Swaad - DLF Phase 1,2024-12-13,earlier,48.000000,11.994185,11.994185
+Delhi,Swaad - DLF Phase 1,2024-12-14,earlier,21.000000,13.350866,13.600000
+Delhi,Swaad - DLF Phase 1,2024-12-15,earlier,3.000000,12.384174,12.384174
+Delhi,Swaad - DLF Phase 1,2024-12-16,earlier,9.000000,11.049658,9.450000
+Delhi,Swaad - DLF Phase 1,2024-12-17,earlier,14.000000,11.353971,11.900000
+Delhi,Swaad - DLF Phase 1,2024-12-18,earlier,17.000000,12.786420,12.600000
+Delhi,Swaad - DLF Phase 1,2024-12-05,earlier,10.000000,11.854908,11.900000
+Delhi,Swaad - DLF Phase 1,2024-12-06,earlier,12.000000,11.999660,11.999660
+Delhi,Swaad - DLF Phase 1,2024-12-07,earlier,15.000000,12.600672,12.600000
+Delhi,Swaad - DLF Phase 1,2024-12-08,earlier,20.000000,12.835926,12.600000
+Delhi,Swaad - DLF Phase 1,2024-12-09,earlier,6.000000,13.069606,12.600000
+Delhi,Swaad - DLF Phase 1,2024-12-10,earlier,13.000000,11.141436,11.141436
+Delhi,Swaad - DLF Phase 1,2024-12-11,earlier,10.000000,12.184515,12.750000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-17,earlier,33.000000,27.723993,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-18,earlier,38.000000,28.186758,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-19,earlier,32.000000,25.707333,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-20,earlier,87.000000,27.148796,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-21,earlier,24.000000,27.719992,28.050000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-22,earlier,15.000000,27.965599,24.150000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-23,earlier,24.000000,25.865316,26.350000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-24,final week,28.000000,27.927784,28.050000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-25,final week,27.000000,28.467493,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-26,final week,29.000000,26.812595,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-27,final week,10.000000,26.341309,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-28,final week,31.000000,21.900320,22.950000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-29,final week,26.000000,25.767632,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-30,final week,22.000000,28.076286,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-10,earlier,27.000000,29.173122,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-11,earlier,26.000000,26.479492,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-12,earlier,22.000000,27.778154,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-13,earlier,22.000000,25.956024,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-14,earlier,23.000000,25.114994,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-15,earlier,23.000000,28.048454,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-16,earlier,29.000000,27.218914,27.218914
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-03,earlier,30.000000,26.444397,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-04,earlier,36.000000,26.914015,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-05,earlier,30.000000,25.822472,26.350000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-06,earlier,15.000000,32.766270,31.500000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-07,earlier,27.000000,27.642147,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-08,earlier,20.000000,27.912476,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-09,earlier,39.000000,26.623499,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-27,earlier,31.000000,28.929684,26.250000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-28,earlier,31.000000,27.395124,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-29,earlier,19.000000,26.913254,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-30,earlier,19.000000,25.841629,26.350000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-31,earlier,22.000000,41.988224,36.750000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-01,earlier,38.000000,24.546120,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2025-01-02,earlier,29.000000,27.915228,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-20,earlier,30.000000,27.129465,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-21,earlier,37.000000,27.868557,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-22,earlier,23.000000,29.168373,27.300000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-23,earlier,35.000000,25.303223,24.150000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-24,earlier,12.000000,29.827112,28.350000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-25,earlier,35.000000,43.857929,38.850000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-26,earlier,26.000000,26.602726,26.250000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-13,earlier,93.000000,27.836369,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-14,earlier,32.000000,28.166939,28.166939
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-15,earlier,26.000000,26.667822,27.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-16,earlier,27.000000,28.350138,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-17,earlier,16.000000,26.565231,23.100000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-18,earlier,37.000000,24.652548,24.652548
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-19,earlier,45.000000,30.428818,26.250000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-06,earlier,24.000000,27.516693,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-07,earlier,40.000000,27.915764,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-08,earlier,17.000000,29.722973,26.250000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-09,earlier,28.000000,26.770699,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-10,earlier,22.000000,27.495777,28.050000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-11,earlier,19.000000,26.803829,25.200000
+Delhi,Swaad - Greater Kailash 2 (GK2),2024-12-12,earlier,30.000000,25.748465,22.050000
+Delhi,Swaad - Sector 135,2025-01-16,earlier,2.000000,7.701064,11.050000
+Delhi,Swaad - Sector 135,2025-01-17,earlier,5.000000,7.638097,11.900000
+Delhi,Swaad - Sector 135,2025-01-18,earlier,6.000000,6.889298,6.889298
+Delhi,Swaad - Sector 135,2025-01-19,earlier,5.000000,6.235543,6.235543
+Delhi,Swaad - Sector 135,2025-01-20,earlier,16.000000,6.670196,6.300000
+Delhi,Swaad - Sector 135,2025-01-21,earlier,6.000000,6.731366,6.300000
+Delhi,Swaad - Sector 135,2025-01-22,earlier,5.000000,6.942986,5.250000
+Delhi,Swaad - Sector 135,2025-01-23,final week,6.000000,6.338309,6.300000
+Delhi,Swaad - Sector 135,2025-01-24,final week,6.000000,6.523290,5.250000
+Delhi,Swaad - Sector 135,2025-01-25,final week,6.000000,6.544697,6.300000
+Delhi,Swaad - Sector 135,2025-01-26,final week,15.000000,6.396455,5.250000
+Delhi,Swaad - Sector 135,2025-01-28,final week,2.000000,8.753798,5.250000
+Delhi,Swaad - Sector 135,2025-01-29,final week,13.000000,4.750555,4.750555
+Delhi,Swaad - Sector 135,2025-01-30,final week,2.000000,8.053956,5.250000
+Delhi,Swaad - Sector 135,2024-10-20,earlier,4.000000,9.885131,9.450000
+Delhi,Swaad - Sector 135,2024-10-21,earlier,4.000000,6.875267,6.300000
+Delhi,Swaad - Sector 135,2024-10-22,earlier,7.000000,6.027691,6.027691
+Delhi,Swaad - Sector 135,2024-10-23,earlier,51.000000,6.682482,6.300000
+Delhi,Swaad - Sector 135,2024-10-24,earlier,8.000000,8.263155,7.350000
+Delhi,Swaad - Sector 135,2024-10-25,earlier,54.000000,6.840911,6.300000
+Delhi,Swaad - Sector 135,2024-10-26,earlier,20.000000,8.968482,9.350000
+Delhi,Swaad - Sector 135,2024-10-13,earlier,2.000000,5.516313,5.250000
+Delhi,Swaad - Sector 135,2024-10-14,earlier,6.000000,4.253421,4.200000
+Delhi,Swaad - Sector 135,2024-10-15,earlier,15.000000,5.066157,5.100000
+Delhi,Swaad - Sector 135,2024-10-16,earlier,7.000000,6.132360,6.132360
+Delhi,Swaad - Sector 135,2024-10-17,earlier,18.000000,5.686201,5.950000
+Delhi,Swaad - Sector 135,2024-10-18,earlier,16.000000,6.731698,6.300000
+Delhi,Swaad - Sector 135,2024-10-19,earlier,46.000000,7.513608,7.350000
+Delhi,Swaad - Sector 135,2024-10-05,earlier,4.000000,3.818312,3.818312
+Delhi,Swaad - Sector 135,2024-10-06,earlier,1.000000,4.290618,4.200000
+Delhi,Swaad - Sector 135,2024-10-07,earlier,1.000000,3.220120,3.150000
+Delhi,Swaad - Sector 135,2024-10-09,earlier,7.000000,2.874670,2.874670
+Delhi,Swaad - Sector 135,2024-10-10,earlier,4.000000,4.377803,4.200000
+Delhi,Swaad - Sector 135,2024-10-11,earlier,4.000000,4.391854,4.200000
+Delhi,Swaad - Sector 135,2024-10-12,earlier,11.000000,4.404059,4.200000
+Delhi,Swaad - Sector 135,2024-09-28,earlier,9.000000,6.619964,6.300000
+Delhi,Swaad - Sector 135,2024-09-29,earlier,7.000000,6.955206,6.300000
+Delhi,Swaad - Sector 135,2024-09-30,earlier,10.000000,6.935102,6.300000
+Delhi,Swaad - Sector 135,2024-10-01,earlier,4.000000,7.356524,6.300000
+Delhi,Swaad - Sector 135,2024-10-02,earlier,7.000000,6.741290,6.300000
+Delhi,Swaad - Sector 135,2024-10-03,earlier,2.000000,6.052700,6.052700
+Delhi,Swaad - Sector 135,2024-10-04,earlier,1.000000,4.991590,5.100000
+Delhi,Swaad - Sector 135,2024-09-21,earlier,34.000000,5.259270,5.250000
+Delhi,Swaad - Sector 135,2024-09-22,earlier,1.000000,7.307988,6.300000
+Delhi,Swaad - Sector 135,2024-09-23,earlier,6.000000,4.653286,4.653286
+Delhi,Swaad - Sector 135,2024-09-24,earlier,6.000000,5.516191,5.250000
+Delhi,Swaad - Sector 135,2024-09-25,earlier,18.000000,5.755166,5.250000
+Delhi,Swaad - Sector 135,2024-09-26,earlier,13.000000,6.491356,6.300000
+Delhi,Swaad - Sector 135,2024-09-27,earlier,6.000000,6.909467,6.300000
+Delhi,Swaad - Sector 4,2025-01-17,earlier,25.000000,15.148727,13.650000
+Delhi,Swaad - Sector 4,2025-01-18,earlier,11.000000,17.786070,15.750000
+Delhi,Swaad - Sector 4,2025-01-19,earlier,26.000000,14.803053,13.650000
+Delhi,Swaad - Sector 4,2025-01-20,earlier,71.000000,18.804131,17.850000
+Delhi,Swaad - Sector 4,2025-01-21,earlier,16.000000,16.473013,14.700000
+Delhi,Swaad - Sector 4,2025-01-22,earlier,7.000000,16.270916,14.700000
+Delhi,Swaad - Sector 4,2025-01-23,earlier,17.000000,13.242336,13.600000
+Delhi,Swaad - Sector 4,2025-01-24,final week,17.000000,19.085632,17.850000
+Delhi,Swaad - Sector 4,2025-01-25,final week,17.000000,15.593558,14.700000
+Delhi,Swaad - Sector 4,2025-01-26,final week,30.000000,16.018986,14.700000
+Delhi,Swaad - Sector 4,2025-01-27,final week,13.000000,17.668526,15.750000
+Delhi,Swaad - Sector 4,2025-01-28,final week,17.000000,17.949974,15.750000
+Delhi,Swaad - Sector 4,2025-01-29,final week,12.000000,16.519299,14.700000
+Delhi,Swaad - Sector 4,2025-01-30,final week,15.000000,16.472288,14.700000
+Delhi,Swaad - Sector 4,2025-01-10,earlier,4.000000,16.782623,14.700000
+Delhi,Swaad - Sector 4,2025-01-11,earlier,26.000000,10.674657,11.050000
+Delhi,Swaad - Sector 4,2025-01-12,earlier,15.000000,17.531822,17.850000
+Delhi,Swaad - Sector 4,2025-01-13,earlier,9.000000,13.700276,13.650000
+Delhi,Swaad - Sector 4,2025-01-14,earlier,13.000000,14.329014,12.600000
+Delhi,Swaad - Sector 4,2025-01-15,earlier,24.000000,12.581978,12.750000
+Delhi,Swaad - Sector 4,2025-01-16,earlier,21.000000,15.795481,13.650000
+Delhi,Swaad - Sector 4,2025-01-03,earlier,7.000000,16.945381,17.000000
+Delhi,Swaad - Sector 4,2025-01-04,earlier,33.000000,15.028446,14.700000
+Delhi,Swaad - Sector 4,2025-01-05,earlier,7.000000,15.963796,14.700000
+Delhi,Swaad - Sector 4,2025-01-06,earlier,13.000000,18.709877,17.850000
+Delhi,Swaad - Sector 4,2025-01-07,earlier,3.000000,13.970663,12.600000
+Delhi,Swaad - Sector 4,2025-01-08,earlier,24.000000,16.346813,14.700000
+Delhi,Swaad - Sector 4,2025-01-09,earlier,14.000000,12.100303,12.100303
+Delhi,Swaad - Sector 4,2024-12-27,earlier,33.000000,16.752415,17.000000
+Delhi,Swaad - Sector 4,2024-12-28,earlier,17.000000,18.043240,15.750000
+Delhi,Swaad - Sector 4,2024-12-29,earlier,19.000000,17.381937,17.850000
+Delhi,Swaad - Sector 4,2024-12-30,earlier,8.000000,18.166962,17.850000
+Delhi,Swaad - Sector 4,2024-12-31,earlier,28.000000,16.504894,14.700000
+Delhi,Swaad - Sector 4,2025-01-01,earlier,15.000000,17.940914,17.850000
+Delhi,Swaad - Sector 4,2025-01-02,earlier,12.000000,17.718565,15.750000
+Delhi,Swaad - Sector 4,2024-12-20,earlier,18.000000,16.729563,17.000000
+Delhi,Swaad - Sector 4,2024-12-21,earlier,17.000000,16.327126,14.700000
+Delhi,Swaad - Sector 4,2024-12-22,earlier,14.000000,16.137022,14.700000
+Delhi,Swaad - Sector 4,2024-12-23,earlier,21.000000,14.987402,14.700000
+Delhi,Swaad - Sector 4,2024-12-24,earlier,12.000000,16.876516,14.700000
+Delhi,Swaad - Sector 4,2024-12-25,earlier,24.000000,16.458511,17.000000
+Delhi,Swaad - Sector 4,2024-12-26,earlier,16.000000,16.643433,14.700000
+Delhi,Swaad - Sector 4,2024-12-13,earlier,49.000000,16.864044,17.000000
+Delhi,Swaad - Sector 4,2024-12-14,earlier,16.000000,18.831165,17.850000
+Delhi,Swaad - Sector 4,2024-12-15,earlier,20.000000,16.264778,14.700000
+Delhi,Swaad - Sector 4,2024-12-16,earlier,14.000000,17.192326,14.700000
+Delhi,Swaad - Sector 4,2024-12-17,earlier,7.000000,15.782183,14.700000
+Delhi,Swaad - Sector 4,2024-12-18,earlier,20.000000,14.891537,14.700000
+Delhi,Swaad - Sector 4,2024-12-19,earlier,23.000000,16.781101,14.700000
+Delhi,Swaad - Sector 4,2024-12-06,earlier,24.000000,15.455395,15.455395
+Delhi,Swaad - Sector 4,2024-12-07,earlier,29.000000,15.696799,14.700000
+Delhi,Swaad - Sector 4,2024-12-08,earlier,7.000000,16.290951,14.700000
+Delhi,Swaad - Sector 4,2024-12-09,earlier,14.000000,14.420510,14.450000
+Delhi,Swaad - Sector 4,2024-12-10,earlier,12.000000,15.872576,14.700000
+Delhi,Swaad - Sector 4,2024-12-11,earlier,27.000000,14.289111,14.450000
+Delhi,Swaad - Sector 4,2024-12-12,earlier,31.000000,16.034870,14.700000
+Delhi,Swaad - Shahdara,2024-12-26,earlier,10.000000,6.697281,6.300000
+Delhi,Swaad - Shahdara,2024-12-27,earlier,11.000000,7.692265,7.350000
+Delhi,Swaad - Shahdara,2024-12-28,earlier,5.000000,8.463091,7.350000
+Delhi,Swaad - Shahdara,2024-12-29,earlier,2.000000,7.157029,7.157029
+Delhi,Swaad - Shahdara,2024-12-30,earlier,2.000000,4.986131,5.100000
+Delhi,Swaad - Shahdara,2024-12-31,earlier,17.000000,4.392614,4.392614
+Delhi,Swaad - Shahdara,2025-01-01,earlier,5.000000,7.320120,6.300000
+Delhi,Swaad - Shahdara,2025-01-02,final week,11.000000,6.926737,6.300000
+Delhi,Swaad - Shahdara,2025-01-03,final week,4.000000,7.662883,7.350000
+Delhi,Swaad - Shahdara,2025-01-04,final week,18.000000,7.004962,6.300000
+Delhi,Swaad - Shahdara,2025-01-05,final week,5.000000,8.186200,7.350000
+Delhi,Swaad - Shahdara,2025-01-06,final week,3.000000,7.422213,7.350000
+Delhi,Swaad - Shahdara,2025-01-07,final week,6.000000,6.791681,6.300000
+Delhi,Swaad - Shahdara,2025-01-08,final week,3.000000,6.805410,6.300000
+Delhi,Swaad - Shahdara,2024-12-19,earlier,7.000000,9.963102,9.450000
+Delhi,Swaad - Shahdara,2024-12-20,earlier,12.000000,8.501108,7.350000
+Delhi,Swaad - Shahdara,2024-12-21,earlier,13.000000,9.481664,8.400000
+Delhi,Swaad - Shahdara,2024-12-22,earlier,11.000000,9.997313,10.200000
+Delhi,Swaad - Shahdara,2024-12-23,earlier,2.000000,9.529922,8.400000
+Delhi,Swaad - Shahdara,2024-12-24,earlier,5.000000,7.220645,6.300000
+Delhi,Swaad - Shahdara,2024-12-25,earlier,3.000000,7.282511,6.300000
+Delhi,Swaad - Shahdara,2024-12-12,earlier,18.000000,6.310780,6.300000
+Delhi,Swaad - Shahdara,2024-12-13,earlier,28.000000,7.421203,7.650000
+Delhi,Swaad - Shahdara,2024-12-14,earlier,17.000000,9.371045,9.371045
+Delhi,Swaad - Shahdara,2024-12-15,earlier,8.000000,10.169044,10.200000
+Delhi,Swaad - Shahdara,2024-12-16,earlier,7.000000,8.664238,8.400000
+Delhi,Swaad - Shahdara,2024-12-17,earlier,7.000000,8.775755,8.775755
+Delhi,Swaad - Shahdara,2024-12-18,earlier,14.000000,9.004836,8.400000
+Delhi,Swaad - Shahdara,2024-12-05,earlier,15.000000,5.321926,5.250000
+Delhi,Swaad - Shahdara,2024-12-06,earlier,5.000000,7.528867,7.650000
+Delhi,Swaad - Shahdara,2024-12-07,earlier,2.000000,6.706344,6.300000
+Delhi,Swaad - Shahdara,2024-12-08,earlier,12.000000,5.442997,5.250000
+Delhi,Swaad - Shahdara,2024-12-09,earlier,4.000000,6.519010,6.800000
+Delhi,Swaad - Shahdara,2024-12-10,earlier,6.000000,6.106657,5.250000
+Delhi,Swaad - Shahdara,2024-12-11,earlier,5.000000,6.431794,6.300000
+Delhi,Swaad - Shahdara,2024-11-28,earlier,3.000000,5.541252,5.250000
+Delhi,Swaad - Shahdara,2024-11-29,earlier,17.000000,5.605484,5.250000
+Delhi,Swaad - Shahdara,2024-11-30,earlier,20.000000,8.765068,8.765068
+Delhi,Swaad - Shahdara,2024-12-01,earlier,4.000000,10.917669,9.450000
+Delhi,Swaad - Shahdara,2024-12-02,earlier,8.000000,6.815766,6.300000
+Delhi,Swaad - Shahdara,2024-12-03,earlier,5.000000,6.986020,6.300000
+Delhi,Swaad - Shahdara,2024-12-04,earlier,5.000000,5.361436,5.250000
+Delhi,Swaad - Shahdara,2024-11-21,earlier,6.000000,5.867509,5.950000
+Delhi,Swaad - Shahdara,2024-11-22,earlier,4.000000,6.284457,6.284457
+Delhi,Swaad - Shahdara,2024-11-23,earlier,6.000000,5.656277,5.250000
+Delhi,Swaad - Shahdara,2024-11-24,earlier,11.000000,6.543880,6.300000
+Delhi,Swaad - Shahdara,2024-11-25,earlier,22.000000,7.505202,7.650000
+Delhi,Swaad - Shahdara,2024-11-26,earlier,10.000000,10.845195,9.450000
+Delhi,Swaad - Shahdara,2024-11-27,earlier,1.000000,9.000410,9.350000
+Delhi,Swaad - Shahdara,2024-11-14,earlier,2.000000,8.586615,8.586615
+Delhi,Swaad - Shahdara,2024-11-15,earlier,5.000000,5.279391,7.650000
+Delhi,Swaad - Shahdara,2024-11-16,earlier,2.000000,4.708394,8.500000
+Delhi,Swaad - Shahdara,2024-11-17,earlier,9.000000,3.450159,22.100000
+Delhi,Swaad - Shahdara,2024-11-18,earlier,6.000000,5.753687,8.500000
+Delhi,Swaad - Shahdara,2024-11-19,earlier,18.000000,6.048985,6.048985
+Delhi,Swaad - Shahdara,2024-11-20,earlier,3.000000,9.582244,9.450000
+Kolkata,Royale Place,2025-03-18,earlier,16.000000,18.227024,15.750000
+Kolkata,Royale Place,2025-03-19,earlier,5.000000,19.462687,16.800000
+Kolkata,Royale Place,2025-03-20,earlier,27.000000,12.430158,12.430158
+Kolkata,Royale Place,2025-03-21,earlier,1.000000,18.748951,16.800000
+Kolkata,Royale Place,2025-03-22,earlier,4.000000,9.599972,9.450000
+Kolkata,Royale Place,2025-03-23,earlier,50.000000,6.986137,6.300000
+Kolkata,Royale Place,2025-03-25,final week,25.000000,7.737649,7.350000
+Kolkata,Royale Place,2025-03-26,final week,2.000000,11.577726,11.900000
+Kolkata,Royale Place,2025-03-27,final week,2.000000,5.176685,5.176685
+Kolkata,Royale Place,2025-03-28,final week,9.000000,3.537702,3.150000
+Kolkata,Royale Place,2025-03-29,final week,35.000000,5.066634,5.100000
+Kolkata,Royale Place,2025-03-30,final week,51.000000,11.305012,11.305012
+Kolkata,Royale Place,2025-03-31,final week,20.000000,18.472921,15.750000
+Kolkata,Royale Place,2025-03-11,earlier,18.000000,15.200484,13.650000
+Kolkata,Royale Place,2025-03-12,earlier,3.000000,18.780039,16.800000
+Kolkata,Royale Place,2025-03-14,earlier,79.000000,10.115889,9.450000
+Kolkata,Royale Place,2025-03-15,earlier,18.000000,27.138226,28.050000
+Kolkata,Royale Place,2025-03-16,earlier,6.000000,26.022440,26.022440
+Kolkata,Royale Place,2025-03-17,earlier,12.000000,21.071953,18.900000
+Kolkata,Royale Place,2025-03-04,earlier,23.000000,17.845772,16.800000
+Kolkata,Royale Place,2025-03-05,earlier,7.000000,19.117809,19.550000
+Kolkata,Royale Place,2025-03-06,earlier,9.000000,15.733356,14.700000
+Kolkata,Royale Place,2025-03-07,earlier,15.000000,17.167456,14.700000
+Kolkata,Royale Place,2025-03-08,earlier,33.000000,21.887150,21.000000
+Kolkata,Royale Place,2025-03-09,earlier,13.000000,30.687454,30.450000
+Kolkata,Royale Place,2025-03-10,earlier,3.000000,30.711365,31.450000
+Kolkata,Royale Place,2025-02-25,earlier,25.000000,24.961086,25.500000
+Kolkata,Royale Place,2025-02-26,earlier,35.000000,25.324057,25.500000
+Kolkata,Royale Place,2025-02-27,earlier,16.000000,25.810471,25.200000
+Kolkata,Royale Place,2025-02-28,earlier,36.000000,21.695782,21.695782
+Kolkata,Royale Place,2025-03-01,earlier,44.000000,25.188751,26.350000
+Kolkata,Royale Place,2025-03-02,earlier,16.000000,24.755157,25.500000
+Kolkata,Royale Place,2025-03-03,earlier,22.000000,15.852945,13.650000
+Kolkata,Royale Place,2025-02-18,earlier,28.000000,11.493455,11.900000
+Kolkata,Royale Place,2025-02-19,earlier,37.000000,15.917960,14.700000
+Kolkata,Royale Place,2025-02-20,earlier,49.000000,21.169922,21.000000
+Kolkata,Royale Place,2025-02-21,earlier,29.000000,25.430117,25.500000
+Kolkata,Royale Place,2025-02-22,earlier,31.000000,26.107931,26.107931
+Kolkata,Royale Place,2025-02-23,earlier,66.000000,25.214722,26.350000
+Kolkata,Royale Place,2025-02-24,earlier,10.000000,33.224388,28.350000
+Kolkata,Royale Place,2025-02-11,earlier,7.000000,12.641327,12.600000
+Kolkata,Royale Place,2025-02-12,earlier,14.000000,16.288620,16.288620
+Kolkata,Royale Place,2025-02-13,earlier,2.000000,16.387508,14.700000
+Kolkata,Royale Place,2025-02-14,earlier,5.000000,10.360067,10.360067
+Kolkata,Royale Place,2025-02-15,earlier,17.000000,6.480305,6.800000
+Kolkata,Royale Place,2025-02-16,earlier,30.000000,8.888214,8.400000
+Kolkata,Royale Place,2025-02-17,earlier,1.000000,14.401564,12.600000
+Kolkata,Royale Place,2025-02-04,earlier,9.000000,21.788536,21.000000
+Kolkata,Royale Place,2025-02-05,earlier,43.000000,17.975834,18.700000
+Kolkata,Royale Place,2025-02-07,earlier,3.000000,16.437153,17.000000
+Kolkata,Royale Place,2025-02-09,earlier,1.000000,7.687071,7.687071
+Kolkata,Royale Place,2025-02-10,earlier,7.000000,5.844065,5.250000
+Jalgaon,Jalgaon,2024-03-18,earlier,75.000000,15.425189,13.650000
+Jalgaon,Jalgaon,2024-03-19,earlier,21.000000,24.557182,24.650000
+Jalgaon,Jalgaon,2024-03-20,earlier,14.000000,21.329174,22.100000
+Jalgaon,Jalgaon,2024-03-21,earlier,30.000000,19.909466,19.909466
+Jalgaon,Jalgaon,2024-03-22,earlier,23.000000,24.851219,25.500000
+Jalgaon,Jalgaon,2024-03-23,earlier,10.000000,23.385616,23.800000
+Jalgaon,Jalgaon,2024-03-24,earlier,16.000000,17.547819,25.500000
+Jalgaon,Jalgaon,2024-03-25,final week,11.000000,17.320721,16.800000
+Jalgaon,Jalgaon,2024-03-26,final week,16.000000,14.712317,13.650000
+Jalgaon,Jalgaon,2024-03-27,final week,14.000000,17.086861,14.700000
+Jalgaon,Jalgaon,2024-03-28,final week,27.000000,16.504154,14.700000
+Jalgaon,Jalgaon,2024-03-29,final week,16.000000,22.509523,22.950000
+Jalgaon,Jalgaon,2024-03-30,final week,3.000000,19.608059,16.800000
+Jalgaon,Jalgaon,2024-04-01,final week,32.000000,14.628849,13.650000
