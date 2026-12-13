@@ -121,17 +121,21 @@
   color: var(--ink);
 }
 .restock-cover {
-  display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 1.65fr);
-  background: #f1ebdd; border-radius: 6px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #202c40; color: #fff4dc; border-radius: 6px; overflow: hidden;
 }
-.restock-cover > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.restock-cover-copy { padding: clamp(21px,3cqi,40px); align-self: center; }
+.restock-cover > img { grid-column: 2; grid-row: 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 38% 55%; }
+.restock-cover-copy { grid-column: 1; grid-row: 1; padding: clamp(21px,3cqi,40px); align-self: center; }
 .restock-clock, .restock-run, .restock-text-action, .restock-subhead { display: flex; align-items: center; gap: 9px; }
 .restock-clock { font-size: .83rem; font-weight: 600; color: #535b65; }
 .restock-desk h2,.restock-desk h3 { margin: 0; font: 400 2rem/1.12 'Pankti Wordmark',Georgia,serif; }
 .restock-desk h2 { margin-top: 8px; font-size: clamp(2.45rem,5.4cqi,4rem); }
 .restock-desk p { line-height: 1.48; font-size: .94rem; margin: 8px 0 12px; max-width: 54ch; color: #4a5260; }
-.restock-cover-copy p { margin: 8px 0 16px; }
+.restock-cover .restock-clock { color: #ead2a5; }
+.restock-cover-copy h2 { color: #fff4dc; }
+.restock-cover-copy p { color: #efe7d8; margin: 10px 0 22px; }
+.restock-cover .restock-run { background: #edcd95; color: #202c40; }
+.restock-cover .restock-run:hover:enabled { background: #ffdfa2; }
 .restock-run { justify-content: center; min-height: 44px; border: 0; border-radius: 5px; padding: 9px 17px; font: inherit; font-weight: 600; color: #fffcf5; background: #293d62; cursor: pointer; }
 .restock-run:hover:enabled { background: #384f77; }
 .restock-desk button:disabled { opacity: .58; cursor: default; }
@@ -153,8 +157,9 @@
 .restock-desk :is(summary,button,input,select):focus-visible { outline: 2px solid #506998; outline-offset: 3px; }
 .inventory .inv-views button { line-height: 1.2; font-family: inherit; font-size: .95rem; font-weight: 600; padding: 15px 4px; min-height: 44px; }
 @container (max-width: 590px) {
-  .restock-cover { grid-template-columns: minmax(66px,24%) minmax(0,1fr); }
-  .restock-cover-copy { padding: 16px; }
+  .restock-cover { display: flex; flex-direction: column; }
+  .restock-cover > img { height: auto; aspect-ratio: 2.4; }
+  .restock-cover-copy { align-self: stretch; padding: 18px 20px; }
   .restock-cover-copy h2 { font-size: 2.4rem; }
   .restock-cover-copy p { font-size: .87rem; }
   .restock-workspace { grid-template-columns: 1fr; }

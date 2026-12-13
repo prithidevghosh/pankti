@@ -222,7 +222,7 @@ export function RestockInventory({ items, refresh }) {
     }
   }
   const [checking, setChecking] = useState(false);
-  const canCheck = settings?.connected && settings.vendorConsent && settings.vendor?.phone;
+  const canCheck = settings?.senderReady && settings.vendorConsent && settings.vendor?.phone;
   async function checkNow() {
     setChecking(true);
     wait(true);
@@ -252,7 +252,7 @@ export function RestockInventory({ items, refresh }) {
   return (
     <section className="restock-desk" aria-label="Nightly restock">
       <header className="restock-cover">
-        <img src="/closing-the-counter.webp" alt="" />
+        <img src="/night-pantry.webp" alt="" />
         <div className="restock-cover-copy">
           <div className="restock-clock"><Moon size={15} aria-hidden="true" />
             {settings ? settings.enabled ? 'Every evening at 10 p.m. IST' : 'Manual review' : 'Loading schedule…'}
@@ -277,7 +277,6 @@ export function RestockInventory({ items, refresh }) {
             <div>
               <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : labels[last.state] || last.state}</strong>
               {last.failure && <>
-                <p>{/132001/.test(last.failure) ? 'Check the WhatsApp template name and language before sending again.' : 'See the delivery details before retrying.'}</p>
                 <details><summary>Delivery details</summary><small>{last.failure}</small></details>
               </>}
               {(last.vendorDelivery || last.ownerDelivery) && <p>{last.vendorDelivery ? 'Supplier' : 'Owner'} WhatsApp · {last.vendorDelivery || last.ownerDelivery}</p>}
