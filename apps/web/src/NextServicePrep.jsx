@@ -25,6 +25,39 @@ function suggested(dishes, policy) {
   return Object.fromEntries(dishes.map(dish => [dish.name, batchFor(dish, policy)]));
 }
 
+const fullDay = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const shortWeekday = new Intl.DateTimeFormat('en-IN', { weekday: 'short', timeZone: 'UTC' });
+const updatedTime = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+
+function ForecastWeek({ record, disabled, onSelect }) {
+  const selected = record.nextService.date;
+  const first = new Date((record.earliestDate ?? record.firstDate) + 'T00:00:00Z');
+  const last = new Date(record.lastDate + 'T00:00:00Z');
+  const dates = [];
+  for (const day = new Date(first); day <= last; day.setUTCDate(day.getUTCDate() + 1)) {
+    dates.push(new Date(day));
+  }
+  return <section className="forecast-week" aria-label="Forecast date">
+    <div className="forecast-week-heading">
+      <span className="forecast-week-label">Forecast date</span>
+      <h2>{fullDay.format(new Date(selected + 'T00:00:00Z'))}</h2>
+      <small>{record.demo ? 'Jalgaon sample plan' : 'Chronos-2'}
+        {record.generatedAt && <> · Updated {updatedTime.format(new Date(record.generatedAt))} IST</>}
+      </small>
+    </div>
+    <div className="forecast-week-days" role="group" aria-label="Available forecast dates">
+      {dates.map(day => {
+        const iso = day.toISOString().slice(0, 10);
+        return <button key={iso} type="button" data-date={iso} aria-label={fullDay.format(day)}
+          aria-pressed={iso === selected} aria-disabled={disabled || undefined}
+          onClick={() => { if (!disabled && selected !== iso) onSelect(iso); }}>
+          <span>{shortWeekday.format(day)}</span><strong>{day.getUTCDate()}</strong>
+        </button>;
+      })}
+    </div>
+  </section>;
+}
+
 function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, restaurantId, revision, toolbar, runForecast, refreshing }) {
   const { nextService, source, scorecard } = record;
   const { dishes, date, asOf } = nextService;
@@ -119,14 +152,9 @@ function KitchenSheet({ record, selectDate, changingDate, onSessionExpired, rest
       <RefreshCw size={16} aria-hidden="true"/><span>{refreshing ? 'Forecasting…' : <>Refresh<span className="refresh-object"> prediction</span></>}</span>
     </button>, toolbar)}
     <header className="prep-hero">
-      <div className="prep-dateline">
-        <label className="prep-date-choice">Forecast date<input type="date" aria-label="Forecast date" min={record.earliestDate ?? record.firstDate} max={record.lastDate} value={date} disabled={busy}
-          onChange={e => {
-            if (e.target.value && e.target.validity.valid && (status !== 'Unsaved changes' || window.confirm('Leave your unsaved portion edits?'))) selectDate(e.target.value);
-          }}/></label>
-        {record.demo ? <span>Jalgaon sample plan</span> : <span>Chronos-2 · 7-day forecast</span>}
-      {record.generatedAt && <small className="forecast-feedback">Updated {new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' }).format(new Date(record.generatedAt))} IST</small>}
-      </div>
+      <ForecastWeek record={record} disabled={busy} onSelect={day => {
+        if (status !== 'Unsaved changes' || window.confirm('Leave your unsaved portion edits?')) selectDate(day);
+      }}/>
       <span className="prep-print-date">{formatDate(date)}</span>
     </header>
     {locked && <p className="prep-service-note">This service is complete. Open Kitchen log to see what happened.</p>}
@@ -249,6 +277,14 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
   const [record, setRecord] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => { if (record) onExampleChange?.(record.demo); }, [record, onExampleChange]);
+  const pickerFocus = useRef(null);
+  const prepView = useRef(null);
+  React.useLayoutEffect(() => {
+    if (pickerFocus.current === record?.nextService.date && document.activeElement === document.body) {
+      prepView.current?.querySelector('.forecast-week-days [aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
+    pickerFocus.current = null;
+  }, [record]);
   const pending = useRef(null);
   const [changingDate,setChangingDate] = useState(false);
   const [refreshing,setRefreshing] = useState(false);
@@ -293,11 +329,11 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
     void load();
     return () => {pending.current?.abort(); running.current?.abort(); running.current=null;};
   }, [restaurantId, revision, onSessionExpired]);
-  return <><ForecastRun events={events} running={refreshing} selectedDate={record?.nextService.date}/>
+  return <div ref={prepView}><ForecastRun events={events} running={refreshing} selectedDate={record?.nextService.date}/>
     {error && <p className="notice" role="alert">{error}</p>}
-    {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={date=>load(date,record.demo)} changingDate={changingDate} toolbar={toolbar}
+    {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={date => { pickerFocus.current = date; return load(date, record.demo); }} changingDate={changingDate} toolbar={toolbar}
       refreshing={refreshing} runForecast={runForecast} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>
       : error ? <><button type="button" className="ledger-refresh" disabled={refreshing} onClick={()=>runForecast(null)}>Refresh prediction</button> <button type="button" disabled={refreshing || changingDate} onClick={()=>load(null,true)}>Open Jalgaon sample plan</button></>
       : !refreshing && <p role="status">Loading the kitchen forecast…</p>}
-  </>;
+  </div>;
 }

@@ -145,10 +145,18 @@ test('desktop and mobile owners plan the next service and replay held-out kitche
     await verifyKitchenPlan(page, origin);
     await page.getByRole('button', { name:'Prep plan',exact:true }).click();
     const beyond = '2027-03-01';
-    const datePicker = page.getByLabel('Forecast date', {exact:true});
-    const future = await datePicker.getAttribute('max');
+    const week = page.getByRole('group', {name:'Available forecast dates'});
+    const dates = week.getByRole('button');
+    assert.equal(await dates.count(),7);
+    assert.equal(await dates.first().getAttribute('aria-pressed'),'true');
+    const future = await dates.last().getAttribute('data-date');
+    if (process.env.PANKTI_PREP_PREVIEW_DIR) {
+      await page.locator('.forecast-week').screenshot({path:process.env.PANKTI_PREP_PREVIEW_DIR+'/week-'+width+'.png'});
+    }
     assert.equal((await page.request.get(origin+'/api/prep/example?date='+beyond)).status(),422);
-    await Promise.all([page.waitForResponse(r=>r.url().includes('/prep/example?date='+future)),datePicker.fill(future)]);
+    await Promise.all([page.waitForResponse(r=>r.url().includes('/prep/example?date='+future)),dates.last().press('Enter')]);
+    await week.locator('button[aria-pressed=true][data-date="' + future + '"]').waitFor();
+    assert.ok(await dates.last().evaluate(button=>button===document.activeElement));
     const futureURL = origin + '/api/prep/example?date=' + future;
     const planning = await (await page.request.get(futureURL)).json();
     assert.equal(planning.saved,null);

@@ -17,11 +17,9 @@
   background:transparent;border-bottom-color:var(--ink);color:var(--ink);
 }
 .prep-next .prep-hero {margin:0 0 10px}
-.prep-dateline,.prep-dateline span,.prep-next .prep-actions button,.forecast-inputs span {
+.prep-next .prep-actions button,.forecast-inputs span {
   display:flex;align-items:center;gap:8px;
 }
-.prep-dateline {justify-content:space-between;flex-wrap:wrap;font-size:.86rem;color:var(--slate)}
-.prep-dateline span:first-child {color:var(--ink);font-weight:620}
 .cook-sheet {min-width:0;border-block:2px solid var(--ink)}
 .prep-ticket {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch;margin:0 0 24px;background:var(--sheet)}
 .prep-ticket > p {align-self:center;padding:16px}
@@ -248,7 +246,6 @@
 }
 @media print {.prep-next .service-setup {display:none}}
 .ledger[data-view=prep] .predict-again {padding:0 12px;border-radius:7px;border:1px solid #b9c6cf;background:var(--sheet,#fffdf7);color:var(--ink)}
-.forecast-feedback {display:block;font-size:.83rem;color:var(--slate);margin:4px 0 10px}
 @media(prefers-reduced-motion:no-preference) {
   .predict-again[aria-busy=true] svg {animation:forecast-turn 1.4s linear infinite}
   @keyframes forecast-turn {to {transform:rotate(360deg)}}
@@ -257,9 +254,29 @@
 .prep-next .prep-hero {background:transparent;border:0;padding:4px 0;margin:0 0 15px}
 .prep-print-date {display:none}
 @media print {.prep-print-date {display:block}}
-.prep-dateline {display:flex;justify-content:space-between;gap:12px}
-.prep-date-choice {display:flex;align-items:center;gap:10px;font-weight:600}
-.prep-date-choice input {font:inherit;color:var(--ink);background:#fffdf7;border:1px solid #b8c2af;border-radius:9px;padding:7px}
+.forecast-week {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;
+  padding:16px clamp(12px,2vw,23px);border:1px solid var(--line);border-radius:20px;background:var(--sheet);
+}
+.forecast-week-heading {display:grid;gap:4px}
+.forecast-week-label {font:600 .78rem/1.25 var(--display);color:var(--slate)}
+.forecast-week-heading h2 {font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.12}
+.forecast-week-heading small {color:var(--slate);font-size:.77rem}
+.forecast-week-days {display:flex;max-width:100%;gap:2px;padding:4px;background:#f2efe6;border-radius:15px}
+.forecast-week-days button {
+  flex:1 1 0;min-width:0;width:clamp(42px,4.2vw,60px);min-height:54px;display:grid;align-content:center;justify-items:center;gap:3px;
+  padding:4px 0;border:0;border-radius:11px;color:var(--board-blue);background:transparent;cursor:pointer;
+}
+.forecast-week-days button span {font:600 .71rem/1.1 var(--display)}
+.forecast-week-days button strong {font:500 1.35rem/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.forecast-week-days button:hover {background:#e6e2d7}
+.forecast-week-days button[aria-pressed="true"] {color:#fffdf7;background:var(--board-blue)}
+.forecast-week-days button:focus-visible {outline:2px solid var(--board-blue);outline-offset:2px}
+.forecast-week-days button[aria-disabled="true"] {cursor:wait}
+@container (max-width:680px) {
+  .forecast-week {display:grid;gap:12px}
+  .forecast-week-days {width:100%;box-sizing:border-box}
+}
 .prep-next .prep-ticket,.prep-next .cook-sheet {border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sheet)}
 .prep-next .prep-ticket {margin-bottom:18px}
 .prep-next .prep-ticket>p {grid-column:1/-1;margin:0;padding:9px 18px;font-size:.82rem}
@@ -273,5 +290,5 @@
 @media print {
   .prep-dish-rail {display:block;overflow:visible}
   .prep-next .cook-sheet {overflow:visible}
-  .prep-page-nav,.prep-date-choice,.prep-basis {display:none}
+  .prep-page-nav,.forecast-week,.prep-basis {display:none}
 }

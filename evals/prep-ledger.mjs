@@ -91,8 +91,8 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   await issue(owner,'2026-12-13T18:00:00+05:30',{'Daily thali':40});
   assert.equal((await read()).version,updated.version);
   await owner.page.goto(origin+'/#prep');
-  const picker=owner.page.getByLabel('Forecast date');
-  await Promise.all([owner.page.waitForResponse(r=>r.url()===endpoint),picker.fill(target)]);
+  const picker=owner.page.getByRole('group',{name:'Available forecast dates'}).locator('button[data-date="'+target+'"]');
+  await Promise.all([owner.page.waitForResponse(r=>r.url()===endpoint),picker.click()]);
   const done=owner.page.waitForResponse(r=>r.url().includes('/api/prep/refresh?date='+target));
   await owner.page.getByRole('button',{name:'Refresh prediction'}).click();
   const film = owner.page.getByRole('region',{name:'Live forecast'});
