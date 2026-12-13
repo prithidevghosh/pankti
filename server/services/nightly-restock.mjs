@@ -253,7 +253,7 @@ export function nightlyRestock(db, channel) {
     }
     if (!(await reports.updateOne(filter, { $set: { state, decidedAt: now } })).modifiedCount) return;
     if (state !== 'approved') return message;
-    await send(report, 'vendor');
+    await send({ ...report, decidedAt: now }, 'vendor');
     const result = await reports.findOne({ _id: report._id });
     return result.state === 'ordered'
       ? 'Approved. Purchase order sent to ' + report.vendor.name + '.'
