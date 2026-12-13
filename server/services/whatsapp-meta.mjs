@@ -12,6 +12,13 @@ const formats = new Map(
     'audio/wav': 'wav',
   }),
 );
+// Use the same short reference for the send response and its delivery webhooks.
+export const messageRef = id => typeof id === 'string'
+  ? createHash('sha256').update(id).digest('hex').slice(0, 12) : undefined;
+export function whatsappLog(event, fields) {
+  if (process.env.PANKTI_WHATSAPP_LOG === '1')
+    console.info(new Date().toISOString(), '[WhatsApp]', event, JSON.stringify(fields));
+}
 export const equalToken = (a, b) =>
   typeof a === 'string' &&
   typeof b === 'string' &&
@@ -45,6 +52,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     if (!response.ok) {
       const detail = (await response.json().catch(() => null))?.error;
       const code = detail?.code;
+      whatsappLog('Meta request rejected', { http: response.status, code, subcode: detail?.error_subcode });
       throw Object.assign(Error('WhatsApp provider HTTP ' + response.status + (Number.isInteger(code) ? ' (Meta ' + code + ')' : '')), { providerStatus: response.status, providerCode: code, providerSubcode: detail?.error_subcode });
     }
     return response;
@@ -56,6 +64,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     });
     const sent = (await response.json()).messages?.[0]?.id;
     if (!sent) throw Error('WhatsApp did not accept the reply');
+    whatsappLog('Meta accepted outbound message', { type: message.type, ref: messageRef(sent), replyTo: messageRef(id) });
     return sent;
   }
   async function pdfMedia(filename, pdf) {

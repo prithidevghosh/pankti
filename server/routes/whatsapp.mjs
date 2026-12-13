@@ -1,11 +1,16 @@
 import express from 'express';
 import { z } from 'zod';
-import { acknowledgeVoice, equalToken, genuineWebhook } from '../services/whatsapp-meta.mjs';
+import { acknowledgeVoice, equalToken, genuineWebhook, messageRef, whatsappLog } from '../services/whatsapp-meta.mjs';
 import { indiaPhone } from '../phone-auth.mjs';
 import { httpError } from '../errors.mjs';
 
 const callback = '/api/whatsapp/webhook';
 export function registerMetaWebhook(app, { store, channel, dispatch, restock }) {
+  app.use(callback, (req, res, next) => {
+    const start = Date.now();
+    res.once('finish', () => whatsappLog('Webhook response', { method: req.method, http: res.statusCode, ms: Date.now() - start }));
+    next();
+  });
   app.get(callback, (req, res) => {
     if (
       !channel.ready ||
@@ -26,6 +31,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
         !genuineWebhook(req.body, req.get('x-hub-signature-256'), channel.secret)
       )
         return res.sendStatus(403);
+      whatsappLog('Webhook signature verified', { bytes: req.body.length });
       let payload;
       try {
         payload = JSON.parse(req.body);
@@ -39,7 +45,10 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
             const value = change.value;
             if (change.field !== 'messages' || value?.metadata?.phone_number_id !== channel.phoneId)
               continue;
-            for (const status of value.statuses ?? []) await restock?.delivery(status);
+            for (const status of value.statuses ?? []) {
+              whatsappLog('Meta delivery update', { ref: messageRef(status.id), status: status.status, code: status.errors?.[0]?.code });
+              await restock?.delivery(status);
+            }
             for (const m of value.messages ?? []) {
               const phone = '+' + m.from,
                 timestamp = Number(m.timestamp),
@@ -54,6 +63,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
                 age >= 86400
               )
                 continue;
+              whatsappLog('Inbound message', { type: m.type, ref: messageRef(m.id) });
               const button = m.type === 'button' ? m.button?.payload :
                 m.type === 'interactive' ? m.interactive?.button_reply?.id : null;
               const decision = /^restock:([a-f0-9-]{36}):(approve|decline)$/.exec(button || '');
@@ -82,6 +92,7 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
                 ...(typeof m.context?.id === 'string' &&
                   m.context.id.length <= 512 && { replyTo: m.context.id }),
               });
+              whatsappLog('Staff message intake', { ref: messageRef(m.id), accepted: Boolean(id) });
               if (id) {
                 if (content.kind === 'audio') await acknowledgeVoice(store, channel, id);
                 ids.add(id);
