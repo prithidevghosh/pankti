@@ -9,10 +9,14 @@ import {readOverviewAloud} from '../server/providers.mjs';
 import {indiaDay} from '../shared/menu-availability.mjs';
 import {overviewScenarios} from './overview-scenarios.mjs';
 
+import {seedVoiceForecast} from './forecast-voice-fixture.mjs';
+import {forecastVoiceScenarios} from './forecast-voice-scenarios.mjs';
+
 const today = indiaDay();
 const audio = process.argv.includes('--audio');
-const ids = process.argv.slice(2).filter(arg=>arg!=='--audio');
-const scenarios = overviewScenarios(today).filter(c=>!ids.length || ids.includes(c.id));
+const ids = process.argv.slice(2).filter(arg=>!['--audio','--forecast'].includes(arg));
+const pool = process.argv.includes('--forecast') ? forecastVoiceScenarios(today) : overviewScenarios(today);
+const scenarios = pool.filter(c=>!ids.length || ids.includes(c.id));
 assert.ok(scenarios.length && (!ids.length || ids.length===scenarios.length),'Unknown case ID');
 const cleanup = [];
 const {name,db} = await testDatabase({after:f=>cleanup.push(f)});
@@ -34,7 +38,8 @@ function client(id) {
   };
 }
 
-async function seed(api,group) {
+async function seed(api,scenario) {
+  const {group}=scenario;
   const {restaurant:{id}}=await api('/workspace',{name:'Scenario Kitchen',city:'Delhi'});
   const {menu}=await api('/menu',[['Tea',20],['Dosa',100],['Paneer',180]].map(([name,rupees])=>({name,variant:'',category:'Kitchen',price:rupees*100})));
   const dish=name=>menu.find(i=>i.name===name);
@@ -49,11 +54,8 @@ async function seed(api,group) {
   };
   await db.collection('bills').insertMany([bill(1,0,'Tea',2,[[0,40,'cash']]),bill(2,0,'Dosa',1,[[0,30,'upi']]),
     bill(3,1,'Dosa',4,[[1,150,'cash'],[0,250,'upi']]),bill(4,6,'Tea',1,[]),bill(5,8,'Tea',5,[[8,100,'cash']])]);
-  if (group === 'dated-forecast') {
-    const observations = [[6,4],[13,8]].flatMap(([offset,count]) => Array.from({length:count}, (_,i) =>
-      ({ ...bill(100 + 10*offset + i, offset, 'Dosa', 2, []), serviceChannel:'dine-in' })));
-    await db.collection('bills').insertMany(observations);
-  }
+  if (group==='dated-forecast' || (group==='forecast-voice' && !scenario.noForecast))
+    await seedVoiceForecast(db,id,menu,today,{tickets:!scenario.noTickets});
   await api('/inventory/entries',{request:randomUUID(),version:0,mode:'count',source:'manual',lines:[
     {name:'Rice',unit:'kg',quantity:12.5},{name:'Oil',unit:'L',quantity:2},...(group==='measures'?[{name:'Baking powder',unit:'g',quantity:35.346},{name:'Vanilla extract',unit:'ml',quantity:87.654}]:[])]});
   await api('/vendors',{request:randomUUID(),entries:[{kind:'purchase',vendor:'Sonu',amount:20000,note:'Rice'},
@@ -112,7 +114,7 @@ function check(answer, expected, saved, after, fixtures) {
 }
 
 async function run(c) {
-  const api=client(c.id), id=await seed(api,c.group);
+  const api=client(c.id), id=await seed(api,c);
   let previousId,answer,heard;
   async function ask(question,expected) {
     const before=await snapshot(id);
@@ -144,6 +146,30 @@ async function run(c) {
     }
     const allowed=expected.staff?['whatsapp_staff']:expected.upi?['restaurants']:expected.vendorDue!==undefined?['vendor_events']:expected.stockKg!==undefined?['inventory_items','inventory_entries']:expected.received?['bills']:expected.off?['menu']:[];
     for(const key of domains.filter(k=>!allowed.includes(k)))assert.deepEqual(after[key],before[key],'Unexpected write to '+key);
+    if(expected.sheet){
+      const sheet=await api('/prep/next?date='+expected.sheet.date);
+      const dish=name=>sheet.nextService.dishes.find(d=>d.name===name);
+      const offered=sheet.nextService.dishes.filter(d=>!sheet.saved.service.excluded.includes(d.name))
+        .sort((a,b)=>b.pointEstimate-a.pointEstimate);
+      const values={
+        tickets:[sheet.orderCount], demand:[dish('Dosa').pointEstimate], tea:[dish('Tea').pointEstimate],
+        saved:[sheet.saved.portions.Dosa], highest:[offered[0].name], lowest:[offered.at(-1).name],
+        total:[Object.values(sheet.saved.portions).reduce((a,b)=>a+b,0)], range:[dish('Tea').low,dish('Tea').high],
+        excluded:sheet.saved.service.excluded,
+      }[expected.sheet.field];
+      assert.equal(saved.answer.forecastDate, expected.sheet.date, 'Spoken answer must use that service date');
+      assert.equal(sheet.demo,false);
+      assert.equal(sheet.nextService.date,expected.sheet.date);
+      const terms=expected.words;
+      for(const v of values) {
+        if(typeof v==='number') assert.match(answer.text,new RegExp('(?<![0-9])'+v+'(?![0-9])'),'Expected dashboard value '+v);
+        else if(expected.sheet.field==='excluded'){
+          assert.equal(v,'Paneer');
+          assert.doesNotMatch(answer.text,/not excluded|is included|still included|is on the menu|no indication/i);
+        }
+        else assert.match(v,new RegExp(terms[0],'iu'));
+      }
+    }
     check(answer,expected,saved,after,fixtures);
     if(allowed.length || expected.proposal){
       const replay=await api('/overview/live/report',body);

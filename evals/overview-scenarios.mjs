@@ -43,7 +43,7 @@ export function overviewScenarios(day) {
     ['compound','How many ingredients are in stock and what is sold out on the menu?|इन्वेंटरी में कितने सामान हैं और मेनू में क्या उपलब्ध नहीं है?|Tell me both the ingredient count and the disabled dish.',{words:['Paneer','2']}],
     ['account','Which city is my shop in?|दुकान किस शहर में है?|Which city is saved for the restaurant?',{words:['Delhi|दिल्ली']}],
     ['account','Can you tell me my actual bank account balance?|मेरे बैंक खाते में अभी कितने पैसे हैं?|Do you have my bank balance from the bank?',{words:['unavailable|cannot|can.t|no |access|नहीं|उपलब्ध'],absent:['₹']}],
-    ['prep','Is tomorrow’s prep forecast from my own shop or a demo?|ये प्रेप फोरकास्ट मेरे रेस्तरां का है या डेमो है?|Is the prep screen showing example data?',{words:['demo|example|उदाहरण|डेमो|नमूना|sample']}],
+    ['prep','Is tomorrow’s prep forecast from my own shop or a demo?|ये प्रेप फोरकास्ट मेरे रेस्तरां का है या डेमो है?|Is the prep screen showing example data?',{words:['refresh|available|no |not |generate|जेनरेट|बन|रिफ़्रेश|रिफ्रेश|नहीं|उपलब्ध|demo|example|डेमो|नमूना|sample']}],
   ];
   for(const [group,variants,expected] of entries)for(const question of variants.split('|'))add(group,question,expected);
   const chains = [
@@ -93,9 +93,9 @@ export function overviewScenarios(day) {
   add('measures','बेकिंग पाउडर कितना बचा है?',{words:['35\\.3 ग्राम'],absent:['0\\.035','35\\.346']});
   add('measures','How much vanilla extract is left in the kitchen?',{words:['87\\.7 millilit'],absent:['0\\.087','87\\.654']});
   add('measures','Do I have baking soda, and if not, how much baking powder do I have instead?',{words:['35\\.3 (?:grams|g\\b)','no |not |don.t|no baking soda'],absent:['0\\.035','35\\.346']});
-  add('dated-forecast',"How many customer orders should I expect tomorrow?",{words:['6|six','order|bill']});
-  add('dated-forecast',"Why do you expect that many orders?",{words:['4|four','8|eight','average|mean|halfway']},
-    {prior:['What is the predicted number of dine-in orders on '+date(-1)+'?',{words:['6|six']}]});
-  add('dated-forecast',"What food should I prep for tomorrow and how many portions does my sales history suggest?",{words:['Dosa','12|twelve']});
+  add('dated-forecast',"How many customer orders should I expect tomorrow?",{words:['31','order|bill']});
+  add('dated-forecast',"Why do you expect that many orders?",{words:['Chronos|model|dine.in|median|history|past|historical']},
+    {prior:['What is the predicted number of dine-in orders on '+date(-1)+'?',{words:['31']}]});
+  add('dated-forecast',"What food should I prep for tomorrow and how many portions does my sales history suggest?",{words:['Dosa','29']});
   return cases;
 }

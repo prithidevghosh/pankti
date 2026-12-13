@@ -7,12 +7,16 @@ import {createApp} from '../server/app.mjs';
 import {testDatabase} from '../server/test-database.mjs';
 import {randomUUID} from 'node:crypto';
 
+import {seedVoiceForecast,serviceDate} from './forecast-voice-fixture.mjs';
+import {indiaDay} from '../shared/menu-availability.mjs';
+
+const forecast=process.argv[2]==='--forecast';
 const shared=process.argv[2]==='--shared';
 const stockUpdate=process.argv[2]==='--stock-update';
 const compound=process.argv[2]==='--compound';
 const peakDay=process.argv[2]==='--peak-day';
 const stockMeasure=process.argv[2]==='--stock-measure';
-const noisy=stockMeasure || peakDay || compound || stockUpdate || shared || process.argv[2]==='--room';
+const noisy=forecast || stockMeasure || peakDay || compound || stockUpdate || shared || process.argv[2]==='--room';
 const panel=noisy || process.argv[2]==='--panel';
 const bengali=process.argv[2]==='--bengali';
 const confirmation=process.argv[2]==='--paid-confirmation';
@@ -110,6 +114,16 @@ try{
     const seeded=await post('/inventory/entries',{request:randomUUID(),mode:'count',source:'manual',version:0,lines:[{name:'Rice',quantity:12.5,unit:'kg'}, ...(stockMeasure?[{name:'Baking powder',quantity:35.346,unit:'g'}]:[]), ...(stockUpdate || compound?[{name:'Cauliflower',quantity:2,unit:'kg'}]:[])]});
     assert.ok(!seeded.error,JSON.stringify(seeded));
     assert.ok((await (await page.request.get(origin+'/api/inventory')).json()).items.some(i=>i.name==='Rice' && i.quantity===12.5));
+    if(forecast){
+      const {restaurant}=await (await page.request.get(origin+'/api/workspace')).json();
+      const {menu}=await post('/menu',['Dosa','Tea','Paneer'].map(name=>({name,price:10000,category:'Kitchen',variant:''})));
+      const today=indiaDay(), date=serviceDate(today,2);
+      await seedVoiceForecast(db,restaurant.id,menu,today);
+      await page.goto(origin+'/#prep');
+      await page.locator('button[data-date="'+date+'"]').click();
+      await page.locator('button[data-date="'+date+'"][aria-pressed=true]').waitFor();
+      assert.equal((await page.locator('.cook-total strong').innerText()).trim(),'45');
+    }
     if(peakDay){
       const {menu}=await post('/menu',[{name:'Tea',price:3500,category:'Drinks',variant:''}]);
       await post('/bills',{request:randomUUID(),basket:[{item:menu[0].id,quantity:2}]});
@@ -197,6 +211,10 @@ try{
         assert.equal(replay.id, report.id);
         assert.equal((await inventory()).version, before.version);
         console.log('Spoken stock count saved once and duplicate delivery left inventory unchanged.');
+      } else if(forecast){
+        assert.match(report.text,/(?<![0-9])45(?![0-9])/);
+        assert.doesNotMatch(report.text,/demo|डेमो|Jalgaon/i);
+        assert.equal(report.forecastDate,serviceDate(indiaDay(),2));
       } else if(stockMeasure){
         assert.match(report.text,/35\.3 ग्राम/);
         assert.doesNotMatch(report.text,/0\.035346|35\.346/);
