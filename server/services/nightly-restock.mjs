@@ -72,6 +72,23 @@ export function nightlyRestock(db, channel) {
     const expiresAt = new Date((timestamp + 86400) * 1000);
     await windows.updateOne({ _id: channel.phoneId + '/' + phone }, { $max: { expiresAt } }, { upsert: true });
   }
+  async function acknowledgeOwner(phone, messageId, timestamp) {
+    const owner = await db.collection('phone_accounts').findOne({ _id: phone, disabled: false });
+    if (!owner || !await shops.findOne({ owner: owner.uid }, { projection: { _id: 1 } })) return;
+    const key = { _id: channel.phoneId + '/' + phone };
+    // Replies to older webhook deliveries must not restart the conversation.
+    const claimed = await windows.updateOne({ ...key, $or: [
+      { ownerWelcomeAt: { $exists: false } }, { ownerWelcomeAt: { $lt: timestamp } }
+    ] }, { $set: { ownerWelcomeAt: timestamp } });
+    if (!claimed.modifiedCount) return;
+    try {
+      await channel.reply(phone, messageId, 'Hi, this is Pankti. Your owner WhatsApp is connected. Open Inventory → Nightly restock → Check stock now to request your review. You can approve or decline it here.');
+    } catch (error) {
+      if (error.providerStatus)
+        await windows.updateOne({ ...key, ownerWelcomeAt: timestamp }, { $unset: { ownerWelcomeAt: '' } });
+      throw error;
+    }
+  }
   async function account(shop) {
     return db
       .collection('phone_accounts')
@@ -349,6 +366,7 @@ export function nightlyRestock(db, channel) {
     delivery,
     rememberBusinessAccount,
     recordInbound,
+    acknowledgeOwner,
     connected,
     async checkNow(id, now = new Date()) {
       if (!channel.ready) throw httpError(503, 'Connect the WhatsApp sender first.');

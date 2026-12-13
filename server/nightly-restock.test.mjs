@@ -191,6 +191,14 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
   assert.equal(messages.filter((m) => m.type === 'document' && m.to === vendor.slice(1)).length, 1);
   assert.equal(await db.collection('bills').countDocuments({}), 0);
   assert.equal(await db.collection('vendor_events').countDocuments({}), 0);
+  const hello = { messages: [{ from: owner.slice(1), id: 'owner-hello', timestamp: String(Math.floor(Date.now()/1000)),
+    type: 'text', text: { body: 'hello' } }] };
+  await webhook(hello);
+  await webhook(hello);
+  const greetings = messages.filter(m => m.context?.message_id === 'owner-hello');
+  assert.equal(greetings.length, 1);
+  assert.match(greetings[0].text.body, /owner WhatsApp is connected/);
+
 });
 
 test('sample documents reach their intended role and sample receipts cannot change live orders', async (t) => {

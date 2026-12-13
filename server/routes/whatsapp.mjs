@@ -98,6 +98,8 @@ export function registerMetaWebhook(app, { store, channel, dispatch, restock }) 
               if (id) {
                 if (content.kind === 'audio') await acknowledgeVoice(store, channel, id);
                 ids.add(id);
+              } else if (content.kind === 'text') {
+                await restock?.acknowledgeOwner?.(phone, m.id, timestamp);
               }
             }
           }
