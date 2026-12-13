@@ -95,6 +95,12 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   await Promise.all([owner.page.waitForResponse(r=>r.url()===endpoint),picker.fill(target)]);
   const done=owner.page.waitForResponse(r=>r.url().includes('/api/prep/refresh?date='+target));
   await owner.page.getByRole('button',{name:'Refresh prediction'}).click();
+  const film = owner.page.getByRole('region',{name:'Live forecast'});
+  await film.getByRole('button',{name:'Sunday, 20 December'}).waitFor();
+  assert.equal(await film.getByRole('button',{name:'Sunday, 20 December'}).getAttribute('aria-pressed'),'true');
+  assert.equal(await film.getByText('Weekend',{exact:true}).count(),1);
+  assert.equal(await film.getByText('Unavailable for this service',{exact:true}).count(),1);
+  assert.equal(await film.locator('.leaf-grid [data-read=true]').count(),13);
   const stream=(await (await done).text()).trim().split('\n').map(JSON.parse);
   const salesEvent = stream.find(event=>event.salesDates);
   assert.equal(salesEvent.salesDates.length,salesEvent.serviceDays);
@@ -114,6 +120,8 @@ test('issue bills, generate a CPU forecast for this shop, open the service sheet
   await owner.page.getByText('Kitchen plan saved',{exact:true}).waitFor();
   assert.equal((await read()).saved.portions['Daily thali'],6.25);
   assert.equal(dish(await read()).pointEstimate,dish(corrected).pointEstimate);
+  await film.waitFor({state:'detached'});
+  assert.equal(await owner.page.getByText('Forecast activity',{exact:true}).count(),0);
   console.log('Same 20 December target. Initial, same-day, later, corrected-day dish medians:',
     [first,intraday,updated,corrected].map(r=>dish(r).pointEstimate));
 });

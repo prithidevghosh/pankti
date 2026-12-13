@@ -293,7 +293,7 @@ export function NextServicePrep({ restaurantId, revision, onSessionExpired, tool
     void load();
     return () => {pending.current?.abort(); running.current?.abort(); running.current=null;};
   }, [restaurantId, revision, onSessionExpired]);
-  return <><ForecastRun events={events} running={refreshing}/>
+  return <><ForecastRun events={events} running={refreshing} selectedDate={record?.nextService.date}/>
     {error && <p className="notice" role="alert">{error}</p>}
     {record ? <KitchenSheet key={record.version + record.nextService.date} selectDate={date=>load(date,record.demo)} changingDate={changingDate} toolbar={toolbar}
       refreshing={refreshing} runForecast={runForecast} restaurantId={restaurantId} revision={revision} record={record} onSessionExpired={onSessionExpired}/>
