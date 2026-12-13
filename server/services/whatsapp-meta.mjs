@@ -74,6 +74,15 @@ export function metaChannel(env = process.env, fetcher = fetch) {
     verifyToken,
     number: env.WHATSAPP_DISPLAY_NUMBER || '',
     stockReady: ready && Boolean(templates.owner && templates.vendor),
+    async sampleDocument(role, phone, pdf, reference) {
+      const owner = role === 'owner';
+      const filename = owner ? 'SAMPLE-Stock-Review.pdf' : 'SAMPLE-Purchase-Order.pdf';
+      const document = await pdfMedia(filename, pdf);
+      const caption = owner ? 'Sample stock review for your records. No approval is needed.'
+        : 'Sample purchase order for testing only. Please do not supply or dispatch goods.';
+      return send(phone, null, { type: 'document', document: { ...document, caption },
+        biz_opaque_callback_data: 'restock-sample:' + reference });
+    },
     async stockDocument(role, phone, report, pdf) {
       const document = await pdfMedia('Pankti-' + (role === 'owner' ? 'Stock-' : 'PO-') + report.day + '.pdf', pdf)
         .catch(error => { error.beforeDispatch = true; throw error; });

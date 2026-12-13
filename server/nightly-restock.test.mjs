@@ -189,3 +189,43 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
   assert.equal(await db.collection('bills').countDocuments({}), 0);
   assert.equal(await db.collection('vendor_events').countDocuments({}), 0);
 });
+
+test('sample documents reach their intended role and sample receipts cannot change live orders', async (t) => {
+  const { db } = await testDatabase(t);
+  const sent = [];
+  const { readFile } = await import('node:fs/promises');
+  const channel = metaChannel({ WHATSAPP_PHONE_NUMBER_ID: '123', WHATSAPP_ACCESS_TOKEN: 'test' }, async (url, options) => {
+    if (url.endsWith('/media')) {
+      const file = options.body.get('file');
+      assert.equal(file.type, 'application/pdf');
+      const role = file.name === 'SAMPLE-Stock-Review.pdf' ? 'owner' : 'vendor';
+      const approved = await readFile(new URL('../apps/web/public/whatsapp/' + role + '-sample.pdf', import.meta.url));
+      assert.deepEqual(Buffer.from(await file.arrayBuffer()), approved);
+      return Response.json({ id: role });
+    }
+    sent.push(JSON.parse(options.body));
+    return Response.json({ messages: [{ id: 'wamid.sample' }] });
+  });
+  const svc = nightlyRestock(db, channel);
+  for (const [role, phone] of [['owner', owner], ['vendor', vendor]]) {
+    const reference = crypto.randomUUID();
+    const pdf = await readFile(new URL('../apps/web/public/whatsapp/' + role + '-sample.pdf', import.meta.url));
+    await channel.sampleDocument(role, phone, pdf, reference);
+    const msg = sent.at(-1);
+    assert.equal(msg.type, 'document');
+    assert.equal(msg.document.id, role);
+    assert.equal(msg.to, phone.slice(1));
+    assert.match(msg.document.caption, /sample/i);
+    const samples = db.collection('restock_sample_sends');
+    await samples.insertOne({ _id: reference, phone, rank: 0 });
+    const status = { biz_opaque_callback_data: msg.biz_opaque_callback_data, recipient_id: phone.slice(1), id: 'wamid.sample' };
+    await svc.delivery({ ...status, status: 'delivered', recipient_id: '123' });
+    assert.equal((await samples.findOne({ _id: reference })).rank, 0);
+    await svc.delivery({ ...status, status: 'failed', errors: [{ code: 131047 }] });
+    assert.equal((await samples.findOne({ _id: reference })).providerCode, 131047);
+    await svc.delivery({ ...status, status: 'delivered' });
+    await svc.delivery({ ...status, status: 'sent' });
+    assert.equal((await samples.findOne({ _id: reference })).delivery, 'delivered');
+  }
+  assert.equal(await db.collection('restock_reports').countDocuments(), 0);
+});

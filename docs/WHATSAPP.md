@@ -55,3 +55,15 @@ Set `WHATSAPP_RESTOCK_OWNER_TEMPLATE=pankti_stock_review` and `WHATSAPP_RESTOCK_
 Set the two variables to the **approved names**, set WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE to the approved locale (default en_US), and restart or redeploy the configured sender. These business-initiated messages require approved templates even when the recipient has never messaged the sender. Meta determines category, approval, delivery and applicable fees. [Meta template reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-hsm)
 
 The standalone server checks every minute after 22:00 through midnight IST. Vercel calls GET /api/jobs/nightly-restock at 16:30 UTC with its CRON_SECRET bearer credential (set CRON_SECRET in the deployment). The HTTP job requires the secret in all environments. Keep the signed WhatsApp webhook subscribed to messages, including status notifications. Each restaurant and evening has one report. The registered owner has until the next evening's review to act. A decline creates no order. Approval sends a supplier PDF for the reviewed quantities and leaves stock, bills and vendor balances unchanged until a real delivery is recorded. A changed stock list requires another review. An unconfirmed provider outcome must be checked with the supplier before manual reordering.
+
+### Test the two PDF attachments
+
+From the repository root on the private server, run the command below with the restaurant ID. Choose `owner` for the registered owner's stock review or `vendor` for the consenting supplier saved in Profile. Start with `check` to verify the file and destination. Each explicit `send` sends one sample. The purchase order is marked as a sample and asks the supplier to skip fulfilment.
+
+```sh
+node --env-file=.env server/restock-sample-cli.mjs SHOP_ID owner check
+node --env-file=.env server/restock-sample-cli.mjs SHOP_ID owner send
+node --env-file=.env server/restock-sample-cli.mjs SHOP_ID owner status
+```
+
+Use the same commands with `vendor` for the other PDF. Each recipient should message the business number first to open their WhatsApp service window. The sample uses a document message within that window. An accepted response means Meta queued the message. The signed webhook updates the status to delivered, read or failed. Sample receipts expire after seven days. Production nightly approvals use the registered templates described above.

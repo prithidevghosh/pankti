@@ -260,6 +260,18 @@ export function nightlyRestock(db, channel) {
       : 'Approval saved. Check the dispatch status in Inventory.';
   }
   async function delivery(status) {
+    const sample = /^restock-sample:([0-9a-f-]{36})$/.exec(status.biz_opaque_callback_data || '');
+    if (sample) {
+      const ranks = { sent: 1, failed: 2, delivered: 3, read: 4 };
+      if (!Object.hasOwn(ranks, status.status) || typeof status.id !== 'string') return;
+      const code = status.errors?.[0]?.code;
+      await db.collection('restock_sample_sends').updateOne({
+        _id: sample[1], phone: '+' + status.recipient_id, rank: { $lt: ranks[status.status] },
+        $or: [{ message: null }, { message: status.id }],
+      }, { $set: { message: status.id, delivery: status.status, rank: ranks[status.status],
+        providerCode: Number.isInteger(code) ? code : null } });
+      return;
+    }
     const match = /^restock:([a-f0-9-]{36}):(owner|vendor):([a-f0-9-]{36})$/.exec(
       status.biz_opaque_callback_data || '',
     );
