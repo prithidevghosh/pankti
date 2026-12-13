@@ -4,56 +4,6 @@
 .wa-staff .contact-spread {
   background: #f1f1e9;
 }
-.wa-staff .wa-register {
-  padding: 20px clamp(20px, 3cqi, 44px);
-  border-top: 1px solid var(--rule);
-  background: #fffcf5;
-}
-.wa-register h3 {
-  font:
-    400 1.8rem/1.2 'Pankti Wordmark',
-    Georgia,
-    serif;
-  margin: 0 0 10px;
-}
-.wa-register ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.wa-register li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding-block: 9px;
-}
-.wa-register li + li {
-  border-top: 1px solid #d9d2c3;
-}
-.wa-register li span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.wa-register li small {
-  display: block;
-  color: var(--soft);
-  font-variant-numeric: tabular-nums;
-  margin-top: 3px;
-}
-.wa-register button {
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  min-height: 44px;
-  padding: 4px 2px 4px 10px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font: inherit;
-  font-size: 0.87rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
 .wa-staff .contact-editor input {
   width: 100%;
 }
@@ -63,4 +13,152 @@
 .wa-staff .wa-alert {
   margin: 0;
   padding: 0 clamp(20px, 3cqi, 44px) 16px;
+}
+.wa-book {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.65fr);
+  background: #fffcf5;
+}
+.wa-book h3 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font:
+    400 clamp(1.7rem, 2.55cqi, 2.2rem) / 1.15 'Pankti Wordmark',
+    Georgia,
+    serif;
+}
+.wa-roster,
+.wa-journal {
+  min-width: 0;
+  padding: clamp(20px, 2.8cqi, 38px);
+}
+.wa-roster {
+  background: #edf0ef;
+  border-right: 1px solid #c9cecd;
+}
+.wa-roster ul,
+.wa-day ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.wa-roster li {
+  padding: 14px 0 8px;
+  border-top: 1px solid #c5cece;
+}
+.wa-person {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.wa-person strong {
+  font-weight: 600;
+  font-size: 1.075rem;
+}
+.wa-person span,
+.wa-entry small {
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+.wa-person span,
+.wa-day time {
+  font-variant-numeric: tabular-nums;
+}
+.wa-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.wa-quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wa-day + .wa-day {
+  margin-top: 22px;
+}
+.wa-day h4 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 11px;
+  font-size: 0.8rem;
+  color: var(--soft);
+  font-weight: 600;
+}
+.wa-day h4::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #dbd5c8;
+}
+.wa-day li {
+  display: grid;
+  grid-template-columns: 5.25em 1fr;
+  gap: 9px;
+  padding-block: 9px;
+}
+.wa-day time {
+  font-size: 0.84rem;
+  padding-top: 3px;
+  color: var(--soft);
+}
+.wa-entry {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-inline-start: 2px solid #aabee0;
+  padding-inline-start: 13px;
+}
+.wa-entry p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.wa-entry small {
+  display: block;
+  margin-top: 3px;
+}
+.wa-reviews {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.wa-empty {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--soft);
+  line-height: 1.5;
+}
+@container (max-width: 650px) {
+  .wa-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wa-roster {
+    border-right: 0;
+    border-bottom: 1px solid #c9cecd;
+  }
+  .wa-roster li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .wa-roster .wa-quiet {
+    flex-shrink: 0;
+  }
+  .wa-day li {
+    grid-template-columns: 4.25em minmax(0, 1fr);
+    gap: 4px;
+  }
+  .wa-entry {
+    padding-inline-start: 10px;
+  }
 }

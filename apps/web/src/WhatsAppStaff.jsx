@@ -1,8 +1,57 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, UserRoundMinus } from 'lucide-react';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import { request } from './api.js';
 import './whatsapp-staff.css';
+
+const dayLabel = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata',
+});
+const timeLabel = new Intl.DateTimeFormat('en-IN', {
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+  timeZone: 'Asia/Kolkata',
+});
+
+function StaffEntries({ entries, onDismiss, busy }) {
+  const days = new Map();
+  for (const entry of entries) {
+    const stamp = new Date(entry.completedAt);
+    const date = Number.isFinite(stamp.valueOf()) ? stamp : null;
+    const label = date ? dayLabel.format(date) : 'Date unavailable';
+    if (!days.has(label)) days.set(label, []);
+    days.get(label).push({ entry, date });
+  }
+  return [...days].map(([day, rows]) => (
+    <div className="wa-day" key={day}>
+      <h4>{day}</h4>
+      <ol>
+        {rows.map(({ entry, date }, index) => (
+          <li key={entry._id || index}>
+            {date && (
+              <time dateTime={date.toISOString()} title={day + ', ' + timeLabel.format(date) + ' IST'}>
+                {timeLabel.format(date)}
+              </time>
+            )}
+            <div className="wa-entry">
+              <p>{entry.summary}</p>
+              <small>{entry.name}</small>
+              {onDismiss && (
+                <button className="wa-quiet" disabled={busy} onClick={() => onDismiss(entry)}>
+                  Dismiss
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ));
+}
 
 export function WhatsAppStaff() {
   const [data, setData] = useState(null),
@@ -59,7 +108,7 @@ export function WhatsAppStaff() {
       <ProfileContactHeader
         id="wa-title"
         title="WhatsApp staff"
-        artwork="/bill-handoff.webp"
+        artwork="/staff-call-and-response.webp"
         description="Your team can send voice notes to record orders, sales, vendor payments and kitchen stock."
       >
         {data ? (
@@ -152,77 +201,64 @@ export function WhatsAppStaff() {
           {error}
         </p>
       )}
-      {!!data?.staff.length && (
-        <section className="wa-register">
-          <h3>Team members</h3>
-          <ul>
-            {data.staff.map((s) => (
-              <li key={s.phone}>
-                <span>
-                  <strong>{s.name}</strong>
-                  <small>{formatContactPhone(s.phone)}</small>
-                </span>
-                <button
-                  disabled={busy}
-                  aria-label={'Remove ' + s.name}
-                  onClick={() =>
-                    change(() => request('/staff/' + encodeURIComponent(s.phone), { method: 'DELETE' }))
-                  }
-                >
-                  Remove access
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {data?.reviews?.length > 0 && (
-        <section className="wa-register">
-          <h3>Sales awaiting dish details</h3>
-          <ul>
-            {data.reviews.map((r) => (
-              <li key={r._id}>
-                <span>
-                  {r.summary}
-                  <small>
-                    {r.name} ·{' '}
-                    {new Date(r.completedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
-                  </small>
-                </span>
-                <button
-                  disabled={busy}
-                  onClick={() =>
+      {data && (data.staff.length > 0 || data.activity.length > 0 || data.reviews.length > 0) && (
+        <div className="wa-book">
+          <section className="wa-roster" aria-labelledby="wa-roster-heading">
+            <h3 id="wa-roster-heading">Team members</h3>
+            {data.staff.length ? (
+              <ul>
+                {data.staff.map((s) => (
+                  <li key={s.phone}>
+                    <div className="wa-person">
+                      <strong>{s.name}</strong>
+                      <span>{formatContactPhone(s.phone)}</span>
+                    </div>
+                    <button
+                      className="wa-quiet"
+                      disabled={busy}
+                      aria-label={'Remove ' + s.name}
+                      onClick={() =>
+                        change(() =>
+                          request('/staff/' + encodeURIComponent(s.phone), { method: 'DELETE' }),
+                        )
+                      }
+                    >
+                      <UserRoundMinus size={15} aria-hidden="true" /> Remove access
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="wa-empty">No staff have access.</p>
+            )}
+          </section>
+          <div className="wa-journal">
+            {data.reviews.length > 0 && (
+              <section className="wa-reviews">
+                <h3>Sales awaiting dish details</h3>
+                <StaffEntries
+                  entries={data.reviews}
+                  busy={busy}
+                  onDismiss={(r) =>
                     change(() =>
-                      request('/staff/reviews/' + encodeURIComponent(r._id) + '/dismiss', {
-                        body: {},
-                      }),
+                      request('/staff/reviews/' + encodeURIComponent(r._id) + '/dismiss', { body: {} }),
                     )
                   }
-                >
-                  Dismiss
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {data?.activity.length > 0 && (
-        <section className="wa-register">
-          <h3>Recent staff entries</h3>
-          <ul>
-            {data.activity.map((a, i) => (
-              <li key={i}>
-                <span>
-                  {a.summary}
-                  <small>
-                    {a.name} ·{' '}
-                    {new Date(a.completedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
-                  </small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+                />
+              </section>
+            )}
+            <section aria-labelledby="wa-activity-heading">
+              <h3 id="wa-activity-heading">Recent staff entries</h3>
+              {data.activity.length ? (
+                <StaffEntries entries={data.activity} />
+              ) : (
+                <p className="wa-empty">
+                  Entries appear here when staff record a sale, payment or stock update.
+                </p>
+              )}
+            </section>
+          </div>
+        </div>
       )}
     </section>
   );
