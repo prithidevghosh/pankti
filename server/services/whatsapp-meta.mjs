@@ -122,7 +122,7 @@ export function metaChannel(env = process.env, fetcher = fetch) {
           type: 'interactive', interactive: { type: 'button', header: { type: 'document', document },
             body: { text: report.orderable === false
               ? incompleteReviewText(report) + ' You can decline this review now.'
-              : 'Review the attached stock list. Approve to send the order to your supplier.' },
+              : 'Review the proposed quantities in the PDF. Approve to send the purchase order to your supplier.' + (report.unestimated?.length ? ' Ingredients listed as excluded will stay off the order.' : '') },
             action: { buttons: ['approve', 'decline'].map((decision, i) => ({ type: 'reply',
               reply: { id: 'restock:' + report.token + ':' + decision, title: i === 0 ? 'Approve order' : 'Decline' } })) } }
         } : { type: 'document', document: { ...document, caption: 'Your approved purchase order is attached.' } };

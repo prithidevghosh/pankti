@@ -7,9 +7,15 @@ import { stockBase } from './metric-recipe.mjs';
 import { restockPdf } from './restock-pdf.mjs';
 import { httpError } from '../errors.mjs';
 
-export function stockSnapshot(shop, pantry, menu, day) {
-  const empty = new Map(
-    pantry.filter((i) => i.quantity === 0).map((i) => [i._id, { item: i, batch: 0 }]),
+function proposalLine(item, amount, basis) {
+  const precision = ['kg', 'L'].includes(item.unit) ? 1000 : 1;
+  const qty = Math.max(1, Math.ceil(amount * precision - 1e-10)) / precision;
+  return {id: item._id, name: item.name, unit: item.unit, qty, basis};
+}
+
+export function stockSnapshot(shop, pantry, menu, day, history = {}) {
+  const inventory = new Map(
+    pantry.map((i) => [i._id, { item: i, batch: 0, demand: 0 }]),
   );
   const affected = new Set(),
     soldOut = new Set();
@@ -17,50 +23,110 @@ export function stockSnapshot(shop, pantry, menu, day) {
     const name = [dish.name, dish.variant].filter(Boolean).join(' / ');
     if (dish.soldOutDay === day) soldOut.add(name);
     if (!dish.recipe) continue;
-    for (const line of batchDraft(dish.recipe, pantry).lines) {
+    const recipe = batchDraft(dish.recipe, pantry);
+    for (const line of recipe.lines) {
       if (line.mode !== 'track') continue;
       const [unit, factor] = stockBase(line.unit);
       const id =
         line.stockItem ||
         stockIdentity(shop._id, line.name.normalize('NFKC').trim().replace(/\s+/g, ' '), unit).itemId;
-      const row = empty.get(id);
+      const row = inventory.get(id);
       if (row && row.item.unit === unit) {
-        affected.add(name);
-        // Only a kitchen-confirmed batch can set an actual purchase quantity.
-        if (dish.recipe.house) row.batch += line.quantity * factor;
+        if (row.item.quantity === 0) affected.add(name);
+        const amount = line.quantity * factor;
+        row.batch += amount;
+        row.demand += amount / recipe.portions * (history.portions?.get(dish._id) || 0);
       }
     }
   }
-  const lines = Array.from(empty.values(), ({ item, batch }) => {
+  const lines = [], unestimated = [];
+  const peers = new Map(), unresolved = [];
+  for (const { item, demand, batch } of inventory.values()) {
+    const past = history.usage?.get(item._id);
     const candidates = [
-      [item.refillTarget, 'Saved refill target'],
-      [item.threshold, 'Refill to the low-stock threshold'],
-      [batch, 'One confirmed kitchen batch per affected dish'],
+      [demand, 'Recipe portions × average dish sales per service day (last 7 full days)'],
+      [past, 'Average recorded kitchen usage per active day (last 7 full days)'],
+      [batch, 'Estimated starter quantity: one recipe batch per linked dish'],
+      [history.receipts?.get(item._id), 'Most recent delivery quantity in the last 30 full days'],
+      [item.threshold, 'Existing low-stock threshold'],
     ];
-    const [qty, basis] = candidates.find(([value]) => value > 0) || [
-      null,
-      'Set a refill target in Inventory',
-    ];
-    return {
-      id: item._id,
-      name: item.name,
-      unit: item.unit,
-      qty: qty ? Math.ceil(qty * 1e6) / 1e6 : null,
-      basis,
-    };
-  }).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    const estimate = candidates.find(([value]) => Number.isFinite(value) && value > 0);
+    if (!estimate) {
+      if (item.quantity === 0) unresolved.push(item);
+      continue;
+    }
+    if (item.category) {
+      const group = item.category + '/' + item.unit;
+      if (!peers.has(group)) peers.set(group, []);
+      peers.get(group).push(estimate[0]);
+    }
+    if (item.quantity === 0) lines.push(proposalLine(item, ...estimate));
+  }
+  for (const item of unresolved) {
+    const comparable = peers.get(item.category + '/' + item.unit);
+    if (!comparable || comparable.length < 3) {
+      unestimated.push(item.name);
+      continue;
+    }
+    comparable.sort((a,b) => a - b);
+    const mid = Math.floor(comparable.length / 2);
+    const median = (comparable[mid] + comparable[Math.floor((comparable.length - 1) / 2)]) / 2;
+    lines.push(proposalLine(item, median, 'Provisional estimate: median of ' + comparable.length + ' other ' + item.category + ' ingredients in this kitchen, measured in ' + item.unit));
+  }
+  lines.sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   return {
-    lines,
+    lines, unestimated: unestimated.sort(),
     affected: [...affected].sort(),
     soldOut: [...soldOut].sort(),
-    orderable: !!lines.length && lines.every((l) => l.qty > 0),
+    orderable: lines.length > 0,
   };
+}
+
+export async function restockPlan(db, shop, day) {
+  const end = Date.parse(day + 'T00:00:00+05:30');
+  const range = days => ({ $gte: new Date(end - days * 86400000).toISOString(), $lt: new Date(end).toISOString() });
+  const [pantry, menu, sales, entries] = await Promise.all([
+    db.collection('inventory_items')
+      .find(
+        { restaurant: shop._id },
+        { projection: { name: 1, category: 1, unit: 1, quantity: 1, threshold: 1 } },
+      )
+      .toArray(),
+    db
+      .collection('menu')
+      .find(
+        { restaurant: shop._id },
+        { projection: { name: 1, variant: 1, recipe: 1, soldOutDay: 1 } },
+      )
+      .toArray(),
+    db.collection('bills').find({restaurant:shop._id, created:range(7)}, {projection:{created:1,'lines.item':1,'lines.quantity':1}}).toArray(),
+    db.collection('inventory_entries').find({restaurant:shop._id, mode:{$in:['use','receive']}, created:range(30)},
+      {projection:{mode:1, created:1, changes:1}}).sort({created:1,_id:1}).toArray(),
+  ]);
+  const serviceDays = new Set(), useDays = new Set(), portions = new Map(), usage = new Map(), receipts = new Map();
+  for (const bill of sales) {
+    serviceDays.add(indiaDay(Date.parse(bill.created)));
+    for (const line of bill.lines) portions.set(line.item, (portions.get(line.item) || 0) + line.quantity);
+  }
+  for (const id of portions.keys()) portions.set(id, portions.get(id) / serviceDays.size);
+  const since = range(7).$gte;
+  for (const entry of entries) {
+    if (entry.mode === 'use' && entry.created < since) continue;
+    for (const change of entry.changes || []) {
+      if (entry.mode === 'receive' && change.delta > 0) receipts.set(change.itemId, change.delta);
+      if (entry.mode === 'use' && change.delta < 0) {
+        useDays.add(indiaDay(Date.parse(entry.created)));
+        usage.set(change.itemId, (usage.get(change.itemId) || 0) - change.delta);
+      }
+    }
+  }
+  for (const id of usage.keys()) usage.set(id, usage.get(id) / useDays.size);
+  return stockSnapshot(shop, pantry, menu, day, {portions, usage, receipts});
 }
 
 export function nightlyRestock(db, channel) {
   const reports = db.collection('restock_reports'),
-    shops = db.collection('restaurants'),
-    stock = db.collection('inventory_items');
+    shops = db.collection('restaurants');
   const connected = !!(channel.ready && channel.stockReady);
   let businessAccountId;
   async function rememberBusinessAccount(id) {
@@ -95,24 +161,6 @@ export function nightlyRestock(db, channel) {
       .collection('phone_accounts')
       .findOne({ uid: shop.owner, disabled: false }, { projection: { _id: 1 } });
   }
-  async function snapshot(shop, day) {
-    const [pantry, menu] = await Promise.all([
-      stock
-        .find(
-          { restaurant: shop._id },
-          { projection: { name: 1, unit: 1, quantity: 1, threshold: 1, refillTarget: 1 } },
-        )
-        .toArray(),
-      db
-        .collection('menu')
-        .find(
-          { restaurant: shop._id },
-          { projection: { name: 1, variant: 1, recipe: 1, soldOutDay: 1 } },
-        )
-        .toArray(),
-    ]);
-    return stockSnapshot(shop, pantry, menu, day);
-  }
   async function scope(report) {
     const shop = await shops.findOne({ _id: report.restaurant, ...(report.onDemandOnly ? { 'restock.vendorConsent': true } : { 'restock.enabled': true }) });
     if (
@@ -145,7 +193,7 @@ export function nightlyRestock(db, channel) {
       if (
         !shop ||
         (role === 'vendor' &&
-          JSON.stringify((await snapshot(shop, report.day)).lines) !== JSON.stringify(report.lines))
+          JSON.stringify((await restockPlan(db, shop, report.day)).lines) !== JSON.stringify(report.lines))
       ) {
         await reports.updateOne({ ...filter, state: sending }, { $set: { state: 'stale' } });
         return;
@@ -201,11 +249,11 @@ export function nightlyRestock(db, channel) {
       if (manual) throw httpError(409, 'A registered owner number is required for the stock review.');
       return;
     }
-    const contents = await snapshot(shop, day);
+    const contents = await restockPlan(db, shop, day);
     const filter = prior && { _id: key, token: prior.token, state: prior.state };
     if (prior && !retryOwner && prior.state !== 'stale' && prior.ownerPhone === profile._id &&
         prior.vendor.phone === shop.restock.vendor.phone && prior.vendor.name === shop.restock.vendor.name &&
-        ['lines', 'affected', 'soldOut'].every(field => JSON.stringify(prior[field]) === JSON.stringify(contents[field]))) {
+        ['lines', 'affected', 'soldOut', 'unestimated'].every(field => JSON.stringify(prior[field]) === JSON.stringify(contents[field]))) {
       if (!manual) await reports.updateOne(filter, { $set: { awaitingNightlyCheck: false } });
       return;
     }
@@ -220,7 +268,7 @@ export function nightlyRestock(db, channel) {
       onDemandOnly: manual && !shop.restock.enabled,
       awaitingNightlyCheck: manual && (!prior || !!prior.awaitingNightlyCheck),
       ...contents,
-      state: contents.lines.length || contents.soldOut.length ? 'owner_queued' : 'clear',
+      state: contents.lines.length || contents.soldOut.length || contents.unestimated.length ? 'owner_queued' : 'clear',
       expiresAt: new Date(Date.parse(day + 'T22:00:00+05:30') + 86400000),
     };
     if (prior) {
@@ -298,7 +346,7 @@ export function nightlyRestock(db, channel) {
       const shop = await scope(report);
       if (
         !shop ||
-        JSON.stringify((await snapshot(shop, report.day)).lines) !== JSON.stringify(report.lines)
+        JSON.stringify((await restockPlan(db, shop, report.day)).lines) !== JSON.stringify(report.lines)
       ) {
         state = 'stale';
         message =
@@ -381,15 +429,11 @@ export function nightlyRestock(db, channel) {
       const last = await reports
         .find(
           { restaurant: id },
-          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1, 'lines.qty': 1, 'lines.id': 1, orderable: 1 } },
+          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1, lines: 1, unestimated: 1, orderable: 1 } },
         )
         .sort({ day: -1 })
         .limit(1)
         .next();
-      if (last) {
-        last.missingTargets = (last.lines || []).filter(line => !(line.qty > 0)).map(line => line.id);
-        delete last.lines;
-      }
       return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderReady: !!channel.ready, senderNotice: await channel.restockNotice?.() ?? null, last };
     },
     async configure(id, settings) {
@@ -399,12 +443,6 @@ export function nightlyRestock(db, channel) {
           'Finish configuring the WhatsApp sender and restock template names before enabling nightly orders.',
         );
       await shops.updateOne({ _id: id }, { $set: { restock: settings } });
-    },
-    async setTarget(id, item, refillTarget) {
-      if (
-        !(await stock.updateOne({ _id: item, restaurant: id }, { $set: { refillTarget } })).matchedCount
-      )
-        throw httpError(404, 'Ingredient not found.');
     },
     async retry(id, now = new Date()) {
       const report = await reports.find({ restaurant: id }).sort({ day: -1 }).limit(1).next();
@@ -431,7 +469,7 @@ export function nightlyRestock(db, channel) {
       const shop = await shops.findOne({ _id: id, ...(report.onDemandOnly ? { 'restock.vendorConsent': true } : { 'restock.enabled': true }) });
       if (!shop || (await account(shop))?._id !== report.ownerPhone)
         throw httpError(409, 'Enable the nightly review for this owner first.');
-      const contents = await snapshot(shop, report.day);
+      const contents = await restockPlan(db, shop, report.day);
       const updated = await reports.findOneAndUpdate(
         { _id: report._id, token: report.token, state: report.state },
         {
@@ -440,7 +478,7 @@ export function nightlyRestock(db, channel) {
             shop: shop.name,
             vendor: shop.restock.vendor,
             token: randomUUID(),
-            state: contents.lines.length || contents.soldOut.length ? 'owner_queued' : 'clear',
+            state: contents.lines.length || contents.soldOut.length || contents.unestimated.length ? 'owner_queued' : 'clear',
           },
           $unset: { ownerMessage: '', ownerDelivery: '', failure: '', needsRecipientChat: '' },
         },

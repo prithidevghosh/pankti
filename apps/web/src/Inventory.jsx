@@ -214,7 +214,7 @@ export function Inventory({ revision, onSessionExpired }) {
               )}
             </section>
           ) : view === 'restock' ? (
-            <RestockInventory items={items} refresh={refresh}/>
+            <RestockInventory/>
           ) : view === 'usage' ? (
             <DailyUsage version={data.version} onSessionExpired={onSessionExpired} />
           ) : (

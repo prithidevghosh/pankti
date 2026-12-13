@@ -209,7 +209,7 @@ export async function restockPdf(report, role) {
   }
   if (!report.lines.length) {
     y += 10;
-    await note('No ingredient was recorded at zero stock.');
+    await note('No ingredients are proposed for purchase.');
   }
   y += 19;
   if (order) {
@@ -232,6 +232,7 @@ export async function restockPdf(report, role) {
     }
   } else {
     for (const [label, items] of [
+      ['Excluded from order: insufficient quantity evidence', report.unestimated || []],
       ['Dishes affected by shortages', report.affected],
       ['Marked sold out', report.soldOut],
     ]) {
@@ -244,9 +245,7 @@ export async function restockPdf(report, role) {
     }
     const message = report.orderable
       ? 'Approve the requisition in WhatsApp to issue the supplier purchase order.'
-      : report.lines.length
-        ? 'Set the missing refill targets in Inventory and send an updated review.'
-        : 'No ingredient order is required from this review.';
+      : 'No purchase order can be issued from this review.';
     const decision = await cell(message, width - 24, { size: 10 });
     const height = 36 + decision.height;
     room(height);

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { testDatabase } from '../server/test-database.mjs';
 import { createApp } from '../server/app.mjs';
 
-test('owners configure a supplier and refill quantities on desktop and phone', async (t) => {
+test('owners review automatic purchase quantities on desktop and phone', async (t) => {
   const { name, db } = await testDatabase(t);
   const { app, close } = await createApp({
     database: name,
@@ -45,7 +45,7 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
         englishLabel: true,
         quantity: 0,
         unit: 'kg',
-        threshold: null,
+        threshold: 4,
       });
     await page.goto(origin + '/#profile');
     const previews = page.locator('.wa-message-preview').filter({ hasText: 'Preview the two WhatsApp templates' });
@@ -70,16 +70,11 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
     await page.getByText('Supplier settings saved.').waitFor();
     await page.goto(origin + '/#inventory');
     await page.getByRole('button', { name: 'Nightly restock', exact: true }).click();
-    await page.getByLabel('Ingredient', { exact: true }).selectOption({ label: 'Onion (kg)' });
-    await page.getByLabel('Refill quantity (kg)').fill('4');
-    await page.getByRole('button', { name: 'Save target' }).click();
-    await page.getByText('Refill target saved.').waitFor();
     await page.getByRole('button', { name: 'Check stock now' }).click();
     await page.getByLabel('Latest review').getByText('Awaiting owner decision').waitFor();
-    assert.equal(
-      (await db.collection('inventory_items').findOne({ restaurant: shop.restaurant.id })).refillTarget,
-      4,
-    );
+    const proposal = page.getByLabel('Proposed order');
+    await proposal.getByText('View 1 ingredient').click();
+    await proposal.getByText('4 kg').waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await db.collection('restock_reports').updateOne({restaurant: shop.restaurant.id}, {
       $set: {state: 'owner_failed', failure: 'WhatsApp provider HTTP 404 (Meta 132001)'}

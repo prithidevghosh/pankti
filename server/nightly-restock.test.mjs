@@ -16,17 +16,25 @@ const batch = {
     lines: [{ mode: 'track', stockItem: item, unit: 'g', quantity: 800, name: 'Paneer' }],
   },
 };
-const menu = [{ name: 'Paneer fry', variant: '', soldOutDay: '2026-12-12', recipe: batch }];
-test('refill target, threshold and one measured batch are distinct; unknown amounts block procurement', () => {
+const menu = [{ _id: 'dish', name: 'Paneer fry', variant: '', soldOutDay: '2026-12-12', recipe: batch }];
+test('sales and recipes size purchases, with recorded usage, deliveries and comparable pantry items as fallbacks', () => {
   const base = { _id: item, name: 'Paneer', quantity: 0, unit: 'kg' };
-  const snap = (row) => stockSnapshot({ _id: 'shop' }, [row], menu, '2026-12-12');
-  assert.equal(snap(base).lines[0].qty, 0.8);
-  assert.equal(snap({ ...base, threshold: 1 }).lines[0].qty, 1);
-  assert.equal(snap({ ...base, threshold: 1, refillTarget: 3 }).lines[0].qty, 3);
-  assert.deepEqual(snap(base).affected, ['Paneer fry']);
-  assert.deepEqual(snap({ ...base, quantity: 3 }).soldOut, ['Paneer fry']);
-  assert.equal(snap({ ...base, quantity: 3 }).lines.length, 0);
-  assert.equal(snap({ ...base, _id: 'unknown' }).orderable, false);
+  const other = { ...base, _id:'other', name:'Other' };
+  const snap = (pantry, history = {}) => stockSnapshot({ _id:'shop' }, pantry, menu, '2026-12-12', history);
+  assert.equal(snap([base]).lines[0].qty, 0.8);
+  assert.equal(snap([base], {portions:new Map([['dish',10]])}).lines[0].qty, 1.6);
+  assert.equal(snap([other], {usage:new Map([['other',2]])}).lines[0].qty, 2);
+  assert.equal(snap([other], {receipts:new Map([['other',3]])}).lines[0].qty, 3);
+  const mixed = snap([other, base]);
+  assert.deepEqual(mixed.unestimated,['Other']);
+  assert.equal(mixed.orderable,true);
+  assert.deepEqual(mixed.affected,['Paneer fry']);
+  const peers = [2,4,9].map(n => ({ ...base, _id:String(n), quantity:5, threshold:n, category:'dairy' }));
+  const estimated = snap([...peers,{...other, category:'dairy'}]);
+  assert.equal(estimated.lines[0].qty,4);
+  assert.match(estimated.lines[0].basis,/Provisional/);
+  assert.equal(snap([...peers,{...other,category:'dairy',unit:'L'}]).orderable,false);
+  assert.equal(snap([{ ...base, quantity: 3 }]).lines.length, 0);
 });
 
 test('nightly job, signed owner approval, supplier document, redeliveries and decline', async (t) => {
@@ -124,7 +132,7 @@ test('nightly job, signed owner approval, supplier document, redeliveries and de
     vendorConsent: true,
     vendor: { name: 'Market', phone: vendor },
   });
-  await api('/inventory/restock/targets/' + item, 'PUT', { quantity: 4 });
+
   const now = new Date(),
     day = indiaDay(+now),
     at = new Date(day + 'T22:00:00+05:30');
@@ -277,11 +285,11 @@ test('manual checks refresh shortages, preserve approval and share the nightly r
   await service.checkNow('shop', morning);
   assert.equal((await service.settings('shop')).last.state, 'clear');
   assert.equal(messages.length, 0);
-  await db.collection('inventory_items').insertOne({ _id: item, restaurant: 'shop', name: 'Onion', unit: 'kg', quantity: 0, refillTarget: 3 });
+  await db.collection('inventory_items').insertOne({ _id: item, restaurant: 'shop', name: 'Onion', unit: 'kg', quantity: 0, threshold: 3 });
   await Promise.all([service.checkNow('shop', morning), service.checkNow('shop', morning)]);
   assert.deepEqual(messages.map(m => m.role), ['owner']);
   await service.configure('shop', { ...config, enabled: true });
-  await db.collection('inventory_items').updateOne({ _id: item }, { $set: { refillTarget: 4 } });
+  await db.collection('inventory_items').updateOne({ _id: item }, { $set: { threshold: 4 } });
   await Promise.all([service.run(evening), service.checkNow('shop', evening)]);
   assert.deepEqual(messages.map(m => m.role), ['owner', 'owner']);
   await service.decide(messages[0].token, owner, 'approve', evening);

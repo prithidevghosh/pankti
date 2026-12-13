@@ -2,6 +2,7 @@ import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Info, Moon, ScanLine, CircleAlert, FileText } from 'lucide-react';
 import { request } from './api.js';
+import { stockMeasure } from './stock-measure.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import './restock.css';
 
@@ -181,17 +182,12 @@ const labels = {
   owner_uncertain: 'Review dispatch unconfirmed',
   vendor_uncertain: 'Purchase order dispatch unconfirmed',
 };
-export function RestockInventory({ items, refresh }) {
+export function RestockInventory() {
   const { settings, set, error } = useSettings();
-  const [id, select] = useState(''),
-    [value, quantity] = useState(''),
-    [message, notify] = useState(''),
-    [busy, wait] = useState(false);
-  const item = items.find((i) => i._id === id),
-    last = settings?.last;
-  const missingTargets = new Set(last?.missingTargets);
-  const sortedItems = [...items].sort((a, b) => Number(missingTargets.has(b._id)) - Number(missingTargets.has(a._id)));
-  const incomplete = last?.state === 'review' && last.orderable === false;
+  const [message, notify] = useState(''), [busy, wait] = useState(false);
+  const last = settings?.last;
+  const proposed = last?.lines?.filter(line => line.qty > 0) || [];
+  const legacy = last?.lines?.some(line => !(line.qty > 0));
   useEffect(() => {
     let active = true;
     const timer = setInterval(() => {
@@ -207,23 +203,6 @@ export function RestockInventory({ items, refresh }) {
       clearInterval(timer);
     };
   }, [set]);
-  async function update(e) {
-    e.preventDefault();
-    wait(true);
-    notify('');
-    try {
-      await request(path + '/targets/' + id, {
-        method: 'PUT',
-        body: { quantity: value === '' ? null : Number(value) },
-      });
-      await refresh();
-      notify('Refill target saved.');
-    } catch (err) {
-      notify(err.message);
-    } finally {
-      wait(false);
-    }
-  }
   const [checking, setChecking] = useState(false);
   const canCheck = settings?.senderReady && settings.vendorConsent && settings.vendor?.phone;
   async function checkNow() {
@@ -277,8 +256,8 @@ export function RestockInventory({ items, refresh }) {
           {last ? <div className="restock-result" data-failed={Boolean(last.failure)}>
             {last.failure ? <CircleAlert size={20} aria-hidden="true" /> : <FileText size={20} aria-hidden="true" />}
             <div>
-              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : incomplete ? (missingTargets.size ? 'Refill quantities needed' : 'No ingredients to order') : labels[last.state] || last.state}</strong>
-              {incomplete && missingTargets.size > 0 && <p>This review has {missingTargets.size} missing {missingTargets.size === 1 ? 'quantity' : 'quantities'}. Set refill targets below, then check stock again.</p>}
+              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : last.state === 'review' && !last.orderable ? 'Stock check complete' : labels[last.state] || last.state}</strong>
+              {legacy && <p>Run a fresh stock check for automatically calculated quantities.</p>}
               {last.failure && <>
                 {last.needsRecipientChat && <>
                   <p>{last.failure}</p>
@@ -296,54 +275,19 @@ export function RestockInventory({ items, refresh }) {
             </div>
           </div> : <p>{settings ? 'Your first stock check will appear here.' : 'Loading latest review…'}</p>}
         </section>
-        {!!items.length && (
-        <form className="restock-target" onSubmit={update}>
-          <h3>Refill targets</h3>
-          <p>Choose how much to buy when an ingredient runs out.</p>
-          <div className="restock-fields">
-            <label>
-              Ingredient
-              <select
-                aria-label="Ingredient"
-                required
-                value={id}
-                onChange={(e) => {
-                  select(e.target.value);
-                  quantity(items.find((i) => i._id === e.target.value)?.refillTarget ?? '');
-                  notify('');
-                }}
-              >
-                <option value="">Choose ingredient</option>
-                {sortedItems.map((i) => (
-                  <option key={i._id} value={i._id}>
-                    {i.name} ({i.unit}){missingTargets.has(i._id) ? ' · Missing in review' : ''}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {item && (
-              <label>
-                Refill quantity ({item.unit})
-                <input
-                  type="number"
-                  min="0.000001"
-                  max="100000000"
-                  step="any"
-                  placeholder="Use fallback"
-                  value={value}
-                  onChange={(e) => quantity(e.target.value)}
-                />
-              </label>
-            )}
-          </div>
-          {item && (
-            <button className="inv-primary" disabled={busy}>
-              Save target
-            </button>
-          )}
-          <details><summary>How default quantities work</summary><small>Pankti uses the low-stock threshold first, then the quantity for one confirmed batch of each affected dish.</small></details>
-        </form>
-      )}
+        <section className="restock-proposal" aria-label="Proposed order">
+          <h3>Proposed order</h3>
+          {!legacy && proposed.length > 0 ? <details>
+            <summary>View {proposed.length} {proposed.length === 1 ? 'ingredient' : 'ingredients'}</summary>
+            <ul>{proposed.map(line => <li key={line.id}>
+              <span>{line.name}<small>{line.basis}</small></span><strong>{stockMeasure(line.qty, line.unit)}</strong>
+            </li>)}</ul>
+          </details> : <p>{last && !legacy ? 'No purchase quantities proposed for this check.' : 'Pankti calculates quantities when you check stock.'}</p>}
+          {!!last?.unestimated?.length && <details>
+            <summary>Excluded from purchase ({last.unestimated.length})</summary>
+            <p>Insufficient stock or recipe history for {last.unestimated.join(', ')}.</p>
+          </details>}
+        </section>
       </div>
       {message && <p role="status">{message}</p>}
     </section>

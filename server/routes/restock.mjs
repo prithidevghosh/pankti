@@ -35,20 +35,6 @@ export function registerRestock(app, service, requireRestaurant, publicDemo) {
     await service.configure(id, settings);
     res.json(await service.settings(id));
   });
-  app.put(path + '/targets/:id', async (req, res) => {
-    const { quantity } = z
-      .object({ quantity: z.number().positive().min(0.000001).max(1e8).nullable() })
-      .parse(req.body);
-    await service.setTarget(
-      requireRestaurant(req).id,
-      z
-        .string()
-        .regex(/^[a-f0-9]{64}$/)
-        .parse(req.params.id),
-      quantity,
-    );
-    res.json({ saved: true });
-  });
   app.post(path + '/check', async (req, res) => {
     if (publicDemo)
       throw httpError(403, 'Supplier messaging requires a private workspace or verified sign-in.');
