@@ -39,12 +39,18 @@ In **Profile → Restock supplier**, save the supplier's name and +91 WhatsApp n
 
 Under **Inventory → Nightly restock**, set refill targets in each ingredient's ledger unit and see dispatch status. At 22:00 Asia/Kolkata the service snapshots empty ingredients, dishes affected by their recipe links and dishes manually marked sold out for that day. A healthy kitchen sends no alert. The proposed quantity comes from the saved refill target, otherwise the positive low-stock threshold, otherwise one confirmed kitchen batch of each affected dish. Missing quantities are flagged for review. Updating a target and sending an updated review invalidates the previous buttons.
 
-Create **two utility templates** in WhatsApp Manager, both with a **document header**, fixed body text (no variables) and the same approved locale. Supply a sample PDF when requested. Suggested definitions:
+### Register the restock messages
 
-| Variable | Example name | Body | Buttons in order |
+The [Pankti template definitions](../shared/whatsapp-templates.json) contain the exact English (US) copy, footer and button order shown in Profile. In WhatsApp Manager, open **Message templates → Create template**, choose **Utility** and **English (US)**, and create each definition below. Copy its body and footer verbatim. Both have a document header and fixed text with no body variables.
+
+| Definition | Name to register | Sample to upload | Quick replies, in order |
 | --- | --- | --- | --- |
-| WHATSAPP_RESTOCK_OWNER_TEMPLATE | pankti_stock_review | Your nightly stock review is attached. Review the quantities before approving a supplier order. | Quick reply **Approve**, quick reply **Decline** |
-| WHATSAPP_RESTOCK_VENDOR_TEMPLATE | pankti_purchase_order | Your customer's approved purchase order is attached. Please refer to its order reference when supplying the items. | None |
+| `owner` | `pankti_stock_review` | [Owner stock review PDF](../apps/web/public/whatsapp/owner-sample.pdf) | Approve order, Decline |
+| `vendor` | `pankti_purchase_order` | [Supplier purchase order PDF](../apps/web/public/whatsapp/vendor-sample.pdf) | None |
+
+For Graph API registration, send each definition individually to `/{WABA_ID}/message_templates`. Replace its example header handle with the handle returned by Meta’s resumable upload of that sample PDF. The send API uploads the actual restaurant PDF separately when the job runs. [Meta registration reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/)
+
+Set `WHATSAPP_RESTOCK_OWNER_TEMPLATE=pankti_stock_review` and `WHATSAPP_RESTOCK_VENDOR_TEMPLATE=pankti_purchase_order` once approved. The `staff` definition supplies the actual welcome text sent when a registered worker starts a conversation. This inbound flow uses a regular WhatsApp reply and requires no template submission. Adding someone in Profile grants access without sending a proactive invitation.
 
 Set the two variables to the **approved names**, set WHATSAPP_RESTOCK_TEMPLATE_LANGUAGE to the approved locale (default en_US), and restart or redeploy the configured sender. These business-initiated messages require approved templates even when the recipient has never messaged the sender. Meta determines category, approval, delivery and applicable fees. [Meta template reference](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-hsm)
 

@@ -1,0 +1,56 @@
+.wa-message-preview {
+  padding: 0 clamp(20px, 3cqi, 44px) 16px;
+  color: var(--ink);
+}
+.wa-message-preview summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 44px;
+  align-content: center;
+}
+.wa-message-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 16px;
+}
+.wa-message-samples article {
+  border-inline-start: 2px solid #aab9ce;
+  padding: 5px 16px 10px;
+  background: #fffcf5;
+  max-width: 54ch;
+}
+.wa-message-samples h3 {
+  font:
+    400 1.6rem/1.2 'Pankti Wordmark',
+    Georgia,
+    serif;
+  margin: 6px 0 12px;
+}
+.wa-message-samples a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.wa-message-samples p {
+  white-space: pre-line;
+  line-height: 1.5;
+  margin: 8px 0;
+  font-size: 0.94rem;
+}
+.wa-message-samples small {
+  color: var(--soft);
+}
+.wa-sample-replies {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 9px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,34 @@
+{
+  "owner": {
+    "name": "pankti_stock_review",
+    "language": "en_US",
+    "category": "UTILITY",
+    "components": [
+      { "type": "HEADER", "format": "DOCUMENT", "example": { "header_handle": ["REPLACE_WITH_OWNER_SAMPLE_UPLOAD_HANDLE"] } },
+      { "type": "BODY", "text": "Your nightly stock review is ready. Open the PDF to check which dishes are affected, what needs refilling and who will supply it.\n\nChoose Approve order to send the listed quantities to your supplier. Choose Decline to skip this order." },
+      { "type": "FOOTER", "text": "Pankti · Nightly stock review" },
+      { "type": "BUTTONS", "buttons": [
+        { "type": "QUICK_REPLY", "text": "Approve order" },
+        { "type": "QUICK_REPLY", "text": "Decline" }
+      ] }
+    ]
+  },
+  "vendor": {
+    "name": "pankti_purchase_order",
+    "language": "en_US",
+    "category": "UTILITY",
+    "components": [
+      { "type": "HEADER", "format": "DOCUMENT", "example": { "header_handle": ["REPLACE_WITH_SUPPLIER_SAMPLE_UPLOAD_HANDLE"] } },
+      { "type": "BODY", "text": "Your customer has approved the attached purchase order. Please pack the ingredients in the quantities shown in the PDF.\n\nYou’ll find the restaurant name and order reference at the top. Please include that reference on your delivery bill." },
+      { "type": "FOOTER", "text": "Pankti · Supplier orders" }
+    ]
+  },
+  "staff": {
+    "name": "pankti_staff_voice_guide",
+    "language": "en_US",
+    "category": "UTILITY",
+    "components": [
+      { "type": "BODY", "text": "Hi, this is Pankti. Send me a voice note in the language you use at work.\n\nFor an order, say the items and quantities, like “Two teas and one samosa.” I’ll send the bill here.\n\nYou can also tell me about a vendor payment or stock delivery, like “Received five kilos of rice.”" }
+    ]
+  }
+}

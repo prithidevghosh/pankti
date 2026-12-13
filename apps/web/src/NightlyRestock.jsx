@@ -1,3 +1,4 @@
+import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Moon } from 'lucide-react';
 import { request } from './api.js';
@@ -152,7 +153,7 @@ export function RestockSupplier({ ownerPhone }) {
           </label>
           {!settings.connected && (
             <p>
-              Nightly messaging needs a connected WhatsApp sender and two approved document templates.
+              Nightly reviews can start once your WhatsApp sender and both restock templates are configured. Preview the messages below.
             </p>
           )}
           <div className="restock-actions">
@@ -173,6 +174,7 @@ export function RestockSupplier({ ownerPhone }) {
           </div>
         </form>
       )}
+      <WhatsAppTemplatePreview />
       {message && (
         <p className="contact-feedback" role="status">
           {message}

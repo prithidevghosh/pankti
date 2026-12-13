@@ -1,3 +1,4 @@
+import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, UserRoundMinus } from 'lucide-react';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
@@ -150,6 +151,7 @@ export function WhatsAppStaff() {
           <p role={error ? 'alert' : 'status'}>{error || 'Loading staff access…'}</p>
         )}
       </ProfileContactHeader>
+      <WhatsAppTemplatePreview staff />
       {editing && (
         <form className="contact-editor" onSubmit={add}>
           <h3>Add a team member</h3>

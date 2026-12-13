@@ -272,6 +272,7 @@ test('signed staff audio reaches the owning dashboard once across retries, with 
   assert.equal(await work(greeting), false);
   assert.equal(replies.length, before + 1);
   assert.match(replies.at(-1), /send me a voice note/i);
+  assert.match(replies.at(-1), /Two teas and one samosa/);
   assert.equal(repliesTo.at(-1), phone);
   assert.equal(audio.length, audioCount);
   await hook('11');

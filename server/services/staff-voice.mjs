@@ -1,3 +1,4 @@
+import templates from '../../shared/whatsapp-templates.json' with { type: 'json' };
 import { z } from 'zod';
 import { acknowledgeVoice } from './whatsapp-meta.mjs';
 import { receiptPdf } from './whatsapp-receipt.mjs';
@@ -25,7 +26,7 @@ const intentSchema = z.object({
   method: z.enum(['cash', 'upi']).nullable(),
   itemized: z.boolean(),
 });
-const guide = 'Hi, this is Pankti. Send me a voice note with your order, vendor payment, or stock update.';
+const guide = templates.staff.components.find(component => component.type === 'BODY').text;
 const billLabel = bill => 'Bill #' + String(bill.number).padStart(4, '0');
 async function paymentMethod(text, understand) {
   const simple = text.trim().toLowerCase();

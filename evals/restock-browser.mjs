@@ -48,6 +48,16 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
         threshold: null,
       });
     await page.goto(origin + '/#profile');
+    const previews = page.locator('.wa-message-preview').filter({ hasText: 'Preview the two WhatsApp templates' });
+    await previews.locator('summary').click();
+    await previews.getByRole('heading', {name:'To the owner'}).waitFor();
+    await previews.getByText('Approve order', {exact:true}).waitFor();
+    for (const link of await previews.getByRole('link').all()) {
+      const sample = await page.request.get(origin + await link.getAttribute('href'));
+      assert.equal(sample.status(),200);
+      assert.equal((await sample.body()).subarray(0,5).toString(),'%PDF-');
+    }
+    await previews.locator('summary').click();
     await page.getByRole('button', { name: 'Add supplier' }).click();
     await page.getByLabel('Supplier name').fill('Market');
     await page.getByLabel('Supplier WhatsApp number', { exact: true }).fill('9000000002');
