@@ -49,6 +49,13 @@ export function registerRestock(app, service, requireRestaurant, publicDemo) {
     );
     res.json({ saved: true });
   });
+  app.post(path + '/check', async (req, res) => {
+    if (publicDemo)
+      throw httpError(403, 'Supplier messaging requires a private workspace or verified sign-in.');
+    const id = requireRestaurant(req).id;
+    await service.checkNow(id);
+    res.json(await service.settings(id));
+  });
   app.post(path + '/retry', async (req, res) => {
     if (publicDemo)
       throw httpError(403, 'Supplier messaging requires a private workspace or verified sign-in.');

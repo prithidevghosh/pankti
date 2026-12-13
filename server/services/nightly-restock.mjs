@@ -85,7 +85,7 @@ export function nightlyRestock(db, channel) {
     return stockSnapshot(shop, pantry, menu, day);
   }
   async function scope(report) {
-    const shop = await shops.findOne({ _id: report.restaurant, 'restock.enabled': true });
+    const shop = await shops.findOne({ _id: report.restaurant, ...(report.onDemandOnly ? { 'restock.vendorConsent': true } : { 'restock.enabled': true }) });
     if (
       !shop ||
       shop.restock.vendor.phone !== report.vendor.phone ||
@@ -151,16 +151,29 @@ export function nightlyRestock(db, channel) {
       );
     }
   }
-  async function prepare(shop, day) {
+  async function prepare(shop, day, manual = false) {
     const key = shop._id + '/' + day;
     const prior = await reports.findOne({ _id: key });
-    if (prior) {
-      if (prior.state === 'owner_queued') await send(prior, 'owner');
+    if (prior?.state === 'owner_queued') {
+      await send(prior, 'owner');
       return;
     }
+    // Each outlet has one daily purchase order. Preserve decisions and in-flight dispatches.
+    if (prior && (!['clear', 'review', 'stale'].includes(prior.state) ||
+        (!manual && !prior.awaitingNightlyCheck))) return;
     const profile = await account(shop);
-    if (!profile) return;
+    if (!profile) {
+      if (manual) throw httpError(409, 'A registered owner number is required for the stock review.');
+      return;
+    }
     const contents = await snapshot(shop, day);
+    const filter = prior && { _id: key, token: prior.token, state: prior.state };
+    if (prior && prior.state !== 'stale' && prior.ownerPhone === profile._id &&
+        prior.vendor.phone === shop.restock.vendor.phone && prior.vendor.name === shop.restock.vendor.name &&
+        ['lines', 'affected', 'soldOut'].every(field => JSON.stringify(prior[field]) === JSON.stringify(contents[field]))) {
+      if (!manual) await reports.updateOne(filter, { $set: { awaitingNightlyCheck: false } });
+      return;
+    }
     const report = {
       _id: key,
       token: randomUUID(),
@@ -169,15 +182,21 @@ export function nightlyRestock(db, channel) {
       day,
       ownerPhone: profile._id,
       vendor: shop.restock.vendor,
+      onDemandOnly: manual && !shop.restock.enabled,
+      awaitingNightlyCheck: manual && (!prior || !!prior.awaitingNightlyCheck),
       ...contents,
       state: contents.lines.length || contents.soldOut.length ? 'owner_queued' : 'clear',
       expiresAt: new Date(Date.parse(day + 'T22:00:00+05:30') + 86400000),
     };
-    try {
-      await reports.insertOne(report);
-    } catch (error) {
-      if (error.code !== 11000) throw error;
-      return;
+    if (prior) {
+      if (!(await reports.replaceOne(filter, report)).matchedCount) return;
+    } else {
+      try {
+        await reports.insertOne(report);
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        return;
+      }
     }
     if (report.state === 'owner_queued') await send(report, 'owner');
   }
@@ -312,6 +331,13 @@ export function nightlyRestock(db, channel) {
     decide,
     delivery,
     connected,
+    async checkNow(id, now = new Date()) {
+      if (!connected) throw httpError(503, 'Connect the WhatsApp sender and restock templates first.');
+      const shop = await shops.findOne({ _id: id });
+      if (!shop?.restock?.vendorConsent || !shop.restock.vendor?.phone)
+        throw httpError(409, 'Add a consenting WhatsApp supplier in Profile first.');
+      await prepare(shop, indiaDay(+now), true);
+    },
     async settings(id) {
       const shop = await shops.findOne({ _id: id }, { projection: { restock: 1 } });
       const last = await reports
@@ -360,7 +386,7 @@ export function nightlyRestock(db, channel) {
       }
       if (!['stale', 'owner_failed', 'review'].includes(report.state))
         throw httpError(409, 'This report cannot be reissued.');
-      const shop = await shops.findOne({ _id: id, 'restock.enabled': true });
+      const shop = await shops.findOne({ _id: id, ...(report.onDemandOnly ? { 'restock.vendorConsent': true } : { 'restock.enabled': true }) });
       if (!shop || (await account(shop))?._id !== report.ownerPhone)
         throw httpError(409, 'Enable the nightly review for this owner first.');
       const contents = await snapshot(shop, report.day);

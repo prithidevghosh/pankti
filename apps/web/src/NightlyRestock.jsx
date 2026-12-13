@@ -1,6 +1,6 @@
 import { WhatsAppTemplatePreview } from './WhatsAppTemplatePreview.jsx';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Info, Moon } from 'lucide-react';
+import { ArrowRight, Info, Moon, ScanLine } from 'lucide-react';
 import { request } from './api.js';
 import { ProfileContactHeader, formatContactPhone } from './ProfileContactHeader.jsx';
 import './restock.css';
@@ -221,6 +221,23 @@ export function RestockInventory({ items, refresh }) {
       wait(false);
     }
   }
+  const [checking, setChecking] = useState(false);
+  const canCheck = settings?.connected && settings.vendorConsent && settings.vendor?.phone;
+  async function checkNow() {
+    setChecking(true);
+    wait(true);
+    notify('');
+    try {
+      const updated = await request(path + '/check', { method: 'POST' });
+      set(updated);
+      notify('Stock check complete. ' + (labels[updated.last?.state] || 'Review status updated') + '.');
+    } catch (err) {
+      notify(err.message);
+    } finally {
+      setChecking(false);
+      wait(false);
+    }
+  }
   async function retry() {
     wait(true);
     notify('');
@@ -237,12 +254,19 @@ export function RestockInventory({ items, refresh }) {
       <header>
         <Moon size={22} aria-hidden="true" />
         <h2>Nightly restock</h2>
+        <button type="button" className="stock-scan" disabled={busy || !canCheck}
+          aria-busy={checking} onClick={checkNow}>
+          <ScanLine size={19} aria-hidden="true" />
+          {checking ? 'Checking stock…' : 'Check stock now'}
+        </button>
       </header>
       <p>
         {settings?.enabled
           ? '10 p.m. IST · Owner approval required before ordering from ' + settings.vendor.name + '.'
-          : 'Set up the 10 p.m. WhatsApp review in Profile under Restock supplier.'}
+          : canCheck ? 'Manual checks are available. The 10 p.m. schedule is off.' : 'Set up your restock supplier in Profile.'}
       </p>
+      {settings && !canCheck && <p>{settings.senderNotice || (settings.publicDemo ? 'Live checks require a private workspace.' : 'Connect WhatsApp and save a consenting supplier in Profile to send a stock review.')}</p>}
+      {message && <p role="status">{message}</p>}
       {last && (
         <div className="restock-receipt">
           <strong>{labels[last.state] || last.state}</strong> · {last.day}
@@ -256,7 +280,7 @@ export function RestockInventory({ items, refresh }) {
           {['vendor_failed', 'owner_failed', 'review', 'stale'].includes(last.state) && (
             <button
               className="inv-secondary"
-              disabled={busy || !settings.enabled || !settings.connected}
+              disabled={busy || !canCheck}
               onClick={retry}
             >
               {last.state === 'vendor_failed' ? 'Retry approved order' : 'Send updated review'}
@@ -315,7 +339,6 @@ export function RestockInventory({ items, refresh }) {
           )}
         </form>
       )}
-      {message && <p role="status">{message}</p>}
     </section>
   );
 }

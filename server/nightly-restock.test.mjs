@@ -248,3 +248,39 @@ test('Profile distinguishes missing template names from an expired sender token'
   assert.equal(calls, 1);
   assert.equal(await metaChannel(config, async () => Response.json({ id: '123' })).restockNotice(), null);
 });
+
+test('manual checks refresh shortages, preserve approval and share the nightly report', async (t) => {
+  const { db } = await testDatabase(t);
+  const messages = [];
+  const service = nightlyRestock(db, { ready: true, stockReady: true, stockDocument: async (role, phone, report) => {
+    messages.push({role, phone, token: report.token});
+    return 'wamid.' + messages.length;
+  } });
+  const today = indiaDay(Date.now());
+  const morning = new Date(today + 'T08:00:00+05:30');
+  const evening = new Date(today + 'T22:00:00+05:30');
+  await db.collection('restaurants').insertOne({ _id: 'shop', owner: 'owner', name: 'Test Kitchen', city: 'Delhi', qr: null, payee: null });
+  await db.collection('phone_accounts').insertOne({ _id: owner, uid: 'owner', disabled: false });
+  await assert.rejects(service.checkNow('shop', morning), /consenting WhatsApp supplier/);
+  const config = { enabled: false, vendorConsent: true, vendor: { name: 'Market', phone: vendor } };
+  await service.configure('shop', config);
+  await service.checkNow('shop', morning);
+  assert.equal((await service.settings('shop')).last.state, 'clear');
+  assert.equal(messages.length, 0);
+  await db.collection('inventory_items').insertOne({ _id: item, restaurant: 'shop', name: 'Onion', unit: 'kg', quantity: 0, refillTarget: 3 });
+  await Promise.all([service.checkNow('shop', morning), service.checkNow('shop', morning)]);
+  assert.deepEqual(messages.map(m => m.role), ['owner']);
+  await service.configure('shop', { ...config, enabled: true });
+  await db.collection('inventory_items').updateOne({ _id: item }, { $set: { refillTarget: 4 } });
+  await Promise.all([service.run(evening), service.checkNow('shop', evening)]);
+  assert.deepEqual(messages.map(m => m.role), ['owner', 'owner']);
+  await service.decide(messages[0].token, owner, 'approve', evening);
+  assert.equal(messages.length, 2);
+  await service.run(evening);
+  await service.checkNow('shop', evening);
+  assert.equal(messages.length, 2);
+  await service.decide(messages[1].token, owner, 'approve', evening);
+  await service.checkNow('shop', evening);
+  assert.deepEqual(messages.map(m => m.role), ['owner', 'owner', 'vendor']);
+  assert.equal(await db.collection('restock_reports').countDocuments(), 1);
+});

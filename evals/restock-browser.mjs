@@ -10,7 +10,7 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
   const { app, close } = await createApp({
     database: name,
     localPhoneOnly: true,
-    whatsapp: { ready: true, stockReady: true },
+    whatsapp: { ready: true, stockReady: true, stockDocument: async () => "wamid.test-review" },
   });
   app.use(express.static('apps/web/dist'));
   const server = app.listen(0, '127.0.0.1');
@@ -74,6 +74,8 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
     await page.getByLabel('Refill quantity (kg)').fill('4');
     await page.getByRole('button', { name: 'Save target' }).click();
     await page.getByText('Refill target saved.').waitFor();
+    await page.getByRole('button', { name: 'Check stock now' }).click();
+    await page.getByText('Stock check complete. Awaiting owner decision.').waitFor();
     assert.equal(
       (await db.collection('inventory_items').findOne({ restaurant: shop.restaurant.id })).refillTarget,
       4,

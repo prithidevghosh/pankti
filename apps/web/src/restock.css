@@ -148,3 +148,28 @@
   .supplier-review-switch input { appearance: auto; }
   .supplier-review-switch input::before { display: none; }
 }
+
+.restock-panel .stock-scan {
+  margin-inline-start: auto;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 19px;
+  border: 1px solid #293e61;
+  border-radius: 24px;
+  background: #293e61;
+  color: #fffaf0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .16s ease;
+}
+.stock-scan svg { color: #ecd4a6; }
+.restock-panel .stock-scan:hover:enabled { background: #394e73; }
+.restock-panel .stock-scan:focus-visible { outline: 2px solid #526d9b; outline-offset: 3px; }
+.restock-panel .stock-scan:disabled { opacity: .62; cursor: default; }
+@media (max-width: 560px) {
+  .restock-panel .stock-scan { width: 100%; margin-inline-start: 0; }
+}
