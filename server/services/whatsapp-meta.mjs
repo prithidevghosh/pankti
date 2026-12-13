@@ -118,13 +118,11 @@ export function metaChannel(env = process.env, fetcher = fetch) {
         .catch(error => { error.beforeDispatch = true; throw error; });
       const callback = 'restock:' + report.token + ':' + role + ':' + report.attempt;
       if (report.replyWindowOpen) {
-        if (role === 'owner' && report.orderable === false) {
-          return send(phone, null, { type: 'document', document: { ...document, caption: incompleteReviewText(report) },
-            biz_opaque_callback_data: callback });
-        }
         const message = role === 'owner' ? {
           type: 'interactive', interactive: { type: 'button', header: { type: 'document', document },
-            body: { text: 'Review the attached stock list. Approve to send the order to your supplier.' },
+            body: { text: report.orderable === false
+              ? incompleteReviewText(report) + ' You can decline this review now.'
+              : 'Review the attached stock list. Approve to send the order to your supplier.' },
             action: { buttons: ['approve', 'decline'].map((decision, i) => ({ type: 'reply',
               reply: { id: 'restock:' + report.token + ':' + decision, title: i === 0 ? 'Approve order' : 'Decline' } })) } }
         } : { type: 'document', document: { ...document, caption: 'Your approved purchase order is attached.' } };
