@@ -156,6 +156,7 @@ export function nightlyRestock(db, channel) {
         {
           $set: {
             state: role + (rejected ? '_failed' : '_uncertain'),
+            needsRecipientChat: Boolean(error.templateSetup),
             failure: error.providerStatus || error.templateSetup
               ? error.message
               : rejected
@@ -174,7 +175,8 @@ export function nightlyRestock(db, channel) {
       return;
     }
     // Each outlet has one daily purchase order. Preserve decisions and in-flight dispatches.
-    if (prior && (!['clear', 'review', 'stale'].includes(prior.state) ||
+    const retryOwner = manual && prior?.state === 'owner_failed';
+    if (prior && !retryOwner && (!['clear', 'review', 'stale'].includes(prior.state) ||
         (!manual && !prior.awaitingNightlyCheck))) return;
     const profile = await account(shop);
     if (!profile) {
@@ -183,7 +185,7 @@ export function nightlyRestock(db, channel) {
     }
     const contents = await snapshot(shop, day);
     const filter = prior && { _id: key, token: prior.token, state: prior.state };
-    if (prior && prior.state !== 'stale' && prior.ownerPhone === profile._id &&
+    if (prior && !retryOwner && prior.state !== 'stale' && prior.ownerPhone === profile._id &&
         prior.vendor.phone === shop.restock.vendor.phone && prior.vendor.name === shop.restock.vendor.name &&
         ['lines', 'affected', 'soldOut'].every(field => JSON.stringify(prior[field]) === JSON.stringify(contents[field]))) {
       if (!manual) await reports.updateOne(filter, { $set: { awaitingNightlyCheck: false } });
@@ -360,7 +362,7 @@ export function nightlyRestock(db, channel) {
       const last = await reports
         .find(
           { restaurant: id },
-          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1 } },
+          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1 } },
         )
         .sort({ day: -1 })
         .limit(1)
@@ -392,7 +394,7 @@ export function nightlyRestock(db, channel) {
               { _id: report._id, state: 'vendor_failed' },
               {
                 $set: { state: 'approved' },
-                $unset: { vendorMessage: '', vendorDelivery: '', failure: '' },
+                $unset: { vendorMessage: '', vendorDelivery: '', failure: '', needsRecipientChat: '' },
               },
             )
           ).modifiedCount
@@ -417,7 +419,7 @@ export function nightlyRestock(db, channel) {
             token: randomUUID(),
             state: contents.lines.length || contents.soldOut.length ? 'owner_queued' : 'clear',
           },
-          $unset: { ownerMessage: '', ownerDelivery: '', failure: '' },
+          $unset: { ownerMessage: '', ownerDelivery: '', failure: '', needsRecipientChat: '' },
         },
         { returnDocument: 'after' },
       );

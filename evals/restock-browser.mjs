@@ -92,6 +92,8 @@ test('owners configure a supplier and refill quantities on desktop and phone', a
     await result.getByText('Delivery details', {exact:true}).click();
     await result.getByText(/Meta 132001/).waitFor();
     await result.getByText('Delivery details', {exact:true}).click();
+    await page.getByRole('button', { name: 'Check stock now' }).click();
+    await result.getByText('Awaiting owner decision').waitFor();
     await page.close();
   }
 });
