@@ -1,3 +1,4 @@
+import { incompleteReviewText } from './restock-review.mjs';
 import { createHash, timingSafeEqual, createHmac } from 'node:crypto';
 import { httpError } from '../errors.mjs';
 
@@ -117,6 +118,10 @@ export function metaChannel(env = process.env, fetcher = fetch) {
         .catch(error => { error.beforeDispatch = true; throw error; });
       const callback = 'restock:' + report.token + ':' + role + ':' + report.attempt;
       if (report.replyWindowOpen) {
+        if (role === 'owner' && report.orderable === false) {
+          return send(phone, null, { type: 'document', document: { ...document, caption: incompleteReviewText(report) },
+            biz_opaque_callback_data: callback });
+        }
         const message = role === 'owner' ? {
           type: 'interactive', interactive: { type: 'button', header: { type: 'document', document },
             body: { text: 'Review the attached stock list. Approve to send the order to your supplier.' },

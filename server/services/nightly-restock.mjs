@@ -1,3 +1,4 @@
+import { incompleteReviewText } from './restock-review.mjs';
 import { randomUUID } from 'node:crypto';
 import { indiaDay } from '../../shared/menu-availability.mjs';
 import { stockIdentity } from '../inventory-store.mjs';
@@ -293,7 +294,7 @@ export function nightlyRestock(db, channel) {
       message = 'Declined. No purchase order was sent.';
     } else {
       if (!report.orderable)
-        return 'There is no complete purchase order here. Check the refill targets in Inventory.';
+        return incompleteReviewText(report);
       const shop = await scope(report);
       if (
         !shop ||
@@ -380,11 +381,15 @@ export function nightlyRestock(db, channel) {
       const last = await reports
         .find(
           { restaurant: id },
-          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1 } },
+          { projection: { day: 1, state: 1, ownerDelivery: 1, vendorDelivery: 1, failure: 1, attemptedAt: 1, needsRecipientChat: 1, 'lines.qty': 1, 'lines.id': 1, orderable: 1 } },
         )
         .sort({ day: -1 })
         .limit(1)
         .next();
+      if (last) {
+        last.missingTargets = (last.lines || []).filter(line => !(line.qty > 0)).map(line => line.id);
+        delete last.lines;
+      }
       return { enabled: false, vendor: { name: '', phone: '' }, ...shop?.restock, connected, senderReady: !!channel.ready, senderNotice: await channel.restockNotice?.() ?? null, last };
     },
     async configure(id, settings) {

@@ -370,4 +370,9 @@ test('restock uses chat documents in an open recipient window and resolves appro
   assert.equal(sends[0].interactive.action.buttons[0].reply.id,'restock:test:approve');
   assert.equal(sends[1].type,'document');
   assert.equal(sends[2].template.language.code,'en_GB');
+  await channel.stockDocument('owner','+919000000001',{...report,replyWindowOpen:true,orderable:false,
+    lines:[{name:'Amchur',qty:null},{name:'Onion',qty:3}]},Buffer.from('PDF'));
+  assert.equal(sends[3].type,'document');
+  assert.match(sends[3].document.caption,/1 ingredient needs a refill quantity \(Amchur\)/);
+  assert.equal(sends[3].interactive,undefined);
 });

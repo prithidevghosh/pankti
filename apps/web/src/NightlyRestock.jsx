@@ -189,6 +189,9 @@ export function RestockInventory({ items, refresh }) {
     [busy, wait] = useState(false);
   const item = items.find((i) => i._id === id),
     last = settings?.last;
+  const missingTargets = new Set(last?.missingTargets);
+  const sortedItems = [...items].sort((a, b) => Number(missingTargets.has(b._id)) - Number(missingTargets.has(a._id)));
+  const incomplete = last?.state === 'review' && last.orderable === false;
   useEffect(() => {
     let active = true;
     const timer = setInterval(() => {
@@ -274,7 +277,8 @@ export function RestockInventory({ items, refresh }) {
           {last ? <div className="restock-result" data-failed={Boolean(last.failure)}>
             {last.failure ? <CircleAlert size={20} aria-hidden="true" /> : <FileText size={20} aria-hidden="true" />}
             <div>
-              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : labels[last.state] || last.state}</strong>
+              <strong>{last.state === 'owner_failed' ? 'Owner review couldn’t be sent' : incomplete ? (missingTargets.size ? 'Refill quantities needed' : 'No ingredients to order') : labels[last.state] || last.state}</strong>
+              {incomplete && missingTargets.size > 0 && <p>This review has {missingTargets.size} missing {missingTargets.size === 1 ? 'quantity' : 'quantities'}. Set refill targets below, then check stock again.</p>}
               {last.failure && <>
                 {last.needsRecipientChat && <>
                   <p>{last.failure}</p>
@@ -310,9 +314,9 @@ export function RestockInventory({ items, refresh }) {
                 }}
               >
                 <option value="">Choose ingredient</option>
-                {items.map((i) => (
+                {sortedItems.map((i) => (
                   <option key={i._id} value={i._id}>
-                    {i.name} ({i.unit})
+                    {i.name} ({i.unit}){missingTargets.has(i._id) ? ' · Missing in review' : ''}
                   </option>
                 ))}
               </select>
