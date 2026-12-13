@@ -55,7 +55,7 @@ export function OverviewStatement({ analytics, days, date }) {
 }
 
 function HourlyTakings({ values }) {
-  const hatch = useId();
+  const printClip = useId();
   const [picked, setPicked] = useState(null);
   const high = Math.max(0, ...values);
   const low = Math.min(0, ...values);
@@ -78,41 +78,35 @@ function HourlyTakings({ values }) {
   }
   return (
     <section className="daybook-hours" aria-label="Payments by hour">
-      <div className="daybook-takings">
+      <header className="daybook-hours-head">
         <h2>Payments by hour</h2>
-        {hasPayments && (
-          <div className="daybook-hour-value">
-            <strong>{money(values[hour])}</strong>
-            <span>
-              {hourLabel(hour)} – {hourLabel((hour + 1) % 24)} IST
-            </span>
-          </div>
-        )}
-        <img src="/bill-handoff.webp" alt="" loading="lazy" />
-      </div>
+        {hasPayments && <nav className="daybook-hour-nav" aria-label="Browse hourly payments">
+          <button type="button" aria-label="Previous hour" onClick={() => setPicked((hour + 23) % 24)}><ChevronLeft size={17}/></button>
+          <button type="button" aria-label="Next hour" onClick={() => setPicked((hour + 1) % 24)}><ChevronRight size={17}/></button>
+        </nav>}
+      </header>
       {hasPayments ? (
         <div className="daybook-chart">
           <div className="daybook-scale" aria-hidden="true">
             <span>{money(high)}</span>
             <span>{money(low)}</span>
           </div>
-          <div className="daybook-graph">
+          <div className="daybook-graph" style={{
+            '--hour-x': (x(hour) / 480 * 100) + '%', '--hour-y': (y(values[hour]) / 118 * 100) + '%',
+            '--label-shift': -(x(hour) / 480 * 100) + '%',
+          }}>
+            <img className="daybook-hour-print" src="/hourly-service-print.webp" loading="lazy" alt=""
+              style={{ clipPath: 'url(#' + printClip + ')' }} />
             <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse">
-                  <path
-                    d="M-1 1 L1 -1 M0 6 L6 0 M5 7 L7 5"
-                    fill="none"
-                    stroke="#60877c"
-                    strokeWidth="1"
-                  />
-                </pattern>
+                <clipPath id={printClip} clipPathUnits="objectBoundingBox">
+                  <path d={area} transform={`scale(${1 / 480} ${1 / 118})`} />
+                </clipPath>
               </defs>
               {[6, 59, 112].map((v) => (
                 <path key={v} d={'M0 ' + v + ' H480'} className="daybook-gridline" />
               ))}
-              <path d={area} fill="#d8e5d9" />
-              <path d={area} fill={'url(#' + hatch + ')'} />
+              <path d={area} fill="#51746c" opacity=".13" />
               <path d={'M0 ' + y(0) + ' H480'} className="daybook-zero" />
               <path d={line} className="daybook-trace" />
             </svg>
@@ -140,6 +134,10 @@ function HourlyTakings({ values }) {
                 </button>
               ))}
             </div>
+            <div className="daybook-hour-value" data-below={y(values[hour]) < 54}>
+              <span>{hourLabel(hour)} – {hourLabel((hour + 1) % 24)} IST</span>
+              <strong>{money(values[hour])}</strong>
+            </div>
           </div>
           <div className="daybook-hours-axis" aria-hidden="true">
             {[0, 6, 12, 18, 23].map((tick) => (
@@ -148,14 +146,6 @@ function HourlyTakings({ values }) {
               </span>
             ))}
           </div>
-          <nav className="daybook-hour-nav" aria-label="Browse hourly payments">
-            <button aria-label="Previous hour" onClick={() => setPicked((hour + 23) % 24)}>
-              <ChevronLeft size={16} />
-            </button>
-            <button aria-label="Next hour" onClick={() => setPicked((hour + 1) % 24)}>
-              <ChevronRight size={16} />
-            </button>
-          </nav>
         </div>
       ) : (
         <p className="daybook-empty">No hourly totals to show for this period.</p>

@@ -96,6 +96,15 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'overflow ' + w,
     );
+    const graph = page.locator('.daybook-graph');
+    await graph.locator('img').evaluate(image => image.decode());
+    const bounds = await graph.boundingBox();
+    for (const key of ['Home', 'End']) {
+      await picked.press(key);
+      const label = await page.locator('.daybook-hour-value').boundingBox();
+      assert.ok(label.x >= bounds.x - 1 && label.x + label.width <= bounds.x + bounds.width + 1,
+        'Selected hour stays inside the chart at ' + w + 'px');
+    }
     if (process.env.PANKTI_QA_SCREENSHOTS)
       await page.screenshot({
         path: process.env.PANKTI_QA_SCREENSHOTS + '/overview-' + w + '.png',

@@ -45,17 +45,21 @@
 .daybook-reports :is(a,button):focus-visible {outline:2px solid #895919;outline-offset:2px;}
 .daybook-empty {margin:18px 0;color:var(--soft);line-height:1.5;}
 .daybook-hours {
-  display:grid;grid-template-columns:minmax(170px,.68fr) minmax(0,1.9fr);align-items:center;gap:clamp(16px,3vw,42px);
-  padding:24px 0 20px;border-block:1px solid var(--ledger-line);
+  padding:clamp(16px,2.2cqi,28px) 0 18px;border-block:1px solid var(--ledger-line);
 }
-.daybook-takings {position:relative;min-width:0;}
-.daybook-takings h2 {font-size:clamp(1.65rem,2.6vw,2.2rem);}
-.daybook-takings img {display:block;width:min(100%,218px);height:69px;margin:8px 0 0;object-fit:cover;object-position:center 53%;
-  mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 65% 70% at 47% 48%,#000 47%,transparent 90%);}
-.daybook-hour-value {display:flex;flex-direction:column;align-items:start;gap:2px;margin-top:9px;}
-.daybook-hour-value strong {font:400 clamp(2.6rem,5.2vw,4.7rem)/.99 'Pankti Wordmark',Georgia,serif;overflow-wrap:anywhere;max-width:100%;letter-spacing:-.032em;}
-.daybook-hour-value span,.daybook-hours-axis,.daybook-scale,.daybook-dish-key {color:var(--soft);font-size:.82rem;}
-.daybook-chart {min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:142px auto;align-items:center;gap:8px 10px;}
+.daybook-hours-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.daybook-hours-head h2 {font-size:clamp(1.85rem,3.2cqi,2.55rem);}
+.daybook-chart {min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:clamp(154px,17cqi,205px) auto;gap:6px 10px;}
+.daybook-hours-axis,.daybook-scale,.daybook-dish-key {color:var(--soft);font-size:.82rem;}
+.daybook-hour-print {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:.68;pointer-events:none;}
+.daybook-hour-value {
+  position:absolute;pointer-events:none;z-index:1;left:var(--hour-x);bottom:calc(100% - var(--hour-y) + 11px);
+  transform:translateX(var(--label-shift));width:max-content;max-width:100%;box-sizing:border-box;
+  padding:7px 12px 8px;border-radius:4px;background:#243e49;color:#fffaed;box-shadow:0 2px 5px #243e4920;
+}
+.daybook-hour-value[data-below=true] {bottom:auto;top:calc(var(--hour-y) + 11px);}
+.daybook-hour-value span {display:block;font-size:.72rem;line-height:1.3;color:#ebd7ae;}
+.daybook-hour-value strong {display:block;font:400 clamp(1.55rem,2.6cqi,2rem)/1.09 'Pankti Wordmark',Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere;}
 .daybook-scale {grid-column:1;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;text-align:end;padding-block:3px;line-height:1.1;font-size:.75rem;font-variant-numeric:tabular-nums;}
 .daybook-graph {position:relative;grid-column:2/-1;align-self:stretch;min-width:0;}
 .daybook-graph svg,.daybook-plot {position:absolute;inset:0;width:100%;height:100%;}
@@ -72,9 +76,10 @@
 .daybook-hours-axis span:first-child {left:0 !important;transform:none;}
 .daybook-hours-axis span:last-child {left:auto !important;right:0;transform:none;}
 .daybook-hour-nav,.daybook-pages {display:flex;align-items:center;gap:6px;}
-.daybook-hour-nav {grid-column:2/-1;justify-self:end;}
+.daybook-hour-nav {border:1px solid var(--ledger-line);border-radius:999px;padding:0 3px;gap:0;}
 .daybook-hour-nav button,.daybook-pages button {display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:var(--ledger-green);border-radius:50%;}
 .daybook-hour-nav button:hover,.daybook-pages button:enabled:hover {background:#e5e5d7;}
+.daybook-hour-nav button {width:44px;height:44px;cursor:pointer;}
 .daybook-pages button:disabled {opacity:.35;}
 .daybook-ledgers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,74px);align-items:start;margin-block:32px 24px;}
 .daybook-menu-leaf {min-width:0;}
@@ -116,11 +121,11 @@
 .daybook-prep>svg {margin-left:auto;color:var(--ledger-green);transition:transform .16s;}
 .daybook-prep:hover>svg {transform:translateX(3px);}
 @container daybook (max-width:660px) {
-  .daybook-hours {grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 0 12px;}
-  .daybook-takings {min-height:74px;padding-right:96px;}
-  .daybook-takings img {position:absolute;right:0;top:6px;width:96px;height:64px;}
-  .daybook-hour-value {flex-flow:row wrap;align-items:baseline;gap:3px 8px;}
-  .daybook-chart {grid-template-rows:116px auto;gap:6px;}
+  .daybook-hours {padding:14px 0 12px;}
+  .daybook-chart {grid-template-rows:160px auto;gap:5px;}
+  .daybook-hours-head {margin-bottom:8px;}
+  .daybook-scale {font-size:.67rem;}
+  .daybook-hour-print {object-position:center bottom;}
   .daybook-ledgers {grid-template-columns:minmax(0,1fr);gap:24px;margin-block:22px;}
   .daybook-bills {padding-inline:16px;}
 }
